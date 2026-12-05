@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.6.20-beta.1";
+const VERSION = "0.7.0-beta.2";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -250,8 +250,9 @@ export const ENGRAMMA_DIFFERENT = [
 	{ topic: "Proof", usual: "Trust the database", engramma: "A hash-chained log anyone can replay" },
 ];
 
-// Mirrors Engramma's docs/DESIGN.md § 12, in plain language. The releases are
-// all tagged in the repository (`fase-v0.1` … `fase-v0.6.20`, `v0.6.20-beta.1`).
+// Mirrors Engramma's docs/DESIGN.md § 12 (revised 2026-12-02: the 0.7 split
+// in three steps, the organizations after them), in plain language. The
+// shipped phases are tagged in the repository (`fase-v0.1` … `fase-v0.7.0`).
 export const ENGRAMMA_ROADMAP = {
 	shipped: [
 		{
@@ -274,7 +275,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Developer preview", body: "Public binaries, installer, the compatibility promise.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: ENGRAMMA_RELEASE.releaseUrl },
 			{ version: "planned", title: "More platforms", body: "Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
 		],
 	},
@@ -282,9 +283,11 @@ export const ENGRAMMA_ROADMAP = {
 		label: "Next",
 		releases: [
 			{ version: "planned", title: "Your documents", body: "PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only." },
-			{ version: "0.7", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes.", href: DESIGN },
-			{ version: "0.7.1", title: "Protection at rest", body: "Encrypted company memory, device revocation.", href: DESIGN },
-			{ version: "0.8", title: "Engramma server", body: "Many spaces in one service, SSO, admin console, read audit.", href: DESIGN },
+			{ version: "0.7.1", title: "A local API", body: "A server on your own computer: HTTP with OpenAPI, every request signed by the tool’s key.", href: DESIGN },
+			{ version: "0.7.2", title: "Signed from your phone", body: "Passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
+			{ version: "planned", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes. Personal memory stays yours.", href: DESIGN },
+			{ version: "planned", title: "Protection at rest", body: "Encrypted company memory, keys on lease, device revocation.", href: DESIGN },
+			{ version: "0.8", title: "Engramma server", body: "Many spaces in one service, SSO, optional control panel, read audit.", href: DESIGN },
 			{ version: "0.9", title: "Cluster", body: "Replicas, placement, backups to object storage.", href: DESIGN },
 		],
 	},

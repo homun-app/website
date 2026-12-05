@@ -7,7 +7,7 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.6.19-beta.1/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.7.0-beta.2/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).

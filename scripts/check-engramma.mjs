@@ -205,7 +205,7 @@ for (const era of [...ENGRAMMA_ROADMAP.shipped, ENGRAMMA_ROADMAP.now, ENGRAMMA_R
 	assert.ok(roadmap.includes(era.label), `Roadmap needs the era ${era.label}`);
 	for (const { title, version } of era.releases) assert.ok(plain(roadmap).includes(title), `Roadmap needs ${title}`);
 }
-assert.deepEqual(ENGRAMMA_ROADMAP.next.releases.map(({ version }) => version), ["planned", "0.7", "0.7.1", "0.8", "0.9"]);
+assert.deepEqual(ENGRAMMA_ROADMAP.next.releases.map(({ version }) => version), ["planned", "0.7.1", "0.7.2", "planned", "planned", "0.8", "0.9"]);
 // The shipped phases are tags of the repository, one link each.
 const phases = [...roadmap.matchAll(/href="([^"]+\/tree\/fase-v0\.[^"]+)"/g)].map(([, href]) => href);
 assert.equal(phases.length, ENGRAMMA_ROADMAP.shipped.flatMap(({ releases }) => releases).length, "Each shipped phase links its tag");

@@ -23,7 +23,7 @@ Exit code 6, and the file stays byte for byte what it was.
 
 ## The sync
 
-Two devices with different protocol versions **refuse each other** before a single operation moves: the ALPN of the connection is `engramma/sync/9` — the number is the version of the materialization rules — and the handshake dies there. Different rules derive different states from the same operations: refusing is the only safe answer. Update both devices and sync resumes from where it was, because the cells were not touched.
+Two devices with different protocol versions **refuse each other** before a single operation moves: the ALPN of the connection is `engramma/sync/13` — the number is the version of the materialization rules — and the handshake dies there. Different rules derive different states from the same operations: refusing is the only safe answer. Update both devices and sync resumes from where it was, because the cells were not touched.
 
 ## The export
 
@@ -35,7 +35,7 @@ Two devices with different protocol versions **refuse each other** before a sing
 
 ## The MCP contract
 
-The tool names and arguments are stable for the whole `0.6.x-beta` series: `memory_search`, `memory_get`, `memory_neighbors`, `memory_tags`, `memory_timeline` (read) and `memory_propose` (write, only with `--write`). A breaking change is announced in the `CHANGELOG.md` before it ships. The proof: `crates/engramma-cli/tests/mcp.rs` pins the `tools/list` to the five read tools, with their schemas, and the cell isolation.
+The tool names and arguments are stable across the beta series: `memory_search`, `memory_get`, `memory_neighbors`, `memory_tags`, `memory_timeline` (read), `memory_propose` (write, only with `--write`) and, since 0.7.0, `memory_grants` and `memory_request_grant` (a tool reads its own permissions and asks for more; no tool grants). A breaking change is announced in the `CHANGELOG.md` before it ships. The proof: `crates/engramma-cli/tests/mcp.rs` pins the `tools/list` — every tool, with its schema — and the cell isolation.
 
 ## What is *not* promised
 
