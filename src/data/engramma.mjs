@@ -144,12 +144,16 @@ export const ENGRAMMA_PIPELINE = [
 ];
 
 // `engramma search "Where does she live now?"`: an English question, an Italian
-// note, no word in common. The cosine values are the ones the engine printed.
+// note, no word in common. The cosine values are the ones the engine printed,
+// on the Italian notes: the Italian IS the demonstration, so it stays, and the
+// page says so (`languages`) and gives each note's English (`english`, the
+// page's translation — the engine never saw it).
 export const ENGRAMMA_MEANING = {
 	question: "Where does she live now?",
+	languages: "question in English · notes in Italian",
 	hits: [
-		{ title: "Gaia abita a Milano", body: "Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.", lists: "vector", cosine: 0.7958 },
-		{ title: "Il lavoro di Giulia", body: "[[Giulia]] ha iniziato a novembre in [[Acme]]: si occupa di pricing.", lists: "vector", cosine: 0.7747 },
+		{ title: "Gaia abita a Milano", body: "Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.", english: "Gaia lives in Milan — she moved to Milan with Giulia in September 2026.", lists: "vector", cosine: 0.7958 },
+		{ title: "Il lavoro di Giulia", body: "[[Giulia]] ha iniziato a novembre in [[Acme]]: si occupa di pricing.", english: "Giulia’s job — she started at Acme in November, working on pricing.", lists: "vector", cosine: 0.7747 },
 	],
 };
 

@@ -3,15 +3,17 @@
 // branch returns, with the cosine the engine printed.
 import { ENGRAMMA_MEANING } from "../../data/engramma.mjs";
 
-const { question, hits } = ENGRAMMA_MEANING;
+const { question, languages, hits } = ENGRAMMA_MEANING;
 ---
 
 <div class="meaning" data-motion data-product="engramma">
 	<p class="q">{question}</p>
-	{hits.map(({ title, body, lists, cosine }, index) => (
+	<p class="langs">{languages}</p>
+	{hits.map(({ title, body, english, lists, cosine }, index) => (
 		<div class="hit" style={`--w:${Math.round(cosine * 100)}%;--i:${index}`}>
-			<b>{title}</b>
-			<p class="body">{body}</p>
+			<b lang="it">{title}</b>
+			<p class="body" lang="it">{body}</p>
+			<p class="en"><span>EN</span> {english}</p>
 			<div class="why">lists: {lists} · cosine: {cosine.toFixed(4)}{index === 0 && " · no word in common"}</div>
 			<div class="bar" aria-hidden="true"><i /></div>
 		</div>
@@ -24,6 +26,9 @@ const { question, hits } = ENGRAMMA_MEANING;
 	.hit { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid #2a3532; border-radius: 14px; background: #1E2725; }
 	.hit b { font-size: .95rem; }
 	.body { margin: 0; font-size: .84rem; line-height: 1.45; color: #C9D2CF; }
+	.langs { justify-self: end; margin: -4px 2px 0 0; font: .68rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--band-muted); }
+	.en { margin: 0; font-size: .78rem; line-height: 1.45; font-style: italic; color: var(--band-muted); }
+	.en span { font: normal .62rem/1 var(--mono); letter-spacing: .06em; padding: 2px 5px; margin-right: 4px; border: 1px solid #2a3532; border-radius: 4px; vertical-align: 1px; }
 	.why { font: .72rem/1.5 var(--mono); color: var(--band-muted); }
 	.bar { height: 6px; border-radius: 3px; background: #2a3532; overflow: hidden; }
 	.bar i { display: block; width: var(--w); height: 100%; background: var(--accent); }

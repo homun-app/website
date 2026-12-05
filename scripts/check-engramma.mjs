@@ -101,6 +101,10 @@ for (const [, id] of ENGRAMMA_GRAPH.via.matchAll(ulid)) {
 for (const { valid } of [ENGRAMMA_TIME.old, ENGRAMMA_TIME.now]) {
 	assert.ok(capture.includes(`   validity: ${valid}`), `The capture must print the validity span: ${valid}`);
 }
+// The Italian notes are the cross-language demonstration: the page says so,
+// and every note carries its English.
+assert.ok(ENGRAMMA_MEANING.languages.includes("English") && ENGRAMMA_MEANING.languages.includes("Italian"), "Meaning must say the question and the notes are in two languages");
+for (const { english } of ENGRAMMA_MEANING.hits) assert.ok(english && english.length > 10, "Every Meaning note needs its English");
 for (const { title, cosine } of ENGRAMMA_MEANING.hits) {
 	const at = capture.findIndex((row, index) => row.includes(title) && capture.slice(index, index + 6).includes(`   cosine: ${cosine}`));
 	assert.ok(at >= 0, `The capture must print the cosine of "${title}": ${cosine}`);
