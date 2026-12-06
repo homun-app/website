@@ -60,8 +60,10 @@ assert.equal(
 const checkedInRoadmap = JSON.parse(
 	await readFile(new URL("./fixtures/public-roadmap-v2.json", import.meta.url)),
 );
+// The legacy v2 roadmap fixture is checked against the releases it was published with,
+// not against the live snapshot: live releases change (old ones get deleted).
 const checkedInReleases = JSON.parse(
-	await readFile(new URL("../src/data/releases.json", import.meta.url)),
+	await readFile(new URL("./fixtures/public-releases-v2.json", import.meta.url)),
 );
 
 assert.equal(checkedInRoadmap.schemaVersion, 2);
@@ -2409,7 +2411,11 @@ assert.match(
 			tag_name: "v9.9.9-beta.1",
 			name: "9.9.9-beta.1",
 			prerelease: true,
-			published_at: "2026-11-25T18:00:27Z",
+			// Newer than every live release (they are sorted by publication), so it
+			// comes first whatever the live snapshot holds.
+			published_at: new Date(
+				Math.max(Date.parse("2026-11-25T18:00:27Z"), ...JSON.parse(releasesBefore).items.map(({ publishedAt }) => Date.parse(publishedAt))) + 86_400_000,
+			).toISOString(),
 			html_url: "https://github.com/homun-app/homun-releases/releases/tag/v9.9.9-beta.1",
 			body: "La prima versione del canale di prova.",
 			assets: [],

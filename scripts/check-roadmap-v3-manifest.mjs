@@ -7,7 +7,9 @@ const manifest = await readJson("./fixtures/roadmap-v3-manifest.json");
 const preview = await readJson("./fixtures/roadmap-v3-preview.json");
 const previewReleases = await readJson("./fixtures/releases-v3-preview.json");
 const checkedInRoadmap = await readJson("../src/data/roadmap.json");
-const checkedInReleases = await readJson("../src/data/releases.json");
+// The v3 evidence baseline is the release snapshot frozen before the old releases
+// were deleted from GitHub (6/12/2026): the live snapshot keeps only the 0.3 beta.
+const checkedInReleases = await readJson("./fixtures/public-releases-v2.json");
 
 const strategicSlugs = [
 	"operational-workspace",
