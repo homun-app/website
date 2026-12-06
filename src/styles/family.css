@@ -1,32 +1,38 @@
 /* The family's shared language. A family component carries `data-product`, and
-   the product's accent follows it: teal for Homun, blue for Engramma. */
+   the product's accent follows it: teal for Homun, blue for Engramma, lime for Totum. */
 
 [data-product] {
 	--accent: var(--teal);
 	--accent-band: #5CC2B3;
 	--accent-text: var(--teal-text);
 	--accent-bright: #5CC2B3;
-	--accent-soft: color-mix(in srgb, var(--teal) 13%, var(--bg));
+	--accent-soft: #C6F1E7;
+	--term: #161616;
+	--term-fg: #FAFAFA;
+	--term-dim: #8A8A8A;
+	--card: #FFFFFF;
 }
 
 [data-product="engramma"] {
 	--accent: var(--blue);
-	--accent-band: #5574E8;
-	--accent-text: #2F4BC0;
-	--accent-bright: #8EA3F2;
-	--accent-soft: #E7ECFB;
+	--accent-band: #8EA3F2;
+	--accent-text: #2C48B8;
+	--accent-bright: #A5B6FF;
+	--accent-soft: #DCE4FF;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) [data-product="engramma"] {
-		--accent-text: #8EA3F2;
-		--accent-soft: #18213F;
-	}
+[data-product="totum"] {
+	--accent: var(--lime);
+	--accent-band: #C8F726;
+	--accent-text: #3A4D00;
+	--accent-bright: #D9FF52;
+	--accent-soft: #EEFF99;
 }
 
-:root[data-theme="dark"] [data-product="engramma"] {
-	--accent-text: #8EA3F2;
-	--accent-soft: #18213F;
+.f-band[data-product],
+.f-band [data-product] {
+	--card: #212121;
+	--line: rgba(255, 255, 255, 0.1);
 }
 
 /* On the dark band the accent needs its brighter shade to stay readable. The
@@ -37,76 +43,62 @@
 	--accent-text: var(--accent-bright);
 }
 
-/* Section shell: the homepage's, plus the eyebrow in the product's accent. */
 .f-wrap {
 	max-width: 1180px;
 	margin-inline: auto;
 	padding-inline: 16px;
 }
 
-/* The dark window of a terminal, and the card on a light surface: the same
-   for the whole family. */
-[data-product] {
-	--term: #121816;
-	--term-fg: #E6ECEA;
-	--term-dim: #7F8C88;
-	--card: #FDFCFA;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) [data-product] {
-		--card: #121918;
-	}
-}
-
-:root[data-theme="dark"] [data-product] {
-	--card: #121918;
-}
-
 .f-band {
-	background: var(--band);
-	color: var(--band-fg);
+	background: #161616;
+	color: #FAFAFA;
 }
 
 .f-head {
 	display: grid;
-	gap: 16px;
-	max-width: 52rem;
-	margin-bottom: clamp(32px, 5vw, 56px);
+	gap: 12px;
+	max-width: 48rem;
+	margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-/* A header breathes through its gap alone. */
 .f-head > * {
 	margin: 0;
 }
 
-.f-head h2 {
-	font-size: clamp(2rem, 5vw, 3.6rem);
-}
-
-/* A page whose titles run larger says so: the homepage. */
+.f-head h2,
 .f-head.loud h2 {
-	font-size: clamp(2.1rem, 5.6vw, 4.2rem);
+	font-size: clamp(2rem, 4.2vw, 3rem);
+	letter-spacing: -0.03em;
 }
 
 .f-eyebrow {
 	margin: 0;
-	font: 500 .74rem/1.5 var(--mono);
-	letter-spacing: .09em;
+	font: 600 0.72rem/1.5 var(--mono);
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--accent-text);
 }
 
+.f-band .f-eyebrow {
+	color: var(--accent-bright);
+}
+
 .f-lead {
 	margin: 0;
-	font-size: clamp(1.05rem, 1.8vw, 1.22rem);
-	color: var(--muted);
-	max-width: 44ch;
+	font-size: 1.02rem;
+	line-height: 1.58;
+	color: #525252;
+	max-width: 52ch;
 }
 
 .f-band .f-lead,
 .f-band .f-muted {
-	color: var(--band-muted);
+	color: #A3A3A3;
+}
+
+.f-band h2,
+.f-band h3 {
+	color: #FFFFFF;
 }
 
 .f-small {

@@ -1,9 +1,12 @@
 export const COLORS = {
   teal: "#157A6E",
+  tealBright: "#20A991",
   ink: "#101917",
   cream: "#F4F1EE",
   blue: "#3A5BD9",
   blueDark: "#5574E8",
+  lime: "#C8F726",
+  limeInk: "#101917",
 };
 
 export const JELLY = [
@@ -23,8 +26,9 @@ export const HOMUN_LETTERS = [
 export const HEAD_TRANSFORM = "translate(693.9 12.5) scale(1.65)";
 
 export const PRODUCTS = {
-  homun: { color: "teal", eyes: "open", period: 4 },
-  engramma: { color: "blue", eyes: "closed", period: 6.5 },
+  homun: { color: "teal", eyes: "open", eyeColor: "cream", period: 4, label: "Homun" },
+  engramma: { color: "blue", eyes: "closed", eyeColor: "cream", period: 6.5, label: "Engramma" },
+  totum: { color: "lime", eyes: "open", eyeColor: "limeInk", period: 4.8, label: "Totum" },
 };
 
 export const ENGRAMMA_LETTERS = [

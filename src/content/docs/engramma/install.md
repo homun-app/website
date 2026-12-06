@@ -15,7 +15,7 @@ The URL names the version on purpose: GitHub's `releases/latest` link skips prer
 The same command, through the site's short address:
 
 ```sh
-curl -LsSf homun.app/engramma/install.sh | sh
+curl -LsSf https://homun.app/engramma/install.sh | sh
 ```
 
 ## Platforms

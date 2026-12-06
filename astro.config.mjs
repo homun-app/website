@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import sidebarTopics from 'starlight-sidebar-topics';
 import tailwindcss from '@tailwindcss/vite';
+import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
@@ -42,12 +43,13 @@ export default defineConfig({
 				alt: 'Homun',
 			},
 			customCss: [
-				'@fontsource-variable/figtree',
-				'@fontsource/m-plus-rounded-1c/latin-800.css',
-				'@fontsource/geist-mono/latin-400.css',
+				'@fontsource/ibm-plex-sans/400.css',
+				'@fontsource/ibm-plex-sans/600.css',
+				'@fontsource/ibm-plex-mono/400.css',
+				'@fontsource/space-grotesk/600.css',
 				'./src/styles/starlight-theme.css',
 			],
-			// Default the docs to dark (matching the marketing site); toggle still works.
+			// Default the docs to light (matching the marketing site); toggle still works.
 			components: {
 				Head: './src/components/docs/AnalyticsHead.astro',
 				Header: './src/components/docs/Header.astro',
@@ -136,6 +138,7 @@ export default defineConfig({
 				},
 			])],
 		}),
+		react(),
 		sitemap({
 			// /dev/* pages are internal specimen sheets: noindex, not in the sitemap.
 			filter: (page) => !page.includes('/dev/'),
@@ -144,5 +147,26 @@ export default defineConfig({
 	// Tailwind v4 powers the marketing pages only (imported via Base.astro).
 	vite: {
 		plugins: [tailwindcss()],
+		// The React islands of the marketing pages: pre-bundled up front, so the dev
+		// server does not re-optimize (504 "Outdated Optimize Dep") the first time an
+		// island below the fold hydrates.
+		optimizeDeps: {
+			include: [
+				'react',
+				'react-dom/client',
+				'@radix-ui/react-accordion',
+				'@radix-ui/react-dropdown-menu',
+				'@radix-ui/react-popover',
+				'@radix-ui/react-slot',
+				'class-variance-authority',
+				'clsx',
+				'lucide-react',
+				'sonner',
+				'tailwind-merge',
+			],
+		},
+		preview: {
+			allowedHosts: [".lhr.life"],
+		},
 	},
 });

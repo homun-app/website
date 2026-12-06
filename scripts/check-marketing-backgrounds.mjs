@@ -54,18 +54,16 @@ for (const [token, value] of Object.entries(darkTokens)) {
 	);
 }
 
-const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
-assert.ok(
-	/<meta\s+name="color-scheme"\s+content="light dark"\s*\/?>/.test(html),
-	'index.html is missing <meta name="color-scheme" content="light dark">',
-);
-assert.ok(
-	/<meta\s+name="theme-color"\s+media="\(prefers-color-scheme: light\)"\s+content="#f7f9f8"\s*\/?>/.test(html),
-	"index.html is missing the light theme-color meta with media",
-);
-assert.ok(
-	/<meta\s+name="theme-color"\s+media="\(prefers-color-scheme: dark\)"\s+content="#050807"\s*\/?>/.test(html),
-	"index.html is missing the dark theme-color meta with media",
-);
+// The palettes above are the older pages' (Base.astro: changelog, marketplace, roadmap
+// details). The redesigned pages (Site.astro) are light only, as the Lovable design is:
+// the document says so, and the browser chrome takes the page's background,
+// oklch(0.992 0.003 90) in src/site/styles/site.css.
+for (const page of ["index.html", "homun/index.html", "engramma/index.html", "totum/index.html", "roadmap/index.html"]) {
+	const html = await readFile(new URL(`../dist/${page}`, import.meta.url), "utf8");
+	assert.ok(/<meta\s+name="color-scheme"\s+content="light"\s*\/?>/.test(html), `${page} is missing <meta name="color-scheme" content="light">`);
+	assert.ok(/<meta\s+name="theme-color"\s+content="#fdfcfa"\s*\/?>/.test(html), `${page}: theme-color must be the page background #fdfcfa`);
+}
+const siteCss = await readFile(new URL("../src/site/styles/site.css", import.meta.url), "utf8");
+assert.match(siteCss, /--background:\s*oklch\(0\.992 0\.003 90\)/, "theme-color follows --background: update both together");
 
 console.log("Marketing theme contract passed");

@@ -1,45 +1,94 @@
 ---
-// The questions of the homepage. Each answer condenses a published guide and
-// links it: nothing here says more than the guide does.
-import Faq from "../family/Faq.astro";
-
 const items = [
 	{
 		question: "Can a bot act without asking?",
-		answer: "Not by default. Before an action that changes something, a bot shows an approval card with what it wants to do and why: allow it once, for this turn, always for that bot, or deny it. Messages to other people become drafts that leave only when you press Send. You can switch to Automatic, where a model reviews each action and asks only when it clearly goes beyond your request, or to Never ask. <a href=\"/guides/security/\">Approvals and safety</a>",
+		answer: "Not by default. Before an action that changes something, a bot shows an approval card with what it wants to do and why: allow it once, for this turn, always for that bot, or deny it. Messages to other people become drafts that leave only when you press Send.",
+		link: { href: "/guides/security/", label: "Approvals and safety" },
 	},
 	{
 		question: "Does it need an API key?",
-		answer: "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your network (Ollama and LM Studio are found automatically), or the built-in model, which runs inside Homun on your computer at no cost. <a href=\"/guides/models/\">Models</a>",
+		answer: "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your network (Ollama and LM Studio are found automatically), or the built-in model running locally at no cost.",
+		link: { href: "/guides/models/", label: "Models" },
 	},
 	{
 		question: "Where does my data stay?",
-		answer: "Bots, chats, memory, routines and the Library live on your computer, and the app has no servers of its own. With the built-in model or one on your network, conversations stay on your machine. Web searches, the pages a bot opens and the apps it uses do go out to their services. <a href=\"/guides/security/#your-data\">Your data</a> · <a href=\"/reference/architecture/\">Architecture</a>",
+		answer: "Bots, chats, memory, routines and the Library live on your computer, and the app has no servers of its own. With a local model, conversations never leave your machine.",
+		link: { href: "/guides/security/#your-data", label: "Your data" },
 	},
 	{
-		question: "Which systems does it run on?",
-		answer: "macOS first, on Apple Silicon: the download offers the 0.3 beta, signed and notarized. Intel Macs, Windows and Linux are on the way. <a href=\"/guides/download/\">Download</a>",
+		question: "Which systems does Homun run on?",
+		answer: "macOS first on Apple Silicon (signed and notarized beta). Intel Macs, Windows and Linux are on the way. Totum daemon already runs on macOS, Linux, and Windows.",
+		link: { href: "/guides/download/", label: "Download" },
 	},
 	{
 		question: "Does it need Docker?",
-		answer: "Only where Apple container is not available: on macOS 26 or later with an Apple chip, the bots’ computer runs without Docker. Otherwise it needs Docker Desktop, installed and open. <a href=\"/guides/local-computer/\">The bot’s computer</a>",
+		answer: "Only where Apple container is not available: on macOS 26 or later with an Apple chip, the bots’ computer runs without Docker. Otherwise it uses Docker Desktop.",
+		link: { href: "/guides/local-computer/", label: "The bot’s computer" },
 	},
 ];
 ---
 
-<section id="faq" class="questions" data-product="homun" aria-labelledby="faq-title">
-	<div class="inner">
-		<div class="f-head">
-			<p class="f-eyebrow">Questions</p>
+<section id="faq" class="faq-band" aria-labelledby="faq-title">
+	<div class="n8n-wrap">
+		<header class="faq-head">
+			<span class="kicker-mono">Questions</span>
 			<h2 id="faq-title">Asked before you download.</h2>
+		</header>
+
+		<div class="faq-list">
+			{items.map((item) => (
+				<details class="faq-item">
+					<summary>
+						<span>{item.question}</span>
+						<span class="plus" aria-hidden="true">+</span>
+					</summary>
+					<div class="faq-body">
+						<p>{item.answer} <a href={item.link.href}>{item.link.label} →</a></p>
+					</div>
+				</details>
+			))}
 		</div>
-		<Faq product="homun" items={items} />
 	</div>
 </section>
 
 <style>
-	/* Not `faq`: the family component inside carries that class, and a section's
-	   rule would reach its root. */
-	.questions { padding-block: clamp(90px, 14vh, 160px); }
-	.inner { max-width: 1180px; margin-inline: auto; padding-inline: 16px; }
+	.faq-band {
+		padding-block: 88px;
+		background-color: #FAFAFA;
+		background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+		background-size: 20px 20px;
+		color: #161616;
+	}
+	.n8n-wrap { max-width: 1140px; margin-inline: auto; padding-inline: 16px; }
+	.faq-head { display: grid; gap: 10px; margin-bottom: 28px; }
+	.faq-head > * { margin: 0; }
+	.kicker-mono { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: #0E665B; }
+	h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.03em; color: #161616; }
+
+	.faq-list { display: grid; gap: 10px; max-width: 820px; }
+	.faq-item {
+		border-radius: 14px;
+		border: 1px solid #E2E2E2;
+		background: #FFFFFF;
+		overflow: hidden;
+	}
+	.faq-item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 18px 22px;
+		font-weight: 600;
+		font-size: 1rem;
+		color: #161616;
+		cursor: pointer;
+		list-style: none;
+	}
+	.faq-item summary::-webkit-details-marker { display: none; }
+	.plus { font: 500 1.2rem var(--mono); color: #0E665B; transition: transform 0.15s ease; }
+	.faq-item[open] .plus { transform: rotate(45deg); }
+	.faq-body { padding: 0 22px 18px; }
+	.faq-body p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: #525252; }
+	.faq-body a { color: #0E665B; font-weight: 600; text-decoration: none; }
+	.faq-body a:hover { text-decoration: underline; }
 </style>

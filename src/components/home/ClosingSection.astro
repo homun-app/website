@@ -1,46 +1,100 @@
 ---
 import ProductSymbol from "../brand/ProductSymbol.astro";
 import DownloadButton from "./DownloadButton.astro";
+import { CORE_REPOSITORY_URL } from "../../scripts/downloads.mjs";
 ---
 
-<section id="download" aria-labelledby="download-title">
-	<ProductSymbol product="homun" size={120} />
-	<h2 id="download-title">Meet your first bot.</h2>
-	<DownloadButton source="closing" closing />
+<section id="download" class="closing-band" aria-labelledby="download-title">
+	<div class="closing-inner">
+		<div class="closing-marks" aria-hidden="true">
+			<ProductSymbol product="homun" size={32} animated={false} />
+			<ProductSymbol product="engramma" size={32} animated={false} />
+			<ProductSymbol product="totum" size={32} animated={false} />
+		</div>
+		<p class="closing-eyebrow">Open source · Local-first · Apache-2.0</p>
+		<h2 id="download-title">Start with one bot.<br />Scale to your whole stack.</h2>
+		<p class="closing-lead">Download Homun for your computer, explore Engramma and Totum, or star the repository on GitHub to follow every release.</p>
+		<div class="closing-actions">
+			<DownloadButton source="closing" closing />
+			<div class="closing-links">
+				<a class="c-pill" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">★ Star on GitHub</a>
+				<a class="c-pill ghost" href={`${CORE_REPOSITORY_URL}/issues/new`} target="_blank" rel="noopener">Suggest a feature ↗</a>
+			</div>
+		</div>
+	</div>
 </section>
 
-<script>
-	const mascot = document.querySelector("#download svg[data-mascot]");
-	if (mascot && "IntersectionObserver" in window) {
-		const motion = matchMedia("(prefers-reduced-motion: reduce)");
-		const observer = new IntersectionObserver(([entry]) => {
-			if (motion.matches || !entry.isIntersecting) {
-				mascot.classList.remove("is-hop");
-			} else if (entry.intersectionRatio >= .8) {
-				mascot.classList.add("is-hop");
-			}
-		}, { threshold: [0, .8] });
-		observer.observe(mascot);
-		mascot.addEventListener("animationend", (event) => {
-			if (event.animationName.startsWith("closing-hop")) mascot.classList.remove("is-hop");
-		});
-		motion.addEventListener("change", () => mascot.classList.remove("is-hop"));
-	}
-</script>
-
 <style>
-	#download { max-width: 1180px; margin-inline: auto; padding: 140px 16px 110px; text-align: center; display: grid; justify-items: center; gap: 22px; }
-	h2 { font-size: clamp(2.1rem, 5.6vw, 4.2rem); }
-	@media (prefers-reduced-motion: no-preference) {
-		:global(#download .is-hop [data-mascot-body]) {
-			transform-box: view-box;
-			transform-origin: center bottom;
-			animation: closing-hop .7s cubic-bezier(.3, 1.6, .5, 1);
-		}
+	.closing-band {
+		background: #161616;
+		color: #FAFAFA;
+		padding-block: 88px;
+		padding-inline: 16px;
 	}
-	@keyframes closing-hop {
-		20% { scale: 1.12 .84; }
-		50% { translate: 0 -16%; scale: .94 1.08; }
-		75% { scale: 1.04 .96; }
+	.closing-inner {
+		max-width: 760px;
+		margin-inline: auto;
+		text-align: center;
+		display: grid;
+		justify-items: center;
+		gap: 18px;
 	}
+	.closing-marks {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 14px;
+		border-radius: 999px;
+		background: #212121;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+	.closing-eyebrow {
+		margin: 0;
+		font: 600 0.72rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: #5CC2B3;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		color: #FFFFFF;
+	}
+	.closing-lead {
+		margin: 0;
+		max-width: 50ch;
+		font-size: 1rem;
+		line-height: 1.58;
+		color: #A3A3A3;
+	}
+	.closing-actions {
+		display: grid;
+		justify-items: center;
+		gap: 14px;
+		margin-top: 6px;
+	}
+	.closing-actions :global(.closing-cta) {
+		background: #C6F1E7;
+		color: #0B3B34;
+		font: 700 0.82rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.closing-actions :global(.platforms) { color: #A3A3A3; }
+	.closing-actions :global(.chip) { background: #212121; border-color: rgba(255, 255, 255, 0.14); color: #FAFAFA; }
+	.closing-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+	.c-pill {
+		padding: 0.65em 1.25em;
+		border-radius: 999px;
+		background: #FFFFFF;
+		color: #161616;
+		font: 600 0.76rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		text-decoration: none;
+	}
+	.c-pill:hover { opacity: 0.9; }
+	.c-pill.ghost { background: #212121; border: 1px solid rgba(255, 255, 255, 0.18); color: #FAFAFA; }
 </style>

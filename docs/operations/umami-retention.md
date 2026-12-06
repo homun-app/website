@@ -19,8 +19,9 @@ quarterly. The first hard deletion deadline is **22 July 2028**.
    target; do not rely on a partial name or an assumed selection. Record its website ID,
    then create a replacement website and record the new website ID before changing the
    live integration.
-4. Replace the website ID in all six ID-bearing locations:
+4. Replace the website ID in all seven ID-bearing locations:
    - `src/layouts/Base.astro`;
+   - `src/layouts/Site.astro` (the marketing pages);
    - `src/components/docs/AnalyticsHead.astro`;
    - `scripts/check-privacy-build.mjs`;
    - `scripts/check-analytics-build.mjs`;

@@ -190,7 +190,7 @@ export async function detectMacArch(navigatorLike = navigator) {
 // What a click may download: the installer when the offered release ships one
 // that fits this computer, the chooser otherwise. An Intel Mac never receives
 // the arm64 .dmg of the beta as if it ran.
-async function resolveDownloadPlan(platform, offer, navigatorLike) {
+export async function resolveDownloadPlan(platform, offer, navigatorLike) {
 	if (!(platform in platformNames) || !offer?.available?.[platform]) return { kind: "choose" };
 	if (platform === "macos" && offer.macArch === "arm64" && (await detectMacArch(navigatorLike)) === "x64") {
 		return { kind: "choose" };

@@ -1,0 +1,85 @@
+---
+import RoadmapMatrix from "../roadmap/RoadmapMatrix.astro";
+import { CORE_REPOSITORY_URL } from "../../scripts/downloads.mjs";
+import { fetchStarCount, formatStars } from "../../lib/github-stars.mjs";
+
+const stars = await fetchStarCount();
+---
+
+<section id="community-roadmap" class="cr-section" aria-labelledby="cr-title">
+	<div class="f-wrap">
+		<div class="cr-top">
+			<header class="cr-head">
+				<span class="kicker-mono">Public Roadmap · Open Source</span>
+				<h2 id="cr-title">Where each product is today, and where we’re going.</h2>
+			</header>
+
+			<div class="gh-bar">
+				<a class="btn-star" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">
+					★ Star on GitHub {stars !== null && <span>({formatStars(stars)})</span>}
+				</a>
+				<a class="btn-suggest" href={`${CORE_REPOSITORY_URL}/issues/new`} target="_blank" rel="noopener">
+					Open a suggestion ↗
+				</a>
+				<a class="btn-discuss" href="/roadmap/">Full Roadmap &amp; Vote →</a>
+			</div>
+		</div>
+
+		<div class="reveal">
+			<RoadmapMatrix tone="dark" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.cr-section {
+		padding-block: 88px;
+		background: #161616;
+		color: #FAFAFA;
+	}
+	.cr-top {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin-bottom: 32px;
+	}
+	.cr-head { display: grid; gap: 10px; max-width: 44rem; }
+	.cr-head > * { margin: 0; }
+	.kicker-mono { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: #5CC2B3; }
+	.cr-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -0.03em; color: #FFFFFF; }
+
+	.gh-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+	.btn-star {
+		padding: 0.7em 1.2em;
+		border-radius: 999px;
+		background: #FFFFFF;
+		color: #161616;
+		font: 700 0.74rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+	.btn-suggest {
+		padding: 0.7em 1.2em;
+		border-radius: 999px;
+		background: #C6F1E7;
+		color: #0B3B34;
+		font: 700 0.74rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+	.btn-discuss {
+		padding: 0.7em 1.2em;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		color: #FAFAFA;
+		font: 600 0.74rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+	.btn-discuss:hover { border-color: #FFFFFF; }
+</style>

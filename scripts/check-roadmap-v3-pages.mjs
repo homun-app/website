@@ -44,8 +44,10 @@ for (const [legacy, target] of [
 	assert.ok(redirectHtml.includes(target), `Legacy route ${legacy} does not redirect to ${target}`);
 }
 
+// The copy of the Lovable redesign (src/site/sections/RoadmapPage.tsx); the programs and
+// workflows in it come from roadmap.json.
 const requiredMainCopy = [
-	"BUILT FOR SMALL COMPANIES AND TEAMS",
+	"Ecosystem roadmap",
 	"AI that keeps your company moving.",
 	"Where Homun is today",
 	"From capable workspace to coordinated work.",
@@ -69,7 +71,7 @@ for (const version of visibleRoadmapReleases) {
 const orderedSections = [
 	"AI that keeps your company moving.",
 	"Where Homun is today",
-	"Homun Flow",
+	"Building now",
 	"How the system expands",
 	"Team & Reach",
 	"Workflow Products",
@@ -77,8 +79,13 @@ const orderedSections = [
 	"Where should Homun work first?",
 	"Evidence and future directions",
 ];
-for (let index = 1; index < orderedSections.length; index += 1) {
-	assert.ok(roadmapText.indexOf(orderedSections[index - 1]) < roadmapText.indexOf(orderedSections[index]), `Roadmap section order is wrong at ${orderedSections[index]}`);
+// Each heading is looked for after the previous one: the ecosystem timeline near the top
+// names some of the same directions.
+let sectionPosition = -1;
+for (const heading of orderedSections) {
+	const position = roadmapText.indexOf(heading, sectionPosition + 1);
+	assert.ok(position > sectionPosition, `Roadmap section order is wrong at ${heading}`);
+	sectionPosition = position;
 }
 
 for (const removed of [

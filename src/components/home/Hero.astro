@@ -1,20 +1,12 @@
 ---
 import ProductSymbol from "../brand/ProductSymbol.astro";
-import StarButton from "../ui/StarButton.astro";
 import BotAvatar from "../app/BotAvatar.astro";
-import Card from "../app/Card.astro";
-import Done from "../app/Done.astro";
-import Msg from "../app/Msg.astro";
-import Pill from "../app/Pill.astro";
-import { fetchStarCount } from "../../lib/github-stars.mjs";
 import DownloadButton from "./DownloadButton.astro";
-import { RELEASES_PAGE_URL, platformBadge, platformRequirement } from "../../scripts/downloads.mjs";
+import { CORE_REPOSITORY_URL, RELEASES_PAGE_URL, platformBadge, platformRequirement } from "../../scripts/downloads.mjs";
 import { buildTimeOffer } from "../../lib/download-offer.mjs";
+import { fetchStarCount, formatStars } from "../../lib/github-stars.mjs";
 
 const stars = await fetchStarCount();
-
-// The «Runs on» chips follow the release on offer: macOS with its badge and
-// its architecture, the platforms it does not cover as «soon».
 const offer = buildTimeOffer();
 const runChips = [
 	{ platform: "macos", label: "macOS" },
@@ -25,80 +17,154 @@ const runChips = [
 	badge: platformBadge(platform, offer),
 	requirement: platformRequirement(platform, offer),
 }));
-const runChipsLabel = runChips.map(({ label, badge, requirement }) => [label, badge, requirement].filter(Boolean).join(" ")).join(", ");
-
-// The bots of the window are the app kit's own, with the app's colors.
-const bots = [
-	{ family: "creature", color: "#F26A2E", name: "Inbox manager", detail: "Draft for Nora is ready" },
-	{ family: "robo", color: "#3F7BEA", name: "Scout", detail: "Venue options for Dec 12" },
-	{ family: "device", color: "#E7B93A", name: "Daily briefing", detail: "Your Monday in five lines" },
-	{ family: "jelly", color: "#E9418A", name: "Account manager", detail: "Acme renewal" },
-] as const;
-const worksWith = ["Gmail", "Calendar", "Slack", "Notion", "GitHub", "Anthropic", "OpenAI", "Ollama"];
 ---
 
 <section id="hero" class="hero" aria-labelledby="hero-title">
-	<div class="pitch">
-		<p class="id">
-			<ProductSymbol product="homun" size={44} wake />
-			<span>Homun</span>
-			<span class="tag">open source · Apache-2.0</span>
+	<div class="copy-bg" aria-hidden="true"></div>
+
+	<div class="hero-copy">
+		<h1 id="hero-title">
+			Your AI bot team.<br />
+			Built for your computer &amp; company.
+		</h1>
+
+		<p class="lead">
+			<strong>Homun</strong> runs specialized bots in an isolated sandbox with your apps and approval gates. Share verifiable memory via <strong>Engramma</strong> and supervise every agent in <strong>Totum</strong>.
 		</p>
-		<h1 id="hero-title">Your bot team.<br /><em>On your computer.</em></h1>
-		<p class="lead">Give each bot one job. It works with your apps and in a computer apart from yours, remembers what matters, and asks before anything goes out. Any model, even fully local.</p>
-		<div class="download" data-download-block>
-			<div class="ctas">
+
+		<div class="hero-actions" data-download-block>
+			<div class="cta-row">
 				<DownloadButton source="hero" />
-				<div class="star"><StarButton count={stars} /></div>
-				<a class="see" href="#team">See it work <span aria-hidden="true">↓</span></a>
+				<a class="btn-star-hero" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">
+					★ Star on GitHub {stars !== null && <span>{formatStars(stars)}</span>}
+				</a>
 			</div>
 			<div class="platforms" data-hero-platforms>
-				<span class="row-label">Runs on</span>
-				<a href={RELEASES_PAGE_URL} data-download-chooser aria-expanded="false" aria-label={`Choose an installer: ${runChipsLabel}`}>
-					{runChips.map(({ label, badge, requirement }) => (
-						<span class="chip">{label}{badge && <i> {badge}</i>}{requirement && <i class="arch"> {requirement}</i>}</span>
+				<a href={RELEASES_PAGE_URL} data-download-chooser aria-expanded="false">
+					{runChips.map(({ label, badge, requirement }, idx) => (
+						<span class="plat-item">{idx > 0 && "· "}{label}{badge && <i> {badge}</i>}{requirement && <i class="arch"> ({requirement})</i>}</span>
 					))}
 				</a>
 			</div>
-			<p class="row works"><span class="row-label">Works with</span>
-				{worksWith.map((name) => <span class="chip">{name}</span>)}
-			</p>
 		</div>
 	</div>
 
-	<div class="app" role="img" aria-label="Homun at work: the Inbox manager sweeps the inbox and leaves a draft that waits for you">
-		<aside class="side" aria-hidden="true">
-			<p class="lbl">Bots</p>
-			{bots.map(({ family, color, name, detail }, index) => (
-				<div class:list={["bot", { on: index === 0 }]} data-bot-row>
-					<BotAvatar {family} {color} state={index === 0 ? "waiting" : "idle"} size={22} />
-					<span><b>{name}</b><small>{detail}</small></span>
+	<!-- Full Unboxed n8n-style Node Graph fitting 100% above the fold -->
+	<div class="graph-canvas" aria-label="Homun ecosystem workflow">
+		<div class="graph-stage">
+			<svg class="graph-wires" viewBox="0 0 1120 310" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+				<!-- Main horizontal Bezier curves -->
+				<path class="wire" d="M 110 105 C 170 105, 175 56, 235 56" />
+				<path class="wire" d="M 305 56 C 365 56, 370 105, 430 105" />
+				<path class="wire" d="M 630 105 L 725 105" />
+				<path class="wire" d="M 795 105 L 895 105" />
+				<path class="wire" d="M 965 105 L 1030 105" />
+
+				<!-- Dashed sub-connections from central bot node to circular nodes -->
+				<path class="wire-dash" d="M 465 138 C 445 195, 290 195, 260 232" />
+				<path class="wire-dash wire-blue" d="M 505 138 C 495 195, 445 195, 430 232" />
+				<path class="wire-dash" d="M 545 138 C 555 195, 600 195, 615 232" />
+				<path class="wire-dash wire-teal" d="M 585 138 C 615 195, 760 195, 795 232" />
+			</svg>
+
+			<div class="nodes-layer">
+				<div class="g-node pos-trigger">
+					<div class="tile tile-trigger">
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+						</svg>
+						<span class="p-dot out"></span>
+					</div>
+					<span class="n-lbl">Gmail / Slack<br />trigger</span>
 				</div>
-			))}
-			<p class="lbl">Teams</p>
-			<div class="bot team" data-team-row>
-				<span class="group">
-					<BotAvatar family="creature" color="#2FA39A" size={22} mini />
-					<BotAvatar family="robo" color="#3F7BEA" size={22} mini />
-					<BotAvatar family="creature" color="#F26A2E" size={22} mini />
-				</span>
-				<span><b>Offsite Dec 12</b><small>Chief of staff · 3 bots</small></span>
-			</div>
-		</aside>
-		<div class="chat">
-			<div class="seq" data-motion="now">
-				<p class="top">Inbox manager <small>Claude Sonnet · cloud</small></p>
-				<Msg from="me" i={1}>Sweep my inbox since Friday. Archive the noise, draft replies, don't send anything.</Msg>
-				<Done time="9:02" i={2}>Read 41 threads in Gmail</Done>
-				<Done time="9:03" i={3}>Archived 26 newsletters and receipts</Done>
-				<Msg from="bot" i={4}>Done. 9 routine threads have draft replies. One needs you: Nora asks if the renewal covers the 5 new seats.</Msg>
-				<Card kind="draft" i={5}>
-					<Fragment slot="title"><span class="gmail" aria-hidden="true">M</span>Draft for Nora Fields <small>· from work Gmail</small></Fragment>
-					<Fragment slot="sub">draft — sent only if you confirm</Fragment>
-					<Fragment slot="body">Hi Nora, yes: the renewal covers the new seats from March 1st (section 4.2). Happy to send the updated order form.</Fragment>
-					<Fragment slot="buttons"><Pill primary>Send</Pill><Pill>Edit</Pill></Fragment>
-				</Card>
-				<div class="composer"><span>Message Inbox manager</span><span aria-hidden="true">↑</span></div>
+
+				<div class="g-node pos-lookup">
+					<div class="tile tile-sq">
+						<span class="p-dot in"></span>
+						<BotAvatar family="creature" color="#20A991" size={30} />
+						<span class="p-dot out"></span>
+					</div>
+					<span class="n-lbl">Homun<br />Coordinator</span>
+				</div>
+
+				<div class="g-node pos-agent">
+					<div class="tile tile-wide">
+						<span class="p-dot in"></span>
+						<BotAvatar family="jelly" color="#E9418A" size={28} />
+						<span class="wide-txt">Account Bot<br /><small>in sandbox computer</small></span>
+						<span class="p-dot out"></span>
+						<span class="diamonds" aria-hidden="true">
+							<i>◆</i><i>◆</i><i>◆</i><i>◆</i>
+						</span>
+					</div>
+				</div>
+
+				<div class="g-node pos-code">
+					<div class="tile tile-sq">
+						<span class="p-dot in"></span>
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+							<path d="m9 12 2 2 4-4" />
+						</svg>
+						<span class="p-dot out"></span>
+					</div>
+					<span class="n-lbl">Approval gate<br />Allow · Deny</span>
+				</div>
+
+				<div class="g-node pos-totum">
+					<div class="tile tile-sq tile-lime">
+						<span class="p-dot in"></span>
+						<ProductSymbol product="totum" size={28} animated={false} />
+						<span class="p-dot out"></span>
+					</div>
+					<span class="n-lbl">Approve from<br />Totum app</span>
+				</div>
+
+				<div class="g-node pos-plus">
+					<div class="tile tile-plus">+</div>
+				</div>
+
+				<!-- Bottom Circular Nodes with crisp SVG icons -->
+				<div class="g-node pos-sub1">
+					<div class="tile tile-circle">
+						<span class="d-top">◆</span>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#404040" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<rect x="4" y="4" width="16" height="16" rx="2" />
+							<rect x="9" y="9" width="6" height="6" />
+							<path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+						</svg>
+					</div>
+					<span class="n-lbl">Any model<br />Claude · Ollama</span>
+				</div>
+
+				<div class="g-node pos-sub2">
+					<div class="tile tile-circle tile-blue">
+						<span class="d-top">◆</span>
+						<ProductSymbol product="engramma" size={26} animated={false} />
+					</div>
+					<span class="n-lbl">Engramma<br />shared memory</span>
+				</div>
+
+				<div class="g-node pos-sub3">
+					<div class="tile tile-circle">
+						<span class="d-top">◆</span>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#404040" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M12 22v-5" />
+							<path d="M9 8V2" />
+							<path d="M15 8V2" />
+							<path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+						</svg>
+					</div>
+					<span class="n-lbl">Apps &amp; MCP<br />Gmail · Notion</span>
+				</div>
+
+				<div class="g-node pos-sub4">
+					<div class="tile tile-circle tile-teal">
+						<span class="d-top">◆</span>
+						<ProductSymbol product="homun" size={24} wake />
+					</div>
+					<span class="n-lbl">Multi-Homun<br />company team</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -106,94 +172,246 @@ const worksWith = ["Gmail", "Calendar", "Slack", "Notion", "GitHub", "Anthropic"
 
 <style>
 	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr);
-		gap: clamp(28px, 5vw, 64px);
-		align-items: center;
-		max-width: 1180px;
+		position: relative;
+		overflow: clip;
+		background-color: #FAFAFA;
+		background-image: radial-gradient(#D4D4D4 1.2px, transparent 1.2px);
+		background-size: 20px 20px;
+		padding: clamp(36px, 5vh, 54px) 16px clamp(44px, 6vh, 64px);
+	}
+	.copy-bg {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(ellipse 62% 30% at 50% 22%, #FAFAFA 0%, #FAFAFA 52%, transparent 100%);
+	}
+
+	.hero-copy {
+		position: relative;
+		z-index: 1;
+		max-width: 780px;
 		margin-inline: auto;
-		padding: calc(55px + clamp(24px, 5vh, 60px)) 16px clamp(64px, 10vh, 120px);
-	}
-
-	/* The pitch */
-	.id { display: flex; align-items: center; gap: 12px; margin: 0; font: 800 1.5rem var(--display); letter-spacing: -.03em; }
-	.id :global(svg) { display: block; }
-	.tag { padding: .15em .5em; border-radius: 6px; background: var(--accent-soft); font: .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
-	h1 { margin: 22px 0 0; font-size: clamp(2.5rem, 5.4vw, 4.4rem); }
-	h1 em { font-style: normal; color: var(--teal-text); }
-	.lead { margin: 20px 0 0; font-size: clamp(1.05rem, 1.8vw, 1.22rem); line-height: 1.55; color: var(--muted); max-width: 46ch; }
-	.download { margin-top: 26px; }
-	.ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: start; }
-	/* The resolver keeps its own markup; the hero supplies the row links. */
-	.ctas :global([data-download-block]) { display: contents; }
-	.ctas :global([data-download-block] > div:first-child) { display: contents; }
-	.ctas :global([data-homun-download]) {
-		border-radius: 999px; padding: .7em 1.25em; background: var(--fg);
-		color: var(--bg); font: 600 .95rem/1.55 var(--body); box-shadow: none; white-space: nowrap;
-	}
-	.ctas :global([data-download-block] > p),
-	.ctas :global(.btn-ghost) { display: none; }
-	.ctas :global([data-download-options]:not([hidden])) { order: 1; flex-basis: 100%; }
-	.star { padding-block: .7em; }
-	.see { padding: .7em .5em; color: var(--teal-text); font-size: .95rem; line-height: 1.55; font-weight: 600; }
-	.see:hover, .platforms a:hover .chip { text-decoration: underline; }
-	.platforms { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-	.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; font-size: .85rem; }
-	.row-label { margin-right: 4px; font: .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-	.chip { border: 1px solid var(--line); border-radius: 999px; padding: .2em .75em; }
-	.chip i { font-style: normal; font: .6rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--teal-text); margin-left: .3em; }
-	.chip i.arch { color: var(--muted); text-transform: none; letter-spacing: 0; }
-
-	/* The app at work: a light window, the app kit's own pieces */
-	.app {
+		text-align: center;
 		display: grid;
-		grid-template-columns: 170px minmax(0, 1fr);
-		min-height: 440px;
-		border: 1px solid var(--line);
-		border-radius: 22px;
-		background: var(--card);
-		box-shadow: 0 40px 90px -40px rgb(10 20 18 / .45);
-		overflow: hidden;
-		font-size: .86rem;
+		justify-items: center;
+		gap: 16px;
 	}
-	.side { display: grid; align-content: start; gap: 4px; padding: 14px 10px; background: var(--surface); border-right: 1px solid var(--line); }
-	.lbl { margin: 8px 8px 4px 0; font: .62rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-	.bot { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: center; padding: 7px 8px; border-radius: 10px; }
-	.bot.on { background: var(--card); box-shadow: 0 1px 0 var(--line); }
-	.bot b { font-weight: 600; font-size: .8rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.bot small { color: var(--muted); font-size: .7rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.team { grid-template-columns: auto minmax(0, 1fr); }
-	.group { display: flex; }
-	.group > :global(span + span) { margin-left: -7px; }
-	.chat { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px; }
-	.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
-	.top small { font: .7rem var(--mono); color: var(--muted); font-weight: 400; }
-	.seq { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-	.seq :global(.gmail) { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #EA4335; color: #101917; font-size: 10px; font-weight: 700; }
-	.seq :global([data-card="draft"]) { max-width: 92%; box-shadow: none; }
-	.seq :global([data-pill]) { border: 0; backdrop-filter: none; }
-	.composer { margin-top: auto; display: flex; justify-content: space-between; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; color: var(--muted); font-size: .8rem; }
 
-	/* The window plays once, from load; without JavaScript it is already there. */
+	h1 {
+		margin: 0;
+		font-size: clamp(2.3rem, 4.2vw, 3.35rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		color: #161616;
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 56ch;
+		font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+		line-height: 1.55;
+		color: #4A4A4A;
+	}
+	.lead strong { color: #161616; font-weight: 600; }
+
+	.hero-actions {
+		display: grid;
+		justify-items: center;
+		margin-top: 2px;
+	}
+	.cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 10px;
+	}
+	.cta-row :global([data-download-block]) { display: contents; }
+	.cta-row :global([data-download-block] > div:first-child) { display: contents; }
+	.cta-row :global([data-homun-download]) {
+		border-radius: 999px;
+		padding: 0.78em 1.5em;
+		background: #C6F1E7;
+		color: #0B3B34;
+		font: 600 0.78rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		white-space: nowrap;
+		box-shadow: none;
+		transition: filter 0.15s ease;
+	}
+	.cta-row :global([data-homun-download]:hover) { filter: brightness(0.95); }
+	.cta-row :global([data-download-block] > p),
+	.cta-row :global(.btn-ghost) { display: none; }
+	.cta-row :global([data-download-options]:not([hidden])) { order: 1; flex-basis: 100%; }
+
+	.btn-star-hero {
+		border-radius: 999px;
+		padding: 0.78em 1.4em;
+		background: #E6E6E6;
+		color: #161616;
+		font: 600 0.78rem var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		text-decoration: none;
+		transition: background 0.15s ease;
+	}
+	.btn-star-hero:hover { background: #DCDCDC; }
+	.platforms { margin-top: 8px; }
+	.platforms a { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; text-decoration: none; font: 500 0.7rem var(--mono); color: #737373; }
+	.plat-item i { font-style: normal; color: #0E665B; text-transform: uppercase; }
+	.plat-item i.arch { color: #737373; text-transform: none; }
+
+	/* Full unboxed n8n Node Graph */
+	.graph-canvas {
+		position: relative;
+		z-index: 1;
+		max-width: 1120px;
+		margin: clamp(22px, 3vh, 32px) auto 0;
+	}
+	.graph-stage {
+		position: relative;
+		width: 100%;
+		height: 310px;
+	}
+	.graph-wires {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+	.wire {
+		fill: none;
+		stroke: #BDBDBD;
+		stroke-width: 1.75;
+	}
+	.wire-dash {
+		fill: none;
+		stroke: #BDBDBD;
+		stroke-width: 1.5;
+		stroke-dasharray: 4 4;
+	}
+	.wire-dash.wire-blue { stroke: #7891EB; }
+	.wire-dash.wire-teal { stroke: #35A670; }
 	@media (prefers-reduced-motion: no-preference) {
-		:global(html.js) .seq:not(.in) > * {
-			opacity: 0;
-			transform: translateY(6px);
-		}
-		.seq.in > * {
-			animation: f-line .45s ease forwards;
-			animation-delay: calc(var(--i, 0) * .55s + .4s);
-		}
-		.seq.in > :global([data-card="draft"]) {
-			animation: f-line .45s ease forwards, f-glow 1.2s ease 3.4s 2;
-		}
+		.wire-dash { animation: dash-flow 2.4s linear infinite; }
+	}
+	@keyframes dash-flow {
+		from { stroke-dashoffset: 24; }
+		to { stroke-dashoffset: 0; }
 	}
 
-	@media (max-width: 980px) {
-		.hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+	.nodes-layer { position: relative; width: 100%; height: 100%; }
+	.g-node {
+		position: absolute;
+		display: grid;
+		justify-items: center;
+		gap: 7px;
+		transform: translate(-50%, -50%);
 	}
-	@media (max-width: 640px) {
-		.app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-		.side { display: none; }
+	.n-lbl {
+		text-align: center;
+		font: 500 0.75rem/1.3 var(--body);
+		color: #262626;
+		white-space: nowrap;
+	}
+
+	.tile {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #F0F0F0;
+		border: 1px solid #DCDCDC;
+		color: #161616;
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+		transition: transform 0.15s ease, border-color 0.15s ease;
+	}
+	.tile:hover { transform: translateY(-2px); border-color: #157A6E; }
+	.tile-trigger { width: 66px; height: 66px; border-radius: 33px 14px 14px 33px; }
+	.tile-sq { width: 66px; height: 66px; border-radius: 14px; }
+	.tile-wide {
+		width: 200px;
+		height: 66px;
+		border-radius: 14px;
+		gap: 10px;
+		padding-inline: 14px;
+		justify-content: flex-start;
+		background: #F3F3F3;
+		border-color: #D4D4D4;
+	}
+	.wide-txt { font: 600 0.82rem/1.25 var(--body); color: #161616; }
+	.wide-txt small { display: block; font-weight: 500; color: #525252; font-size: 0.72rem; }
+
+	.tile-circle { width: 56px; height: 56px; border-radius: 999px; }
+	.tile-circle.tile-blue { border-color: #8EA3F2; background: #EEF2FF; }
+	.tile-circle.tile-teal { border-color: #5CC2B3; background: #ECFAF6; }
+	.tile-sq.tile-lime { border-color: #A8D400; background: #F4FFBF; }
+	.tile-plus {
+		width: 34px;
+		height: 34px;
+		border-radius: 8px;
+		background: #161616;
+		color: #FFFFFF;
+		border-color: #161616;
+		font: 600 1.1rem var(--mono);
+	}
+
+	.p-dot {
+		position: absolute;
+		top: 50%;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #525252;
+		transform: translateY(-50%);
+	}
+	.p-dot.in { left: -4px; }
+	.p-dot.out { right: -4px; }
+
+	.diamonds {
+		position: absolute;
+		bottom: -9px;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: space-evenly;
+		padding-inline: 18px;
+		pointer-events: none;
+	}
+	.diamonds i { font-style: normal; font-size: 0.62rem; color: #525252; line-height: 1; }
+	.d-top {
+		position: absolute;
+		top: -8px;
+		font-size: 0.6rem;
+		color: #525252;
+		line-height: 1;
+	}
+
+	/* Aligned to SVG viewBox 1120x310 */
+	.pos-trigger { left: 6.8%; top: 43%; }
+	.pos-lookup  { left: 24.1%; top: 26%; }
+	.pos-agent   { left: 47.3%; top: 34%; }
+	.pos-code    { left: 67.8%; top: 43%; }
+	.pos-totum   { left: 83%; top: 43%; }
+	.pos-plus    { left: 93.3%; top: 34%; }
+
+	.pos-sub1 { left: 23.2%; top: 83%; }
+	.pos-sub2 { left: 38.4%; top: 83%; }
+	.pos-sub3 { left: 54.9%; top: 83%; }
+	.pos-sub4 { left: 71.0%; top: 83%; }
+
+	@media (max-width: 960px) {
+		.graph-stage { height: auto; padding-block: 16px; }
+		.graph-wires, .p-dot, .diamonds, .d-top, .pos-plus { display: none; }
+		.nodes-layer {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 18px;
+		}
+		.g-node { position: static; transform: none; }
+		.pos-agent { grid-column: span 2; }
 	}
 </style>

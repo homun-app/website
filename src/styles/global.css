@@ -28,54 +28,75 @@
 	--shadow-lift: 0 28px 80px -32px rgba(16, 44, 37, 0.18);
 }
 
-/* Homepage and reconstructed app tokens from the design mockup. */
+/* 2026 n8n-inspired precision light dot-grid + alternating charcoal design system. */
 :root {
 	color-scheme: light;
 
-	--bg: #FBFAF8;
-	--surface: #F0EEEA;
-	--line: #E2DED8;
-	--fg: #101917;
-	--muted: #5D6663;
+	--bg: #FAFAFA;
+	--surface: #F0F0F0;
+	--surface-elevated: #FFFFFF;
+	--line: #E2E2E2;
+	--line-strong: #CCCCCC;
+	--fg: #161616;
+	--muted: #5C5C5C;
+
 	--teal: #157A6E;
-	--teal-text: #126A5F;
+	--teal-text: #0E665B;
+	--teal-soft: #C6F1E7;
 	--blue: #3A5BD9;
+	--blue-text: #2C48B8;
+	--blue-soft: #DCE4FF;
+	--lime: #C8F726;
+	--lime-text: #3A4D00;
+	--lime-ink: #161616;
 	--cream: #F4F1EE;
 
-	--band: #0E1413;
-	--band-fg: #F4F1EE;
-	--band-muted: #9AA5A1;
-	--band-card: #18201E;
+	--band: #161616;
+	--band-fg: #FAFAFA;
+	--band-muted: #A3A3A3;
+	--band-card: #212121;
 
-	--a-bg: #F7F5F0;
-	--a-side: #FBFAF7;
-	--a-card: #FDFCFA;
-	--a-muted: #ECE9E3;
-	--a-mfg: #74716A;
-	--a-fg: #1E1C18;
-	--a-line: #E4E0D8;
-	--a-bubble: #EAE7E1;
-	--a-user: #141A2B;
+	--a-bg: #F5F5F5;
+	--a-side: #FFFFFF;
+	--a-card: #FFFFFF;
+	--a-muted: #EBEBEB;
+	--a-mfg: #666666;
+	--a-fg: #161616;
+	--a-line: #E2E2E2;
+	--a-bubble: #EDEDED;
+	--a-user: #161616;
 
-	--ink: #1E1C18;
-	--screen: #2A2824;
+	--ink: #161616;
+	--screen: #212121;
 	--blush: #F07F86;
-	--ok: #1F8F72;
+	--ok: #35A670;
 
-	--display: "M PLUS Rounded 1c", ui-rounded, "SF Pro Rounded", ui-sans-serif, system-ui, sans-serif;
+	--display: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--body: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--mono: "Geist Mono", ui-monospace, Menlo, monospace;
 
-	--btn-primary-ink: #ffffff;
-	--glow-strength: 0.3;
-	--atmosphere-strength: 0.45;
-	--shadow-panel:
-		0 42px 100px -44px rgba(16, 44, 37, 0.3),
-		0 0 0 1px rgba(16, 44, 37, 0.06),
-		0 0 80px -50px rgba(14, 122, 103, 0.35);
-	--shadow-device:
-		0 34px 74px -28px rgba(16, 44, 37, 0.24),
-		0 0 0 1px rgba(16, 44, 37, 0.08);
+	/* Marketing utilities */
+	--color-bg: #FAFAFA;
+	--color-bg-raised: #FFFFFF;
+	--color-surface: #F0F0F0;
+	--color-surface-2: #E6E6E6;
+	--color-highlight: #F0F0F0;
+	--color-cream: #161616;
+	--color-muted: #5C5C5C;
+	--color-faint: #737373;
+	--color-line: #E2E2E2;
+	--color-line-strong: #CCCCCC;
+	--color-accent: #157A6E;
+	--color-accent-bright: #20A991;
+	--color-accent-glow: #20A991;
+	--color-accent-soft: #C6F1E7;
+	--color-accent-deep: #0E665B;
+
+	--btn-primary-ink: #161616;
+	--glow-strength: 0.25;
+	--atmosphere-strength: 0.3;
+	--shadow-panel: 0 20px 50px -24px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+	--shadow-device: 0 24px 60px -24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -340,12 +361,22 @@
 }
 
 .bg-grid {
-	background-image:
-		linear-gradient(var(--color-line) 1px, transparent 1px),
-		linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-	background-size: 56px 56px;
-	-webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 36%, #000 12%, transparent 78%);
-	mask-image: radial-gradient(ellipse 75% 65% at 50% 36%, #000 12%, transparent 78%);
+	background-color: #FAFAFA;
+	background-image: radial-gradient(#D4D4D4 1.1px, transparent 1.1px);
+	background-size: 20px 20px;
+}
+
+/* Unified scroll-reveal animation across all 3 products */
+@media (prefers-reduced-motion: no-preference) {
+	html.js .reveal {
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	html.js .reveal.in {
+		opacity: 1;
+		transform: none;
+	}
 }
 
 .atmosphere {

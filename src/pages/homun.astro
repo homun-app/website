@@ -1,0 +1,24 @@
+---
+import Site from "../layouts/Site.astro";
+import { HomunCta, HomunHero, HomunMethod, HomunMiddle } from "@/sections/HomunPage";
+import { TeamSection } from "@/components/homun/TeamSection";
+import { HomunRoadmapSection } from "@/components/homun/HomunSections";
+import { buildTimeOfferProp } from "../lib/download-offer.mjs";
+import { homunRoadmapGroups } from "../lib/homun-roadmap-groups.mjs";
+
+const offer = buildTimeOfferProp();
+const roadmap = homunRoadmapGroups();
+---
+
+<Site
+	title="Homun App — Specialized AI Bots on Your Computer"
+	description="Give each bot one job. Homun connects your apps, uses local or cloud models, remembers through Engramma, and asks before anything goes out."
+	ogDescription="A local-first team of AI bots with isolated computers, connected apps, shared memory, and human approvals."
+>
+	<HomunHero client:load offer={offer} />
+	<HomunMethod />
+	<TeamSection client:visible />
+	<HomunMiddle />
+	<HomunRoadmapSection client:visible groups={roadmap.groups} progress={roadmap.progress} />
+	<HomunCta client:visible offer={offer} />
+</Site>
