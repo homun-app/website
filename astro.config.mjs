@@ -144,5 +144,8 @@ export default defineConfig({
 	// Tailwind v4 powers the marketing pages only (imported via Base.astro).
 	vite: {
 		plugins: [tailwindcss()],
+		preview: {
+			allowedHosts: [".lhr.life"],
+		},
 	},
 });

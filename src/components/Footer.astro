@@ -9,24 +9,64 @@ const stars = await fetchStarCount();
 
 <footer>
 	<div class="links">
-		<a href="/license/">Open source · Apache-2.0</a>
-		<a href="/changelog/">Changelog</a>
-		<a href="/roadmap/">Roadmap</a>
-		<a href="/privacy/">Privacy</a>
-		<a href={RELEASES_PAGE_URL} data-analytics-download-source="footer">All releases</a>
-		<StarButton count={stars} />
+		<div class="meta">
+			<a href="/license/">Open source · Apache-2.0</a>
+			<a href="/roadmap/">Roadmap</a>
+			<a href="/changelog/">Changelog</a>
+			<a href="/docs/">Docs</a>
+			<a href="/privacy/">Privacy</a>
+			<a href={RELEASES_PAGE_URL} data-analytics-download-source="footer">All releases</a>
+			<StarButton count={stars} />
+		</div>
 		<div class="family">
 			<a href="/"><ProductSymbol product="homun" size={18} animated={false} /> Homun</a>
 			<a href="/engramma/"><ProductSymbol product="engramma" size={18} animated={false} /> Engramma</a>
+			<a href="/totum/"><ProductSymbol product="totum" size={18} animated={false} /> Totum</a>
 		</div>
 	</div>
 </footer>
 
 <style>
-	footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .84rem; }
-	.links { width: min(100% - 32px, 1148px); margin-inline: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
-	a:hover { text-decoration: underline; }
-	.family { display: flex; flex-wrap: wrap; gap: 14px; margin-inline-start: auto; }
-	.family a { display: inline-flex; align-items: center; gap: 6px; }
-	@media (max-width: 640px) { .family { margin-inline-start: 0; } }
+	footer {
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		background: #161616;
+		padding-block: 32px;
+		color: #A3A3A3;
+		font-size: 0.84rem;
+	}
+	.links {
+		width: min(100% - 32px, 1200px);
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 16px 24px;
+	}
+	.meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 12px 18px;
+	}
+	.links a {
+		color: #A3A3A3;
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	.links a:hover { color: #FAFAFA; }
+	.links :global(.star-link) { color: #5CC2B3; }
+	.links :global(.star-link span) { border-color: rgba(255, 255, 255, 0.16); color: #FAFAFA; }
+	.family {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+	.family a {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		color: #FAFAFA;
+		font-weight: 500;
+	}
 </style>

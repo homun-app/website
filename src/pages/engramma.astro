@@ -29,12 +29,8 @@ const beta = ENGRAMMA_RELEASE.version.split("-")[0];
 
 <Page title="Engramma · Memory for assistants" description="One memory for all your AI tools: what Claude Code learned, Codex knows. Notes you can read, linked in a graph, searched by words and meaning, every fact with who said it and why it matched. Developer preview.">
 	<header id="install" class="hero" data-product="engramma">
-		<div>
-			<div class="id">
-				<ProductSymbol product="engramma" size={44} />
-				<span class="name">Engramma</span>
-				<span class="tag">beta {beta}</span>
-			</div>
+		<div class="hero-copy">
+			<span class="tag">Beta {beta} · Pure Rust · Apache-2.0</span>
 			<h1>Memory your assistant can <em>prove</em>.</h1>
 			<p class="lead">One memory for all your AI tools: what Claude Code learned, Codex knows. Notes you can read, linked in a graph, searched by words and meaning with a model that runs inside the engine — every fact with who said it, its source, its dates and why it matched.</p>
 			<div class="install">
@@ -156,35 +152,63 @@ const beta = ENGRAMMA_RELEASE.version.split("-")[0];
 		<InstallCommand command={ENGRAMMA_SHORT_INSTALL} class="wide" />
 		<p class="small">A beta: the command line can still change, and memory written by this version opens in every later one (<a href={ENGRAMMA_RELEASE.compatibilityUrl}>the compatibility promise</a>).</p>
 		<p class="small">The macOS binary is not signed yet. The terminal installer above is not blocked by Gatekeeper; a file downloaded from the browser is.</p>
-		<p class="small">Open source · Apache 2.0 · <a href={ENGRAMMA_RELEASE.repository}>GitHub</a> · <a href="/docs/engramma/">Docs</a> · <a href="/">Homun, with Engramma inside</a></p>
+		<p class="small">Open source · Apache 2.0 · <a href={ENGRAMMA_RELEASE.repository}>GitHub</a> · <a href="/docs/engramma/">Docs</a> · <a href="/">Homun</a> · <a href="/totum/">Totum</a> · <a href="/roadmap/">Ecosystem Roadmap</a></p>
 	</section>
 </Page>
 
 <style>
 	/* The fixed navigation sits above the page: every anchor stops below it. */
-	:global(main [id]) { scroll-margin-top: 70px; }
+	:global(main [id]) { scroll-margin-top: 76px; }
 
-	.section { padding-block: clamp(80px, 12vh, 140px); }
+	.section {
+		padding-block: clamp(72px, 10vh, 112px);
+		background-color: #FAFAFA;
+		background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+		background-size: 20px 20px;
+	}
+	.section.f-band {
+		background: #161616;
+		color: #FAFAFA;
+	}
 
 	.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-	/* Hero */
-	.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 5vw, 64px); max-width: 1180px; margin-inline: auto; padding: calc(55px + clamp(24px, 5vh, 60px)) 16px clamp(64px, 10vh, 120px); }
-	.id { display: flex; align-items: center; gap: 12px; font: 800 1.5rem var(--display); letter-spacing: -.03em; }
-	.tag { padding: .15em .5em; border-radius: 6px; background: var(--accent-soft); font: .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
-	h1 { margin-top: 22px; font-size: clamp(2.6rem, 6.4vw, 5rem); }
-	h1 em { font-style: normal; color: var(--accent-text); }
-	.lead { margin-top: 20px; font-size: clamp(1.05rem, 1.8vw, 1.22rem); line-height: 1.55; color: var(--muted); max-width: 44ch; }
-	.install { display: grid; gap: 10px; max-width: 520px; margin-top: 28px; }
-	.small { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--muted); }
-	.small a { color: var(--accent-text); }
-	.works { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; font-size: .85rem; }
-	.works span { margin-right: 4px; font: .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-	.chip { padding: .22em .8em; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
-	.chip:hover { border-color: var(--fg); }
-	.shot { position: relative; display: grid; gap: 14px; min-width: 0; }
-	/* The note comes forward, under the terminal that found it. */
-	.shot :global(.note) { position: relative; z-index: 1; margin-top: -18px; margin-left: clamp(0px, 8%, 64px); }
+	/* Hero: centered copy + full-width showcase below (matching Homun & Totum) */
+	.hero {
+		position: relative;
+		display: grid;
+		gap: clamp(32px, 5vh, 48px);
+		max-width: 1180px;
+		margin-inline: auto;
+		padding: calc(74px + clamp(28px, 5vh, 56px)) 16px clamp(64px, 9vh, 96px);
+	}
+	.hero-copy {
+		max-width: 820px;
+		margin-inline: auto;
+		text-align: center;
+		display: grid;
+		justify-items: center;
+		gap: 18px;
+	}
+	:global(body:has(#install[data-product="engramma"])) {
+		background-color: #FAFAFA;
+		background-image: radial-gradient(#D4D4D4 1.1px, transparent 1.1px);
+		background-size: 20px 20px;
+	}
+	.tag { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font: 600 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+	h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.04; letter-spacing: -0.035em; color: #161616; }
+	h1 em { font-style: normal; color: var(--accent-text); background: #DCE4FF; padding: 0 0.14em; border-radius: 8px; }
+	.lead { margin: 0; font-size: clamp(1.02rem, 1.5vw, 1.14rem); line-height: 1.58; color: #4A4A4A; max-width: 56ch; }
+	.install { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); margin-top: 6px; }
+	.small { margin: 0; font-size: .84rem; line-height: 1.55; color: #5C5C5C; }
+	.small a { color: var(--accent-text); font-weight: 600; }
+	.works { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; font-size: .84rem; }
+	.works span { margin-right: 4px; font: 600 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #737373; }
+	.chip { padding: .28em .85em; border: 1px solid #DCDCDC; background: #FFFFFF; border-radius: 999px; white-space: nowrap; color: #161616; text-decoration: none; }
+	.chip:hover { border-color: var(--accent-text); }
+	.shot { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; gap: 18px; width: min(1080px, 100%); margin-inline: auto; justify-items: stretch; }
+	.shot > :global(*) { width: 100%; }
+	.shot :global(.note) { margin: 0; }
 
 	/* The sections of this page only: the dives are components of their own. */
 	.section.f-band .f-lead a { color: inherit; }
@@ -195,9 +219,6 @@ const beta = ENGRAMMA_RELEASE.version.split("-")[0];
 	.close :global(.cmd) { width: min(560px, 100%); }
 
 	@media (max-width: 980px) {
-		.hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
-	}
-	@media (max-width: 640px) {
-		.shot :global(.note) { margin: 0; }
+		.shot { grid-template-columns: 1fr; }
 	}
 </style>

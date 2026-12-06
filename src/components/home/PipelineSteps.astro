@@ -1,0 +1,86 @@
+---
+const steps = [
+	{ n: "01", name: "The job", title: "You ask, or it wakes up", body: "A message in chat, a scheduled routine, or a trigger from your apps.", tags: ["chat", "routines", "triggers"], tone: "default" },
+	{ n: "02", name: "The model", title: "Thinks with your model", body: "Different model per bot. Cloud with your key, or 100% local.", tags: ["Anthropic · OpenAI", "Ollama · LM Studio"], tone: "default" },
+	{ n: "03", name: "The tools", title: "Works in its own computer", body: "Connected apps, learned skills, and a sandboxed browser apart from yours.", tags: ["Composio · MCP", "isolated sandbox"], tone: "default" },
+	{ n: "04", name: "Your OK", title: "Asks before it goes too far", body: "Sending emails, paying, or deleting pauses on an approval card.", tags: ["Allow · Deny", "Always allow"], tone: "teal" },
+	{ n: "05", name: "The memory", title: "Remembers, and says where from", body: "Facts become verifiable notes with source and date.", tags: ["by Engramma", "shared across bots"], tone: "blue" },
+];
+---
+
+<section id="how" class="pipe-sec" aria-labelledby="how-title">
+	<div class="n8n-wrap">
+		<header class="sec-head">
+			<span class="kicker-mono">How a bot works</span>
+			<h2 id="how-title">One job, five steps, nothing hidden.</h2>
+			<p class="sec-lead">Every bot follows the same deterministic method—whether it sweeps an inbox or prepares a client renewal.</p>
+		</header>
+
+		<div class="steps-grid reveal">
+			{steps.map((s) => (
+				<article class={`step-card tone-${s.tone}`}>
+					<div class="step-top">
+						<span class="step-num">{s.n}</span>
+						<span class="step-name">{s.name}</span>
+					</div>
+					<h3>{s.title}</h3>
+					<p>{s.body}</p>
+					<div class="step-tags">
+						{s.tags.map((t) => <span>{t}</span>)}
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.pipe-sec {
+		padding-block: clamp(72px, 10vh, 112px);
+		background-color: #FAFAFA;
+		background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+		background-size: 20px 20px;
+		color: #161616;
+	}
+	.n8n-wrap { max-width: 1180px; margin-inline: auto; padding-inline: 16px; }
+	.sec-head { display: grid; gap: 12px; max-width: 48rem; margin-bottom: 32px; }
+	.sec-head > * { margin: 0; }
+	.kicker-mono { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: #0E665B; }
+	.sec-head h2 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.03em; color: #161616; }
+	.sec-lead { font-size: 1.02rem; line-height: 1.58; color: #525252; }
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.step-card {
+		padding: 18px;
+		border-radius: 14px;
+		border: 1px solid #E2E2E2;
+		background: #FFFFFF;
+		display: grid;
+		grid-template-rows: auto auto 1fr auto;
+		gap: 10px;
+	}
+	.step-card.tone-teal { border-color: #20A991; background: #F2FBF8; }
+	.step-card.tone-blue { border-color: #5574E8; background: #F4F6FF; }
+
+	.step-top { display: flex; align-items: center; justify-content: space-between; }
+	.step-num { font: 700 0.72rem var(--mono); color: #737373; }
+	.step-name { font: 600 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: #161616; }
+	.tone-teal .step-name { color: #0E665B; }
+	.tone-blue .step-name { color: #2C48B8; }
+
+	.step-card h3 { margin: 0; font-size: 1rem; line-height: 1.25; color: #161616; }
+	.step-card p { margin: 0; font-size: 0.84rem; line-height: 1.48; color: #525252; }
+	.step-tags { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 8px; border-top: 1px solid #EFEFEF; }
+	.step-tags span { font: 500 0.68rem var(--mono); padding: 2px 7px; border-radius: 999px; background: #F0F0F0; color: #262626; }
+
+	@media (max-width: 1024px) {
+		.steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 600px) {
+		.steps-grid { grid-template-columns: 1fr; }
+	}
+</style>

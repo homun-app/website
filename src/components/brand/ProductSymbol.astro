@@ -12,8 +12,9 @@ interface Props {
 }
 
 const { product, size = 32, animated = true, wake = false, x, y } = Astro.props;
-const { color, eyes, period } = PRODUCTS[product];
+const { color, eyes, eyeColor, period, label } = PRODUCTS[product];
 const showOpen = wake || eyes === "open";
+const eyeFill = COLORS[eyeColor ?? "cream"];
 ---
 
 <svg
@@ -26,7 +27,7 @@ const showOpen = wake || eyes === "open";
 	class:list={{ "is-waking": wake }}
 	style={{ "--mascot-blue-dark": COLORS.blueDark }}
 	role="img"
-	aria-label={product === "homun" ? "Homun" : "Engramma"}
+	aria-label={label}
 	data-mascot
 	data-mascot-animated={animated ? "" : undefined}
 	data-product={product}
@@ -40,9 +41,9 @@ const showOpen = wake || eyes === "open";
 		</path>
 		<g data-mascot-eyes data-max="5">
 			<path data-eyes-closed d="M33 50Q39.5 58 46 50M54 50Q60.5 58 67 50" fill="none"
-				stroke={COLORS.cream} stroke-width="5" stroke-linecap="round"
+				stroke={eyeFill} stroke-width="5" stroke-linecap="round"
 				visibility={showOpen ? "hidden" : "visible"} />
-			<g data-eyes-open fill={COLORS.cream} visibility={showOpen ? "visible" : "hidden"}>
+			<g data-eyes-open fill={eyeFill} visibility={showOpen ? "visible" : "hidden"}>
 				<rect x="35" y="38" width="9" height="20" rx="4.5" />
 				<rect x="56" y="38" width="9" height="20" rx="4.5" />
 			</g>
