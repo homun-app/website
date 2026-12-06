@@ -148,25 +148,19 @@ for (const { value, source } of ENGRAMMA_NUMBERS) {
 	assert.ok(source.url.startsWith(ENGRAMMA_RELEASE.repository), `The figure ${value} must come from the repository`);
 }
 
-// Connect: a tab for each client. "tested" only where the engine was
-// exercised with that client, end to end.
 const connect = section("engramma-connect", "engramma-roadmap");
-for (const { name, code } of ENGRAMMA_CLIENTS) {
-	assert.ok(connect.includes(name), `Connect needs ${name}`);
-	if (code.includes("--cells")) assert.match(code, /--cells"?,?\s*"?default/, `${name} must use the default cell, the one \`engramma init\` creates`);
-}
-// The window opens on the first client and shows its snippet as the data has it.
-const decode = (fragment) => fragment.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'");
-{
-	const [{ name, lang, code }] = ENGRAMMA_CLIENTS;
-	assert.ok(decode(connect).includes(lang === "sh" ? `$ ${code}` : code), `${name}: the window must show its snippet`);
-}
+assert.ok(connect.includes("One command for every assistant."));
+assert.ok(connect.includes('href="/docs/engramma/connect/"'));
+assert.ok(connect.includes("engramma connect --yes"));
+assert.doesNotMatch(connect, /One assistant at a time|role="tablist"/);
+const embedding = section("engramma-embedding", "engramma-terminal");
+assert.match(embedding, /role="tablist"/);
+assert.doesNotMatch(embedding, /(?:Pause|Play) model walkthrough/);
 
 // "tested" goes to a client that was exercised end to end on this beta, and
 // to the two that were on the 12th of November: each note says which.
 const tested = ENGRAMMA_CLIENTS.filter(({ tested }) => tested).map(({ name }) => name);
 assert.deepEqual(tested, ["Claude Code", "Codex", "ChatGPT", "claude.ai"]);
-assert.equal((connect.match(/>tested</g) ?? []).length, tested.length, "The tested mark belongs to the tested clients only");
 // Claude Code is "tested" because story 1 of the capture is real on its
 // proposing side: the capture holds the call it made, and the note says where.
 const claudeCode = ENGRAMMA_CLIENTS.find(({ id }) => id === "claude-code");
@@ -174,7 +168,6 @@ assert.equal(claudeCode.tested, true);
 assert.ok(claudeCode.note.includes("Exercised on this beta"), "Claude Code's note must say it was exercised on this beta");
 assert.ok(claudeCode.note.includes("story 1 of the capture"), "Claude Code's note must point to story 1 of the capture");
 assert.ok(claudeCode.note.includes("scripts/fixtures/engramma-session.txt"), "Claude Code's note must name the capture");
-assert.ok(plain(connect).includes("story 1 of the capture"), "The page must say where Claude Code was exercised (its note opens first)");
 assert.ok(capture.some((row) => row.includes("tool_use: mcp__engramma__memory_propose")), "Claude Code is \"tested\": the capture must hold the call it made (it has to be logged in when the capture runs)");
 // Codex is "tested" because story 1 was run again with it as the reader, on
 // 0.6.17-beta.1: on the capture of this release it is a driver carrying its

@@ -5,7 +5,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { docsHref } from "@/lib/docs-links";
 import {
-  ENGRAMMA_CLIENTS,
   ENGRAMMA_CONNECT_RUN,
   ENGRAMMA_COMPARISON,
   ENGRAMMA_FAQ,
@@ -72,31 +71,19 @@ export function EngrammaMetricsAndComparison() {
 }
 
 export function EngrammaConnectSection() {
-  const [activeId, setActiveId] = useState(ENGRAMMA_CLIENTS[0]?.id ?? "claude-code");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const active = ENGRAMMA_CLIENTS.find((c) => c.id === activeId) ?? ENGRAMMA_CLIENTS[0];
+  const [copied, setCopied] = useState(false);
   const run = ENGRAMMA_CONNECT_RUN;
 
-  const copySnippet = async (id: string, text: string) => {
-    const bare = text.replace(/^\$ /, "");
+  async function copyCommand() {
     try {
-      await navigator.clipboard.writeText(bare);
-      setCopiedId(id);
+      await navigator.clipboard.writeText(run.command);
+      setCopied(true);
       toast.success("Copied to clipboard");
-      window.setTimeout(() => setCopiedId(null), 1600);
+      window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      toast.info(bare);
+      toast.info(run.command);
     }
-  };
-
-  const CopyButton = ({ id, text }: { id: string; text: string }) => (
-    <Button onClick={() => copySnippet(id, text)} size="sm" type="button" variant="ghost">
-      {copiedId === id ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-      {copiedId === id ? "Copied" : "Copy"}
-    </Button>
-  );
-
-  if (!active) return null;
+  }
 
   return (
     <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-connect">
@@ -114,7 +101,10 @@ export function EngrammaConnectSection() {
               <span className="text-muted-foreground">· Terminal ·</span>
               <span className="text-brand-engramma">{run.command}</span>
             </div>
-            <CopyButton id="connect-all" text={run.command} />
+            <Button onClick={copyCommand} size="sm" type="button" variant="ghost">
+              {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </Button>
           </div>
           <pre className="overflow-x-auto bg-foreground p-5 font-mono text-xs leading-relaxed text-background sm:text-sm" data-connect-run>
             <code>{[`$ ${run.shown}`, ...run.lines].join("\n")}</code>
@@ -123,69 +113,6 @@ export function EngrammaConnectSection() {
             <p className="max-w-3xl">{run.note}</p>
             <a className="inline-flex items-center gap-1 font-mono text-brand-engramma hover:underline" href={docsHref("engramma-connect")}>
               Connect guide <ArrowRight className="size-3" />
-            </a>
-          </div>
-        </div>
-
-        <h3 className="mt-14 text-lg font-semibold text-foreground">One assistant at a time</h3>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Name the client, or write its configuration yourself. ChatGPT and claude.ai reach remote servers only: they connect through an HTTPS tunnel you choose.
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Supported AI assistants">
-          {ENGRAMMA_CLIENTS.map((client) => {
-            const selected = client.id === active.id;
-            return (
-              <button
-                aria-selected={selected}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                  selected
-                    ? "border-brand-engramma bg-brand-engramma text-primary-foreground"
-                    : "border-border bg-card text-foreground hover:border-brand-engramma/40"
-                }`}
-                key={client.id}
-                onClick={() => setActiveId(client.id)}
-                role="tab"
-                type="button"
-              >
-                <span>{client.name}</span>
-                {client.tested && (
-                  <span className={`font-mono text-[10px] ${selected ? "opacity-85" : "text-brand-homun"}`}>tested</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="panel-surface mt-5 overflow-hidden rounded-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <span className="font-semibold text-foreground">{active.name}</span>
-              <span className="text-muted-foreground">· {active.transport} ·</span>
-              <span className="text-brand-engramma">{active.connect ? "Terminal" : active.target}</span>
-            </div>
-            <CopyButton id={active.id} text={active.connect ?? active.code} />
-          </div>
-          <pre className="overflow-x-auto bg-foreground p-5 font-mono text-xs leading-relaxed text-background sm:text-sm">
-            <code>{active.connect ?? active.code}</code>
-          </pre>
-          {active.connect && (
-            <details className="group border-t border-border px-5 py-3.5" key={active.id}>
-              <summary className="cursor-pointer select-none font-mono text-xs text-muted-foreground hover:text-foreground">
-                Configure by hand · <span className="text-brand-engramma">{active.target}</span>
-              </summary>
-              <div className="mt-3 flex items-start justify-between gap-3">
-                <pre className="flex-1 overflow-x-auto rounded-lg bg-foreground p-4 font-mono text-xs leading-relaxed text-background">
-                  <code>{active.code}</code>
-                </pre>
-                <CopyButton id={`${active.id}-by-hand`} text={active.code} />
-              </div>
-            </details>
-          )}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 text-xs leading-relaxed text-muted-foreground">
-            <p className="max-w-3xl">{active.note}</p>
-            <a className="inline-flex items-center gap-1 font-mono text-brand-engramma hover:underline" href={docsHref("engramma-install")}>
-              Install guide <ArrowRight className="size-3" />
             </a>
           </div>
         </div>

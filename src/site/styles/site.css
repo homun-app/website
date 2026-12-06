@@ -291,6 +291,11 @@
 .engine-result { animation: engine-result 4s ease-in-out infinite; }
 @keyframes engine-result { 0%, 100% { opacity: 0.65; } 35%, 75% { opacity: 1; } }
 .engine-download-progress { transform-origin: left; animation: engine-download 9s ease-out infinite; }
+#engramma-embedding .engine-download-progress,
+#engramma-embedding .engine-vector-cell {
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
 @keyframes engine-download { 0% { transform: scaleX(0.05); } 65%, 100% { transform: scaleX(1); } }
 .engine-vector-tone-0 { background: color-mix(in oklab, var(--brand-engramma) 22%, var(--card)); }
 .engine-vector-tone-1 { background: color-mix(in oklab, var(--brand-engramma) 65%, var(--card)); }

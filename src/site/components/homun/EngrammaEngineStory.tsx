@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowDown, ArrowRight, Check, CheckCheck, Clock3, Copy, Cpu, Download, FileText, GitBranch, HardDrive, Languages, Pause, Play, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -121,42 +121,8 @@ function MeaningSearchDiagram() {
 
 export function EngrammaEmbeddingStory() {
   const [stepId, setStepId] = useState<EngineStepId>("download");
-  const [playing, setPlaying] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
   const step = ENGRAMMA_ENGINE_STEPS.find((item) => item.id === stepId) ?? ENGRAMMA_ENGINE_STEPS[0];
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      setReducedMotion(preference.matches);
-      if (preference.matches) setPlaying(false);
-    };
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const element = sectionRef.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.25 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!playing || !visible || reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setStepId((current) => {
-        const index = ENGRAMMA_ENGINE_STEPS.findIndex((item) => item.id === current);
-        return ENGRAMMA_ENGINE_STEPS[(index + 1) % ENGRAMMA_ENGINE_STEPS.length]?.id ?? "download";
-      });
-    }, 9000);
-    return () => window.clearInterval(timer);
-  }, [playing, visible, reducedMotion, stepId]);
 
   async function copyCommands() {
     try {
@@ -169,11 +135,10 @@ export function EngrammaEmbeddingStory() {
 
   function selectStep(id: EngineStepId) {
     setStepId(id);
-    setPlaying(false);
   }
 
   return (
-    <section ref={sectionRef} id="engramma-embedding" className="border-t border-border bg-surface-1/60 py-20 sm:py-24">
+    <section id="engramma-embedding" className="border-t border-border bg-surface-1/60 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl"><p className="font-mono text-xs uppercase text-brand-engramma">The local embedding engine</p><h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">Download the model.<br />Keep the meaning local.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Granite does not chat or generate answers. It turns notes and questions into vectors so Engramma can find meaning, across languages, on your own computer.</p></div>
         <div className="mt-10 flex items-end gap-3 border-b border-border">
@@ -192,9 +157,8 @@ export function EngrammaEmbeddingStory() {
               {stepId === item.id && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-engramma" />}
             </Button>)}
           </div>
-          <Button className="mb-3 size-8 shrink-0" aria-label={playing ? "Pause model walkthrough" : "Play model walkthrough"} title={playing ? "Pause walkthrough" : "Play walkthrough"} size="icon" variant="ghost" disabled={reducedMotion} onClick={() => setPlaying(!playing)}>{playing ? <Pause className="size-4" /> : <Play className="size-4" />}</Button>
         </div>
-        <div className="grid gap-8 pt-8 lg:grid-cols-2 lg:gap-16" id="engine-story-panel" role="tabpanel" aria-labelledby={`engine-tab-${stepId}`} data-motion={playing && visible && !reducedMotion ? "playing" : "paused"}>
+        <div className="grid gap-8 pt-8 lg:grid-cols-2 lg:gap-16" id="engine-story-panel" role="tabpanel" aria-labelledby={`engine-tab-${stepId}`}>
           <div className="flex flex-col justify-center py-3 lg:py-8">
             <div className="engine-scene-enter" key={stepId}><p className="font-mono text-xs text-brand-engramma">0{ENGRAMMA_ENGINE_STEPS.findIndex((item) => item.id === stepId) + 1} / 03</p><h3 className="mt-4 max-w-md text-2xl font-semibold leading-tight text-foreground sm:text-3xl">{step.title}</h3><p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{step.description}</p><pre className="mt-6 whitespace-pre-wrap break-all border-l-2 border-brand-engramma bg-card py-4 pl-4 pr-3 font-mono text-[11px] leading-loose text-foreground"><code>{step.command}</code></pre></div>
             <div className="mt-7 flex flex-wrap items-center gap-3"><Button variant="surface" size="sm" onClick={copyCommands} aria-label="Copy model setup commands">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}{copied ? "Copied" : "Copy model setup"}</Button><a className="inline-flex items-center gap-1 text-xs font-medium text-brand-engramma hover:underline" href="/docs/engramma/how-it-works/#meaning-granite-r2-inside-the-process">Model details <ArrowRight className="size-3" /></a></div>
