@@ -54,7 +54,7 @@ for (const page of [english, italian]) {
 	for (const marker of ["Apache License", "Version 2.0"]) {
 		assert.ok(text.includes(marker), "Missing license content: " + marker);
 	}
-	assert.ok(page.includes('href="https://github.com/homun-app/homun-core"'), "Missing Homun Core repository link");
+	assert.ok(page.includes('href="https://github.com/homun-app/homun"'), "Missing Homun Core repository link");
 	assert.ok(page.includes('href="' + archive + '"'), "Missing FSL archive link");
 }
 assert.ok(visibleText(english).includes("Versions before 0.3 were published under FSL-1.1-ALv2"));

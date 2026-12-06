@@ -2,8 +2,8 @@ import { docsHref } from "@/lib/docs-links";
 
 export const LINKS = {
   releases: "https://github.com/homun-app/homun-releases/releases",
-  repo: "https://github.com/homun-app/homun-core",
-  coreIssue: "https://github.com/homun-app/homun-core/issues/new",
+  repo: "https://github.com/homun-app/homun",
+  coreIssue: "https://github.com/homun-app/homun/issues/new",
   homunIssue: "https://github.com/homun-app/homun/issues/new",
   engrammaIssue: "https://github.com/homun-app/engramma/issues/new",
   totumIssue: "https://github.com/homun-app/totum-daemon/issues/new",

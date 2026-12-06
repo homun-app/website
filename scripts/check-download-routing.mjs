@@ -363,7 +363,7 @@ for (const marker of [
 	"data-download-chooser",
 	"data-download-list",
 	'data-download-platform="macos"',
-	"https://github.com/homun-app/homun-core",
+	"https://github.com/homun-app/homun",
 	RELEASES_PAGE_URL,
 	"Apple Silicon",
 ]) {

@@ -1,4 +1,4 @@
-const defaultRepo = "homun-app/homun-core";
+const defaultRepo = "homun-app/homun";
 let cachedStarCount;
 
 async function requestStarCount(fetchImpl, repo, timeoutMs) {

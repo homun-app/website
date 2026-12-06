@@ -142,12 +142,17 @@ export function classifyAnalyticsClick({
 
 	if (isHomunGithub) {
 		let destination = "other";
-		if (url.pathname.startsWith("/homun-app/homun-core")) {
-			destination = "core_repository";
-		} else if (url.pathname.startsWith("/homun-app/homun-releases")) {
+		// homun-app/homun is the source repository since 6/12/2026 (homun-core
+		// was renamed and still redirects); homun-releases shares its prefix.
+		const isCoreRepository = url.pathname === "/homun-app/homun"
+			|| url.pathname.startsWith("/homun-app/homun/")
+			|| url.pathname.startsWith("/homun-app/homun-core");
+		if (url.pathname.startsWith("/homun-app/homun-releases")) {
 			destination = "releases";
 		} else if (url.pathname.includes("/issues/")) {
 			destination = "issue";
+		} else if (isCoreRepository) {
+			destination = "core_repository";
 		}
 		return {
 			name: "github_click",

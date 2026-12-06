@@ -3,7 +3,7 @@ import { baseVersion, compareVersions, MIN_PUBLIC_VERSION } from "../lib/version
 export const RELEASES_REPOSITORY_URL = "https://github.com/homun-app/homun-releases";
 export const RELEASES_PAGE_URL = `${RELEASES_REPOSITORY_URL}/releases`;
 export const RELEASES_API_URL = "https://api.github.com/repos/homun-app/homun-releases/releases?per_page=30";
-export const CORE_REPOSITORY_URL = "https://github.com/homun-app/homun-core";
+export const CORE_REPOSITORY_URL = "https://github.com/homun-app/homun";
 
 export function detectPlatform(navigatorLike = {}) {
 	const value = `${navigatorLike.userAgentData?.platform ?? ""} ${navigatorLike.platform ?? ""} ${navigatorLike.userAgent ?? ""}`.toLowerCase();

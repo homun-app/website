@@ -100,7 +100,7 @@ assert.deepEqual(
 
 assert.deepEqual(
 	classifyAnalyticsClick({
-		href: "https://github.com/homun-app/homun-core",
+		href: "https://github.com/homun-app/homun",
 		currentPath: "/guides/security/",
 		dataset: {},
 	}),
@@ -204,7 +204,7 @@ function trackingFixture(track) {
 		addEventListener: (type, listener) => listeners.set(type, listener),
 	};
 	const anchor = {
-		href: "https://github.com/homun-app/homun-core",
+		href: "https://github.com/homun-app/homun",
 		dataset: {},
 		closest(selector) {
 			if (selector === "a[href]") return anchor;
