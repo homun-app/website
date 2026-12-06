@@ -20,7 +20,7 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-method", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
 
 // The install: the short command, the installer of this version and its release.
 assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");

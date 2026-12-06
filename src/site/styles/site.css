@@ -275,3 +275,40 @@
     transition: none;
   }
 }
+
+/* Product diagrams: movements communicate retrieval and local model setup. */
+.engine-flow-track { opacity: 0.2; }
+.engine-flow-packet { stroke-dasharray: 5 43; animation: engine-packet 2.5s linear infinite; }
+@keyframes engine-packet { to { stroke-dashoffset: -48; } }
+.engine-branch { animation: engine-branch 8s ease-in-out infinite; }
+.engine-branch-1 { animation-delay: 2s; }
+.engine-branch-2 { animation-delay: 4s; }
+.engine-branch-3 { animation-delay: 6s; }
+@keyframes engine-branch {
+  0%, 25%, 100% { border-color: var(--border); }
+  10%, 18% { border-color: var(--brand-engramma); transform: translateY(-2px); }
+}
+.engine-result { animation: engine-result 4s ease-in-out infinite; }
+@keyframes engine-result { 0%, 100% { opacity: 0.65; } 35%, 75% { opacity: 1; } }
+.engine-download-progress { transform-origin: left; animation: engine-download 9s ease-out infinite; }
+@keyframes engine-download { 0% { transform: scaleX(0.05); } 65%, 100% { transform: scaleX(1); } }
+.engine-vector-tone-0 { background: color-mix(in oklab, var(--brand-engramma) 22%, var(--card)); }
+.engine-vector-tone-1 { background: color-mix(in oklab, var(--brand-engramma) 65%, var(--card)); }
+.engine-vector-tone-2 { background: color-mix(in oklab, var(--brand-homun) 35%, var(--card)); }
+.engine-vector-tone-3 { background: color-mix(in oklab, var(--brand-engramma) 42%, var(--card)); }
+.engine-vector-cell { animation: engine-vector 3s ease-in-out infinite; }
+.engine-vector-cell:nth-child(3n) { animation-delay: 0.35s; }
+.engine-vector-cell:nth-child(4n) { animation-delay: 0.7s; }
+@keyframes engine-vector { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.engine-scene-enter { animation: engine-scene 350ms ease-out both; }
+@keyframes engine-scene { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+[data-motion="paused"] .engine-flow-packet,
+[data-motion="paused"] .engine-branch,
+[data-motion="paused"] .engine-result,
+[data-motion="paused"] .engine-download-progress,
+[data-motion="paused"] .engine-vector-cell { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-flow-packet, .engine-branch, .engine-result,
+  .engine-download-progress, .engine-vector-cell, .engine-scene-enter { animation: none; }
+}
