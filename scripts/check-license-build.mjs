@@ -34,7 +34,7 @@ async function allHtml(directory, prefix = "") {
 }
 
 
-const archive = "https://github.com/homun-app/website/blob/site-v2-workspace/src/data/homun-core-license.md";
+const archive = "/license/fsl-1.1-alv2.txt";
 const [english, italian, homepage, bindingText] = await Promise.all([
 	fromDist("license/index.html"),
 	fromDist("it/license/index.html"),
@@ -62,6 +62,9 @@ assert.ok(visibleText(italian).includes("Le versioni precedenti alla 0.3 sono st
 assert.ok(visibleText(italian).includes("Il testo inglese della licenza è vincolante"));
 assert.ok(visibleText(italian).includes("Testo vincolante (in inglese)"));
 assert.ok(homepage.includes('href="/license/"'), "Homepage must link to the license");
+// The archived FSL text is served by the site itself (the repository is private).
+const fsl = await readFile(new URL("../dist/license/fsl-1.1-alv2.txt", import.meta.url), "utf8");
+assert.ok(fsl.startsWith("# Functional Source License, Version 1.1, ALv2 Future License"), "Missing archived FSL text");
 
 for (const { path, html } of await allHtml(new URL("../dist/", import.meta.url))) {
 	assert.doesNotMatch(visibleText(html), /source-available/i, path + " still uses the old license label");
