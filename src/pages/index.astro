@@ -1,25 +1,21 @@
 ---
-import Page from "../layouts/Page.astro";
-import Hero from "../components/home/Hero.astro";
-import EcosystemGrid from "../components/home/EcosystemGrid.astro";
-import TeamShowcase from "../components/home/TeamShowcase.astro";
-import CommunityRoadmapBand from "../components/home/CommunityRoadmapBand.astro";
-import FaqSection from "../components/home/FaqSection.astro";
-import ClosingSection from "../components/home/ClosingSection.astro";
+import Site from "../layouts/Site.astro";
+import { HomeHero } from "@/sections/HomeHero";
+import { EcosystemSection } from "@/components/homun/EcosystemSection";
+import { TeamSection } from "@/components/homun/TeamSection";
+import { RoadmapAndFaq } from "@/components/homun/RoadmapAndFaq";
+import { buildTimeOfferProp } from "../lib/download-offer.mjs";
+
+const offer = buildTimeOfferProp();
 ---
 
-<Page
-	title="Homun — Your AI Bot Team, Shared Memory & Unified Control"
-	description="Homun runs specialized AI bots in an isolated sandbox on your computer and scales to your company. Pair with Engramma for shared verifiable memory and Totum to control every agent in one app."
+<Site
+	title="Homun — Your Bot Team on Your Computer"
+	description="Give each bot one job. Homun works with your apps in a separate computer, remembers what matters, and asks before anything goes out—with local or cloud models."
+	ogDescription="Specialized AI bots with your apps, shared verifiable memory, isolated computers, and human approvals. Open source and local-first."
 >
-	<Hero />
-	<EcosystemGrid />
-	<TeamShowcase />
-	<CommunityRoadmapBand />
-	<FaqSection />
-	<ClosingSection />
-</Page>
-
-<style>
-	:global(main [id]) { scroll-margin-top: 76px; }
-</style>
+	<HomeHero client:load offer={offer} />
+	<EcosystemSection />
+	<TeamSection client:visible />
+	<RoadmapAndFaq client:visible offer={offer} />
+</Site>

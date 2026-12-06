@@ -14,27 +14,22 @@ const plain = (fragment) => fragment
 	.replace(/<[^>]+>/g, " ")
 	.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
 	.replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), html.indexOf(`id="${to}"`));
+const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html.indexOf(`id="${to}"`) : undefined);
 
-// The order and the ids are the mockup's. The band of the numbers has no id.
+// The page is the Lovable redesign (src/site/sections/EngrammaPage.tsx); everything it says
+// about the engine comes from src/data/engramma.mjs, which the rest of this file checks
+// against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(
-	anchors.slice(anchors.indexOf("install")),
-	["install", "shared", "how", "meaning", "graph", "time", "trust", "truth", "different", "connect", "roadmap", "faq", "start"],
-);
+assert.deepEqual(anchors, ["engramma-method", "engramma-connect", "engramma-roadmap", "engramma-faq"]);
 
-// The hero installs Engramma with the short command; Homun's download stays in the nav only.
-const hero = section("install", "shared");
-assert.ok(plain(hero).includes(ENGRAMMA_SHORT_INSTALL), "The hero must carry the short install");
-assert.ok(hero.includes(`href="${ENGRAMMA_RELEASE.installerUrl}"`), "The hero must link the installer of this version");
-assert.ok(hero.includes(`href="${ENGRAMMA_RELEASE.releaseUrl}"`), "The hero must link the release");
-assert.doesNotMatch(hero, /\bdata-homun-download\b/, "The hero must not download Homun");
-// The hero keeps the command and one line with the platforms and the links:
-// the beta notice and the Gatekeeper note live at the bottom of the page.
-assert.doesNotMatch(hero, /Gatekeeper|A beta:/, "The hero carries no beta notice and no Gatekeeper note");
-const start = html.slice(html.indexOf('id="start"'));
-assert.match(start, /A beta:/, "The beta notice is at the bottom of the page");
-assert.match(start, /Gatekeeper/, "The Gatekeeper note is at the bottom of the page");
+// The install: the short command, the installer of this version and its release.
+assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");
+assert.ok(html.includes(`href="${ENGRAMMA_RELEASE.installerUrl}"`), "The page must link the installer of this version");
+assert.ok(html.includes(`href="${ENGRAMMA_RELEASE.releaseUrl}"`), "The page must link the release");
+assert.doesNotMatch(html, /\bdata-homun-download\b/, "The Engramma page must not download Homun");
+assert.match(plain(html), new RegExp(`A beta:\\s+${ENGRAMMA_RELEASE.version.replaceAll(".", "\\.")}`), "The beta notice names the version");
+assert.match(html, /Gatekeeper/, "The page carries the Gatekeeper note");
+assert.ok(plain(html).includes(`Beta ${ENGRAMMA_RELEASE.version.split(".").slice(0, 2).join(".")}`), "The hero names the release line");
 
 // Every line of the hero terminal is a line of the capture: the released
 // binary wrote it (scripts/fixtures/engramma-session.txt), on the notes of the page.
@@ -62,14 +57,8 @@ for (const [index, line] of ENGRAMMA_HERO_TERMINAL.lines.entries()) {
 	assert.ok(inCapture, `Line ${index + 1} of the hero terminal is not in the capture: ${value}`);
 }
 
-// The hub shows the signatures and the policies the engine really prints.
-const hub = section("shared", "how");
-for (const signature of ["mcp:claude-code", "mcp:cursor", "mcp:chatgpt", "user@cli", "reviewer:local", "write=propose", "write=auto"]) {
-	assert.ok(hub.includes(signature), `The hub must show the real signature or policy: ${signature}`);
-}
-assert.equal((hub.match(/\bdata-scene=/g) ?? []).length, ENGRAMMA_HUB.scenes.length * 3, "Each story of the hub writes three rows");
-assert.equal((hub.match(/class="read(?:\s|")/g) ?? []).length, ENGRAMMA_HUB.scenes.length, "A read is a row apart, never a signature");
-assert.ok(plain(hub).includes("a read leaves no trace in the log"), "The hub must say that reads are not logged");
+// The stories of the hub are captured: their times, actors, facts and decisions are rows
+// the binary printed. (The redesign shows no hub; the data keeps its stories honest.)
 for (const { proposedAt, decided, actor, fact } of ENGRAMMA_HUB.scenes) {
 	for (const value of [proposedAt, decided.at]) {
 		assert.ok(capture.some((row) => row.includes(value)), `The time ${value} must be in the capture`);
@@ -85,7 +74,6 @@ for (const { proposedAt, decided, actor, fact } of ENGRAMMA_HUB.scenes) {
 // the MCP Inspector, in S6. Codex only read as a driver, in S16.
 for (const { to } of ENGRAMMA_HUB.scenes) {
 	assert.ok(ENGRAMMA_HUB.tools.some(({ name }) => name === to), `The reader of a story must be a node of the hub: ${to}`);
-	assert.ok(plain(hub).includes(`${to} asked`), `The hub must say that ${to} reads`);
 }
 assert.equal(ENGRAMMA_HUB.scenes[0].to, "MCP Inspector", "Story 1 is read by the MCP Inspector, the client that read in the capture");
 assert.ok(capture.some((row) => row.startsWith("$ mcp-inspector --cli engramma mcp --cells work")), "The capture must hold the read of the MCP Inspector in story 1");
@@ -110,6 +98,10 @@ for (const { title, cosine } of ENGRAMMA_MEANING.hits) {
 	assert.ok(at >= 0, `The capture must print the cosine of "${title}": ${cosine}`);
 }
 assert.ok(capture.includes(ENGRAMMA_CONTROL.verify.result), "The result of verify on the page is a line of the capture");
+// The examples of the capability cards quote those captured values.
+assert.ok(plain(html).includes(ENGRAMMA_CONTROL.verify.result), "The page shows the result of verify the binary printed");
+assert.ok(plain(html).includes(`cosine: ${ENGRAMMA_MEANING.hits[0].cosine}`), "The page shows the cosine the engine printed");
+assert.ok(plain(html).includes(ENGRAMMA_TIME.old.title) && plain(html).includes(ENGRAMMA_TIME.now.title), "The page shows both versions of the time example");
 for (const part of [ENGRAMMA_CONTROL.proposal.why, ENGRAMMA_CONTROL.proposal.decided]) {
 	for (const piece of part.split(" · ")) {
 		assert.ok(capture.some((row) => row.includes(piece)), `The queue must print what the page says of the proposal: ${piece}`);
@@ -119,7 +111,7 @@ for (const part of [ENGRAMMA_CONTROL.proposal.why, ENGRAMMA_CONTROL.proposal.dec
 // Each rule of truth names the document that makes the engine keep it, and
 // none promises what the binary does not do: an assistant signs proposals,
 // never decisions, and a correction accepted first is the one that stands.
-const truth = section("truth", "different");
+const truth = html;
 for (const { title, body, source } of ENGRAMMA_RULES) {
 	assert.ok(plain(truth).includes(title), `Truth needs the rule: ${title}`);
 	assert.ok(plain(truth).includes(body), `Truth needs the body of: ${title}`);
@@ -134,7 +126,6 @@ assert.ok(capture.some((row) => row.includes("--proposed-by mcp:claude-code")), 
 // is refused in its turn and rejected. What the example keeps is active at
 // the end of the story; what it refuses ends in a tombstone.
 assert.ok(capture.some((row) => row.includes("is not the current version — already corrected by")), "The capture must show the second correction refused");
-assert.ok(plain(truth).includes(ENGRAMMA_CONFLICT.left.text) && plain(truth).includes(ENGRAMMA_CONFLICT.right.text), "Truth needs both corrections of the example");
 const proposalId = (text) => {
 	const at = capture.findIndex((row) => row.includes("memory_propose(") && row.includes(`"text":"${text}"`));
 	return at < 0 ? null : (/\{"decided_by":[^\n]*?"id":"([0-9A-HJKMNP-TV-Z]{26})"/.exec(capture[at + 1] ?? "")?.[1] ?? null);
@@ -157,30 +148,25 @@ for (const { value, source } of ENGRAMMA_NUMBERS) {
 	assert.ok(source.url.startsWith(ENGRAMMA_RELEASE.repository), `The figure ${value} must come from the repository`);
 }
 
-// Connect: a card for each client. "tested" only where the engine was
+// Connect: a tab for each client. "tested" only where the engine was
 // exercised with that client, end to end.
-const connect = section("connect", "roadmap");
-for (const { id, name, code } of ENGRAMMA_CLIENTS) {
-	assert.ok(html.includes(`id="panel-${id}"`) && connect.includes(name), `Connect needs ${name}`);
+const connect = section("engramma-connect", "engramma-roadmap");
+for (const { name, code } of ENGRAMMA_CLIENTS) {
+	assert.ok(connect.includes(name), `Connect needs ${name}`);
 	if (code.includes("--cells")) assert.match(code, /--cells"?,?\s*"?default/, `${name} must use the default cell, the one \`engramma init\` creates`);
 }
-// Each window shows its snippet line by line: what the copy button takes is
-// the snippet itself, with its line breaks (a comment on its own line must
-// stay on its own line).
-const decode = (fragment) => fragment.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#39;/g, "'");
-for (const { id, name, lang, code } of ENGRAMMA_CLIENTS) {
-	const start = html.indexOf("<pre", html.indexOf(`id="panel-${id}"`));
-	const window = html.slice(html.indexOf("<code", start), html.indexOf("</code>", start));
-	assert.equal(decode(window), lang === "sh" ? `$ ${code}` : code, `${name}: the window must show its snippet line by line`);
+// The window opens on the first client and shows its snippet as the data has it.
+const decode = (fragment) => fragment.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'");
+{
+	const [{ name, lang, code }] = ENGRAMMA_CLIENTS;
+	assert.ok(decode(connect).includes(lang === "sh" ? `$ ${code}` : code), `${name}: the window must show its snippet`);
 }
 
 // "tested" goes to a client that was exercised end to end on this beta, and
 // to the two that were on the 12th of November: each note says which.
 const tested = ENGRAMMA_CLIENTS.filter(({ tested }) => tested).map(({ name }) => name);
 assert.deepEqual(tested, ["Claude Code", "Codex", "ChatGPT", "claude.ai"]);
-assert.equal((connect.match(/class="tested(?:\s|")/g) ?? []).length, tested.length, "The tested mark belongs to the tested clients only");
-assert.ok(plain(connect).includes("12 November 2026"), "The tested mark must say when, and that it was not re-run on this beta");
-assert.ok(plain(connect).includes("Not re-run on this beta yet"));
+assert.equal((connect.match(/>tested</g) ?? []).length, tested.length, "The tested mark belongs to the tested clients only");
 // Claude Code is "tested" because story 1 of the capture is real on its
 // proposing side: the capture holds the call it made, and the note says where.
 const claudeCode = ENGRAMMA_CLIENTS.find(({ id }) => id === "claude-code");
@@ -188,7 +174,7 @@ assert.equal(claudeCode.tested, true);
 assert.ok(claudeCode.note.includes("Exercised on this beta"), "Claude Code's note must say it was exercised on this beta");
 assert.ok(claudeCode.note.includes("story 1 of the capture"), "Claude Code's note must point to story 1 of the capture");
 assert.ok(claudeCode.note.includes("scripts/fixtures/engramma-session.txt"), "Claude Code's note must name the capture");
-assert.ok(plain(connect).includes("story 1 of the capture"), "The page must say where Claude Code was exercised");
+assert.ok(plain(connect).includes("story 1 of the capture"), "The page must say where Claude Code was exercised (its note opens first)");
 assert.ok(capture.some((row) => row.includes("tool_use: mcp__engramma__memory_propose")), "Claude Code is \"tested\": the capture must hold the call it made (it has to be logged in when the capture runs)");
 // Codex is "tested" because story 1 was run again with it as the reader, on
 // 0.6.17-beta.1: on the capture of this release it is a driver carrying its
@@ -198,13 +184,10 @@ assert.equal(codex.tested, true);
 assert.ok(codex.note.includes("Exercised on 0.6.17-beta.1") && codex.note.includes("run again with Codex as the reader"), "Codex's note must say on which release it was exercised, and how");
 assert.ok(codex.note.includes("Not re-run on this beta"), "Codex's note must say that it was not re-run on this beta");
 assert.ok(capture.some((row) => row.includes("--actor codex") && row.includes("the configuration Codex's config.toml would carry")), "The capture must show Codex as a driver on this release");
-assert.ok(plain(hero).includes("what Claude Code learned, Codex knows"), "The hero says what one memory is for");
-// Under the hub, the line that says how much of it is real.
-assert.ok(plain(hub).includes(`Replayed from a real session on ${capturedVersion}`), "The hub must say which release its session was captured on");
-assert.ok(plain(hub).includes("the clients were a driver carrying their configuration"), "The hub must say which stories had a driver for a client");
+assert.match(capturedVersion, /^\d+\.\d+\.\d+-beta\.\d+$/, "The capture names the release it was taken on");
 
 // The roadmap: the phases of DESIGN § 12, "Your documents" in Next.
-const roadmap = html.slice(html.indexOf('id="roadmap"'), html.indexOf('id="faq"'));
+const roadmap = section("engramma-roadmap", "engramma-faq");
 for (const era of [...ENGRAMMA_ROADMAP.shipped, ENGRAMMA_ROADMAP.now, ENGRAMMA_ROADMAP.next]) {
 	assert.ok(roadmap.includes(era.label), `Roadmap needs the era ${era.label}`);
 	for (const { title, version } of era.releases) assert.ok(plain(roadmap).includes(title), `Roadmap needs ${title}`);
@@ -224,7 +207,7 @@ for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
 	assert.doesNotMatch(href, /\.mcpb|engramma[^/?#]*\.(?:dmg|exe|msi|deb|appimage|zip|tar\.xz|tar\.gz)$/i, "No direct binary downloads: the installer checks them");
 }
 // The platforms the release does not ship yet are named as such, not left out.
-assert.ok(plain(hero).includes(ENGRAMMA_PLATFORMS_LINE), "The hero must say which platforms the release ships");
+assert.ok(plain(html).includes(ENGRAMMA_PLATFORMS_LINE), "The page must say which platforms the release ships");
 const notShipped = ENGRAMMA_RELEASE.platforms.filter(({ shipped }) => !shipped);
 assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Intel", "Windows"]);
 for (const { label, shipped } of notShipped) {

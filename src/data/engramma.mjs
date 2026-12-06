@@ -44,7 +44,7 @@ export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "C
 // The short install: homun.app/engramma/install.sh answers with a redirect to
 // the versioned installer above (nginx/default.conf; the test keeps the two
 // equal). The long form names the installer and works without the redirect.
-export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf homun.app/engramma/install.sh | sh";
+export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh";
 export const ENGRAMMA_INSTALL_COMMAND = `curl --proto '=https' --tlsv1.2 -LsSf \\
   ${ENGRAMMA_RELEASE.installerUrl} | sh`;
 

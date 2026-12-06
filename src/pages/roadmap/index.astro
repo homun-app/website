@@ -1,57 +1,33 @@
 ---
-import UpdateNotice from "../../components/UpdateNotice.astro";
-import Page from "../../layouts/Page.astro";
-import EcosystemRoadmap from "../../components/roadmap/EcosystemRoadmap.astro";
-import RoadmapDirections from "../../components/roadmap/RoadmapDirections.astro";
-import RoadmapEvidence from "../../components/roadmap/RoadmapEvidence.astro";
-import RoadmapNow from "../../components/roadmap/RoadmapNow.astro";
-import RoadmapVisionHero from "../../components/roadmap/RoadmapVisionHero.astro";
-import WorkflowProducts from "../../components/roadmap/WorkflowProducts.astro";
-import {
-	latestRelease,
-	programsByStage,
-	projectBySlug,
-	releases,
-	roadmapSyncedAt,
-	workflowIdeas,
-} from "../../lib/product-data";
+import Site from "../../layouts/Site.astro";
+import { EcosystemRoadmap, RoadmapBody, RoadmapHero } from "@/sections/RoadmapPage";
+import { programsByStage, projectBySlug, releases, workflowIdeas } from "../../lib/product-data";
 
-const synced = new Date(roadmapSyncedAt).toLocaleDateString("en-US", {
-	month: "short",
-	day: "numeric",
-	year: "numeric",
-});
-const teamItems = programsByStage("next");
-const adaptive = projectBySlug("adaptive-company-intelligence");
-const operational = projectBySlug("operational-workspace");
-const flow = projectBySlug("homun-flow");
-const voice = projectBySlug("voice-meeting-capture");
-const developerPlatform = projectBySlug("developer-platform");
-if (!operational || !flow) throw new Error("Roadmap current-product programs are missing");
-if (!adaptive) throw new Error("Adaptive Company Intelligence program is missing");
-if (!voice || !developerPlatform || !latestRelease) throw new Error("Roadmap evidence data is missing");
+// The roadmap renders from src/data/roadmap.json and releases.json, as the detail pages
+// do: a program the sync changes reads the same here.
+const program = (slug: string) => {
+	const item = projectBySlug(slug);
+	if (!item) throw new Error(`Roadmap program ${slug} is missing from roadmap.json`);
+	return item;
+};
+const data = {
+	operational: program("operational-workspace"),
+	flow: program("homun-flow"),
+	teamItems: programsByStage("next"),
+	workflowIdeas,
+	adaptive: program("adaptive-company-intelligence"),
+	research: [program("voice-meeting-capture"), program("developer-platform")],
+	releases: releases.slice(0, 4),
+};
 ---
 
-<Page title="Roadmap — Homun, Engramma & Totum" description="How Homun, Engramma, and Totum evolve independently and converge into a complete agent stack for individuals and companies.">
-	<UpdateNotice />
-	<RoadmapVisionHero synced={synced} />
-	<section class="pb-16 pt-4">
-		<div class="mx-auto max-w-6xl px-5"><RoadmapNow operational={operational} flow={flow} /></div>
-	</section>
-
-	<section class="pb-20">
-		<div class="mx-auto max-w-6xl px-5"><RoadmapDirections teamItems={teamItems} workflowIdeas={workflowIdeas} adaptive={adaptive} /></div>
-	</section>
-
-	<section class="pb-20">
-		<div class="mx-auto max-w-6xl px-5"><WorkflowProducts items={workflowIdeas} /></div>
-	</section>
-
-	<section class="pb-16">
-		<div class="mx-auto max-w-6xl px-5"><EcosystemRoadmap /></div>
-	</section>
-
-	<section class="pb-28">
-		<div class="mx-auto max-w-6xl px-5"><RoadmapEvidence researchItems={[voice, developerPlatform]} latestRelease={latestRelease} releases={releases} /></div>
-	</section>
-</Page>
+<Site
+	title="Homun Ecosystem Roadmap — Homun, Engramma and Totum"
+	description="Explore the general roadmap across Homun, Engramma, and Totum—plus Homun Flow, Team Spaces, official workflow products, and GitHub voting."
+	ogDescription="Track shipped milestones, active builds, and next horizons for Homun, Engramma, and Totum in one place."
+	notice="Being updated for the new Homun — some pages describe the previous version."
+>
+	<RoadmapHero />
+	<EcosystemRoadmap client:visible />
+	<RoadmapBody {...data} />
+</Site>

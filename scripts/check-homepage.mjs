@@ -26,10 +26,10 @@ for (let index = 1; index < order.length; index += 1) {
 	assert.ok(positions[index] > positions[index - 1], `${order[index]} must follow ${order[index - 1]}`);
 }
 
-// Hero checks: waking mascot, download link, GitHub star, unboxed graph nodes
+// Hero checks: the mascots of the workflow, download link, GitHub star, graph nodes
 const hero = section("hero");
-assert.match(hero, /<svg\b[^>]*\bclass="[^"]*\bis-waking\b[^>]*\bdata-mascot(?=[\s>])|<svg\b[^>]*\bdata-mascot(?=[\s>])[^>]*\bclass="[^"]*\bis-waking\b/, "hero must show the waking mascot");
-assert.match(hero, /<a\b[^>]*\bdata-homun-download(?=[\s>])/, "hero needs a download link");
+assert.match(hero, /<svg\b[^>]*\bdata-mascot(?=[\s>=])[^>]*\bdata-product="homun"/, "hero must show Homun's mascot");
+assert.match(hero, /<a\b[^>]*\bdata-homun-download(?=[\s>=])/, "hero needs a download link");
 assert.ok(hero.includes("Star on GitHub"), "hero needs a GitHub Star CTA");
 assert.ok(hero.includes("Account Bot"), "hero graph must show Homun Account Bot");
 assert.ok(hero.includes("Engramma"), "hero graph must show Engramma");
@@ -52,7 +52,7 @@ assert.ok(roadmap.includes('href="/roadmap/"'), "roadmap must link to /roadmap/"
 // Totum page checks
 assert.ok(existsSync(new URL("../dist/totum/index.html", import.meta.url)), "dist/totum/index.html must exist");
 assert.ok(totumHtml.includes("All your agents."), "totum page must include its tagline");
-assert.ok(totumHtml.includes("no Homun account required"), "totum page must state standalone independence");
+assert.match(totumHtml, /no Homun account required/i, "totum page must state standalone independence");
 assert.ok(totumHtml.includes("Claude Code"), "totum page must list supported agents");
 
 console.log("Homepage and 3-product ecosystem checks passed");

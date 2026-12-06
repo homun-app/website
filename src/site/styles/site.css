@@ -1,0 +1,277 @@
+/*
+ * Marketing site theme, ported 1:1 from the Lovable redesign ("Workflow Design Refresh").
+ * Tailwind v4 entry for the pages built on src/layouts/Site.astro. The docs (Starlight)
+ * keep their own stylesheet. Fonts are self-hosted through @fontsource in Site.astro.
+ */
+@import "tailwindcss" source(none);
+@source "../../site";
+@source "../../pages";
+@source "../../layouts/Site.astro";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-brand-homun: var(--brand-homun);
+  --color-brand-homun-bright: var(--brand-homun-bright);
+  --color-brand-engramma: var(--brand-engramma);
+  --color-brand-totum: var(--brand-totum);
+  --color-brand-totum-bright: var(--brand-totum-bright);
+  --color-brand-account: var(--brand-account);
+  --color-ambient-cool: var(--ambient-cool);
+  --color-signal-amber: var(--signal-amber);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Warm, light product surfaces inspired by the existing Homun site and n8n. */
+  --background: oklch(0.992 0.003 90);
+  --foreground: oklch(0.19 0.018 264);
+  --surface-1: oklch(0.972 0.005 90);
+  --surface-2: oklch(0.948 0.006 90);
+  --surface-3: oklch(0.918 0.008 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.19 0.018 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0.018 264);
+
+  /* Deep teal is readable in copy; soft mint is reserved for primary actions. */
+  --primary: oklch(0.49 0.095 177);
+  --primary-soft: oklch(0.895 0.07 175);
+  --primary-glow: oklch(0.76 0.12 175);
+  --primary-foreground: oklch(0.995 0.002 90);
+  --secondary: oklch(0.935 0.007 90);
+  --secondary-foreground: oklch(0.24 0.018 264);
+  --muted: oklch(0.955 0.005 90);
+  --muted-foreground: oklch(0.47 0.018 264);
+  --accent: oklch(0.94 0.025 175);
+  --accent-foreground: oklch(0.29 0.055 177);
+  --destructive: oklch(0.56 0.2 24);
+  --destructive-foreground: oklch(0.99 0.003 90);
+  --border: oklch(0.29 0.02 264 / 11%);
+  --border-strong: oklch(0.29 0.02 264 / 19%);
+  --input: oklch(0.29 0.02 264 / 17%);
+  --ring: oklch(0.49 0.095 177);
+
+  /* Product identities: darker variants for text, brighter variants for mascots. */
+  --brand-homun: oklch(0.48 0.105 176);
+  --brand-homun-bright: oklch(0.7 0.13 175);
+  --brand-engramma: oklch(0.5 0.185 266);
+  --brand-totum: oklch(0.5 0.145 124);
+  --brand-totum-bright: oklch(0.91 0.22 124);
+  --brand-account: oklch(0.64 0.215 352);
+  --ambient-cool: oklch(0.82 0.07 230);
+  --signal-amber: oklch(0.65 0.16 70);
+
+  --gradient-signal: linear-gradient(135deg, var(--primary-soft), color-mix(in oklab, var(--primary-soft) 82%, var(--primary-glow)));
+  --shadow-signal: 0 5px 14px -8px oklch(0.3 0.07 177 / 45%);
+  --shadow-panel: 0 1px 2px oklch(0.25 0.02 264 / 4%), 0 20px 50px -38px oklch(0.25 0.02 264 / 28%);
+  --shadow-nav: 0 8px 30px -20px oklch(0.25 0.02 264 / 30%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--background);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  ::selection {
+    background-color: var(--primary-soft);
+    color: var(--foreground);
+  }
+}
+
+@keyframes pulse-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mascot-swap {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mascot-swap {
+  animation: mascot-swap 320ms ease-out;
+}
+
+.canvas-dots {
+  background-image: radial-gradient(circle at 1px 1px, oklch(0.38 0.025 264 / 16%) 1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+
+.hero-atmosphere {
+  background-image:
+    linear-gradient(to bottom, transparent 72%, var(--background)),
+    radial-gradient(circle at 1px 1px, oklch(0.38 0.025 264 / 17%) 1px, transparent 1.1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+/* One shared top block rhythm: the first content line sits at the same
+   height on every page, so switching pages never shifts the heading. */
+.page-top {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 640px) {
+  .page-top {
+    padding-top: 6rem;
+    padding-bottom: 7rem;
+  }
+}
+
+.closing-atmosphere {
+  background-color: var(--card);
+  background-image:
+    radial-gradient(ellipse 50% 90% at 10% 10%, color-mix(in oklab, var(--primary-soft) 52%, transparent), transparent 72%),
+    radial-gradient(ellipse 45% 85% at 90% 90%, color-mix(in oklab, var(--ambient-cool) 25%, transparent), transparent 72%);
+}
+
+.panel-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
+.nav-surface {
+  background-color: color-mix(in oklab, var(--background) 91%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(18px);
+}
+
+.node-tile {
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 12px -9px oklch(0.25 0.02 264 / 35%);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.node-tile:hover,
+.node-tile[data-active="true"] {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border-strong));
+  background-color: color-mix(in oklab, var(--primary-soft) 30%, var(--card));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-soft) 34%, transparent), 0 10px 24px -16px oklch(0.25 0.02 264 / 38%);
+  transform: translateY(-1px);
+}
+
+.wire-animated {
+  stroke-dasharray: 6 10;
+  animation: pulse-dash 2.2s linear infinite;
+}
+
+.mascot-float {
+  animation: float-soft 4.2s ease-in-out infinite;
+}
+
+.roadmap-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 1fr);
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 1rem 0 1.5rem;
+  border-top: 2px solid var(--border-strong);
+  scrollbar-color: var(--border-strong) var(--surface-1);
+}
+
+.roadmap-rail > * { scroll-snap-align: start; min-width: 0; }
+.terminal-confirmation { animation: mascot-swap 320ms ease-out; }
+.terminal-cursor { animation: terminal-blink 1s steps(2, start) infinite; }
+@keyframes terminal-blink { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wire-animated,
+  .mascot-float,
+  .mascot-swap {
+    animation: none;
+  }
+
+  .terminal-confirmation, .terminal-cursor { animation: none; }
+
+  .node-tile {
+    transition: none;
+  }
+}

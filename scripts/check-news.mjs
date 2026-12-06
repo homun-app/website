@@ -82,14 +82,16 @@ assert.deepEqual(model.progress, {
 	total: milestones.length,
 });
 
-// The built homepage shows exactly this, in this order.
-const html = readFileSync("dist/index.html", "utf8");
-const roadmap = html.slice(html.indexOf('id="roadmap"'), html.indexOf('id="download"'));
-const printed = roadmap.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+// The Homun page shows exactly this, in this order, in its releases & roadmap section
+// (the redesign moved it from the homepage to /homun).
+const html = readFileSync("dist/homun/index.html", "utf8");
+const roadmapStart = html.indexOf('id="homun-roadmap"');
+const roadmap = html.slice(roadmapStart, html.indexOf("</section>", roadmapStart));
+const printed = roadmap.replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
 assert.deepEqual([...roadmap.matchAll(/data-era="([^"]+)"/g)].map(([, era]) => era), ["shipped", "now", "next", "later"]);
 for (const { version, meta, title, body } of [...shown, ...model.now.releases, ...model.next.releases, ...model.later.releases]) {
 	for (const value of [version, meta, title, body].filter((value) => value !== undefined)) {
-		assert.ok(printed.includes(value), `The homepage must show: ${value}`);
+		assert.ok(printed.includes(value), `The Homun page must show: ${value}`);
 	}
 }
 assert.match(printed, /0\.3 · beta/, "the beta must be marked as such on the page");

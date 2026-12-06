@@ -354,19 +354,23 @@ await assert.rejects(
 
 // ── The built pages ─────────────────────────────────────────────────────────
 const homepage = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+// The React islands (src/site/lib/downloads.ts) render from the build-time offer: the
+// static HTML carries the controls, the chooser trigger and the installer list; the label
+// that names the visitor's platform ("Download the beta for macOS") is set once the island
+// knows it, from the same downloadLabel() tested above.
 for (const marker of [
 	"data-homun-download",
 	"data-download-chooser",
-	"data-download-options",
+	"data-download-list",
+	'data-download-platform="macos"',
 	"https://github.com/homun-app/homun-core",
 	RELEASES_PAGE_URL,
-	"Download the beta for macOS",
 	"Apple Silicon",
 ]) {
 	assert.ok(homepage.includes(marker), `Homepage is missing download integration: ${marker}`);
 }
 // The hero chips follow the offer: macOS is the beta, the others say «soon».
-const heroPlatforms = homepage.match(/<div\b[^>]*\bdata-hero-platforms(?=[\s>])[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+const heroPlatforms = homepage.match(/<(div|p)\b[^>]*\bdata-hero-platforms(?=[\s>=])[^>]*>([\s\S]*?)<\/\1>/)?.[2] ?? "";
 const heroPlatformText = heroPlatforms.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 assert.equal((heroPlatformText.match(/\bbeta\b/gi) ?? []).length, 1, "only the offered platform is the beta");
 assert.equal((heroPlatformText.match(/\bsoon\b/gi) ?? []).length, 2, "the platforms the offer does not cover say «soon»");

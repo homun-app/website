@@ -15,3 +15,19 @@ const toGitHubShape = ({ version, publishedAt, prerelease, assets }) => ({
 export function buildTimeOffer() {
 	return offerFromRelease(pickCurrentRelease(snapshot.items.map(toGitHubShape)));
 }
+
+// The build-time offer as an island prop: the installers and what the badges
+// need, without the whole GitHub release object riding in every page's HTML.
+export function buildTimeOfferProp() {
+	const offer = buildTimeOffer();
+	const slim = (assets) => assets.map(({ name, browser_download_url }) => ({ name, browser_download_url }));
+	return {
+		...offer,
+		release: offer.release ? { tag_name: offer.release.tag_name } : null,
+		installers: {
+			macos: slim(offer.installers.macos),
+			windows: slim(offer.installers.windows),
+			linux: slim(offer.installers.linux),
+		},
+	};
+}

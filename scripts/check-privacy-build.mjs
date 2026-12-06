@@ -458,6 +458,7 @@ const expectedWebsiteIdLocations = [
 	"scripts/check-privacy-build.mjs",
 	"src/components/docs/AnalyticsHead.astro",
 	"src/layouts/Base.astro",
+	"src/layouts/Site.astro",
 ];
 const actualWebsiteIdLocations = (
 	await Promise.all([
@@ -486,7 +487,7 @@ const retentionRunbook = await readFile(
 );
 assert.match(
 	retentionRunbook,
-	/all six ID-bearing locations/,
+	/all seven ID-bearing locations/,
 	"Retention runbook must state the exact active ID-location count",
 );
 for (const location of expectedWebsiteIdLocations) {

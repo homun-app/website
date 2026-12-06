@@ -1,0 +1,89 @@
+---
+/**
+ * Layout of the marketing pages (/, /homun, /engramma, /totum, /roadmap), ported 1:1
+ * from the Lovable redesign. The pages are React components rendered to static HTML at
+ * build time; only the islands marked client:* ship JavaScript.
+ */
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
+import "../site/styles/site.css";
+import { SiteHeader } from "@/components/homun/SiteHeader";
+import { SiteFooter } from "@/components/homun/SiteFooter";
+import { Toaster } from "@/components/ui/sonner";
+import { buildTimeOfferProp } from "../lib/download-offer.mjs";
+
+interface Props {
+	title: string;
+	description: string;
+	ogTitle?: string;
+	ogDescription?: string;
+	noindex?: boolean;
+	/** A one-line transition notice above the header (e.g. on /roadmap while detail pages catch up). */
+	notice?: string;
+}
+
+const { title, description, ogTitle = title, ogDescription = description, noindex = false, notice } = Astro.props;
+
+// The Homun release on offer, from the same snapshot as the changelog: every download
+// island renders its label and platform badges from it, then follows the live one.
+const offer = buildTimeOfferProp();
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="canonical" href={canonical} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Homun" />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="theme-color" content="#fdfcfa" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={ogDescription} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:site_name" content="Homun" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={ogTitle} />
+		<meta name="twitter:description" content={ogDescription} />
+		<script
+			is:inline
+			defer
+			src="https://cloud.umami.is/script.js"
+			data-website-id="f3bdb523-4352-430b-b2a2-c7fdf4c0131f"
+			data-do-not-track="true"
+			data-exclude-search="true"
+			data-exclude-hash="true"
+			data-domains="homun.app,www.homun.app"></script>
+	</head>
+	<body>
+		{notice && <aside class="border-b border-border bg-surface-1 px-4 py-2.5 text-center font-mono text-[11px] text-muted-foreground">{notice}</aside>}
+		<SiteHeader client:load offer={offer} pathname={Astro.url.pathname} />
+		<main>
+			<slot />
+		</main>
+		<SiteFooter />
+		<Toaster client:idle position="bottom-right" />
+		<script>
+			// Download, GitHub and roadmap clicks become Umami events (allowlisted, no
+			// personal data): the same tracker as the docs and the older pages.
+			import { initAnalyticsTracking } from "../scripts/analytics.mjs";
+			initAnalyticsTracking();
+		</script>
+	</body>
+</html>
