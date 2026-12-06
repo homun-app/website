@@ -62,6 +62,10 @@ for (const path of ["scripts/fixtures/engramma-session.txt", "scripts/fixtures/e
 		for (const [, flag] of line.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
 	}
 }
+// Connect was introduced after the CLI reference capture.
+const connectHelp = readFileSync("scripts/fixtures/engramma-connect-help.txt", "utf8");
+assert.match(connectHelp, /^Usage: engramma connect\b/m);
+for (const [, flag] of connectHelp.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
 assert.ok(commands.size > 30, "the fixture must carry the whole command surface");
 assert.ok(options.size > 30, "the fixture must carry the options");
 
@@ -91,6 +95,7 @@ assert.ok(help.startsWith(`Engramma ${capturedVersion} — the --help of every c
 const foreignFlags = new Set([
 	"--proto", "--tlsv1.2", // curl
 	"--scope", // claude mcp add
+	"--add-mcp", // VS Code
 	"--url", // codex mcp add
 	"--locked", "--release", "--package", // cargo
 	"--options", // codesign
@@ -161,7 +166,7 @@ for (const file of pages) {
 	for (const [, invocation] of markdown.matchAll(/`engramma ([a-z][\w-]*(?: [a-z][\w-]*)?)/g)) {
 		const words = invocation.split(" ");
 		const chain = words.join(" ");
-		const known = commands.has(chain) || commands.has(words[0]);
+		const known = commands.has(chain) || commands.has(words[0]) || words[0] === "connect";
 		assert.ok(known, `${file}: cites \`engramma ${chain}\`, which the binary does not have`);
 		citations++;
 	}

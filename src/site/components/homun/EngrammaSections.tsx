@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { docsHref } from "@/lib/docs-links";
 import {
   ENGRAMMA_CLIENTS,
+  ENGRAMMA_CONNECT_RUN,
   ENGRAMMA_COMPARISON,
   ENGRAMMA_FAQ,
   ENGRAMMA_HORIZONS,
@@ -74,17 +75,26 @@ export function EngrammaConnectSection() {
   const [activeId, setActiveId] = useState(ENGRAMMA_CLIENTS[0]?.id ?? "claude-code");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const active = ENGRAMMA_CLIENTS.find((c) => c.id === activeId) ?? ENGRAMMA_CLIENTS[0];
+  const run = ENGRAMMA_CONNECT_RUN;
 
   const copySnippet = async (id: string, text: string) => {
+    const bare = text.replace(/^\$ /, "");
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(bare);
       setCopiedId(id);
       toast.success("Copied to clipboard");
       window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
-      toast.info(text);
+      toast.info(bare);
     }
   };
+
+  const CopyButton = ({ id, text }: { id: string; text: string }) => (
+    <Button onClick={() => copySnippet(id, text)} size="sm" type="button" variant="ghost">
+      {copiedId === id ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      {copiedId === id ? "Copied" : "Copy"}
+    </Button>
+  );
 
   if (!active) return null;
 
@@ -92,12 +102,37 @@ export function EngrammaConnectSection() {
     <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-connect">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionIntro
-          description="Add --write default --actor <name> to let an assistant propose notes: they wait in a queue until you accept them with engramma review."
+          description="engramma connect finds the assistants on your computer and asks which to connect. Each one may read your memory and propose notes, which wait for your decision: none of them writes on its own."
           eyebrow="Connect"
-          title="Your memory in the assistant you use."
+          title="One command for every assistant."
         />
 
-        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Supported AI assistants">
+        <div className="panel-surface mt-10 overflow-hidden rounded-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="font-semibold text-foreground">All at once</span>
+              <span className="text-muted-foreground">· Terminal ·</span>
+              <span className="text-brand-engramma">{run.command}</span>
+            </div>
+            <CopyButton id="connect-all" text={run.command} />
+          </div>
+          <pre className="overflow-x-auto bg-foreground p-5 font-mono text-xs leading-relaxed text-background sm:text-sm" data-connect-run>
+            <code>{[`$ ${run.shown}`, ...run.lines].join("\n")}</code>
+          </pre>
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs leading-relaxed text-muted-foreground">
+            <p className="max-w-3xl">{run.note}</p>
+            <a className="inline-flex items-center gap-1 font-mono text-brand-engramma hover:underline" href={docsHref("engramma-connect")}>
+              Connect guide <ArrowRight className="size-3" />
+            </a>
+          </div>
+        </div>
+
+        <h3 className="mt-14 text-lg font-semibold text-foreground">One assistant at a time</h3>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Name the client, or write its configuration yourself. ChatGPT and claude.ai reach remote servers only: they connect through an HTTPS tunnel you choose.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Supported AI assistants">
           {ENGRAMMA_CLIENTS.map((client) => {
             const selected = client.id === active.id;
             return (
@@ -127,17 +162,27 @@ export function EngrammaConnectSection() {
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="font-semibold text-foreground">{active.name}</span>
               <span className="text-muted-foreground">· {active.transport} ·</span>
-              <span className="text-brand-engramma">{active.target}</span>
+              <span className="text-brand-engramma">{active.connect ? "Terminal" : active.target}</span>
             </div>
-            <Button onClick={() => copySnippet(active.id, active.code)} size="sm" type="button" variant="ghost">
-              {copiedId === active.id ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-              {copiedId === active.id ? "Copied" : "Copy"}
-            </Button>
+            <CopyButton id={active.id} text={active.connect ?? active.code} />
           </div>
           <pre className="overflow-x-auto bg-foreground p-5 font-mono text-xs leading-relaxed text-background sm:text-sm">
-            <code>{active.code}</code>
+            <code>{active.connect ?? active.code}</code>
           </pre>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs leading-relaxed text-muted-foreground">
+          {active.connect && (
+            <details className="group border-t border-border px-5 py-3.5" key={active.id}>
+              <summary className="cursor-pointer select-none font-mono text-xs text-muted-foreground hover:text-foreground">
+                Configure by hand · <span className="text-brand-engramma">{active.target}</span>
+              </summary>
+              <div className="mt-3 flex items-start justify-between gap-3">
+                <pre className="flex-1 overflow-x-auto rounded-lg bg-foreground p-4 font-mono text-xs leading-relaxed text-background">
+                  <code>{active.code}</code>
+                </pre>
+                <CopyButton id={`${active.id}-by-hand`} text={active.code} />
+              </div>
+            </details>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 text-xs leading-relaxed text-muted-foreground">
             <p className="max-w-3xl">{active.note}</p>
             <a className="inline-flex items-center gap-1 font-mono text-brand-engramma hover:underline" href={docsHref("engramma-install")}>
               Install guide <ArrowRight className="size-3" />

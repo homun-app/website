@@ -36,6 +36,10 @@ const vision = await read("vision/index.html");
 assert.ok(vision.includes('id="vision"') && vision.includes('id="changelog"'));
 assert.ok(vision.indexOf('id="vision"') < vision.indexOf('id="changelog"'));
 assertNoNestedAnchors(vision);
+const changelog = vision.slice(vision.indexOf('id="changelog"'));
+assert.ok(changelog.includes("v0.7.0-beta.4") && changelog.includes("v0.3.1001-beta.20"));
+assert.ok(changelog.indexOf("v0.7.0-beta.4") < changelog.indexOf("v0.3.1001-beta.20"),
+	"Engramma beta.4 must appear before the earlier Homun beta.20");
 for (const system of ["homun", "engramma", "totum"]) {
 	assert.ok(vision.includes(`data-changelog-system="${system}"`), `Vision must include ${system} entries`);
 	const product = await read(`${system}/index.html`);

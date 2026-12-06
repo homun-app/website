@@ -5,6 +5,7 @@
  */
 import {
   ENGRAMMA_CLIENTS as CLIENTS,
+  ENGRAMMA_CONNECT as CONNECT,
   ENGRAMMA_DIFFERENT,
   ENGRAMMA_NUMBERS,
   ENGRAMMA_PIPELINE,
@@ -46,23 +47,32 @@ export interface EngrammaClientConfig {
   id: string;
   name: string;
   tested?: boolean;
+  local: boolean;
   transport: string;
   target: string;
+  /** `$ engramma connect --client <id>` for a local client; none for a remote one. */
+  connect?: string;
+  /** The configuration by hand: the client's own command, or its file. */
   code: string;
   note: string;
 }
 
 export const ENGRAMMA_CLIENTS: EngrammaClientConfig[] = (
-  CLIENTS as { id: string; name: string; kind: "local" | "remote"; tested: boolean; file: string; lang: string; code: string; note?: string }[]
+  CLIENTS as { id: string; name: string; kind: "local" | "remote"; tested: boolean; file: string; lang: string; code: string; connect?: string; note?: string }[]
 ).map((client) => ({
   id: client.id,
   name: client.name,
   tested: client.tested,
+  local: client.kind === "local",
   transport: client.kind === "local" ? "local, over stdio" : "remote, over HTTPS",
   target: client.file,
+  connect: client.connect ? `$ ${client.connect}` : undefined,
   code: client.lang === "sh" ? `$ ${client.code}` : client.code,
   note: client.note ?? "",
 }));
+
+/** The one command for every assistant, and its run as the capture holds it. */
+export const ENGRAMMA_CONNECT_RUN = CONNECT as { command: string; shown: string; lines: string[]; note: string; clients: string[] };
 
 export interface EngrammaRoadmapGroup {
   heading: string;

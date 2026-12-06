@@ -90,6 +90,7 @@ export interface ChangelogEntry {
   product: ProductId;
   version: string;
   date: string;
+  publishedAt?: string;
   status: "Latest" | "Pre-release" | "Beta" | "Stable" | "Milestone";
   title: string;
   summary: string;
@@ -155,7 +156,7 @@ const releaseDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+const entries: ChangelogEntry[] = [
   ...allReleases.map((release): ChangelogEntry => {
     const notes = [...new Set([...release.highlights, ...release.improvements, ...release.fixes])]
       .map((note) => note.replace(/\*\*(.+?)\*\*|`([^`]+)`/g, "$1$2"));
@@ -165,6 +166,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       product: "homun",
       version: release.version,
       date: releaseDate.format(new Date(release.publishedAt)),
+      publishedAt: release.publishedAt,
       status: release.prerelease ? "Pre-release" : release === latestRelease ? "Latest" : "Stable",
       title: release.name,
       summary,
@@ -177,7 +179,8 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     id: `engramma-${ENGRAMMA_RELEASE.version}`,
     product: "engramma",
     version: ENGRAMMA_RELEASE.tag,
-    date: "",
+    date: releaseDate.format(new Date("2026-12-06T14:54:57Z")),
+    publishedAt: "2026-12-06T14:54:57Z",
     status: ENGRAMMA_RELEASE.version.includes("-") ? "Beta" : "Latest",
     title: "Sync startup and reviewer verification fixes",
     summary: "Writes made just after sync starts propagate promptly, and reviewer decisions remain verifiable across devices.",
@@ -201,6 +204,11 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   })),
   ...TOTUM_MILESTONES,
 ];
+
+// Entries without an exact publication timestamp follow the dated releases.
+export const CHANGELOG_ENTRIES = entries.sort((a, b) =>
+  (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
+);
 
 export interface ProductDirectionSpec {
   product: ProductId;

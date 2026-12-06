@@ -13,6 +13,7 @@ const DOCS: Record<string, string> = {
   "local-computer": "/guides/local-computer/",
   engramma: "/docs/engramma/",
   "engramma-install": "/docs/engramma/install/",
+  "engramma-connect": "/docs/engramma/connect/",
 };
 
 export function docsHref(slug: keyof typeof DOCS | string): string {

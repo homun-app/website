@@ -1,0 +1,16 @@
+### connect
+Find the MCP clients on this computer and connect them, each with its own identity of tool (v0.7.0.1)
+
+Usage: engramma connect [OPTIONS]
+
+Options:
+      --client <CLIENT>  Only these clients, by id (comma-separated)
+      --root <ROOT>      Data root (default: ~/.engramma)
+      --cell <CELL>      Cell to operate on (default: "default") [default: default]
+      --cells <CELLS>    The memory the assistants read (comma-separated; the `default` cell)
+      --json             Stable JSON output
+      --no-propose       The assistants only read: no proposals
+      --yes              Skip the questions (for scripts)
+      --dry-run          Show what would be written, change nothing
+      --status           Say what is connected, change nothing
+  -h, --help             Print help

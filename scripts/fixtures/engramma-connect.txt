@@ -1,0 +1,51 @@
+engramma 0.7.0-beta.3 (commit 68567bd, schema 24)
+
+### S0b · connect: one command for every assistant on the computer
+
+A computer of its own: a HOME inside <tmp> with the folders of Claude Desktop,
+Cursor and Gemini CLI, the real `claude` on the PATH, and a data root that is
+not there yet. Without a terminal to ask on, `connect` shows its plan and
+writes nothing; `--yes` connects them all.
+
+$ engramma connect
+Found 4 assistants on this computer:
+  Claude Code     connect    via `claude mcp add`, user scope
+  Claude Desktop  connect    ~/Library/Application Support/Claude/claude_desktop_config.json
+  Cursor          connect    ~/.cursor/mcp.json
+  Gemini CLI      connect    ~/.gemini/settings.json
+Memory: default
+Assistants may read it and propose notes, which wait for your decision; they never write.
+To give more: engramma grants concede --tool <id> --on default --actions write
+default refuses proposals (policy write: off): `engramma policy set default write=propose` opens it — every proposal then waits for you.
+engramma: no terminal to ask on, so nothing was written: run again with --yes to connect them all, or choose with --client a,b
+[exit 2]
+
+$ engramma connect --yes
+The data root <tmp>/home-connect-root was not there: created it as `engramma init` does.
+Found 4 assistants on this computer:
+✓ Claude Code     via `claude mcp add`, user scope
+✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json · restart Claude Desktop
+✓ Cursor          ~/.cursor/mcp.json
+✓ Gemini CLI      ~/.gemini/settings.json
+Connected 4 · 0 already up to date
+default refuses proposals (policy write: off): `engramma policy set default write=propose` opens it — every proposal then waits for you.
+[exit 0]
+
+$ engramma connect --yes
+Found 4 assistants on this computer:
+• Claude Code     already connected · up to date
+• Claude Desktop  already connected · up to date
+• Cursor          already connected · up to date
+• Gemini CLI      already connected · up to date
+Connected 0 · 4 already up to date
+default refuses proposals (policy write: off): `engramma policy set default write=propose` opens it — every proposal then waits for you.
+[exit 0]
+
+$ engramma connect --status
+engramma 0.7.0-beta.3 at <tmp>/bin/bin/engramma
+root: <tmp>/home-connect-root · memory: default · update: check off, ENGRAMMA_NO_UPDATE_CHECK is set
+✓ Claude Code     mcp:claude-code · read, propose · via `claude mcp add`, user scope
+✓ Claude Desktop  mcp:claude-desktop · read, propose · ~/Library/Application Support/Claude/claude_desktop_config.json
+✓ Cursor          mcp:cursor · read, propose · ~/.cursor/mcp.json
+✓ Gemini CLI      mcp:gemini · read, propose · ~/.gemini/settings.json
+[exit 0]

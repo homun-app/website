@@ -387,39 +387,59 @@ const TESTED_ON_THIS_BETA = "Exercised on this beta: story 1 of the capture behi
 // capture of 0.6.19 it is not installed: a driver carried its configuration.
 const TESTED_ON_THIS_BETA_CODEX = "Exercised on 0.6.17-beta.1: story 1 of the capture of that release, run again with Codex as the reader — the Codex CLI 0.171.0-alpha.13.2 searched through its own MCP client and found the note Claude Code had proposed. Not re-run on this beta: Codex is not installed on the machine of the 0.6.19 capture, where a driver carried its configuration.";
 
+// Connect, all at once: scene S0b of the capture, on a computer of its own (a
+// HOME inside the capture's folder with Claude Desktop's, Cursor's and Gemini
+// CLI's folders, and the real `claude`). The window shows the lines of the
+// `--yes` run from "Found" to "Connected", word for word; the line on the
+// cell's policy and the one on the data root it created are in the capture.
+export const ENGRAMMA_CONNECT = {
+	command: "engramma connect",
+	shown: "engramma connect --yes",
+	lines: [
+		"Found 4 assistants on this computer:",
+		"✓ Claude Code     via `claude mcp add`, user scope",
+		"✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json · restart Claude Desktop",
+		"✓ Cursor          ~/.cursor/mcp.json",
+		"✓ Gemini CLI      ~/.gemini/settings.json",
+		"Connected 4 · 0 already up to date",
+	],
+	note: "On a terminal it lists the assistants it found and asks which to connect; --yes connects them all, --client claude-code just one. Run again, it changes nothing. Captured on 0.7.0-beta.3, on a computer of its own with the real Claude Code (scripts/fixtures/engramma-connect.txt).",
+	clients: ["Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode"],
+};
+
 export const ENGRAMMA_CLIENTS = [
 	{
-		id: "claude-code", name: "Claude Code", kind: "local", tested: true, file: "Terminal", lang: "sh",
+		id: "claude-code", connect: "engramma connect --client claude-code", name: "Claude Code", kind: "local", tested: true, file: "Terminal", lang: "sh",
 		code: `claude mcp add engramma -- ${BIN} mcp --cells default`,
 		note: `The default scope is the current project. --scope user makes the server available in every project. ${TESTED_ON_THIS_BETA}`,
 	},
 	{
-		id: "claude-desktop", name: "Claude Desktop", kind: "local", tested: false,
+		id: "claude-desktop", connect: "engramma connect --client claude-desktop", name: "Claude Desktop", kind: "local", tested: false,
 		file: "~/Library/Application Support/Claude/claude_desktop_config.json", lang: "json",
 		code: STDIO(`      "command": "${ABS_BIN}",\n      "args": ${ARGS}\n`),
 		note: "The configuration takes absolute paths only. Quit and restart the app after saving the file.",
 	},
 	{
-		id: "cursor", name: "Cursor", kind: "local", tested: false, file: "~/.cursor/mcp.json", lang: "json",
+		id: "cursor", connect: "engramma connect --client cursor", name: "Cursor", kind: "local", tested: false, file: "~/.cursor/mcp.json", lang: "json",
 		code: STDIO(`      "type": "stdio",\n      "command": "${ABS_BIN}",\n      "args": ${ARGS}\n`),
 		note: "~/.cursor/mcp.json holds the servers of every project; .cursor/mcp.json inside a project holds its own.",
 	},
 	{
-		id: "vscode", name: "VS Code", kind: "local", tested: false, file: ".mcp.json (workspace root)", lang: "json",
+		id: "vscode", connect: "engramma connect --client vscode", name: "VS Code", kind: "local", tested: false, file: ".mcp.json (workspace root)", lang: "json",
 		code: STDIO(`      "type": "stdio",\n      "command": "${ABS_BIN}",\n      "args": ${ARGS}\n`),
 		note: "The file Claude Code reads for a project too. The older .vscode/mcp.json uses a format that retires in February 2027.",
 	},
 	{
-		id: "codex", name: "Codex", kind: "local", tested: true, file: "Terminal", lang: "sh",
+		id: "codex", connect: "engramma connect --client codex", name: "Codex", kind: "local", tested: true, file: "Terminal", lang: "sh",
 		code: `codex mcp add engramma -- ${BIN} mcp --cells default`,
 		note: `It writes ~/.codex/config.toml. For the remote server: codex mcp add engramma --url https://memory.example.net/mcp, then codex mcp login engramma. ${TESTED_ON_THIS_BETA_CODEX}`,
 	},
 	{
-		id: "gemini", name: "Gemini CLI", kind: "local", tested: false, file: "~/.gemini/settings.json", lang: "json",
+		id: "gemini", connect: "engramma connect --client gemini", name: "Gemini CLI", kind: "local", tested: false, file: "~/.gemini/settings.json", lang: "json",
 		code: STDIO(`      "command": "${ABS_BIN}",\n      "args": ${ARGS}\n`),
 	},
 	{
-		id: "opencode", name: "OpenCode", kind: "local", tested: false, file: "opencode.json", lang: "json",
+		id: "opencode", connect: "engramma connect --client opencode", name: "OpenCode", kind: "local", tested: false, file: "opencode.json", lang: "json",
 		code: `{\n  "$schema": "https://opencode.ai/config.json",\n  "mcp": {\n    "servers": {\n      "engramma": {\n        "type": "local",\n        "command": ["${ABS_BIN}", "mcp", "--cells", "default"]\n      }\n    }\n  }\n}`,
 		note: "Or from the terminal: opencode mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default.",
 	},
