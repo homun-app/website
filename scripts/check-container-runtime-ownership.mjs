@@ -42,7 +42,9 @@ const server = createServer((request, response) => {
 		response.statusCode = 200;
 		response.end('<meta http-equiv="refresh" content="0;url=/it/docs/">');
 	} else if (request.url === "/roadmap/") {
-		response.end("AI that keeps your company moving.");
+		response.end('url=/vision/');
+	} else if (request.url === "/vision/") {
+		response.end("Vision &amp; Changelog");
 	} else if (request.url === "/roadmap/homun-flow/") {
 		response.end("Homun Flow");
 	} else if (request.url === "/roadmap/client-work/") {

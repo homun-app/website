@@ -1,11 +1,11 @@
 ---
+import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
 import Site from "../layouts/Site.astro";
 import {
 	TotumCta,
 	TotumFeaturesAndStates,
 	TotumHardware,
 	TotumHero,
-	TotumRoadmaps,
 	TotumVideoBand,
 } from "@/sections/TotumPage";
 import { TotumWaitlist } from "@/components/homun/TotumWaitlist";
@@ -20,7 +20,7 @@ import { TotumWaitlist } from "@/components/homun/TotumWaitlist";
 	<TotumVideoBand client:visible />
 	<TotumHardware client:visible />
 	<TotumFeaturesAndStates />
-	<TotumRoadmaps client:visible />
+	<ProductDirectionAndChangelog product="totum" />
 	<TotumWaitlist client:visible />
 	<TotumCta />
 </Site>

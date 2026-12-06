@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { label: "Homun", to: "/homun" },
   { label: "Engramma", to: "/engramma" },
   { label: "Totum", to: "/totum" },
-  { label: "Roadmap", to: "/roadmap" },
+  { label: "Vision & Changelog", to: "/vision" },
   { label: "Docs", to: "/docs" },
 ] as const;
 

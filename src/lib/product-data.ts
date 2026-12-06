@@ -1,5 +1,6 @@
 import roadmapSnapshot from "../data/roadmap.json";
 import releaseSnapshot from "../data/releases.json";
+import englishReleaseNotes from "../data/homun-release-notes-en.json";
 import { selectFeaturedProject } from "./roadmap-presentation.mjs";
 
 export type RoadmapStage = "available" | "building" | "next" | "exploring";
@@ -52,6 +53,7 @@ export interface ReleaseItem {
 	githubUrl: string;
 	/** A pre-release of a version to come: the beta channel. */
 	prerelease?: boolean;
+	summary?: string;
 	highlights: string[];
 	improvements: string[];
 	fixes: string[];
@@ -66,8 +68,27 @@ export const roadmapItems = [...(roadmapSnapshot.items as RoadmapItem[])].sort(
 const byNewest = (a: ReleaseItem, b: ReleaseItem) =>
 	new Date(b.publishedAt).valueOf() - new Date(a.publishedAt).valueOf();
 
-/** Every release of the snapshot, newest first: stable and pre-release. */
-export const allReleases = [...(releaseSnapshot.items as ReleaseItem[])].sort(byNewest);
+const notesByVersion: Record<string, {
+	summary: string;
+	highlights?: string[];
+	improvements?: string[];
+	fixes?: string[];
+}> = englishReleaseNotes;
+
+/** Every release of the snapshot, newest first, with English notes for the website. */
+export const allReleases = (releaseSnapshot.items as ReleaseItem[])
+	.map((release) => {
+		const notes = notesByVersion[release.version];
+		if (!notes) return release;
+		return {
+			...release,
+			summary: notes.summary,
+			highlights: notes.highlights ?? [],
+			improvements: notes.improvements ?? [],
+			fixes: notes.fixes ?? [],
+		};
+	})
+	.sort(byNewest);
 /** Stable releases only: what the downloads, the roadmap evidence and the
  * changelog's "Latest" point to. */
 export const releases = allReleases.filter((release) => !release.prerelease);

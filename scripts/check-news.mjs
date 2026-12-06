@@ -82,35 +82,16 @@ assert.deepEqual(model.progress, {
 	total: milestones.length,
 });
 
-// The Homun page shows exactly this, in this order, in its releases & roadmap section
-// (the redesign moved it from the homepage to /homun).
+// The product page shows the most recent releases from the same snapshot as the archive.
 const html = readFileSync("dist/homun/index.html", "utf8");
-const roadmapStart = html.indexOf('id="homun-roadmap"');
-const roadmap = html.slice(roadmapStart, html.indexOf("</section>", roadmapStart));
-const printed = roadmap.replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
-assert.deepEqual([...roadmap.matchAll(/data-era="([^"]+)"/g)].map(([, era]) => era), ["shipped", "now", "next", "later"]);
-for (const { version, meta, title, body } of [...shown, ...model.now.releases, ...model.next.releases, ...model.later.releases]) {
-	for (const value of [version, meta, title, body].filter((value) => value !== undefined)) {
-		assert.ok(printed.includes(value), `The Homun page must show: ${value}`);
-	}
+const changelogStart = html.indexOf('id="homun-changelog"');
+assert.ok(changelogStart >= 0, "Homun must render a product changelog");
+const recent = html.slice(changelogStart, html.indexOf("</section>", changelogStart));
+assert.ok(recent.includes('href="/vision/?system=homun#changelog"'));
+for (const { version, githubUrl } of newest.slice(0, 3)) {
+	assert.ok(recent.includes(version), `Product changelog missing ${version}`);
+	assert.ok(recent.includes(githubUrl), `Product changelog missing release notes for ${version}`);
 }
-assert.match(printed, /0\.3 · beta/, "the beta must be marked as such on the page");
-assert.match(roadmap.slice(roadmap.indexOf('data-era="shipped"'), roadmap.indexOf('data-era="now"')), /href="\/changelog\/"/, "the beta line must lead to the changelog");
-// Never a technical title, and never a made-up one for the beta channel.
-for (const release of stablesOfSnapshot.filter((release) => !readable(release))) {
-	const lead = leadOf(release);
-	if (lead) assert.ok(!printed.includes(lead), `A release without a readable title is on the page: ${lead}`);
-}
-assert.ok(!printed.includes("The bot team"), "the beta line takes no title from the mockup");
-// The bar says how far the work has come. While nothing is done the page
-// shows neither a bar nor a number, only «in progress».
-assert.ok(!printed.includes("0 of "), "the roadmap must never read as «0 of N»");
-if (model.progress.done === 0) {
-	assert.ok(!roadmap.includes('role="progressbar"'), "an empty progress bar stays out of the page");
-	assert.match(printed, /In progress/, "work that has started and is not measured yet reads «in progress»");
-}
-assert.ok(roadmap.includes('href="/roadmap/"'), "The section must link the roadmap");
-assert.ok(roadmap.includes('href="/changelog/"'), "The section must link the changelog");
 
 // The beta line leads to a changelog that does list the pre-releases, each
 // marked as such, and keeps «Latest» on the newest stable release.

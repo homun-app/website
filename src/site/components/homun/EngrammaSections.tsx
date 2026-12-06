@@ -10,16 +10,8 @@ import {
   ENGRAMMA_FAQ,
   ENGRAMMA_HORIZONS,
   ENGRAMMA_METRICS,
-  ENGRAMMA_ROADMAP_GROUPS,
 } from "@/data/engramma-content";
 import { SectionIntro } from "./ProductPage";
-import { HorizontalRoadmap } from "./HorizontalRoadmap";
-
-const TONE_COLOR = {
-  shipped: "text-brand-homun",
-  now: "text-brand-engramma",
-  next: "text-muted-foreground",
-} as const;
 
 export function EngrammaMetricsAndComparison() {
   return (
@@ -157,60 +149,23 @@ export function EngrammaConnectSection() {
   );
 }
 
+export function EngrammaHorizons() {
+  return (
+    <div className="mt-8 grid gap-4 md:grid-cols-3">
+      {ENGRAMMA_HORIZONS.map((horizon, index) => (
+        <div className="rounded-2xl border border-border bg-surface-1 p-5" key={horizon.title}>
+          <span className="font-mono text-[11px] text-brand-engramma">0{index + 1}</span>
+          <h3 className="mt-2 text-lg font-semibold text-foreground">{horizon.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{horizon.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function EngrammaRoadmapAndFaq() {
   return (
     <>
-      <section className="border-t border-border bg-background py-24 sm:py-28" id="engramma-roadmap">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionIntro
-              description="Every shipped release is tagged in the repository; upcoming milestones follow the public Engramma design document."
-              eyebrow="Engramma releases & roadmap"
-              title="From your memory, to your team’s, to your company’s."
-            />
-            <Button asChild size="sm" variant="surface">
-              <a href="/roadmap/">Ecosystem roadmap <ArrowRight className="size-3.5" /></a>
-            </Button>
-          </div>
-
-          <HorizontalRoadmap label="Engramma">
-            {ENGRAMMA_ROADMAP_GROUPS.map((group) => (
-              <article className="panel-surface rounded-2xl p-6" key={group.heading}>
-                <span className={`font-mono text-xs font-medium uppercase tracking-[0.14em] ${TONE_COLOR[group.tone]}`}>
-                  {group.heading}
-                </span>
-                <ul className="mt-5 space-y-4">
-                  {group.items.map((item) => (
-                    <li className="border-b border-border pb-4 last:border-b-0 last:pb-0" key={item.title}>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] text-brand-engramma">{item.version}</span>
-                        {item.href && (
-                          <a className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-foreground" href={item.href} rel="noreferrer" target="_blank">
-                            Source <ArrowUpRight className="size-3" />
-                          </a>
-                        )}
-                      </div>
-                      <h3 className="mt-1.5 text-base font-semibold text-foreground">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </HorizontalRoadmap>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {ENGRAMMA_HORIZONS.map((horizon, index) => (
-              <div className="rounded-2xl border border-border bg-surface-1 p-5" key={horizon.title}>
-                <span className="font-mono text-[11px] text-brand-engramma">0{index + 1}</span>
-                <h3 className="mt-2 text-lg font-semibold text-foreground">{horizon.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{horizon.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-faq">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-4">

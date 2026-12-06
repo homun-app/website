@@ -290,7 +290,8 @@ async function waitForRoutes(baseUrl) {
 	const routes = [
 		{ path: "/health" },
 		{ path: "/it", redirectTo: "/it/docs/" },
-		{ path: "/roadmap/", content: "AI that keeps your company moving." },
+		{ path: "/roadmap/", redirectTo: "/vision/" },
+		{ path: "/vision/", content: "Vision &amp; Changelog" },
 		{ path: "/roadmap/homun-flow/", content: "Homun Flow" },
 		{ path: "/roadmap/client-work/", content: "Client Work" },
 		{ path: "/roadmap/mobile-companion/", redirectTo: "/roadmap/homun-mobile" },

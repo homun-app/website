@@ -1,0 +1,82 @@
+{
+  "v0.3.1001-beta.20": {
+    "summary": "Homun now uses a consistent design across the app and recovers from empty model responses without flooding the chat with alerts.",
+    "highlights": [
+      "Chat, Plugins, Library, Approvals, Activity, Log, and Settings share the same design in light and dark mode. Chat uses a centered reading column.",
+      "The sidebar is more compact, and bot status dots remain visible in both themes.",
+      "The Library supports bulk selection, archiving, deletion, and browsing archived documents."
+    ],
+    "fixes": [
+      "After an empty response, Homun retries once, then shows one actionable alert with the cause and a Retry button. Repeated alerts are grouped.",
+      "App connection attempts recover from stalls and explain what failed, with a link to available alternatives.",
+      "Bot conversations no longer display internal rules or raw Markdown. Bold text no longer breaks list items.",
+      "Focus rings appear for keyboard navigation. Plugin connection badges fit their columns, and command paths remain available in tooltips."
+    ]
+  },
+  "v0.3.1001-beta.19": {
+    "summary": "Homun opens its window on the first click, and Plugins is easier to navigate and manage.",
+    "highlights": [
+      "Replace a plugin's token, headers, or secret environment variables in its settings. Homun tests the connection when you save.",
+      "The Vault lists plugin secret names and links to the plugin settings. Secret values remain hidden.",
+      "Plugins centralizes testing, reconnecting, and removal. Apps and Skills settings now live there."
+    ],
+    "fixes": [
+      "Clicks from the Dock, Spotlight, or Applications bring the existing window forward. Homun recovers windows left off-screen and reloads a page that fails to start.",
+      "Plugin lists and detail pages scroll all the way to long permission lists and removal controls.",
+      "Manually configured MCP servers now receive their saved authentication token."
+    ]
+  },
+  "v0.3.1001-beta.18": {
+    "summary": "A dedicated Plugins page, visible and auditable approval requests, and a real queue for bot-to-bot delegation.",
+    "highlights": [
+      "Connectors, MCP servers, and skills share one Plugins page with activation controls and permissions by group.",
+      "Approval requests appear above the chat composer, with a Dock badge and notification when the window is out of focus. Chat and Approvals offer the same permission choices.",
+      "The approval log records who made each decision, what it covered, and when. Persistent permissions can be reviewed and revoked.",
+      "Delegated work queues when a bot reaches capacity, with an estimated start time and a Cancel action."
+    ],
+    "fixes": [
+      "Bots retain connector availability after summarization and can resume after re-enabling a plugin. MCP recovery leaves healthy servers running.",
+      "Long chats are summarized only when needed and use fewer tokens. Bots no longer get stuck echoing each other.",
+      "Document links and Library previews work, and the isolated bot computer exposes the workspace directory.",
+      "Missing log output no longer triggers a JavaScript error dialog."
+    ]
+  },
+  "v0.3.1001-beta.17": {"summary":"Fewer unnecessary approval requests, more reliable MCP servers, and bot and team management from the sidebar."},
+  "v0.3.1001-beta.15": {"summary":"Bots search the web more effectively, and npm-based MCP servers run inside an isolated environment."},
+  "v0.3.1001-beta.14": {"summary":"More reliable app startup and support for connecting the MCP servers you already use."},
+  "v0.3.1001-beta.13": {"summary":"The controls for connecting your tools are easier to find."},
+  "v0.3.1001-beta.12": {"summary":"Refinements to the left sidebar."},
+  "v0.3.1001-beta.11": {"summary":"A cleaner sidebar for workspaces with many bots, plus a new app icon."},
+  "v0.3.1001-beta.10": {"summary":"Bot teams work more independently, and approval requests are gathered in one place ahead of the first public release."},
+  "v0.3.1001-beta.9": {"summary":"Usability improvements ahead of the first public release."},
+  "v0.3.1001-beta.8": {"summary":"The bot's screen stays visible and long-running jobs can continue through completion."},
+  "v0.3.1001-beta.7": {"summary":"Improvements to bot helpers and confirmation requests based on beta.6 testing."},
+  "v0.3.1001-beta.6": {"summary":"Fixes from testing a clean installation of beta.5."},
+  "v0.3.1001-beta.5": {"summary":"Bot computers can run with Apple containers on macOS 26 or later. Docker remains available."},
+  "v0.3.1001-beta.4": {"summary":"Four follow-up improvements based on feedback from beta.3."},
+  "v0.3.1001-beta.3": {"summary":"Read-only steps used to answer a request no longer ask for approval at every step, addressing a Trello run that produced 11 approval cards."},
+  "v0.3.1001-beta.2": {"summary":"Mac testing fixes, including an update that failed to start when the app had been installed by manually copying it."},
+  "v0.3.1001-beta.1": {"summary":"The first Homun 0.3 beta makes the new version available through a separate preview channel while stable users remain on their existing release."},
+  "v0.2.1": {"summary":"Clean installations no longer expose development-environment artifacts."},
+  "v0.2.0": {"summary":"Homun was rebuilt on a local conversational engine that delegates work to collaborators and requires explicit human approval for execution."},
+  "v0.1.1043": {"summary":"Memory extraction retains state, including negative outcomes, and the briefing prioritizes unresolved work."},
+  "v0.1.1042": {"summary":"Presentations follow the language of the request, and raw tool-call markers from local models stay out of chat."},
+  "v0.1.1041": {"summary":"The presentation workflow can complete entirely on a local model, including deck data, PowerPoint export, and preview."},
+  "v0.1.1040": {"summary":"Presentation generation works more reliably across models, including local models."},
+  "v0.1.1038": {"summary":"The render_deck tool takes slide content and applies branding and rendering directly to produce PowerPoint, HTML, and PDF output."},
+  "v0.1.1037": {"summary":"Brand assets pass directly to the presentation renderer, keeping embedded logos out of model context and reducing stalls."},
+  "v0.1.1036": {"summary":"The presentation generator gets branding from get_brand_kit instead of searching the filesystem."},
+  "v0.1.1035": {"summary":"Completed plan steps stay closed when the model resubmits a plan, with tests covering that behavior."},
+  "v0.1.1034": {"summary":"Plans use stable step IDs managed by the runtime. Progress survives plan updates, and completed steps require evidence."},
+  "v0.1.1032": {"summary":"When the model stops with open plan steps, Homun resumes execution from the remaining work."},
+  "v0.1.1030": {"summary":"Updates propagate bundled presentation skills and the renderer while preserving locally modified default skills."},
+  "v0.1.1029": {"summary":"The isolated computer rebuilds when the presentation renderer changes, and the chat panel can save a PNG of the entire window."},
+  "v0.1.1028": {"summary":"Logos are converted to PNG when loaded so they display in editable PowerPoint exports."},
+  "v0.1.1027": {"summary":"The presentation generator plans varied slide layouts and verifies editable PowerPoint exports. If the export fails, Homun reports the failure."},
+  "v0.1.1026": {"summary":"A single presentation source produces editable PowerPoint slides with notes, plus branded HTML and PDF previews."},
+  "v0.1.1025": {"summary":"The runtime verifies each step, compacts long conversations, and resumes interrupted plans from the first unfinished step."},
+  "v0.1.1023": {"summary":"The model's round budget resets per plan step, with an overall ceiling and a guard against stalled progress."},
+  "v0.1.1022": {"summary":"Generated images appear inline in chat, and the generation timeout increases from 180 to 300 seconds."},
+  "v0.1.1021": {"summary":"Image generation has a dedicated Model per Task setting with automatic capability matching or a manually selected model."},
+  "v0.1.1020": {"summary":"The app adds version and update information, a Presentations plugin, provider-independent image generation, and unified MCP connectors."}
+}

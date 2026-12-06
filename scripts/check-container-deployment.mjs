@@ -80,7 +80,7 @@ assert.match(
 );
 for (const route of [
 	'/it", redirectTo: "/it/docs/"',
-	'/roadmap/", content: "AI that keeps your company moving.',
+	'/roadmap/", redirectTo: "/vision/',
 	'/roadmap/homun-flow/", content: "Homun Flow',
 	'/roadmap/client-work/", content: "Client Work',
 	'/roadmap/mobile-companion/", redirectTo: "/roadmap/homun-mobile"',

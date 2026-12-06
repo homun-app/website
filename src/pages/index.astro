@@ -4,9 +4,14 @@ import { HomeHero } from "@/sections/HomeHero";
 import { EcosystemSection } from "@/components/homun/EcosystemSection";
 import { TeamSection } from "@/components/homun/TeamSection";
 import { RoadmapAndFaq } from "@/components/homun/RoadmapAndFaq";
+import { CHANGELOG_ENTRIES, VISION_SYSTEM_ROLES } from "@/data/vision-changelog-content";
 import { buildTimeOfferProp } from "../lib/download-offer.mjs";
 
 const offer = buildTimeOfferProp();
+const systems = VISION_SYSTEM_ROLES.map((system) => ({
+	...system,
+	entries: CHANGELOG_ENTRIES.filter((entry) => entry.product === system.id).slice(0, 2),
+}));
 ---
 
 <Site
@@ -17,5 +22,5 @@ const offer = buildTimeOfferProp();
 	<HomeHero client:load offer={offer} />
 	<EcosystemSection />
 	<TeamSection client:visible />
-	<RoadmapAndFaq client:visible offer={offer} />
+	<RoadmapAndFaq client:visible offer={offer} systems={systems} />
 </Site>

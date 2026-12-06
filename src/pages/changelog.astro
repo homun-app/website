@@ -54,7 +54,8 @@ const fmt = (value: string) => new Date(value).toLocaleDateString("en-US", {
 								</div>
 								<h2 class="mt-4 text-2xl font-semibold tracking-tight text-cream">Homun {release.name}</h2>
 
-								{release.prerelease && release.highlights.length + release.improvements.length + release.fixes.length === 0 && (
+								{release.summary && <p class="mt-4 text-sm leading-relaxed text-muted">{release.summary}</p>}
+								{release.prerelease && !release.summary && release.highlights.length + release.improvements.length + release.fixes.length === 0 && (
 									<p class="mt-4 text-sm leading-relaxed text-muted">A pre-release of the version to come. Its notes are on the GitHub release.</p>
 								)}
 

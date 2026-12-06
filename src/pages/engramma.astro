@@ -1,8 +1,10 @@
 ---
+import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
 import Site from "../layouts/Site.astro";
 import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
 import {
 	EngrammaConnectSection,
+	EngrammaHorizons,
 	EngrammaMetricsAndComparison,
 	EngrammaRoadmapAndFaq,
 } from "@/components/homun/EngrammaSections";
@@ -18,6 +20,9 @@ import {
 	<EngrammaMetricsAndComparison />
 	<EngrammaConnectSection client:visible />
 	<EngrammaInstallSection client:visible />
+	<ProductDirectionAndChangelog product="engramma">
+		<EngrammaHorizons />
+	</ProductDirectionAndChangelog>
 	<EngrammaRoadmapAndFaq client:visible />
 	<EngrammaCta client:visible />
 </Site>

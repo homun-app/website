@@ -10,6 +10,7 @@ import react from '@astrojs/react';
 export default defineConfig({
 	site: 'https://homun.app',
 	redirects: {
+		'/roadmap': '/vision/',
 		'/it': '/it/docs/',
 		'/roadmap/mobile-companion': '/roadmap/homun-mobile',
 		'/roadmap/shared-spaces': '/roadmap/team-spaces-roles',
@@ -140,8 +141,8 @@ export default defineConfig({
 		}),
 		react(),
 		sitemap({
-			// /dev/* pages are internal specimen sheets: noindex, not in the sitemap.
-			filter: (page) => !page.includes('/dev/'),
+			// Keep internal specimen sheets and the historical roadmap out of the sitemap.
+			filter: (page) => !page.includes('/dev/') && !page.endsWith('/roadmap/archive/'),
 		}),
 	],
 	// Tailwind v4 powers the marketing pages only (imported via Base.astro).

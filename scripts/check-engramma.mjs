@@ -20,7 +20,7 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-method", "engramma-connect", "engramma-roadmap", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-method", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
 
 // The install: the short command, the installer of this version and its release.
 assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");
@@ -186,17 +186,16 @@ assert.ok(codex.note.includes("Not re-run on this beta"), "Codex's note must say
 assert.ok(capture.some((row) => row.includes("--actor codex") && row.includes("the configuration Codex's config.toml would carry")), "The capture must show Codex as a driver on this release");
 assert.match(capturedVersion, /^\d+\.\d+\.\d+-beta\.\d+$/, "The capture names the release it was taken on");
 
-// The roadmap: the phases of DESIGN § 12, "Your documents" in Next.
+// Product direction is followed by the current release and the latest tagged phases.
 const roadmap = section("engramma-roadmap", "engramma-faq");
-for (const era of [...ENGRAMMA_ROADMAP.shipped, ENGRAMMA_ROADMAP.now, ENGRAMMA_ROADMAP.next]) {
-	assert.ok(roadmap.includes(era.label), `Roadmap needs the era ${era.label}`);
-	for (const { title, version } of era.releases) assert.ok(plain(roadmap).includes(title), `Roadmap needs ${title}`);
+assert.ok(plain(roadmap).includes("Now and next for Engramma"));
+assert.ok(plain(roadmap).includes("PDF, Office files & web pages"));
+assert.ok(roadmap.includes('href="/vision/?system=engramma#changelog"'));
+assert.ok(roadmap.includes(ENGRAMMA_RELEASE.releaseUrl));
+const vision = readFileSync("dist/vision/index.html", "utf8");
+for (const { releases } of ENGRAMMA_ROADMAP.shipped) {
+	for (const { href } of releases) assert.ok(vision.includes(href), `Missing tagged Engramma phase: ${href}`);
 }
-assert.deepEqual(ENGRAMMA_ROADMAP.next.releases.map(({ version }) => version), ["planned", "0.7.1", "0.7.2", "planned", "planned", "0.8", "0.9"]);
-// The shipped phases are tags of the repository, one link each.
-const phases = [...roadmap.matchAll(/href="([^"]+\/tree\/fase-v0\.[^"]+)"/g)].map(([, href]) => href);
-assert.equal(phases.length, ENGRAMMA_ROADMAP.shipped.flatMap(({ releases }) => releases).length, "Each shipped phase links its tag");
-for (const href of phases) assert.ok(href.startsWith(`${ENGRAMMA_RELEASE.repository}/tree/fase-v0.`), `A phase links the repository: ${href}`);
 
 // The developer preview is a prerelease, so every link names the version
 // (GitHub's releases/latest skips prereleases).

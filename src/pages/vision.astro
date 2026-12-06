@@ -1,0 +1,52 @@
+---
+import Site from "../layouts/Site.astro";
+import { VisionAndChangelogPage } from "@/sections/VisionPage";
+---
+
+<Site
+  title="Vision & Changelog — Homun, Engramma and Totum"
+  description="Why we build open-source, local-first AI for small businesses and freelancers. Follow releases across Homun, Engramma, and Totum."
+>
+  <VisionAndChangelogPage />
+</Site>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("[data-changelog-filters]");
+  const buttons = [...(filters?.querySelectorAll<HTMLButtonElement>("[data-system-filter]") ?? [])];
+  const entries = document.querySelectorAll<HTMLElement>("#changelog [data-changelog-system]");
+
+  function syncSystem() {
+    const requested = new URLSearchParams(location.search).get("system");
+    const selected = buttons.some((button) => button.dataset.systemFilter === requested) ? requested : "all";
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.systemFilter === selected));
+    }
+    for (const entry of entries) {
+      entry.hidden = selected !== "all" && entry.dataset.changelogSystem !== selected;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const url = new URL(location.href);
+      const system = button.dataset.systemFilter;
+      if (system && system !== "all") url.searchParams.set("system", system);
+      else url.searchParams.delete("system");
+      history.pushState(null, "", url);
+      syncSystem();
+    });
+  }
+
+  if (filters) {
+    syncSystem();
+    filters.hidden = false;
+    window.addEventListener("popstate", syncSystem);
+  }
+</script>
+
+<style is:global>
+  #changelog [hidden] {
+    display: none;
+  }
+</style>

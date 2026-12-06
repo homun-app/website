@@ -2,12 +2,10 @@
 import Site from "../layouts/Site.astro";
 import { HomunCta, HomunHero, HomunMethod, HomunMiddle } from "@/sections/HomunPage";
 import { TeamSection } from "@/components/homun/TeamSection";
-import { HomunRoadmapSection } from "@/components/homun/HomunSections";
+import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
 import { buildTimeOfferProp } from "../lib/download-offer.mjs";
-import { homunRoadmapGroups } from "../lib/homun-roadmap-groups.mjs";
 
 const offer = buildTimeOfferProp();
-const roadmap = homunRoadmapGroups();
 ---
 
 <Site
@@ -19,6 +17,6 @@ const roadmap = homunRoadmapGroups();
 	<HomunMethod />
 	<TeamSection client:visible />
 	<HomunMiddle />
-	<HomunRoadmapSection client:visible groups={roadmap.groups} progress={roadmap.progress} />
+	<ProductDirectionAndChangelog product="homun" />
 	<HomunCta client:visible offer={offer} />
 </Site>

@@ -19,7 +19,7 @@ function section(id) {
 }
 
 // Verify streamlined 5-section alternating order
-const order = ["hero", "ecosystem", "team", "community-roadmap", "faq", "download"];
+const order = ["hero", "ecosystem", "team", "vision-changelog", "faq", "download"];
 const positions = order.map((id) => html.search(new RegExp(`<section\\b[^>]*\\bid="${id}"`)));
 for (const id of order) assert.ok(positions[order.indexOf(id)] >= 0, `homepage is missing section#${id}`);
 for (let index = 1; index < order.length; index += 1) {
@@ -43,11 +43,11 @@ for (const product of ["Homun", "Engramma", "Totum"]) {
 assert.ok(ecosystem.includes('href="/engramma/"'), "ecosystem must link to /engramma/");
 assert.ok(ecosystem.includes('href="/totum/"'), "ecosystem must link to /totum/");
 
-// Community & Horizontal Roadmap checks
-const roadmap = section("community-roadmap");
-assert.ok(roadmap.includes("Shipped"), "roadmap must show Shipped state");
-assert.ok(roadmap.includes("Building"), "roadmap must show Building state");
-assert.ok(roadmap.includes('href="/roadmap/"'), "roadmap must link to /roadmap/");
+const vision = section("vision-changelog");
+assert.ok(vision.includes('href="/vision/"'), "homepage must link to Vision & Changelog");
+for (const system of ["homun", "engramma", "totum"]) {
+	assert.ok(vision.includes(`href="/vision/?system=${system}#changelog"`), `homepage must link to the ${system} changelog`);
+}
 
 // Totum page checks
 assert.ok(existsSync(new URL("../dist/totum/index.html", import.meta.url)), "dist/totum/index.html must exist");

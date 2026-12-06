@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
 		items: allReleases.map((release) => ({
 			title: `Homun ${release.version}${release.prerelease ? " (pre-release)" : ""}`,
 			pubDate: new Date(release.publishedAt),
-			description: release.highlights.join(" · ") || "Published Homun desktop release.",
+			description: release.summary || release.highlights.join(" · ") || "Published Homun desktop release.",
 			link: `/changelog/#${id(release.version)}`,
 		})),
 	});

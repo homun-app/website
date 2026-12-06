@@ -25,9 +25,9 @@ export function SiteFooter() {
             </div>
             <div className="flex flex-col gap-3">
               <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Project</span>
-              <a className="text-muted-foreground hover:text-foreground" href="/roadmap/">Roadmap</a>
+              <a className="text-muted-foreground hover:text-foreground" href="/vision/">Vision &amp; Changelog</a>
               <a className="text-muted-foreground hover:text-foreground" href="/docs/">Docs</a>
-              <a className="text-muted-foreground hover:text-foreground" href="/changelog/">Changelog</a>
+              <a className="text-muted-foreground hover:text-foreground" href="/changelog/">Homun release archive</a>
             </div>
             <div className="flex flex-col gap-3">
               <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Open source</span>

@@ -391,7 +391,28 @@ function projectSlugsFromBody(body = "") {
 }
 
 function normalizeRelease(release) {
-	const sections = markdownSections(release.body ?? "");
+	const body = (release.body ?? "").replaceAll("\r\n", "\n");
+	const headings = [...body.matchAll(/^#{1,6}[ \t]+(.+)$/gm)];
+	const releaseTitle = headings[0]?.index === 0 && /^(?:Homun[ \t]+)?v?\d+\.\d+\.\d+/i.test(headings[0][1]);
+	const intro = releaseTitle
+		? body.slice(headings[0][0].length, headings[1]?.index ?? body.length)
+		: body.slice(0, headings[0]?.index ?? body.length);
+	const summary = intro.trim().split(/\n[ \t]*\n/).find((paragraph) =>
+		!/^(?:[-*+] |Roadmap:|<!--)/i.test(paragraph),
+	)?.split(/^Roadmap:/im)[0].replace(/\s+/g, " ").trim();
+	const sections = { highlights: [], improvements: [], fixes: [] };
+	for (const [index, heading] of headings.entries()) {
+		const label = heading[1].trim().toLowerCase();
+		const content = body.slice(heading.index + heading[0].length, headings[index + 1]?.index ?? body.length);
+		const items = listItems(content);
+		if (["highlights", "novità", "what is new", "what's new"].includes(label)) sections.highlights.push(...items);
+		if (["improvements", "miglioramenti"].includes(label)) sections.improvements.push(...items);
+		if (["fixes", "fixed", "correzioni"].includes(label)) sections.fixes.push(...items);
+	}
+	if (!sections.highlights.length && !sections.improvements.length && !sections.fixes.length) {
+		sections.highlights = listItems(body);
+	}
+
 	return {
 		version: release.tag_name,
 		name: release.name || release.tag_name,
@@ -400,9 +421,8 @@ function normalizeRelease(release) {
 		// Prereleases are part of the public record now (the homepage shows the
 		// beta channel); downloads still resolve to stable releases only.
 		prerelease: release.prerelease === true,
-		highlights: listItems(sections.get("highlights")),
-		improvements: listItems(sections.get("improvements")),
-		fixes: listItems(sections.get("fixes")),
+		...(summary && { summary }),
+		...sections,
 		platforms: platformsForAssets(release.assets),
 		assets: (release.assets ?? [])
 			.map((asset) => ({

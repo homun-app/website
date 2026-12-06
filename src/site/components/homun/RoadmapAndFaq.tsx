@@ -1,8 +1,9 @@
+import type { ChangelogEntry, VisionSystemRole } from "@/data/vision-changelog-content";
 import { ArrowRight, Check, Copy, Download, Star } from "lucide-react";
 import { toast } from "sonner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { FAQ_ITEMS, LINKS, ROADMAP_TRACKS } from "@/data/homun-content";
+import { FAQ_ITEMS, LINKS } from "@/data/homun-content";
 import { ProductMascot } from "./Mascots";
 import {
   RELEASES_PAGE_URL,
@@ -20,13 +21,13 @@ const TRACK_ACCENT = {
   totum: "text-brand-totum",
 } as const;
 
-const TRACK_HASH = {
-  homun: "/homun/#homun-roadmap",
-  engramma: "/engramma/#engramma-roadmap",
-  totum: "/totum/#totum-roadmap",
-} as const;
-
-export function RoadmapAndFaq({ offer: buildOffer }: { offer: DownloadOffer }) {
+export function RoadmapAndFaq({
+  offer: buildOffer,
+  systems,
+}: {
+  offer: DownloadOffer;
+  systems: Array<VisionSystemRole & { entries: ChangelogEntry[] }>;
+}) {
   const { offer, label } = useDownloadOffer(buildOffer);
   // No chooser here: the platform cards below are always in view.
   const { busy, start } = useDownloadClick();
@@ -40,36 +41,43 @@ export function RoadmapAndFaq({ offer: buildOffer }: { offer: DownloadOffer }) {
 
   return (
     <>
-      <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="community-roadmap">
+      <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="vision-changelog">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">Ecosystem roadmap</p>
-              <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">Three products moving in the open.</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">Follow Homun, Engramma, and Totum together on the ecosystem roadmap, or inspect each product’s detailed milestones.</p>
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">Vision &amp; Changelog</p>
+              <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">Own your AI. Follow every release.</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Built open source for small businesses and freelancers: connect any model today, move toward local models over time, and keep company data, permissions, and costs inside.
+              </p>
             </div>
-            <Button asChild size="sm" variant="surface">
-              <a href="/roadmap/">Full roadmap <ArrowRight className="size-3.5" /></a>
-            </Button>
+            <div className="flex flex-wrap gap-2.5">
+              <Button asChild size="sm" variant="surface">
+                <a href="/vision/">Vision &amp; Changelog <ArrowRight className="size-3.5" /></a>
+              </Button>
+            </div>
           </div>
 
           <div className="mt-12 space-y-8">
-            {ROADMAP_TRACKS.map((track) => (
-              <article className="min-w-0 border-t border-border pt-6" key={track.id}>
+            {systems.map((system) => (
+              <article className="min-w-0 border-t border-border pt-6" key={system.id}>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <ProductMascot product={track.id} size={22} />
-                    <h3 className="text-xl font-semibold text-foreground">{track.name}</h3>
+                    <ProductMascot product={system.id} size={22} />
+                    <h3 className="text-xl font-semibold text-foreground">{system.name}</h3>
+                    <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">· {system.role}</span>
                   </div>
-                  <a className={`font-mono text-[11px] hover:underline ${TRACK_ACCENT[track.id]}`} href={TRACK_HASH[track.id]}>
-                    Product roadmap →
+                  <a className={`font-mono text-[11px] hover:underline ${TRACK_ACCENT[system.id]}`} href={`/vision/?system=${system.id}#changelog`}>
+                    System changelog →
                   </a>
                 </div>
                 <ul className="roadmap-rail mt-5">
-                  {track.milestones.slice(0, 3).map((milestone) => (
-                    <li className="text-sm" key={milestone.title}>
-                      <span className={`font-mono text-[10px] uppercase tracking-wider ${TRACK_ACCENT[track.id]}`}>{milestone.stage}</span>
-                      <p className="font-medium text-foreground">{milestone.title}</p>
+                  {system.entries.map((entry) => (
+                    <li className="text-sm" key={entry.id}>
+                      <span className={`font-mono text-[10px] uppercase tracking-wider ${TRACK_ACCENT[system.id]}`}>
+                        {entry.version}{entry.date && ` · ${entry.date}`}
+                      </span>
+                      <p className="mt-1 font-medium text-foreground">{entry.title}</p>
                     </li>
                   ))}
                 </ul>

@@ -5,6 +5,7 @@ const tracker = "https://cloud.umami.is/script.js";
 const websiteId = "f3bdb523-4352-430b-b2a2-c7fdf4c0131f";
 const knownRedirects = new Map([
 	["/it/", "/it/docs/"],
+	["/roadmap/", "/vision/"],
 	["/roadmap/mobile-companion/", "/roadmap/homun-mobile"],
 	["/roadmap/shared-spaces/", "/roadmap/team-spaces-roles"],
 	["/roadmap/voice-capture/", "/roadmap/voice-meeting-capture"],

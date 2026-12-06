@@ -8,9 +8,23 @@
       "publishedAt": "2026-11-24T18:00:27Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.20",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Homun ha un aspetto nuovo, uguale in ogni pagina, e i bot non si inceppano più in risposte vuote ripetute.",
+      "highlights": [
+        "**Un design solo per tutta l'app.** Chat, barra laterale, Plugin, Libreria, Da approvare, Attività, Registro, Impostazioni, menu e dialoghi seguono le stesse misure, gli stessi testi e gli stessi colori, in chiaro e in scuro. La chat ha una colonna di lettura centrata, e titoli e tabelle sono curati anche nei messaggi dei bot.",
+        "**Una barra laterale più compatta**, con voci alla misura delle app che usi ogni giorno.",
+        "**La testata delle colonne vela il testo che ci scorre sotto**, invece di lasciarlo leggibile in mezzo ai controlli.",
+        "**I puntini colorati dei bot si vedono** in chiaro e in scuro.",
+        "**La Libreria:** elimina, archivia, seleziona più documenti insieme e ritrovali in «Archiviati». Le schede della griglia hanno tutte la stessa altezza e un'anteprima pulita."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Niente più «Avvio automatico» e «Risposta vuota» a catena.** Quando il modello risponde a vuoto Homun riprova una volta, poi mostra un solo avviso col motivo («il modello ha restituito solo ragionamento», «0 token in uscita») e un «Riprova». Gli avvisi uguali si raccolgono in una riga con il conteggio.",
+        "**Collegare un'app (per esempio Spotify) non resta più bloccato.** La riga dice cosa sta succedendo e si sblocca da sola. Quando l'app non si può collegare spiega il perché, e «Come si risolve» porta alla scheda con le alternative.",
+        "**Gli elenchi nei messaggi non vanno più a capo sul grassetto.**",
+        "**La chat non mostra più regole interne né markdown crudo** nei messaggi tra bot.",
+        "**L'anello arancione del fuoco compare solo quando usi la tastiera**, non dopo un clic.",
+        "**Nella pagina Plugin** la pillola della strada di collegamento non si schiaccia più, e la colonna mostra il nome del comando invece del percorso intero (che resta nel suggerimento)."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -44,9 +58,20 @@
       "publishedAt": "2026-11-23T16:14:37Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.19",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Homun si apre al primo clic, e la pagina Plugin è più ordinata e arriva fino in fondo.",
+      "highlights": [
+        "**«Cambia token» nella scheda del plugin:** il token, le intestazioni e le variabili segrete di un server si sostituiscono dove vive il server, senza toglierlo e rimetterlo. Dopo il salvataggio la connessione si prova da sola.",
+        "**In Cassaforte, «Dei plugin»:** l'elenco dei segreti dei plugin (solo i nomi, mai i valori), con il rimando alla scheda per cambiarli.",
+        "**Una pagina Plugin più pulita:** righe senza riquadri, lo stato mostrato solo quando qualcosa non va, i bot solo quando l'accesso è limitato, schede come testo sottolineato. Nella scheda di ogni plugin il menu «⋯» riunisce prova, ricollega e rimuovi.",
+        "**«App e skill» lascia le Impostazioni:** tutto sta nella pagina Plugin."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Homun si apre al primo clic.** A volte il clic sul Dock, su Spotlight o sull'app in Applicazioni arrivava al processo in background di Homun, che lo ignorava: l'icona c'era ma la finestra no, e bisognava chiudere e riaprire. Ora il clic arriva sempre alla finestra, che viene davanti. Ogni clic sul Dock non crea più una seconda finestra nascosta.",
+        "**La finestra compare quando è pronta** e torna su uno schermo visibile se era rimasta fuori. Se la pagina non parte, Homun la ricarica da solo.",
+        "**La pagina Plugin scorre**, e anche la scheda di ogni plugin: «Rimuovi», «Per sviluppatori» e le autorizzazioni lunghe si raggiungono.",
+        "**I server MCP aggiunti a mano con un token lo usano davvero.** Prima il token veniva salvato ma non mandato al server."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -80,9 +105,25 @@
       "publishedAt": "2026-11-22T23:22:00Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.18",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Una casa sola per i Plugin, richieste di permesso che si vedono e si ritrovano, e bot che si passano il lavoro senza promesse a vuoto.",
+      "highlights": [
+        "**La voce «Plugin» nella barra:** connettori, server MCP e skill stanno in un posto solo. Ogni plugin ha la sua scheda con le autorizzazioni per gruppo e un interruttore Attivo; «Collegati» mostra cosa usano i bot. Le skill si importano anche dalle altre app.",
+        "**Le richieste si decidono sopra il campo di scrittura:** nella chat del bot la richiesta sta in basso, dove guardi, con un solo «Consenti». Se sono più di una scorri con «1 di N». Fuori dalla finestra trovi il numero sull'icona del Dock e una notifica.",
+        "**Le stesse scelte ovunque:** «Altre scelte» offre in chat e in «Da approvare» le stesse opzioni (per questo turno, sempre a un bot, sempre su un sito, per la missione).",
+        "**Il Registro delle approvazioni:** chi ha deciso, cosa, da dove e quando, comprese le azioni passate da sole. In «Consentiti sempre» rivedi i permessi fissi e li revochi.",
+        "**Deleghe tra bot oneste:** se un bot è al limite il messaggio va davvero in coda e la chat mostra «In coda per … · parte alle HH:MM», con Annulla. I bot non promettono più di riprovare da soli."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**I bot sanno quali collegamenti funzionano adesso**, anche dopo un riassunto della conversazione; propongono di accendere un plugin spento e riprendono da soli.",
+        "**Un server MCP spento da Homun dice perché**, e la riparazione automatica non spegne più quelli buoni.",
+        "**I riassunti delle conversazioni lunghe** si fanno solo quando servono e costano molti meno token.",
+        "**I link nei documenti funzionano:** aprono il documento, il sito nel browser o mostrano il percorso del file, senza più rompere la finestra.",
+        "**`/workspace` esiste davvero nel computer isolato.**",
+        "**Le anteprime in Libreria sono testo**, senza markdown grezzo.",
+        "**Due bot non si rispondono più in eco** all'infinito.",
+        "**Niente più il dialogo «A JavaScript error occurred»** quando un log non trova più dove scrivere."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -116,9 +157,24 @@
       "publishedAt": "2026-11-21T09:38:34Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.17",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Meno richieste inutili, server MCP che funzionano davvero, e bot e team che si gestiscono dalla barra.",
+      "highlights": [
+        "**«Consenti sempre su questo sito»:** un permesso per dominio che resta. Il bot naviga e cerca su quel sito senza chiederti ogni volta; conferme, pagamenti e tuoi dati chiedono sempre.",
+        "**Archivia ed elimina bot e team dalla barra:** con «⋯» o il tasto destro trovi Rinomina, Archivia ed Elimina. Gli archiviati stanno in fondo e si ripristinano; un'eliminazione si annulla subito e si recupera per 30 giorni. Eliminando un team i bot restano.",
+        "**Importa da altre app:** oltre a Cursor, Claude e ZCode anche Claude Code, Codex, Windsurf, Gemini CLI e VS Code, raggruppati per app e con i doppioni uniti.",
+        "**Vedi subito se un server MCP funziona:** verde con il numero di strumenti, oppure rosso con il motivo. I bot ricevono una nota quando un server è pronto.",
+        "**«Team» al posto di «Squadra»**, e i loghi veri delle app."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**I server MCP che usano npx partono** anche se Node è installato con fnm o nvm.",
+        "**Chiudere e riaprire Homun funziona sempre**, anche se lo riapri subito dopo averlo chiuso.",
+        "**Guardare una pagina non chiede più il permesso**, e scrivere file nel computer isolato è libero per tutti i bot.",
+        "**Le richieste degli aiutanti si vedono nella chat dove sei**, e il loro compito si legge come un testo, non come codice.",
+        "**Gli stati nella chat** usano gli stessi segni della barra.",
+        "**Il clic sul nome di un team lo apre e lo chiude;** il doppio clic lo rinomina.",
+        "**La schermata di avvio mostra l'icona di Homun.**"
+      ],
       "platforms": [
         "macOS"
       ],
@@ -152,9 +208,16 @@
       "publishedAt": "2026-11-20T21:21:02Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.15",
       "prerelease": true,
+      "summary": "I bot cercano meglio sul web, e i server npm sono chiusi in un recinto vero.",
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Il bot cerca prima di aprire:** non inventa più indirizzi di pagine o di siti. Parte da una ricerca o dalla home del sito e usa la sua ricerca.",
+        "**Quando una pagina non si apre, il bot dice perché:** indirizzo inesistente, pagina non trovata, sito che blocca l'accesso automatico o sito in manutenzione. Dice «mi bloccano» solo quando è vero.",
+        "**Il bot non si ferma più mentre aspetta un suo aiutante:** ti dà un aggiornamento e riprende da solo quando l'aiutante ha finito.",
+        "**Nei campi di ricerca con suggerimenti** (per esempio la stazione di partenza) il bot sceglie tra le opzioni proposte invece di inviare a vuoto.",
+        "**Server MCP da npm più sicuri:** partono solo quando il computer isolato non ha altre uscite verso internet. Il nome del pacchetto è controllato con le regole di npm, e il filtro di rete non si può aggirare cambiando il nome del sito nella richiesta."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -188,9 +251,18 @@
       "publishedAt": "2026-11-20T18:29:09Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.14",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Homun si apre sempre, e collega i server MCP che usi già.",
+      "highlights": [
+        "**«Importa da Cursor, Claude o ZCode»** nella finestra Server MCP: scegli quali server portare in Homun, e token e chiavi finiscono cifrati.",
+        "**I server MCP che girano sul tuo Mac accettano le variabili** (indirizzi, token, team), con i valori segreti salvati cifrati. Homun trova `npx` e `node` anche quando li hai installati con fnm o nvm.",
+        "**Il bot può proporti un server MCP da npm** quando un servizio non è nel catalogo: vedi pacchetto, versione, autore e download prima di confermare. Gira nel computer isolato, con la rete aperta solo verso il servizio che deve usare, e la versione resta fissa finché non approvi un aggiornamento."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Homun si apre sempre al primo clic:** dal Dock o riaprendo l'app, la finestra ricompare anche se l'avevi chiusa.",
+        "**All'avvio la finestra non resta più vuota:** dice che sta avviando o aggiornando il motore, e dopo un po' offre «Riprova».",
+        "**Il bot non scambia più una pagina web per un server MCP** e ti indica la strada giusta per collegarlo."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -224,9 +296,16 @@
       "publishedAt": "2026-11-20T15:26:46Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.13",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Collegare i tuoi strumenti è più facile da trovare.",
+      "highlights": [
+        "**«Server MCP» ha una finestra sua,** nel menu in basso accanto a «Skill». Se usi già Cursor o Claude, sono gli stessi server: li aggiungi qui con lo stesso comando o lo stesso indirizzo.",
+        "**Se un'app non c'è nel catalogo, il bot non si arrende:** ti chiede se hai un server MCP per quel servizio e ti porta con un bottone dove aggiungerlo."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Il campo di scrittura non si deforma più con i testi lunghi:** da due righe in su il testo va a tutta larghezza e i bottoni scendono sotto.",
+        "**Nella barra di sinistra chi sta lavorando sale in cima,** subito dopo chi aspetta te."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -260,9 +339,13 @@
       "publishedAt": "2026-11-20T13:28:07Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.12",
       "prerelease": true,
+      "summary": "La barra di sinistra rifinita.",
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**La barra di sinistra è più compatta e ordinata:** testo più piccolo, righe più basse, numeri arancio senza riquadro e pulsanti in alto più leggeri.",
+        "**I segni di stato sono più discreti:** puntini e pallino più piccoli, con un'onda sottile quando un bot aspetta te."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -296,9 +379,17 @@
       "publishedAt": "2026-11-20T13:00:07Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.11",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Una barra più pulita per chi ha tanti bot, e l'icona nuova.",
+      "highlights": [
+        "**La barra di sinistra è più sobria:** una riga per nome, senza anteprime. Le squadre hanno il loro piccolo robottino, i bot un pallino del loro colore. In alto restano Nuovo, Bot, Da approvare, Attività e Libreria.",
+        "**Lo stato si vede da un piccolo segno animato**, lo stesso della mascotte: i puntini quando un bot lavora, il pallino arancio quando aspetta te, un saltello quando ha finito. Con «Riduci movimento» del Mac restano fermi.",
+        "**Chi aspetta te sta in cima** e ogni sezione mostra i più recenti, con «Mostra tutti» per il resto. L'ultimo messaggio lo vedi passandoci sopra con il mouse.",
+        "**L'icona nuova di Homun,** nel Dock e nella barra dei menu."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**«Da approvare» non copre più la chat:** si chiude con «Chiudi» o scegliendo un bot, una squadra, la Libreria o l'Attività."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -332,9 +423,23 @@
       "publishedAt": "2026-11-20T08:52:35Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.10",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Squadre di bot più autonome e tutte le richieste in un posto solo, in vista della prima versione pubblica.",
+      "highlights": [
+        "**«Da approvare»: tutte le richieste in un posto.** Una voce in cima alla barra di sinistra raccoglie quello che i bot, le squadre e i loro aiutanti ti chiedono, con chi lo chiede e perché. Ogni richiesta si decide da lì o dalla chat in cui è nata.",
+        "**Le richieste restano in cima alla chat** finché c'è qualcosa da decidere: vedi le due più urgenti senza doverle cercare. Se Homun non è in primo piano, ti arriva una notifica.",
+        "**Squadre più autonome nel computer dei bot.** Una squadra crea file e lancia comandi nel suo computer isolato senza chiederti ogni volta. Nella scheda «Autonomia» scegli quanto fa da sola. Dati tuoi, pagamenti, invii verso fuori, azioni sul Mac ed eliminazione di bot chiedono sempre a te.",
+        "**Una chat di squadra che racconta il lavoro:** vedi gli scambi tra i bot, i file e i documenti prodotti, e le richieste nel punto in cui sono nate.",
+        "**Il pannello «Il team»** mostra cosa fa ogni bot, chi aspetta te e cosa ha prodotto la squadra.",
+        "**Quando un bot chiede qualcosa a un altro, la risposta torna da sola** a chi ha chiesto, che prosegue il lavoro.",
+        "**«Consenti per questa missione»** lascia proseguire una squadra su un sito per 8 ore. Non vale mai per pagamenti e dati tuoi, né dopo che un bot ha letto contenuti non fidati."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**I documenti della Libreria si aprono** anche con una squadra aperta.",
+        "**La chat di squadra non si blocca più** mentre i bot lavorano.",
+        "**Gli aiutanti dei bot rispondono nella tua lingua.**",
+        "**Un bot tolto da una squadra perde subito i permessi** che aveva in quella squadra."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -368,9 +473,21 @@
       "publishedAt": "2026-11-18T09:17:09Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.9",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Più semplice da usare, in vista della prima versione pubblica.",
+      "highlights": [
+        "**La barra di sinistra si apre e si chiude da un bottone** sempre visibile in alto, accanto ai semafori, anche quando è stretta.",
+        "**«Libera spazio» libera davvero:** toglie la cache di costruzione del computer dei bot, mostra che sta lavorando e dice quanto spazio hai recuperato.",
+        "**«Compatibile OpenAI» più completo:** un nome per riconoscerlo, la chiave facoltativa per i server che non la chiedono e il modello da scrivere a mano quando il server non ne dà l'elenco. È «locale» solo se l'indirizzo è sul tuo computer o sulla tua rete.",
+        "**Le approvazioni salvate valgono per il bot:** «Consenti sempre» vale per il bot che l'ha chiesto, senza più doppioni. In Impostazioni › Approvazioni le trovi divise per bot."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**La finestra a parte dello schermo non fa più sparire Homun:** ha una barra sempre visibile e «Riporta in Homun» rimette lo schermo al suo posto.",
+        "**«Ho finito» si vede sempre** quando controlli lo schermo, anche con la finestra bassa: prende il posto di «Prendi il controllo».",
+        "**Sotto i messaggi resta solo «Copia»**, che ora conferma con una spunta.",
+        "**I loghi di Anthropic e OpenAI sono quelli giusti** e si leggono nei due temi.",
+        "**«Elimina» nella Cassaforte cancella davvero** login, segreti e contatti."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -404,9 +521,17 @@
       "publishedAt": "2026-11-16T19:23:55Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.8",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Lo schermo del bot sempre a vista e i lavori lunghi che non si fermano a metà, dalla prova della beta.7.",
+      "highlights": [
+        "**La card «Computer» mostra lo schermo vero:** mentre il bot usa il browser vedi cosa sta facendo, dal vivo. Guardare non accende niente e non tiene acceso il browser.",
+        "**Lo schermo in una finestra a parte:** «Stacca» lo apre in una piccola finestra sempre in primo piano, che puoi spostare e ridimensionare; «Riporta qui» lo rimette nella scheda Computer.",
+        "**Il bot ti mostra le foto che cattura** nel suo computer, nella stessa galleria della chat."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**I lavori lunghi non si fermano più a metà:** il bot ha molti più passi a disposizione e si ferma prima solo se ripete la stessa azione senza andare avanti.",
+        "**Quando si ferma, il bot risponde sempre:** dice cosa ha fatto, cosa ha trovato e cosa resta; scrivi «continua» per andare avanti."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -440,9 +565,16 @@
       "publishedAt": "2026-11-16T12:15:11Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.7",
       "prerelease": true,
+      "summary": "Gli aiutanti del bot e le richieste di conferma, dalla prova della beta.6.",
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Le richieste di un aiutante arrivano in chat:** compaiono sotto la card «Aiutante», con la notifica, e le confermi da lì. Anche dal pannello dell'aiutante ora la conferma funziona.",
+        "**La card «Aiutante» si segue:** dice quando aspetta te, cosa sta facendo in quel momento, da quanto lavora e quanti passi ha fatto.",
+        "**Una richiesta scaduta non torna uguale:** il bot sa che non hai risposto, non che hai rifiutato, e non la ripropone identica.",
+        "**Nel computer dei bot i comandi girano senza chiedere**, anche in «Chiedi»: è isolato dal Mac. Chiedono ancora i comandi con un segreto e lo scambio di file col Mac; sul Mac non cambia niente.",
+        "**Il bot sa che nel suo computer i comandi non vanno su internet** e per il web usa la lettura delle pagine o il browser."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -476,9 +608,17 @@
       "publishedAt": "2026-11-16T09:53:57Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.6",
       "prerelease": true,
+      "summary": "Le correzioni dalla prova della beta.5 installata da zero.",
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Il computer dei bot preparato dalla guida si usa davvero.** Prima i comandi giravano comunque sul Mac; chi ha già la beta.5 lo trova sistemato al primo avvio. In Impostazioni › Generali › Computer dei bot scegli «Dove girano i comandi».",
+        "**Il bot legge tutti gli annunci di una pagina**, non solo il primo, e non rilegge la stessa pagina a vuoto.",
+        "**Le foto in chat:** il bot ti mostra le immagini della pagina che ha letto. Le scarica lui, così il sito non vede il tuo indirizzo.",
+        "**Il bot dice il vero:** un assistente interrotto non risulta finito, e un'azione non riuscita non diventa «fatto».",
+        "**Dopo aver collegato un'app il bot ne trova subito gli strumenti.**",
+        "**Una cosa da ricordare che aspetta la tua conferma** compare in chat con il bottone per aprirla."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -512,9 +652,17 @@
       "publishedAt": "2026-11-15T20:47:50Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.5",
       "prerelease": true,
-      "highlights": [],
+      "highlights": [
+        "**Il computer dei bot funziona senza Docker** su macOS 26 o successivo, con Apple container. Docker resta per chi lo preferisce.",
+        "**«Spazio su disco» nelle Impostazioni:** cosa occupa e come liberarlo.",
+        "**Più account per la stessa app** (per esempio due caselle Gmail), e il bot sa subito quale hai collegato.",
+        "**Una guida che porta da zero a un bot pronto**, computer del bot compreso; i messaggi senza modello ripartono da soli.",
+        "**La card «Computer» dice il vero:** Acceso, In attesa, In avvio, Spento."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Il browser del bot raggiunge internet con Apple container** e riparte dopo un riavvio del Mac."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -548,9 +696,16 @@
       "publishedAt": "2026-11-12T08:57:20Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.4",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Quattro cose che hai chiesto dopo la beta.3.",
+      "highlights": [
+        "**Un solo «Nuovo», e il bot si presenta.** Dal «+» crei il bot con nome e aspetto: è lui a chiederti a cosa serve, a scriversi la descrizione e a partire. Le squadre nascono in chat, e puoi ancora partire da un modello.",
+        "**Il bot sa quali app hai collegato.** Trello, Gmail, i server che hai aggiunto: li usa subito, senza cercare un connettore nuovo ogni volta."
+      ],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Le note dell'aggiornamento si leggono e i bottoni restano visibili.**",
+        "**La creazione dalla chat è più pulita:** le risposte, le anteprime, le richieste ai bot e le routine col bottone «Attiva» a portata di clic."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -584,7 +739,16 @@
       "publishedAt": "2026-11-11T16:31:53Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.3",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Il turno di Trello con 11 card di approvazione e nessuna risposta: chi legge per rispondere a ciò che hai chiesto non chiede più a ogni passo.",
+      "highlights": [
+        "**In Automatico il bot non chiede più per ogni lettura che serve a ciò che",
+        "**Per le letture dirette c'è «Per questo turno».** Se consenti una",
+        "**Un nome scritto male non apre più una card.** Se il bot chiama uno",
+        "**Le card si leggono.** Il titolo delle richieste dirette non contiene",
+        "**Il controllo automatico risponde più spesso al primo colpo e aspetta",
+        "**Meno interruzioni quando la connessione con un'app cade.** Se una",
+        "**Le note dell'aggiornamento si leggono.** Nel dialogo «È disponibile"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -620,7 +784,15 @@
       "publishedAt": "2026-11-10T19:55:07Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.2",
       "prerelease": true,
-      "highlights": [],
+      "summary": "Correzioni e ritocchi dalla prova della beta.1 sul Mac: l'aggiornamento che non partiva dall'app copiata a mano, e le cose che chiedevi dopo averla usata.",
+      "highlights": [
+        "**Se apri Homun fuori da Applicazioni (dal dmg o dai Download), adesso te",
+        "Chi aveva copiato l'app a mano si era ritrovato un Homun di troppo acceso",
+        "**Una sola ✕, che non scappa.** Nelle Impostazioni la ✕ scorreva via col",
+        "**La lingua si sceglie da un elenco.** Al posto dei pulsantini, il menu",
+        "**Il modello sta nel profilo del bot.** Sotto il nome, nel pannello a",
+        "**Gli avvisi ripetuti si raggruppano.** Se lo stesso avviso arriva due"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -656,7 +828,14 @@
       "publishedAt": "2026-11-10T17:57:38Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.1",
       "prerelease": true,
-      "highlights": [],
+      "summary": "La prima versione del canale di prova: chi vuole vedere Homun 0.3 prima degli altri può farlo in sicurezza, senza che niente cambi per chi aspetta la stabile (e senza toccare Homun 2).",
+      "highlights": [
+        "**«Ricevi le versioni di prova»**: in Impostazioni › Generali, sotto",
+        "Le versioni di prova possono avere difetti: per questo le scegli tu, una",
+        "La finestra «App» è più semplice: cerca, collegate, tutte le app e le skill",
+        "Con la tua chiave Composio (piano gratuito) colleghi più di mille app:",
+        "Ogni app dice da dove passano i suoi dati («Diretta» o «Tramite Composio»),"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -692,6 +871,7 @@
       "publishedAt": "2026-10-10T10:01:25Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1004",
       "prerelease": false,
+      "summary": "Linux AppImage can update itself from `homun-releases`, and the chat composer matches common stop/send patterns.",
       "highlights": [
         "**Linux AppImage auto-update.** Packaged AppImage builds check `homun-releases` (`latest-linux.yml`) the same way macOS does; nothing installs without consent. `.deb` installs still update from the release page."
       ],
@@ -750,6 +930,7 @@
       "publishedAt": "2026-10-09T17:25:16Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1003",
       "prerelease": false,
+      "summary": "Pilot-ready Spaces: sealed object transfers between machines, honest peer delegation under budget, and installable Linux packages (.deb / AppImage).",
       "highlights": [
         "**Sealed object transfers between host and peer.** Chunked, resumable HTTP transfers with per-object wraps; credentials and secret stores never enter the transfer payload.",
         "**Transfers announced on the remote event cursor**, so a peer learns about new sealed versions while reading the shared project — without a second polling channel.",
@@ -815,6 +996,7 @@
       "publishedAt": "2026-10-08T12:26:51Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1002",
       "prerelease": false,
+      "summary": "Spaces collaborate: another machine joins yours with an invite, sees only the projects you share, contributes and takes delegated work — all with a verifiable device identity.",
       "highlights": [
         "**People, invites and real sessions.** Single-use invites create persons with roles; sessions are bound to the person and die with their revocation, which also closes devices, grants and delegations. Access stays explicit: an invited person sees nothing until you share a project.",
         "**Pairing between machines with proof of possession.** A device joins with its own Ed25519 key and must sign a challenge: the invite is consumed only on the correct signature, so a stolen or mistyped token burns nothing.",
@@ -881,6 +1063,7 @@
       "publishedAt": "2026-09-23T09:57:36Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1001",
       "prerelease": false,
+      "summary": "Updating becomes a visible, guided flow: you watch the download and choose when to restart.",
       "highlights": [],
       "improvements": [
         "**Download progress window.** Accepting an update now opens a small progress window (percentage and megabytes); the Dock icon mirrors the progress. Homun keeps working while it downloads.",
@@ -923,6 +1106,7 @@
       "publishedAt": "2026-09-23T09:05:23Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1000",
       "prerelease": false,
+      "summary": "Updates become visible: the app now says which version it runs and lets you check for updates on demand.",
       "highlights": [],
       "improvements": [
         "**The installed version is now visible in Settings → Guide, with a \"Check for updates now\" action.** The automatic check still runs at startup and nothing is ever installed without consent; the new card makes \"already up to date\" distinguishable from \"cannot tell\".",
@@ -962,6 +1146,7 @@
       "publishedAt": "2026-09-23T08:32:33Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.1",
       "prerelease": false,
+      "summary": "Pulizia dell'esperienza per chi installa da zero: via ogni traccia dell'ambiente di sviluppo.",
       "highlights": [],
       "improvements": [],
       "fixes": [
@@ -997,6 +1182,7 @@
       "publishedAt": "2026-09-23T07:23:58Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.2.0",
       "prerelease": false,
+      "summary": "La nuova generazione di Homun: lo stesso assistente che delega lavoro reale ai collaboratori, ricostruito su un motore conversazionale locale con approvazione umana esplicita per ogni esecuzione.",
       "highlights": [
         "**Il collaboratore scrive il lavoro con il suo modello.** Le fasi di sintesi producono bozze vere (cataloghi, relazioni) a partire da materiali, vincoli e procedure approvate, sempre consegnate in revisione alla persona; ogni modello usato è dichiarato nell'artifact.",
         "**Niente più esecuzioni silenziose.** Confronto CSV, lettura materiali, chiamate a strumenti MCP e sintesi nascono come proposte con digest che approvi tu: il motore non esegue nulla senza un tuo via esplicito.",
@@ -1049,6 +1235,7 @@
       "publishedAt": "2026-09-07T11:42:13Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1100",
       "prerelease": false,
+      "summary": "A focused release that makes the assistant ask for approval before multi-step work instead of acting unilaterally.",
       "highlights": [
         "**The assistant now proposes a plan for approval before complex work.** For non-trivial multi-step requests that create or mutate things, Homun defers the work tools and asks the model to propose a plan the user can accept or edit, instead of choosing a language or folder and proceeding on its own."
       ],
@@ -1125,6 +1312,7 @@
       "publishedAt": "2026-09-01T14:25:29Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1099",
       "prerelease": false,
+      "summary": "A production-readiness hardening release for packaged smoke reliability, real-profile audit clarity and browser automation supply-chain checks.",
       "highlights": [
         "**Packaged smoke now covers the full realistic scenario matrix.** The rebuilt package has passed chat, browser, automation, MCP, skill/tool selection, memory/privacy, code-routing, payment-approval and Italian web-discovery scenarios.",
         "**Real-profile integrity audit now separates hard failures from delivered historical plan debt.** Completed turns with delivered assistant output but stale open plan UI are visible as warnings instead of blocking the audit as unresolved runtime failures.",
@@ -1207,6 +1395,7 @@
       "publishedAt": "2026-09-01T09:19:50Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1098",
       "prerelease": false,
+      "summary": "A production hardening release for real-profile integrity, browser automation failures and model-selection clarity.",
       "highlights": [
         "**Real profile integrity can now be audited and repaired.** Homun can detect stale streaming turns, orphaned approvals and browser tasks that exhausted their action budget, then close them canonically with backups.",
         "**Model selection is easier to trust.** The composer treats `Unavailable` as a placeholder, keeps `Auto` visible for automatic routing and records the effective model choice as routing metadata.",
@@ -1290,6 +1479,7 @@
       "publishedAt": "2026-08-30T07:33:02Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1096",
       "prerelease": false,
+      "summary": "A focused release candidate for browser PiP behavior and memory/privacy scope stability.",
       "highlights": [
         "**Browser controls now open the browser directly.** Clicking Browser in the working island opens the PiP browser instead of first expanding the right-side panel.",
         "**Memory briefing now follows the turn workspace.** Chat turns carry their resolved memory workspace explicitly, so project and personal recall do not drift through process-global workspace state."
@@ -1369,6 +1559,7 @@
       "publishedAt": "2026-08-26T19:27:47Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1095",
       "prerelease": false,
+      "summary": "A release candidate focused on making the agent kernel easier to reason about, test and ship.",
       "highlights": [
         "**The chat runtime now has one typed turn contract.** Goal, policy, perimeter, recall, tools, execution identity, tracing and tail state now move through explicit owners instead of scattered scalar state.",
         "**The UI follows the canonical runtime projection.** Active turn, submission state, task queue, composer mode and thread status now render from the runtime view model instead of independent fallbacks.",
@@ -1451,6 +1642,7 @@
       "publishedAt": "2026-08-04T17:38:45Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1094",
       "prerelease": false,
+      "summary": "A release candidate built around deterministic recovery, security gates and reproducible installers.",
       "highlights": [
         "**Hard restarts preserve one canonical turn.** Process fencing, durable checkpoints and lease recovery now converge tasks, runs and assistant messages without duplicate ownership after a gateway crash.",
         "**Release builds fail closed.** GitHub produces installers only after formatting, warning-free Clippy, the complete deterministic test gate and dependency audits all pass on the same source commit."
@@ -1820,6 +2012,7 @@
       "publishedAt": "2026-07-21T14:49:51Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1073",
       "prerelease": false,
+      "summary": "The retired Adaptive scaffolding floor setting and its runtime branch have been removed. Homun now keeps model and provider selection, planning, tools, memory, and safety on one canonical agent loop, while legacy settings load safely without retaining the obsolete field.",
       "highlights": [],
       "improvements": [],
       "fixes": [],
@@ -1878,6 +2071,7 @@
       "publishedAt": "2026-07-21T13:04:24Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1072",
       "prerelease": false,
+      "summary": "ODT attachments are now analyzed directly in chat through bounded local extraction. Attachment extraction failures remain explicit diagnostics and are no longer presented to the model as document content.",
       "highlights": [],
       "improvements": [],
       "fixes": [],
@@ -1936,7 +2130,15 @@
       "publishedAt": "2026-07-21T11:23:53Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1071",
       "prerelease": false,
-      "highlights": [],
+      "summary": "A clearer, more useful start screen backed only by real usage data.",
+      "highlights": [
+        "Six-month activity heatmap with daily hover details and provider-qualified model routes",
+        "Dynamic time-aware welcome typography and a composer anchored consistently at the bottom",
+        "Usage filters now update summaries without shrinking or shifting the activity history",
+        "Responsive heatmap layout with no horizontal overflow at supported window sizes",
+        "Layered memory admission and model discovery improvements for more reliable context selection",
+        "Signed and notarized macOS build, signed Windows build, and Linux AppImage/DEB packages"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -1994,7 +2196,14 @@
       "publishedAt": "2026-07-20T21:43:38Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1070",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Provider and model usage analytics with transparent cost provenance and budget visibility.",
+      "highlights": [
+        "Usage overview on every new chat and a full Settings → Usage workspace",
+        "Per-provider and per-model accounting, limits, costs, and coverage",
+        "Confirmed model suggestions with explicit evidence and user approval",
+        "Fresh installs now default to the dark theme with teal accent",
+        "Onboarding model cards are readable and Documentation opens homun.app/docs/"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -2052,7 +2261,11 @@
       "publishedAt": "2026-07-20T13:42:30Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1069",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "Added a universal right-side inspector for files, artifacts, memory, graph, sources, plans, activity, execution, subagents, and computer views.",
+        "Added persistent tabs that can be opened, selected, closed, reordered by drag and drop, resized with the chat, and expanded into a focused reading mode.",
+        "Linked facts already used by an answer now remain available in that original conversation with provenance, while disconnecting the source still blocks every new recall or update."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -2110,7 +2323,11 @@
       "publishedAt": "2026-07-19T23:09:47Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1068",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "Added automatic graph-guided recall from personal or project memories explicitly linked to the active project.",
+        "Linked memories remain strictly read-only: Homun can use them while connected, but cannot copy, learn, compact, publish, or persist derived content from them.",
+        "Added a clear memory-usage indicator and localized explanations in English, Italian, Spanish, French, and German."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -2168,7 +2385,12 @@
       "publishedAt": "2026-07-19T17:54:22Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1067",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "Added Spanish, French, and German interface languages alongside English and Italian.",
+        "Added an explicit desktop factory-reset flow with confirmation and safe relaunch behavior.",
+        "Added the Execution Inspector for viewing agent attempts, timelines, instruction provenance, checkpoints, and working ledger state.",
+        "Made agent plans and execution state durable across gateway restarts."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3293,7 +3515,11 @@
       "publishedAt": "2026-06-22T09:22:44Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1043",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Sotto il cofano: estrazione che cattura lo stato (anche negativo) + sezione \"OPEN LOOPS\" prioritaria nel briefing.",
+      "highlights": [
+        "**Cattura completa**: la memoria ora registra anche i *finding* sullo stato del",
+        "**Loop aperti sempre presenti**: il lavoro lasciato **in sospeso** (con il"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3325,7 +3551,15 @@
       "publishedAt": "2026-06-22T08:22:29Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1042",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Presentazioni** - Deck nella **lingua della richiesta** (niente più default inglese). - Testo `<tool_call>` trapelato dai modelli locali non appare più in chat.",
+      "highlights": [
+        "Deck nella **lingua della richiesta** (niente più default inglese).",
+        "Testo `<tool_call>` trapelato dai modelli locali non appare più in chat.",
+        "Badge **💻 locale / ☁️ cloud** per ogni modello (composer + ruoli) → sai sempre dove gira.",
+        "Pannello *File generati*: espandi un thread per vedere i **singoli file** ed eliminarli.",
+        "**Embedding completo**: all'avvio vettorizza tutte le memorie mancanti → richiamo",
+        "**Loop aperti** come memoria di prima classe: il lavoro lasciato **incompiuto** (con il"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3357,7 +3591,12 @@
       "publishedAt": "2026-06-22T05:14:25Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1041",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Le presentazioni ora funzionano end-to-end anche con un modello **interamente locale** (verificato su gemma 31B: contenuto → deck.json → PPTX + anteprima).",
+      "highlights": [
+        "**Fix endpoint**: `make_deck` chiamava l'API nativa di Ollama con un payload",
+        "**Parsing tollerante** del contenuto del deck (modelli che accettano ma non",
+        "`make_deck` usa il **modello selezionato nella chat** (non un ruolo diverso) e"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3389,7 +3628,12 @@
       "publishedAt": "2026-06-22T03:46:47Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1040",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Obiettivo: l'orchestrazione è il prodotto, non il modello.** Le presentazioni ora funzionano in modo affidabile anche con modelli locali (testato su Gemma 31B: 5/5).",
+      "highlights": [
+        "**Nuovo strumento `make_deck`** — crea l'intera presentazione (brand, contenuti",
+        "**Output strutturato robusto cross-modello**: enforcement dello schema dove il",
+        "Skill *create-presentations* semplificata: una chiamata, fine."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3421,6 +3665,7 @@
       "publishedAt": "2026-06-21T15:22:30Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1038",
       "prerelease": false,
+      "summary": "Cambio di approccio: il modello non orchestra più il filesystem (causa di loop e confusione sui percorsi). Nuovo tool `render_deck`: il modello passa SOLO il contenuto (titolo + slide) e il sistema fa tutto — scrive deck.json, applica il brand (logo/colori/font), renderizza .pptx + .html + .pdf — in modo deterministico. Niente più shell, niente `find`, niente conferme MCP.",
       "highlights": [],
       "improvements": [],
       "fixes": [],
@@ -3453,7 +3698,12 @@
       "publishedAt": "2026-06-21T14:09:45Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1037",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Fix alla radice dello stallo nella generazione deck: prima il modello doveva incorporare il logo (data-URL da ~13KB) dentro deck.json scritto via shell e si bloccava. Ora: - `get_brand_kit` scrive automaticamente **brand.json + logo.png** nella cartella di output; - `deck-render` li applica da solo (tema, colori, logo); - il modello scrive un **deck.json di solo contenuto** (piccolo, affidabile).",
+      "highlights": [
+        "`get_brand_kit` scrive automaticamente **brand.json + logo.png** nella cartella di output;",
+        "`deck-render` li applica da solo (tema, colori, logo);",
+        "il modello scrive un **deck.json di solo contenuto** (piccolo, affidabile)."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3485,7 +3735,10 @@
       "publishedAt": "2026-06-21T12:59:56Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1036",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "🎯 Il generatore di presentazioni **non cerca più il brand kit sul disco** (lo prende solo da get_brand_kit): niente più giri a vuoto che bruciavano tempo.",
+        "☕ **Keep-awake durante i task lunghi**: l'app resta sveglia per tutta la durata della generazione, così un Mac in idle-sleep non sospende il motore né interrompe lo stream. (Non previene la chiusura del coperchio.)"
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3517,7 +3770,10 @@
       "publishedAt": "2026-06-21T11:22:06Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1035",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "✅ Logica del piano canonico coperta da test: uno step completato NON si riapre se il modello ri-manda il piano (niente più loop di rigenerazione).",
+        "🐛→✅ Corretto un bug nella RIPRESA: un task interrotto poteva perdere il primo step del piano al riavvio. Ora la ripresa è fedele."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3549,7 +3805,12 @@
       "publishedAt": "2026-06-21T10:42:12Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1034",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Riprogettata la \"modalità piano\": il piano è ora un oggetto posseduto dal runtime con ID stabili, un'unica fonte di verità. - `update_plan` fa MERGE (non sostituisce): uno step completato è \"sticky\" — ri-eseguire la skill NON azzera i progressi. - Verifica per-step, budget per-step, prossimo-step e ripresa leggono tutti lo stesso oggetto → niente più disallineamenti. - Il pannello Piano mostra lo stato VERIFICATO (uno step risulta fatto solo dopo la verifica).",
+      "highlights": [
+        "`update_plan` fa MERGE (non sostituisce): uno step completato è \"sticky\" — ri-eseguire la skill NON azzera i progressi.",
+        "Verifica per-step, budget per-step, prossimo-step e ripresa leggono tutti lo stesso oggetto → niente più disallineamenti.",
+        "Il pannello Piano mostra lo stato VERIFICATO (uno step risulta fatto solo dopo la verifica)."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3581,7 +3842,10 @@
       "publishedAt": "2026-06-21T09:26:52Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1032",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "▶️ **Il piano arriva in fondo**: se il modello smette ma ci sono ancora step aperti, il sistema lo rilancia automaticamente invece di terminare (fix per i modelli che si fermano dopo un passo). Si combina con la verifica per-step già presente.",
+        "📸 **Cattura schermata full-page**: ora prende l'INTERA pagina scrollabile (tutta la conversazione / tutte le slide), non solo la parte visibile."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3613,7 +3877,11 @@
       "publishedAt": "2026-06-21T08:24:58Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1030",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Fix di propagazione: finora una skill di default già presente non veniva mai aggiornata, quindi i miglioramenti (incl. il nuovo generatore di presentazioni deck.json → PowerPoint editabile) non arrivavano. Ora: - le skill di default vengono **aggiornate** a ogni update **se non le hai modificate** (le tue modifiche restano; in migrazione viene fatto un backup `.bak`); - insieme al fix 1029 (rebuild del computer su qualsiasi cambio), aggiornando a questa versione il generatore di slide nuovo arriva sia come skill sia come renderer nel contenitore.",
+      "highlights": [
+        "le skill di default vengono **aggiornate** a ogni update **se non le hai modificate** (le tue modifiche restano; in migrazione viene fatto un backup `.bak`);",
+        "insieme al fix 1029 (rebuild del computer su qualsiasi cambio), aggiornando a questa versione il generatore di slide nuovo arriva sia come skill sia come renderer nel contenitore."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3645,7 +3913,10 @@
       "publishedAt": "2026-06-21T07:45:44Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1029",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "🔧 **Rebuild del \"computer contenuto\" ora affidabile**: l'hash che decide la ricostruzione ignorava il renderer (`deck_render.py`), quindi gli aggiornamenti del generatore di slide non venivano applicati. Ora copre tutti i file dell'immagine → un solo rebuild allinea tutto (renderer nuovo, fix logo SVG, osservabilità, design). Dopo l'update, spegni/riaccendi \"Local computer\".",
+        "📸 **Cattura schermata**: nuova voce nel menu del pannello chat — salva un PNG dell'intera finestra in ~/.homun/screenshots e lo apre nel Finder."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3677,7 +3948,11 @@
       "publishedAt": "2026-06-21T07:09:12Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1028",
       "prerelease": false,
-      "highlights": [],
+      "highlights": [
+        "🖼️ **Logo nel .pptx**: il logo viene ora rasterizzato a PNG al caricamento, così si incorpora anche nella PowerPoint editabile (un logo SVG appariva solo in HTML/PDF). Ri-carica il logo una volta per convertire un SVG già salvato.",
+        "🔎 **Render osservabile**: il generatore ora dice cosa ha incorporato (logo sì/no, N immagini ok/fallite) e avvisa su ogni mancanza — niente più drop silenziosi.",
+        "📋 **Esporta chat**: nuova voce nel menu del pannello chat — copia l'intera conversazione in Markdown (per condividerla / segnalare problemi)."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3709,7 +3984,12 @@
       "publishedAt": "2026-06-20T21:19:48Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1027",
       "prerelease": false,
-      "highlights": [],
+      "summary": "> Suggerimento: dopo l'update, spegni/riaccendi \"Local computer\" per far installare il renderer (python-pptx) al primo deck.",
+      "highlights": [
+        "🎨 **Design molto più curato** (HTML e PPTX): rail brand a sinistra, titoli con sottolineatura accent, footer con numero slide, cover con filetto/disco accent, immagini con ombra, citazioni con capolettera.",
+        "🧠 **Design pass**: prima di generare, il modello pianifica layout/titolo/visual per ogni slide e varia i layout (KPI, image-led, due-colonne) — niente più muri di bullet.",
+        "✅ **PPTX verificato**: se l'export editabile non riesce (es. computer da riavviare), ora te lo dice invece di consegnare solo HTML."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3741,7 +4021,11 @@
       "publishedAt": "2026-06-20T20:48:23Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1026",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Il plugin Presentazioni ora produce un deck da una sola fonte strutturata → due output: - 📊 **`.pptx` NATIVO ed editabile** (caselle di testo vere, logo, immagini, note relatore, 16:9) — apribile e modificabile in PowerPoint / Google Slides; - 🖼️ **`.html` + `.pdf`** — anteprima on-brand image-led.",
+      "highlights": [
+        "📊 **`.pptx` NATIVO ed editabile** (caselle di testo vere, logo, immagini, note relatore, 16:9) — apribile e modificabile in PowerPoint / Google Slides;",
+        "🖼️ **`.html` + `.pdf`** — anteprima on-brand image-led."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3773,7 +4057,13 @@
       "publishedAt": "2026-06-20T20:34:02Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1025",
       "prerelease": false,
-      "highlights": [],
+      "summary": "Completa il motore che fa arrivare in fondo i task complessi senza bloccarsi. - ✅ **F2 — gate di verifica per step**: uno step si chiude solo se un verificatore indipendente conferma che è davvero fatto (dall'evidenza), non perché il modello \"dice\" done. - ✅ **F3 — compattazione del contesto**: a ogni step completato i messaggi vengono riassunti, così un task lungo non sfora la finestra di contesto. - ✅ **F4 — ripresa del piano**: un task interrotto (timeout/riavvio/stop) riprende dal primo step non-done invece di ricominciare. - Include F1 (budget round resettato per step) della 1023.",
+      "highlights": [
+        "✅ **F2 — gate di verifica per step**: uno step si chiude solo se un verificatore indipendente conferma che è davvero fatto (dall'evidenza), non perché il modello \"dice\" done.",
+        "✅ **F3 — compattazione del contesto**: a ogni step completato i messaggi vengono riassunti, così un task lungo non sfora la finestra di contesto.",
+        "✅ **F4 — ripresa del piano**: un task interrotto (timeout/riavvio/stop) riprende dal primo step non-done invece di ricominciare.",
+        "Include F1 (budget round resettato per step) della 1023."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3805,7 +4095,12 @@
       "publishedAt": "2026-06-20T19:54:37Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1023",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Motore di esecuzione long-horizon (F1)** - 🔁 Il **budget di round si resetta a ogni step completato** del piano (`update_plan` → `done`): un task complesso (deck da 10 slide, ricerca web lunga, coding) **non si ferma più a metà** — prosegue finché continua a chiudere step. - ⚙️ Tetto anti-runaway alzato 100→600 e configurabile (`HOMUN_CHAT_HARD_CEILING`); i veri controlli ora sono il budget per-step + la guardia no-progress. - 🧭 Il planner lavora **uno step alla volta** e verifica il risultato prima di marcarlo `done`.",
+      "highlights": [
+        "🔁 Il **budget di round si resetta a ogni step completato** del piano (`update_plan` → `done`): un task complesso (deck da 10 slide, ricerca web lunga, coding) **non si ferma più a metà** — prosegue finché continua a chiudere step.",
+        "⚙️ Tetto anti-runaway alzato 100→600 e configurabile (`HOMUN_CHAT_HARD_CEILING`); i veri controlli ora sono il budget per-step + la guardia no-progress.",
+        "🧭 Il planner lavora **uno step alla volta** e verifica il risultato prima di marcarlo `done`."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3837,7 +4132,11 @@
       "publishedAt": "2026-06-20T19:40:33Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1022",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Fix** - 🖼️ **Immagini generate visibili in chat** — le immagini create con `generate_image` ora si mostrano **inline** nella conversazione (prima il modello inseriva un link rotto). L'anteprima compare da sola, senza dover espandere il chip. - ⏱️ **Timeout generazione immagini** alzato 180→300s e configurabile (`HOMUN_IMAGE_TIMEOUT_SECS`): un primo giro lento di un modello locale a freddo non viene più interrotto.",
+      "highlights": [
+        "🖼️ **Immagini generate visibili in chat** — le immagini create con `generate_image` ora si mostrano **inline** nella conversazione (prima il modello inseriva un link rotto). L'anteprima compare da sola, senza dover espandere il chip.",
+        "⏱️ **Timeout generazione immagini** alzato 180→300s e configurabile (`HOMUN_IMAGE_TIMEOUT_SECS`): un primo giro lento di un modello locale a freddo non viene più interrotto."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3869,7 +4168,11 @@
       "publishedAt": "2026-06-20T17:25:41Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1021",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Novità** - 🎛️ **Modello di generazione immagini come \"Model per task\"** — ora scegli il modello immagini in **Impostazioni → Runtime → Model per task → Image generation**, esattamente come gli altri ruoli. Configuri il provider in **Providers** e lì lo selezioni (Ollama locale `z-image`/`flux`, o cloud diffusion / Nano Banana via provider OpenAI-compatibile). - Auto-match per capability (mostra solo modelli *image*) o pin manuale. - Precedenza: pin manuale → env `HOMUN_IMAGE_*` → auto-match → default Ollama. - Include tutto della 0.1.1020 (versione in-app + About + note di rilascio, plugin Presentazioni, MCP a schede).",
+      "highlights": [
+        "🎛️ **Modello di generazione immagini come \"Model per task\"** — ora scegli il modello immagini in **Impostazioni → Runtime → Model per task → Image generation**, esattamente come gli altri ruoli. Configuri il provider in **Providers** e lì lo selezioni (Ollama locale `z-image`/`flux`, o cloud diffusion / Nano Banana via provider OpenAI-compatibile).",
+        "Include tutto della 0.1.1020 (versione in-app + About + note di rilascio, plugin Presentazioni, MCP a schede)."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -3901,7 +4204,14 @@
       "publishedAt": "2026-06-20T16:29:53Z",
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.1.1020",
       "prerelease": false,
-      "highlights": [],
+      "summary": "**Novità principali** - 🆕 **Versione e Informazioni in-app** — il numero di versione è ora visibile in **Impostazioni → Account** e nel menu **Homun → About Homun**, con **Controlla aggiornamenti** e note di rilascio in-app. - 🧩 **Plugin Presentazioni** (Brand Kit, generazione immagini, deck visivi on-brand) — presente nel nav e in Impostazioni → Addons. - 🖼️ **Generazione immagini** provider-agnostica (Ollama locale o cloud diffusion). - 🔌 **MCP unificato** — Connectors: Composio · MCP (schede Attivi | Catalogo, come Skills). - 🤖 Affidabilità automazioni, memoria con recall ibrido, ramificazione chat non distruttiva.",
+      "highlights": [
+        "🆕 **Versione e Informazioni in-app** — il numero di versione è ora visibile in **Impostazioni → Account** e nel menu **Homun → About Homun**, con **Controlla aggiornamenti** e note di rilascio in-app.",
+        "🧩 **Plugin Presentazioni** (Brand Kit, generazione immagini, deck visivi on-brand) — presente nel nav e in Impostazioni → Addons.",
+        "🖼️ **Generazione immagini** provider-agnostica (Ollama locale o cloud diffusion).",
+        "🔌 **MCP unificato** — Connectors: Composio · MCP (schede Attivi | Catalogo, come Skills).",
+        "🤖 Affidabilità automazioni, memoria con recall ibrido, ramificazione chat non distruttiva."
+      ],
       "improvements": [],
       "fixes": [],
       "platforms": [
@@ -4095,7 +4405,11 @@
       "prerelease": false,
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Grounding:** the assistant verifies checkable / time-sensitive facts (news, sports, dates, prices) with a tool before answering instead of stating them from memory, and verifies rather than doubling down when you dispute a claim.",
+        "**Channels:** a normal message starting with No/Ok/Sì is no longer misread as an approval code (\"Code … not valid or expired\").",
+        "**MCP:** unified into one screen with **Active | Catalog** tabs. Active lists all configured servers (even with 0 tools); add a local **command** OR a remote **URL** server."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -4127,7 +4441,11 @@
       "prerelease": false,
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**The contained browser now works from the installed app.** The browser-automation sidecar wasn't bundled, so browser actions failed as \"unreachable\" (even though the container was up). It's bundled now and drives the contained Chromium over CDP.",
+        "**The assistant no longer misdiagnoses browser failures** as a missing Chromium or \"known bug\" — it retries, or tells you to start the contained computer.",
+        "**Telegram status badge** in the Channels grid stays in sync without opening the modal."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -4159,7 +4477,9 @@
       "prerelease": false,
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**WhatsApp QR code now shows in the connect screen.** QR pairing previously rendered nothing (only pair-code by phone number worked). Open WhatsApp in Settings → Channels and connect to see the scannable QR."
+      ],
       "platforms": [
         "macOS"
       ],
@@ -4191,7 +4511,9 @@
       "prerelease": false,
       "highlights": [],
       "improvements": [],
-      "fixes": [],
+      "fixes": [
+        "**Channels now connect from the installed app.** The Telegram and WhatsApp bridges were missing from the macOS bundle, so connecting a channel failed (Telegram: `telegram_bin_missing`; WhatsApp showed a stale \"connected\"). The bridges are now bundled and start correctly."
+      ],
       "platforms": [
         "macOS"
       ],

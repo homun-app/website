@@ -32,7 +32,7 @@ for (const source of ["hero", "navigation", "footer"]) {
 }
 
 const roadmap = await readFile(
-	new URL("../dist/roadmap/index.html", import.meta.url),
+	new URL("../dist/roadmap/archive/index.html", import.meta.url),
 	"utf8",
 );
 for (const action of ["vote", "discuss", "suggest"]) {

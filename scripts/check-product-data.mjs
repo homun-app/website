@@ -711,6 +711,16 @@ const normalizedWithoutNotes = normalizeReleases(
 	roadmap.candidates,
 	projectFixture.syncedAt,
 );
+const localizedRelease = normalizeReleases([{
+	tag_name: "v0.3.1001-beta.20",
+	published_at: "2026-11-24T18:00:27Z",
+	body: "A new design across the app.\r\n\r\n### Novità\r\n- Redesigned library\r\n\r\n### Miglioramenti\r\n- Compact sidebar\r\n\r\n### Correzioni\r\n- Retry empty responses",
+}], []).items[0];
+assert.equal(localizedRelease.summary, "A new design across the app.");
+assert.deepEqual(localizedRelease.highlights, ["Redesigned library"]);
+assert.deepEqual(localizedRelease.improvements, ["Compact sidebar"]);
+assert.deepEqual(localizedRelease.fixes, ["Retry empty responses"]);
+
 assert.deepEqual(normalizedWithoutNotes.items[0].highlights, []);
 assert.deepEqual(normalizedWithoutNotes.items[0].projectSlugs, []);
 const publicRoadmapWithoutShippedItems = structuredClone(publicRoadmap);
@@ -2444,10 +2454,11 @@ assert.match(
 		assert.equal(written.contentUpdatedAt, syncedAt);
 		assert.equal(written.items[0].version, "v9.9.9-beta.1");
 		assert.equal(written.items[0].prerelease, true, "a pre-release is kept and marked");
-		assert.deepEqual(written.items[0].highlights, [], "notes in other sections than the English ones are not invented");
+		assert.equal(written.items[0].summary, beta.body);
+		assert.deepEqual(written.items[0].highlights, []);
 		// What GitHub answered with comes out as it went in. (The notes are not
 		// part of the answer built here, so they are left out of the comparison.)
-		const carried = ({ highlights, improvements, fixes, ...rest }) => rest;
+		const carried = ({ summary, highlights, improvements, fixes, ...rest }) => rest;
 		assert.deepEqual(
 			written.items.slice(1).filter(({ prerelease }) => !prerelease).map(carried),
 			publishedBefore.map(carried),

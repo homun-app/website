@@ -21,7 +21,7 @@ function assertNoNestedAnchors(html) {
 }
 
 const [roadmapHtml, flowHtml, clientHtml, adaptiveHtml, mobileHtml, changelogHtml, rss] = await Promise.all([
-	read("roadmap/index.html"),
+	read("roadmap/archive/index.html"),
 	read("roadmap/homun-flow/index.html"),
 	read("roadmap/client-work/index.html"),
 	read("roadmap/adaptive-company-intelligence/index.html"),
@@ -29,6 +29,22 @@ const [roadmapHtml, flowHtml, clientHtml, adaptiveHtml, mobileHtml, changelogHtm
 	read("changelog/index.html"),
 	read("changelog/rss.xml"),
 ]);
+const redirect = await read("roadmap/index.html");
+assert.ok(redirect.includes("url=/vision/"), "The old roadmap must redirect to Vision & Changelog");
+
+const vision = await read("vision/index.html");
+assert.ok(vision.includes('id="vision"') && vision.includes('id="changelog"'));
+assert.ok(vision.indexOf('id="vision"') < vision.indexOf('id="changelog"'));
+assertNoNestedAnchors(vision);
+for (const system of ["homun", "engramma", "totum"]) {
+	assert.ok(vision.includes(`data-changelog-system="${system}"`), `Vision must include ${system} entries`);
+	const product = await read(`${system}/index.html`);
+	const direction = product.indexOf(`id="${system}-roadmap"`);
+	const changelog = product.indexOf(`id="${system}-changelog"`);
+	assert.ok(direction >= 0 && changelog > direction, `${system} must show Now & Next before its changelog`);
+	assert.ok(product.includes(`href="/vision/?system=${system}#changelog"`));
+	assert.equal([...product.matchAll(new RegExp(`data-changelog-system="${system}"`, "g"))].length, 3);
+}
 const roadmapText = plain(roadmapHtml);
 const flowText = plain(flowHtml);
 const clientText = plain(clientHtml);

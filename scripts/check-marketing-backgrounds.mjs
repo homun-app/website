@@ -58,7 +58,7 @@ for (const [token, value] of Object.entries(darkTokens)) {
 // details). The redesigned pages (Site.astro) are light only, as the Lovable design is:
 // the document says so, and the browser chrome takes the page's background,
 // oklch(0.992 0.003 90) in src/site/styles/site.css.
-for (const page of ["index.html", "homun/index.html", "engramma/index.html", "totum/index.html", "roadmap/index.html"]) {
+for (const page of ["index.html", "homun/index.html", "engramma/index.html", "totum/index.html", "vision/index.html"]) {
 	const html = await readFile(new URL(`../dist/${page}`, import.meta.url), "utf8");
 	assert.ok(/<meta\s+name="color-scheme"\s+content="light"\s*\/?>/.test(html), `${page} is missing <meta name="color-scheme" content="light">`);
 	assert.ok(/<meta\s+name="theme-color"\s+content="#fdfcfa"\s*\/?>/.test(html), `${page}: theme-color must be the page background #fdfcfa`);
