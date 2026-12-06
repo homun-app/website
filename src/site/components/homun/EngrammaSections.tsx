@@ -102,7 +102,7 @@ export function EngrammaConnectSection() {
     <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-connect">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionIntro
-          description="engramma connect finds the assistants on your computer and asks which to connect. Each one may read your memory and propose notes, which wait for your decision: none of them writes on its own."
+          description="engramma connect finds the assistants on your computer and asks which to connect. Each assistant gets its own identity and reads the memory you expose. Enable proposals in your memory policy to let assistants suggest notes for approval."
           eyebrow="Connect"
           title="One command for every assistant."
         />

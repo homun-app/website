@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { docsHref } from "@/lib/docs-links";
 import { ENGRAMMA_STAGES, ENGRAMMA_TRUTH_RULES } from "@/data/engramma-content";
 import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
-import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
+import { EngrammaEngineVisual } from "@/components/homun/EngrammaEngineStory";
 import { ENGRAMMA_INSTALL_COMMAND } from "@/components/homun/EngrammaInstallButton";
 import {
   ENGRAMMA_CONTROL,
@@ -28,10 +28,10 @@ const GRAPH_TARGET = ENGRAMMA_GRAPH.via.match(/\(note ([0-9A-Z]{8})\)$/)?.[1];
 const CAPABILITIES = [
   {
     icon: Search,
-    eyebrow: "Meaning · embedded model",
-    title: "A language model inside the engine.",
-    text: "IBM Granite Embedding Multilingual R2 (97M, Apache 2.0) runs in-process in pure Rust via tract. No API key, no service to call—it matches a question in English against notes in Italian.",
-    bullets: ["Granite R2 · 97M · 384 dims int8", "tract · pure Rust · downloaded once", "Cross-language semantic retrieval"],
+    eyebrow: "Meaning · optional local embeddings",
+    title: "Semantic search with a local embedding model.",
+    text: "After you download, activate and index with IBM Granite Embedding Multilingual R2, Engramma can match an English question against Italian notes. The model runs locally on your CPU via tract.",
+    bullets: ["Granite R2 · 97M · 384 dims int8", "tract · pure Rust · optional download", "Cross-language semantic retrieval"],
     exampleLabel: "Query (EN) → Note (IT)",
     example: `“${ENGRAMMA_MEANING.question}” → ${MEANING_HIT.body} (cosine: ${MEANING_HIT.cosine} · no word in common)`,
   },
@@ -68,16 +68,16 @@ const CAPABILITIES = [
 export function EngrammaHero() {
   return (
     <ProductHero
-      description="Claude Code, Codex, Cursor, OpenCode, ChatGPT and Homun connect to the same memory. Each signs what it proposes, your policy decides what becomes true, and the next tool picks up where the last one stopped."
-      eyebrow={`Beta ${RELEASE_LINE} · Pure Rust`}
+      description="An open-source memory engine in Rust. Engramma searches readable notes by words, meaning, relationships and time on your computer. Claude, Codex, Cursor, ChatGPT and Homun can share the context you choose."
+      eyebrow={`Beta ${RELEASE_LINE} · Local memory engine`}
       primaryHref={docsHref("engramma-install")}
       primaryLabel="Install Engramma"
       product="engramma"
       secondaryHref="#engramma-method"
       secondaryLabel="Inside Engramma"
-      title={<>What one assistant learns,<span className="block text-brand-engramma">the others know.</span></>}
+      title={<>Engramma.<span className="block text-brand-engramma">Memory, with a method.</span></>}
     >
-      <EngrammaMemoryDemo />
+      <EngrammaEngineVisual />
     </ProductHero>
   );
 }
@@ -87,7 +87,7 @@ export function EngrammaBody() {
     <>
       <section className="bg-background py-24 sm:py-28" id="engramma-method">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionIntro centered description="One file per memory space on your disk, with five stages that turn what an assistant learns into answers you can check." eyebrow="Inside Engramma" title="Not a database. A memory with a method." />
+          <SectionIntro centered description="One file per memory space on your disk, with five stages that turn what an assistant learns into answers you can check." eyebrow="Inside Engramma" title="From a proposal to searchable memory." />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {ENGRAMMA_STAGES.map((stage) => (
               <article className="rounded-2xl border border-border bg-card p-5" key={stage.number}>

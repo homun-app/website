@@ -1,5 +1,7 @@
 ---
 import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
+import { EngrammaEmbeddingStory } from "@/components/homun/EngrammaEngineStory";
+import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
 import Site from "../layouts/Site.astro";
 import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
 import {
@@ -11,12 +13,19 @@ import {
 ---
 
 <Site
-	title="Engramma — Shared, Verifiable Memory for Every AI Tool"
-	description="Connect Claude Code, Codex, Cursor, ChatGPT and Homun to one local memory with signed proposals, temporal facts, graph search, and a replayable hash-chained log."
+	title="Engramma — An Open-Source Local Memory Engine"
+	description="A local memory engine in Rust with optional multilingual embeddings, graph search, temporal facts, signed proposals, and a replayable hash-chained log."
 	ogDescription="One local memory for every assistant, with embedded multilingual search, source history, approval policies, and verifiable changes."
 >
 	<EngrammaHero client:load />
 	<EngrammaBody />
+	<EngrammaEmbeddingStory client:visible />
+	<section class="border-t border-border bg-background py-20 sm:py-24" id="engramma-terminal">
+		<div class="mx-auto max-w-3xl px-4 sm:px-6">
+			<h2 class="mb-6 text-2xl font-semibold text-foreground">Search and verify in the terminal</h2>
+			<EngrammaMemoryDemo client:visible />
+		</div>
+	</section>
 	<EngrammaMetricsAndComparison />
 	<EngrammaConnectSection client:visible />
 	<EngrammaInstallSection client:visible />
