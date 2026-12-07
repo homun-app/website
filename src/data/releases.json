@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-07T15:40:45.124Z",
+  "contentUpdatedAt": "2026-12-07T15:42:26.972Z",
   "items": [
     {
       "version": "v0.3.1001-beta.27",
@@ -43,45 +43,6 @@
         {
           "name": "latest-mac.yml",
           "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/latest-mac.yml"
-        }
-      ],
-      "projectSlugs": []
-    },
-    {
-      "version": "v0.3.1001-beta.26",
-      "name": "0.3.1001-beta.26",
-      "publishedAt": "2026-12-04T08:27:15Z",
-      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.26",
-      "prerelease": true,
-      "summary": "Una versione di manutenzione: aggiorna le librerie su cui Homun si appoggia.",
-      "highlights": [],
-      "improvements": [],
-      "fixes": [
-        "**Librerie più sicure.** Aggiornate le librerie con difetti di sicurezza noti: quella che avvia i server MCP, quella delle connessioni ai modelli e quella che pulisce i diagrammi. Per te non cambia niente."
-      ],
-      "platforms": [
-        "macOS"
-      ],
-      "assets": [
-        {
-          "name": "Homun-0.3.1001-beta.26-arm64.dmg",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.26/Homun-0.3.1001-beta.26-arm64.dmg"
-        },
-        {
-          "name": "Homun-0.3.1001-beta.26-arm64.zip",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.26/Homun-0.3.1001-beta.26-arm64.zip"
-        },
-        {
-          "name": "Homun-0.3.1001-beta.26-arm64.zip.blockmap",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.26/Homun-0.3.1001-beta.26-arm64.zip.blockmap"
-        },
-        {
-          "name": "SHA256SUMS-mac.txt",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.26/SHA256SUMS-mac.txt"
-        },
-        {
-          "name": "latest-mac.yml",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.26/latest-mac.yml"
         }
       ],
       "projectSlugs": [
