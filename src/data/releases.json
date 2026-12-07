@@ -1,7 +1,52 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-06T20:01:21.875Z",
+  "contentUpdatedAt": "2026-12-07T15:40:45.124Z",
   "items": [
+    {
+      "version": "v0.3.1001-beta.27",
+      "name": "0.3.1001-beta.27",
+      "publishedAt": "2026-12-07T15:40:13Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.27",
+      "prerelease": true,
+      "summary": "Più fiducia nei comandi sul Mac e una barra laterale più ordinata.",
+      "highlights": [
+        "**Per i comandi sul Mac puoi scegliere “Consenti sempre”, solo per un bot o per tutti.** Nella card di un comando sul Mac, sotto «Altre scelte», puoi concederlo per sempre al solo bot che lo chiede oppure a tutti i bot: da lì in poi quel comando non chiede più. Per alcuni comandi, per esempio `mdfind`, la voce resta spenta e la card spiega perché: si concedono una volta per volta. I consensi dati si vedono e si tolgono in Impostazioni › Approvazioni."
+      ],
+      "improvements": [],
+      "fixes": [
+        "**La barra laterale è più ordinata.** Icone e testi hanno la stessa misura, le sezioni si chiudono, il menu di una riga non copre più l'ora e in fondo c'è il tuo nome.",
+        "**Con la barra chiusa il nome del bot torna al centro** e non finisce più sotto il bottone.",
+        "**Leggere una cartella del Mac non chiede più il permesso a ogni comando.** `cd`, `pwd`, `echo`, `printf`, `basename`, `dirname` e `true` contano come sola lettura: una riga come `cd … && ls | head` chiede solo la prima volta.",
+        "**I dati dimenticati spariscono dai file di lavoro del database.** Quando un bot eliminato viene dimenticato, i suoi messaggi spariscono subito anche dai file di lavoro del database. Lo stesso vale per le chiavi dei modelli dopo la cifratura: se in quel momento il database era occupato, la pulizia si ripete al prossimo avvio finché non riesce.",
+        "**Un server MCP da completare ora si completa anche dalla pagina Plugin.** «Completa» apre la scheda del server col modulo per inserire indirizzo e accesso, lo stesso della chat: prima quella scheda non aveva campi."
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "assets": [
+        {
+          "name": "Homun-0.3.1001-beta.27-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.dmg"
+        },
+        {
+          "name": "Homun-0.3.1001-beta.27-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.zip"
+        },
+        {
+          "name": "Homun-0.3.1001-beta.27-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.zip.blockmap"
+        },
+        {
+          "name": "SHA256SUMS-mac.txt",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/SHA256SUMS-mac.txt"
+        },
+        {
+          "name": "latest-mac.yml",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/latest-mac.yml"
+        }
+      ],
+      "projectSlugs": []
+    },
     {
       "version": "v0.3.1001-beta.26",
       "name": "0.3.1001-beta.26",
