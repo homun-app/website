@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-07T15:49:09.498Z",
+  "contentUpdatedAt": "2026-12-07T15:50:37.925Z",
   "items": [
     {
       "version": "v0.3.1001-beta.27",
@@ -9,7 +9,9 @@
       "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.27",
       "prerelease": true,
       "summary": "More trust in Mac commands and a tidier sidebar.",
-      "highlights": [],
+      "highlights": [
+        "**Mac commands can be allowed for good, for one bot or for all of them.** On a Mac command card, under \"More choices\", you can allow it forever for the bot that asked or for every bot: from then on that command no longer asks. For some commands, such as `mdfind`, the option stays off and the card explains why: they are allowed one time at a time. Permissions you have granted can be reviewed and removed in Settings › Approvals."
+      ],
       "improvements": [],
       "fixes": [
         "**The sidebar is tidier.** Icons and text share the same size, sections can be collapsed, a row's menu no longer covers the time, and your name is at the bottom.",
