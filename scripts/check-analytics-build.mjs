@@ -35,10 +35,15 @@ const roadmap = await readFile(
 	new URL("../dist/roadmap/archive/index.html", import.meta.url),
 	"utf8",
 );
-for (const action of ["vote", "discuss", "suggest"]) {
+assert.ok(
+	roadmap.includes('data-analytics-roadmap-action="suggest"'),
+	"Roadmap is missing the suggest analytics marker",
+);
+// The roadmap issues were deleted on 2026-12-10: the archive must not link to them.
+for (const action of ["vote", "discuss"]) {
 	assert.ok(
-		roadmap.includes(`data-analytics-roadmap-action="${action}"`),
-		`Roadmap is missing the ${action} analytics marker`,
+		!roadmap.includes(`data-analytics-roadmap-action="${action}"`),
+		`Roadmap still renders the ${action} analytics marker`,
 	);
 }
 

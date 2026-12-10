@@ -1,6 +1,6 @@
 ---
 import type { RoadmapItem } from "../../lib/product-data";
-import { roadmapPresentation } from "../../lib/roadmap-presentation.mjs";
+import { GITHUB_PARTICIPATION_ENABLED, roadmapPresentation } from "../../lib/roadmap-presentation.mjs";
 
 interface Props {
 	item: RoadmapItem;
@@ -12,7 +12,8 @@ const presentation = roadmapPresentation(item);
 const isWorkflowIdea = item.itemType === "workflow_idea";
 const isOpenExploration = item.stage === "exploring" && item.voting === "open";
 const awaitsModeration = (isWorkflowIdea || isOpenExploration) && item.voting === "open" && !presentation.hasIssue;
-const shouldRender = presentation.underReview || isWorkflowIdea || isOpenExploration || presentation.canDiscuss;
+const shouldRender = GITHUB_PARTICIPATION_ENABLED
+	&& (presentation.underReview || isWorkflowIdea || isOpenExploration || presentation.canDiscuss);
 ---
 
 {shouldRender && (

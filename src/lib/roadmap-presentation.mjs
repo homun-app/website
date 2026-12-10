@@ -1,4 +1,10 @@
 /**
+ * The GitHub issues behind the roadmap items were deleted on 2026-12-10: until the items are
+ * linked to new issues, the public pages render no Vote or Discuss link.
+ */
+export const GITHUB_PARTICIPATION_ENABLED = false;
+
+/**
  * Derive public presentation flags from an approved roadmap item.
  *
  * @param {{
@@ -9,9 +15,10 @@
  *   githubUrl?: string,
  *   underReview?: boolean,
  * }} item
+ * @param {boolean} [participationEnabled] Whether the item's issue can still be voted on and discussed.
  * @returns {{ underReview: boolean, hasIssue: boolean, canDiscuss: boolean, canVote: boolean }}
  */
-export function roadmapPresentation(item) {
+export function roadmapPresentation(item, participationEnabled = GITHUB_PARTICIPATION_ENABLED) {
 	const issueNumber = item?.issueNumber;
 	let issueUrlMatches = false;
 
@@ -30,8 +37,9 @@ export function roadmapPresentation(item) {
 	return {
 		underReview: item?.underReview === true,
 		hasIssue: issueUrlMatches,
-		canDiscuss: issueUrlMatches,
-		canVote: issueUrlMatches
+		canDiscuss: participationEnabled && issueUrlMatches,
+		canVote: participationEnabled
+			&& issueUrlMatches
 			&& (item?.itemType === "workflow_idea" || item?.stage === "exploring")
 			&& item?.voting === "open"
 	};

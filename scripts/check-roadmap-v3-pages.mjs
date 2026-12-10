@@ -156,6 +156,13 @@ for (const required of ["Homun Mobile", "Review and approval", "Secure pairing",
 	assert.ok(mobileText.includes(required), `Mobile detail missing: ${required}`);
 }
 
+// The roadmap issues were deleted on 2026-12-10: the detail pages must not link to them.
+for (const [name, html] of [["Homun Flow", flowHtml], ["Client Work", clientHtml], ["Adaptive intelligence", adaptiveHtml], ["Homun Mobile", mobileHtml]]) {
+	for (const action of ["vote", "discuss"]) {
+		assert.ok(!html.includes(`data-analytics-roadmap-action="${action}"`), `${name} detail still renders the ${action} link`);
+	}
+}
+
 // With fewer than two stable releases there is no order to check.
 if (latestVersion && previousVersion) {
 	assert.ok(changelogHtml.includes(latestVersion), "Changelog is missing the latest release");
