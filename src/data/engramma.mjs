@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.1-beta.1";
+const VERSION = "0.7.2-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -29,14 +29,15 @@ export const ENGRAMMA_RELEASE = {
 		{ label: "macOS · Apple Silicon", shipped: true },
 		{ label: "Linux · x86_64", shipped: true },
 		{ label: "Linux · arm64", shipped: true },
+		{ label: "Windows · WSL2", shipped: true },
 		{ label: "macOS · Intel", shipped: false },
-		{ label: "Windows", shipped: false },
+		{ label: "Windows · native", shipped: false },
 	],
 };
 
 // The platforms line of the hero, from the table of the README: what shipped,
 // then what did not yet.
-export const ENGRAMMA_PLATFORMS_LINE = "macOS (Apple Silicon) and Linux (x86_64, arm64) · Intel Macs and Windows not yet";
+export const ENGRAMMA_PLATFORMS_LINE = "macOS (Apple Silicon), Linux (x86_64, arm64) and Windows inside WSL2 · Intel Macs and native Windows not yet";
 
 // Clients named in the hero's "works with" row; each has its card in #connect.
 export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode", "Homun"];
@@ -281,9 +282,10 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "The app", body: "engramma app opens your memory in the browser: the map, search that shows why, the decisions that wait for you, the permissions. It runs on a local API, HTTP with OpenAPI, on this computer only.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Windows, inside WSL2", body: "The Linux binary runs in the Linux that Windows ships: the app opens in the Windows browser, and engramma connect reaches Claude, Cursor, VS Code, ChatGPT and Gemini CLI installed on Windows.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: "0.7.1", title: "The app", body: "engramma app opens your memory in the browser: the map, search that shows why, the decisions that wait for you, the permissions. It runs on a local API, HTTP with OpenAPI, on this computer only.", href: `${REPOSITORY}/releases/tag/v0.7.1-beta.1` },
 			{ version: "0.7.0", title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: DESIGN },
-			{ version: "planned", title: "More platforms", body: "Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
+			{ version: "planned", title: "More platforms", body: "Native Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
 		],
 	},
 	next: {

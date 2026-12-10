@@ -20,9 +20,17 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
 
-// The tour of the app, right after the hero: a clip and its still for each
+// The video right after the hero: Claude proposes, the app accepts, ChatGPT
+// reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links
+// to this anchor, so the anchor and the files stay.
+const video = section("engramma-video", "engramma-tour");
+for (const file of ["across-assistants.mp4", "across-assistants.jpg"]) assert.ok(existsSync(`public/engramma/promo/${file}`), `The video ${file} must be in public/engramma/promo`);
+assert.ok(video.includes('src="/engramma/promo/across-assistants.mp4"') && video.includes('poster="/engramma/promo/across-assistants.jpg"'), "The video section plays the promo, with its still");
+assert.ok(!/\sautoplay\b/.test(video), "The promo starts only when the visitor asks");
+
+// The tour of the app, after the video: a clip and its still for each
 // tab, recorded from the released app (scripts/capture/app-demo/record.mjs).
 const tour = section("engramma-tour", "engramma-method");
 for (const scene of ["map", "search", "time", "decide", "grants"]) {
@@ -211,7 +219,7 @@ for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
 // The platforms the release does not ship yet are named as such, not left out.
 assert.ok(plain(html).includes(ENGRAMMA_PLATFORMS_LINE), "The page must say which platforms the release ships");
 const notShipped = ENGRAMMA_RELEASE.platforms.filter(({ shipped }) => !shipped);
-assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Intel", "Windows"]);
+assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Intel", "native"]);
 for (const { label, shipped } of notShipped) {
 	assert.ok(!shipped && ENGRAMMA_PLATFORMS_LINE.includes(label.split(" · ").pop()), `${label} is listed as not shipped`);
 }

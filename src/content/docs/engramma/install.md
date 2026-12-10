@@ -7,7 +7,7 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.7.1-beta.1/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.7.2-beta.1/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
@@ -31,10 +31,25 @@ On a terminal, Engramma says when a newer version is out — `engramma <new> is 
 | macOS arm64 (Apple Silicon) | **shipped** — the test suite runs on it in CI; the release binary was exercised by hand (`init`, `add`, `search`, `verify`, MCP handshake) |
 | Linux arm64 (glibc) | **shipped** — built on a native arm runner; test suite in CI; the binary exercised by hand in Docker |
 | Linux x86_64 (glibc) | **shipped** — test suite in CI; the binary exercised by hand in Docker |
+| Windows (WSL2) | **runs the Linux binary inside WSL2** — a weekly CI job runs the release-built binary inside WSL; the app and the assistants tried by hand ([below](#windows-inside-wsl2)) |
 | macOS Intel | not shipped — its CI job is exploratory (non-blocking); it enters when it turns green and blocking |
-| Windows | not shipped — the engine does not compile there yet (Unix-only APIs in the sync and MCP layers) |
+| Windows (native) | not shipped — the engine does not compile there yet (Unix-only APIs in the sync and MCP layers) |
 
 The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu 22.04+, Debian 12+, Fedora 36+). RHEL 9 and its rebuilds ship 2.34 and are not covered: build from source there.
+
+## Windows, inside WSL2
+
+Since 0.7.2-beta.1 Engramma runs on Windows as the **Linux binary inside WSL2**, the Linux that Windows ships. Set up WSL2 with Ubuntu first — Microsoft's installer, run once in PowerShell as administrator ([the steps](https://github.com/homun-app/engramma/blob/main/docs/windows.md#1-install-wsl2)); then, in the Ubuntu terminal, the same two commands as on Linux:
+
+```sh
+curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect
+```
+
+- **Keep the memory in the Linux home** (`~/.engramma`, the default). A memory on the Windows drive (`/mnt/c`) works, but its file locks are not reliable there: Engramma says so on stderr.
+- **The app opens in the Windows browser**: `engramma app` uses `wslview` when it is installed, else `explorer.exe`. WSL2 forwards `127.0.0.1` to Windows, so the browser reaches the server inside WSL.
+- **`connect` reaches the apps installed on Windows** — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — beside the ones inside WSL. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`. Restart Claude Desktop and ChatGPT after connecting.
+
+The whole guide, with what to do when the browser does not open or `connect` cannot see the Windows side: [docs/windows.md](https://github.com/homun-app/engramma/blob/main/docs/windows.md) in the repository. A native Windows build is not planned for the next releases.
 
 ## macOS, said honestly
 

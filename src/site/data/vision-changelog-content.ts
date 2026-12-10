@@ -298,7 +298,7 @@ export const PRODUCT_DIRECTIONS: Record<ProductId, ProductDirectionSpec> = {
       highlights: [
         "Scoped grants per tool or Homun instance: which space, read or write, and until when.",
         "Instant revocation propagated across every synced device.",
-        "Windows and Intel Mac builds joining macOS Apple Silicon and Linux once tests pass.",
+        "Windows inside WSL2 since 0.7.2-beta.1; native Windows and Intel Macs once their tests pass.",
       ],
       href: ENGRAMMA_RELEASE.releaseUrl,
       hrefLabel: "0.7.0-beta.2 release",
