@@ -2,8 +2,9 @@
 import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
 import { EngrammaEmbeddingStory } from "@/components/homun/EngrammaEngineStory";
 import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
+import { EngrammaTour } from "@/components/homun/EngrammaTour";
 import Site from "../layouts/Site.astro";
-import { EngrammaAppSection, EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
+import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
 import {
 	EngrammaConnectSection,
 	EngrammaHorizons,
@@ -18,6 +19,7 @@ import {
 	ogDescription="One local memory for every assistant, with embedded multilingual search, source history, approval policies, and verifiable changes."
 >
 	<EngrammaHero client:load />
+	<EngrammaTour client:visible />
 	<EngrammaBody />
 	<EngrammaEmbeddingStory client:visible />
 	<section class="border-t border-border bg-background py-20 sm:py-24" id="engramma-terminal">
@@ -26,7 +28,6 @@ import {
 			<EngrammaMemoryDemo client:visible />
 		</div>
 	</section>
-	<EngrammaAppSection />
 	<EngrammaMetricsAndComparison />
 	<EngrammaConnectSection client:visible />
 	<EngrammaInstallSection client:visible />

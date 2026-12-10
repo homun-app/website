@@ -148,39 +148,6 @@ export function EngrammaBody() {
   );
 }
 
-const APP_VIEWS = [
-  { src: "/engramma/app-home.webp", title: "Your memory as a map", text: "Notes and tags as a graph you can zoom, with the proposals that wait for you beside it." },
-  { src: "/engramma/app-search.webp", title: "Search that shows why", text: "Each answer with its score, and the same notes lit on the map." },
-  { src: "/engramma/app-decide.webp", title: "You decide what stays", text: "What an assistant proposes waits in To decide: accept, reject or edit it first." },
-] as const;
-
-/** Static: the app that ships inside the binary, in three screenshots. */
-export function EngrammaAppSection() {
-  return (
-    <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-app">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionIntro
-          description={<>The same binary opens an app in your browser, on this computer only. Run <code className="font-mono text-foreground">engramma app</code>: it starts the local server if none is running and opens the page.</>}
-          eyebrow={`New in ${ENGRAMMA_RELEASE.version.split("-")[0]}`}
-          title="Or see it all in the app."
-        />
-        <figure className="mt-12 overflow-hidden rounded-2xl border border-border">
-          <img alt="The Engramma app: the memory as a map of notes and tags, with two proposals waiting" className="block h-auto w-full border-b border-border" height={900} loading="lazy" src={APP_VIEWS[0].src} width={1440} />
-          <figcaption className="bg-card p-5"><span className="block font-semibold text-foreground">{APP_VIEWS[0].title}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{APP_VIEWS[0].text}</span></figcaption>
-        </figure>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {APP_VIEWS.slice(1).map((view) => (
-            <figure className="overflow-hidden rounded-2xl border border-border bg-card" key={view.src}>
-              <img alt={`The Engramma app: ${view.title.toLowerCase()}`} className="block h-auto w-full border-b border-border" height={900} loading="lazy" src={view.src} width={1440} />
-              <figcaption className="p-5"><span className="block font-semibold text-foreground">{view.title}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{view.text}</span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Hydrated: the Copy button of the terminal. */
 export function EngrammaInstallSection() {
   const [copied, setCopied] = useState(false);
