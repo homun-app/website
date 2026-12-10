@@ -1,3 +1,5 @@
+import { copyText } from "./clipboard.mjs";
+
 // Copy buttons of the command and terminal windows. The button copies exactly
 // the text the window shows, minus what is only drawn: the `$` prompt of a
 // command, which would be pasted into a terminal as a stray character.
@@ -11,12 +13,7 @@ export function initCopyButtons() {
 			// A module script is plain JavaScript: it takes no type annotation.
 			const shown = code.cloneNode(true);
 			for (const prompt of shown.querySelectorAll("[data-prompt]")) prompt.remove();
-			try {
-				await navigator.clipboard.writeText(shown.textContent ?? "");
-				button.textContent = "Copied";
-			} catch {
-				button.textContent = "Select and copy";
-			}
+			button.textContent = (await copyText(shown.textContent ?? "")) ? "Copied" : "Select and copy";
 			setTimeout(() => (button.textContent = "Copy"), 1800);
 		});
 	}

@@ -18,6 +18,7 @@ import {
   platformRequirement,
   resolveDownloadPlan,
 } from "../../scripts/downloads.mjs";
+import { copyText } from "../../scripts/clipboard.mjs";
 
 export { RELEASES_PAGE_URL, SITE_URL };
 
@@ -120,8 +121,7 @@ export async function shareSiteLink(): Promise<"shared" | "copied" | "failed"> {
       await navigator.share({ url: SITE_URL });
       return "shared";
     }
-    await navigator.clipboard.writeText(SITE_URL);
-    return "copied";
+    return (await copyText(SITE_URL)) ? "copied" : "failed";
   } catch (error) {
     // Closing the share sheet is a choice, not a failure.
     return error instanceof DOMException && error.name === "AbortError" ? "shared" : "failed";
