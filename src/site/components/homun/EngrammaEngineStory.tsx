@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowRight, Check, CheckCheck, Clock3, Copy, Cpu, Download, FileText, GitBranch, HardDrive, Languages, Pause, Play, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
+import { copyText } from "../../../scripts/clipboard.mjs";
 import { Button } from "@/components/ui/button";
 import { ENGRAMMA_EMBEDDING_MODEL, ENGRAMMA_ENGINE_STEPS, ENGRAMMA_EXAMPLE_NOTE, getEmbeddingExample, type EngineStepId } from "@/data/engramma-engine-demo";
 
@@ -125,12 +126,8 @@ export function EngrammaEmbeddingStory() {
   const step = ENGRAMMA_ENGINE_STEPS.find((item) => item.id === stepId) ?? ENGRAMMA_ENGINE_STEPS[0];
 
   async function copyCommands() {
-    try {
-      await navigator.clipboard.writeText(ENGRAMMA_EMBEDDING_MODEL.commands.join("\n"));
-      setCopied(true);
-    } catch {
-      toast.info("Clipboard unavailable. Select the commands below to copy them.");
-    }
+    if (await copyText(ENGRAMMA_EMBEDDING_MODEL.commands.join("\n"))) setCopied(true);
+    else toast.info("Clipboard unavailable. Select the commands below to copy them.");
   }
 
   function selectStep(id: EngineStepId) {

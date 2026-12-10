@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { toast } from "sonner";
+import { copyText } from "../../../scripts/clipboard.mjs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { docsHref } from "@/lib/docs-links";
@@ -75,13 +76,12 @@ export function EngrammaConnectSection() {
   const run = ENGRAMMA_CONNECT_RUN;
 
   async function copyCommand() {
-    try {
-      await navigator.clipboard.writeText(run.command);
+    if (await copyText(run.command)) {
       setCopied(true);
       toast.success("Copied to clipboard");
       window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      toast.info(run.command);
+    } else {
+      toast.info(`Clipboard unavailable. Select the command and copy it: ${run.command}`);
     }
   }
 

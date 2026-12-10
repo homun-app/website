@@ -11,6 +11,7 @@ import { ENGRAMMA_STAGES, ENGRAMMA_TRUTH_RULES } from "@/data/engramma-content";
 import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
 import { EngrammaEngineVisual } from "@/components/homun/EngrammaEngineStory";
 import { ENGRAMMA_INSTALL_COMMAND } from "@/components/homun/EngrammaInstallButton";
+import { copyText } from "../../scripts/clipboard.mjs";
 import {
   ENGRAMMA_CONTROL,
   ENGRAMMA_GRAPH,
@@ -184,13 +185,12 @@ export function EngrammaAppSection() {
 export function EngrammaInstallSection() {
   const [copied, setCopied] = useState(false);
   const copyInstall = async () => {
-    try {
-      await navigator.clipboard.writeText(ENGRAMMA_INSTALL_COMMAND);
+    if (await copyText(ENGRAMMA_INSTALL_COMMAND)) {
       setCopied(true);
       toast.success("Install command copied");
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      toast.info(ENGRAMMA_INSTALL_COMMAND);
+    } else {
+      toast.info(`Clipboard unavailable. Select the command and copy it: ${ENGRAMMA_INSTALL_COMMAND}`);
     }
   };
 

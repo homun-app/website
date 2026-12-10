@@ -4,6 +4,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 
 import { ENGRAMMA_SHORT_INSTALL } from "../../../data/engramma.mjs";
+import { copyText } from "../../../scripts/clipboard.mjs";
 
 // The short install from src/data/engramma.mjs: nginx redirects it to the installer of
 // the current release (the contract test keeps the two equal).
@@ -13,14 +14,11 @@ export function EngrammaInstallButton({ children = "Get Engramma", size = "sm", 
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // The command shows at once: the copy may be slow, refused or never answer.
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(ENGRAMMA_INSTALL_COMMAND);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+    setCopied(false);
     setOpen(true);
+    setCopied(await copyText(ENGRAMMA_INSTALL_COMMAND));
   }
 
   return (
