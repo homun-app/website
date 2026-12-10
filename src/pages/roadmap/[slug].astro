@@ -3,7 +3,6 @@ import UpdateNotice from "../../components/UpdateNotice.astro";
 import Page from "../../layouts/Page.astro";
 import RoadmapOrbitIllustration from "../../components/illustrations/RoadmapOrbitIllustration.astro";
 import ProgramMilestones from "../../components/roadmap/ProgramMilestones.astro";
-import RoadmapParticipation from "../../components/roadmap/RoadmapParticipation.astro";
 import {
 	roadmapItems,
 	releasesForProject,
@@ -131,11 +130,6 @@ const isWorkflowIdea = project.itemType === "workflow_idea";
 							{relatedReleases.map((release) => <a href={`/changelog/#${release.version.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase()}`} class="flex items-center justify-between gap-3 py-4 font-mono text-xs text-muted hover:text-cream"><span>{release.version}</span><span>→</span></a>)}
 						</div>
 					) : <p class="mt-4 text-sm leading-relaxed text-faint">No published release is linked to this program yet.</p>}
-				</section>
-				<section class="card p-6">
-					<h2 class="text-xl font-semibold">Public context</h2>
-					<p class="mt-3 text-sm leading-relaxed text-faint">Read the public context, add a useful example, or vote when evaluation is open.</p>
-					<RoadmapParticipation item={project} variant="detail" />
 				</section>
 			</aside>
 		</div>
