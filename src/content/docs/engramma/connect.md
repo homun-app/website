@@ -19,6 +19,7 @@ engramma connect
 - It writes through the client's own command when the client has one (`claude mcp add`, `codex mcp add`, `code --add-mcp`, `opencode mcp add`), and into the client's file otherwise: only the `engramma` entry changes, the other servers stay as they are, a copy `.bak` sits beside the file, and a file that is not plain JSON is never rewritten.
 - The entry points at the absolute path of the binary that ran `connect` — the one thing a web page cannot know.
 - Each client is a tool with an identity of its own, `--actor <client>`: it may **read** the cells you chose and **propose** notes, which wait for your decision. Never write: that is yours to give, with `engramma grants concede`. `--no-propose` connects it read-only; `--cells` picks the cells.
+- Inside WSL (0.7.2-beta.1 and newer) it also reaches the apps installed on Windows — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — shown as `Cursor (Windows)` and so on. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`: [Windows, inside WSL2](/docs/engramma/install/#windows-inside-wsl2).
 - Run again, it changes nothing and says so. An `engramma` entry that points at another binary is shown, and replaced only when you confirm.
 
 Without a terminal it shows its plan and stops (exit 2): `--yes` connects them all, `--client a,b` only those, `--dry-run` prints the diff of every file it would write and writes nothing. If the data root is not there yet, `connect` creates it as `engramma init` does.

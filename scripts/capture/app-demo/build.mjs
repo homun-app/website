@@ -7,6 +7,11 @@
 //   node scripts/capture/app-demo/build.mjs      builds <tmp>/app-demo and
 //                                                 starts `engramma serve`
 //
+// For the video across assistants (VIDEO.md): APP_DEMO_ROOT puts the memory
+// elsewhere, APP_DEMO_BIN takes the engramma installed on the computer and
+// its model cache (no <tmp>), APP_DEMO_PROPOSALS=0 leaves To decide empty,
+// APP_DEMO_SERVE=0 builds and stops.
+//
 // It runs after `node scripts/capture/sessione.mjs`, which installs the
 // released binary and pulls the model into <tmp> (the same folder: nothing
 // reaches ~/.engramma, the model cache of the user or the PATH).
@@ -19,11 +24,13 @@ import { MEMORY, PROPOSALS, TOOLS } from "./memory.mjs";
 const VERSION = process.env.ENGRAMMA_VERSION ?? "0.7.1-beta.1";
 const MODEL = "granite-embedding-97m-multilingual-r2";
 const TMP = resolve(process.env.CATTURA_TMP ?? join(tmpdir(), `engramma-site-capture-${VERSION}`));
-const BIN = join(TMP, "bin", "bin", "engramma");
-const ROOT = join(TMP, "app-demo");
-const BODIES = join(TMP, "app-demo-bodies");
+const BIN = process.env.APP_DEMO_BIN ?? join(TMP, "bin", "bin", "engramma");
+const ROOT = resolve(process.env.APP_DEMO_ROOT ?? join(TMP, "app-demo"));
+const BODIES = `${ROOT}-bodies`;
 export const PORT = Number(process.env.APP_DEMO_PORT ?? 43190);
-const env = { ...process.env, ENGRAMMA_ROOT: ROOT, ENGRAMMA_MODEL_DIR: join(TMP, "models"), ENGRAMMA_NO_UPDATE_CHECK: "1" };
+const env = { ...process.env, ENGRAMMA_ROOT: ROOT, ENGRAMMA_NO_UPDATE_CHECK: "1" };
+// the released binary of <tmp> takes the model of <tmp>; an installed one its own cache
+if (!process.env.APP_DEMO_BIN) env.ENGRAMMA_MODEL_DIR = join(TMP, "models");
 
 if (!existsSync(BIN)) throw new Error(`no released binary at ${BIN}: run node scripts/capture/sessione.mjs first`);
 
@@ -92,11 +99,13 @@ const propose = (actor, args) => new Promise((done, fail) => {
 	});
 	send({ id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: actor, version: "1" } } });
 });
-for (const { actor, args: { supersedesTitle, ...args } } of PROPOSALS) {
+const proposals = process.env.APP_DEMO_PROPOSALS === "0" ? [] : PROPOSALS;
+for (const { actor, args: { supersedesTitle, ...args } } of proposals) {
 	await propose(actor, supersedesTitle ? { ...args, supersedes: ids.get(supersedesTitle) } : args);
 }
 
-process.stderr.write(`app demo: ${MEMORY.length} notes, ${PROPOSALS.length} proposals waiting, ${TOOLS.length} tools\n`);
+process.stderr.write(`app demo: ${MEMORY.length} notes, ${proposals.length} proposals waiting, ${TOOLS.length} tools\n`);
+if (process.env.APP_DEMO_SERVE === "0") process.exit(0);
 
 // The app, on the loopback only: the way in is printed on stdout.
 const serve = spawn(BIN, ["serve", "--port", String(PORT)], { env, stdio: ["ignore", "pipe", "inherit"] });

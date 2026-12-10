@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
-import { ENGRAMMA_RELEASE } from "../../../data/engramma.mjs";
-
 // The tour of the app: clips of the released app on a memory of 133 notes,
 // recorded by scripts/capture/app-demo/record.mjs. One clip plays at a time;
 // at its end the next tab starts, so the tour runs through on its own.
@@ -12,8 +10,6 @@ export const ENGRAMMA_TOUR = [
   { id: "decide", tab: "Decide", title: "Assistants propose, you decide", text: "What Claude, Cursor or ChatGPT want to remember waits for you, with the reason and, for a correction, what it replaces." },
   { id: "grants", tab: "Grants", title: "Each tool holds only what you grant", text: "Read, propose or write, on which memory, until when. A month for a trial, for ever for your own assistant, revoked in one click." },
 ] as const;
-
-const VERSION = ENGRAMMA_RELEASE.version.split("-")[0];
 
 /** Hydrated: the tabs and the clips. */
 export function EngrammaTour() {
@@ -57,7 +53,7 @@ export function EngrammaTour() {
     <section className="border-t border-border bg-surface-1/60 py-20 sm:py-24" id="engramma-tour">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">The app · new in {VERSION}</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">The app · new in 0.7.1</p>
           <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">See what it remembers, and why.</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Run <code className="font-mono text-foreground">engramma app</code> and your memory opens in the browser, on this computer only. The clips below are the released app, on a memory of 133 notes.
