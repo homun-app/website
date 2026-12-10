@@ -201,12 +201,6 @@ export function VisionAndChangelogPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-        <a className="inline-flex items-center gap-1 text-sm text-primary hover:underline" href="/roadmap/archive/">
-          Previous roadmap <ArrowRight className="size-3.5" />
-        </a>
-      </div>
-
       <PageCta
         description="Everything is built in the open under open-source licenses. Follow releases, inspect the code, or share what your business needs next."
         primaryHref={LINKS.releases}
