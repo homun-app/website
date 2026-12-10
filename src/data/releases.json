@@ -1,48 +1,42 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-07T15:50:37.925Z",
+  "contentUpdatedAt": "2026-12-10T19:19:13.840Z",
   "items": [
     {
-      "version": "v0.3.1001-beta.27",
-      "name": "0.3.1001-beta.27",
-      "publishedAt": "2026-12-07T15:40:13Z",
-      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.27",
+      "version": "v0.3.1001-beta.28",
+      "name": "0.3.1001-beta.28",
+      "publishedAt": "2026-12-10T19:16:41Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.28",
       "prerelease": true,
-      "summary": "More trust in Mac commands and a tidier sidebar.",
-      "highlights": [
-        "**Mac commands can be allowed for good, for one bot or for all of them.** On a Mac command card, under \"More choices\", you can allow it forever for the bot that asked or for every bot: from then on that command no longer asks. For some commands, such as `mdfind`, the option stays off and the card explains why: they are allowed one time at a time. Permissions you have granted can be reviewed and removed in Settings › Approvals."
+      "summary": "A maintenance release: the inside of Homun is reorganised, nothing changes on the outside.",
+      "highlights": [],
+      "improvements": [
+        "**A sturdier core.** The code that runs every bot turn, the app's internal API, the bot's tools and the sandbox commands are split into smaller, separate pieces. Homun works exactly as before; the next fixes become safer and quicker to make."
       ],
-      "improvements": [],
-      "fixes": [
-        "**The sidebar is tidier.** Icons and text share the same size, sections can be collapsed, a row's menu no longer covers the time, and your name is at the bottom.",
-        "**With the sidebar closed, the bot's name is centred again** and no longer slides under the button.",
-        "**Reading a Mac folder no longer asks for permission on every command.** `cd`, `pwd`, `echo`, `printf`, `basename`, `dirname` and `true` count as read-only: a line like `cd … && ls | head` asks only the first time.",
-        "**Forgotten data disappears from the database's working files.** When a deleted bot is forgotten, its messages disappear at once from the database's working files too. The same goes for model keys after encryption: if the database was busy at that moment, the clean-up is retried at the next launch until it succeeds.",
-        "**An MCP server that needs setting up can now be set up from the Plugin page.** \"Set up\" opens the server's card with the form for its address and access, the same as in the chat: before, that card had no fields."
-      ],
+      "fixes": [],
       "platforms": [
         "macOS"
       ],
       "assets": [
         {
-          "name": "Homun-0.3.1001-beta.27-arm64.dmg",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.dmg"
+          "name": "Homun-0.3.1001-beta.28-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.28/Homun-0.3.1001-beta.28-arm64.dmg"
         },
         {
-          "name": "Homun-0.3.1001-beta.27-arm64.zip",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.zip"
+          "name": "Homun-0.3.1001-beta.28-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.28/Homun-0.3.1001-beta.28-arm64.zip"
         },
         {
-          "name": "Homun-0.3.1001-beta.27-arm64.zip.blockmap",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/Homun-0.3.1001-beta.27-arm64.zip.blockmap"
+          "name": "Homun-0.3.1001-beta.28-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.28/Homun-0.3.1001-beta.28-arm64.zip.blockmap"
         },
         {
           "name": "SHA256SUMS-mac.txt",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/SHA256SUMS-mac.txt"
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.28/SHA256SUMS-mac.txt"
         },
         {
           "name": "latest-mac.yml",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.27/latest-mac.yml"
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.28/latest-mac.yml"
         }
       ],
       "projectSlugs": [
