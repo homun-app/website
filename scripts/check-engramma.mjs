@@ -28,7 +28,7 @@ assert.deepEqual(anchors, ["engramma-video", "engramma-tour", "engramma-method",
 const video = section("engramma-video", "engramma-tour");
 for (const file of ["across-assistants.mp4", "across-assistants.jpg"]) assert.ok(existsSync(`public/engramma/promo/${file}`), `The video ${file} must be in public/engramma/promo`);
 assert.ok(video.includes('src="/engramma/promo/across-assistants.mp4"') && video.includes('poster="/engramma/promo/across-assistants.jpg"'), "The video section plays the promo, with its still");
-assert.ok(!/\sautoplay\b/.test(video), "The promo starts only when the visitor asks");
+assert.ok(!/\sautoplay\b/.test(video), "No autoplay in the markup: the page starts the promo when it scrolls into view, unless reduced motion is asked");
 
 // The tour of the app, after the video: a clip and its still for each
 // tab, recorded from the released app (scripts/capture/app-demo/record.mjs).

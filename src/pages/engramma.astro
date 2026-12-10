@@ -3,6 +3,7 @@ import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectio
 import { EngrammaEmbeddingStory } from "@/components/homun/EngrammaEngineStory";
 import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
 import { EngrammaTour } from "@/components/homun/EngrammaTour";
+import { EngrammaVideo } from "@/components/homun/EngrammaVideo";
 import Site from "../layouts/Site.astro";
 import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
 import {
@@ -19,29 +20,7 @@ import {
 	ogDescription="One local memory for every assistant, with embedded multilingual search, source history, approval policies, and verifiable changes."
 >
 	<EngrammaHero client:load />
-	<section class="border-t border-border bg-background py-20 sm:py-24" id="engramma-video">
-		<div class="mx-auto max-w-5xl px-4 sm:px-6">
-			<div class="max-w-3xl">
-				<h2 class="text-3xl font-semibold text-foreground sm:text-5xl">One memory for every assistant.</h2>
-				<p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-					Claude, ChatGPT, Cursor, VS Code, Gemini CLI and the other assistants you connect read the same memory and propose to it; you decide what stays. Here is one example: Claude proposes a correction, you accept it in the app, ChatGPT answers with it. Recorded on a Mac with the released apps, on a memory of made-up notes.
-				</p>
-			</div>
-			<figure class="mt-10 overflow-hidden rounded-2xl border border-border bg-[#181816]">
-				<video
-					aria-label="Claude proposes a correction, the Engramma app accepts it, ChatGPT answers with it"
-					class="block h-auto w-full"
-					controls
-					height="720"
-					playsinline
-					poster="/engramma/promo/across-assistants.jpg"
-					preload="none"
-					src="/engramma/promo/across-assistants.mp4"
-					width="1280"
-				></video>
-			</figure>
-		</div>
-	</section>
+	<EngrammaVideo client:visible />
 	<EngrammaTour client:visible />
 	<EngrammaBody />
 	<EngrammaEmbeddingStory client:visible />
