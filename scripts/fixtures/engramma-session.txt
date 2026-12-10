@@ -1,8 +1,8 @@
-Engramma 0.6.19-beta.1 — the capture behind the Engramma page
+Engramma 0.7.1-beta.1 — the capture behind the Engramma page
 ============================================================
 
 The terminal lines, the log rows and the figures of /engramma/ come from
-this session: the released binary (commit 5d0e02a), installed by the release
+this session: the released binary (commit 280eb7a), installed by the release
 installer into a temporary folder, on a fresh data root (ENGRAMMA_ROOT and
 ENGRAMMA_MODEL_DIR inside <tmp>), with the synthetic notes of the page
 (Gaia, Milano, Torino, Acme). The CLI prints in English since 0.6.19:
@@ -23,6 +23,7 @@ model (granite-embedding-97m-multilingual-r2, Apache-2.0) was pulled into
 <tmp>/models before S0; S16 shows the pull.
 
   S0    the binary and an empty memory
+  S0b   connect: one command for every assistant on the computer
   S1    the synthetic notes, then the count of the log
   S2    hero: a search that explains itself, then verify
   S3    meaning: the same question in other words, in another language
@@ -82,11 +83,12 @@ What the session showed, beyond the page
 ### S0 · the binary and an empty memory
 
 $ engramma --version
-engramma 0.6.19-beta.1 (commit 5d0e02a, schema 24)
+engramma 0.7.1-beta.1 (commit 280eb7a, schema 24)
 [exit 0]
 
 $ engramma init
 initialized: <tmp>/root
+Next: engramma connect
 [exit 0]
 
 $ engramma cell create work
@@ -103,38 +105,87 @@ $ nice -n 19 engramma model use granite-embedding-97m-multilingual-r2 --cell wor
 model granite-embedding-97m-multilingual-r2@835ad140 is building (config in <tmp>/root/config.json): `engramma embed` fills it, the search goes on with the current model
 [exit 0]
 
+### S0b · connect: one command for every assistant on the computer
+
+A computer of its own: a HOME inside <tmp> with the folders of Claude Desktop,
+Cursor and Gemini CLI, the real `claude` on the PATH, and a data root that is
+not there yet. Without a terminal to ask on, `connect` shows its plan and
+writes nothing; `--yes` connects them all.
+
+$ engramma connect
+Found 4 assistants on this computer:
+  Claude Code     connect    via `claude mcp add`, user scope
+  Claude Desktop  connect    ~/Library/Application Support/Claude/claude_desktop_config.json
+  Cursor          connect    ~/.cursor/mcp.json
+  Gemini CLI      connect    ~/.gemini/settings.json
+Memory: default
+Assistants may read it and propose notes, which wait for your decision; they never write.
+To give more: engramma grants concede --tool <id> --on default --actions write
+Would open default to proposals (policy write: propose): connect creates the data root, and every proposal waits for you.
+engramma: no terminal to ask on, so nothing was written: run again with --yes to connect them all, or choose with --client a,b
+[exit 2]
+
+$ engramma connect --yes
+The data root <tmp>/home-connect-root was not there: created it as `engramma init` does.
+Found 4 assistants on this computer:
+✓ Claude Code     via `claude mcp add`, user scope
+✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json · restart Claude Desktop
+✓ Cursor          ~/.cursor/mcp.json
+✓ Gemini CLI      ~/.gemini/settings.json
+Connected 4 · 0 already up to date
+default takes proposals now (policy write: propose) — every proposal waits for you; `engramma policy set write=off` closes it.
+[exit 0]
+
+$ engramma connect --yes
+Found 4 assistants on this computer:
+• Claude Code     already connected · up to date
+• Claude Desktop  already connected · up to date
+• Cursor          already connected · up to date
+• Gemini CLI      already connected · up to date
+Connected 0 · 4 already up to date
+[exit 0]
+
+$ engramma connect --status
+engramma 0.7.1-beta.1 at <tmp>/bin/bin/engramma
+root: <tmp>/home-connect-root · memory: default · update: check off, ENGRAMMA_NO_UPDATE_CHECK is set
+✓ Claude Code     mcp:claude-code · read, propose · via `claude mcp add`, user scope
+✓ Claude Desktop  mcp:claude-desktop · read, propose · ~/Library/Application Support/Claude/claude_desktop_config.json
+✓ Cursor          mcp:cursor · read, propose · ~/.cursor/mcp.json
+✓ Gemini CLI      mcp:gemini · read, propose · ~/.gemini/settings.json
+[exit 0]
+
 ### S1 · the synthetic notes of the mockup (Gaia, Milano, Torino, Acme)
 
 $ nice -n 19 engramma add <tmp>/notes/ufficio-torino.md --cell work --no-embed --source user --confidence stated --title "Ufficio a Torino" --tag ufficio --valid-from 2026-01-05
-added: 01M8DZ1WR00QBP8YH8T9GBMKZH
+added: 01M9FVNHSJKNC6747CAM78ER3N
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/gaia-milano.md --cell work --no-embed --source user --confidence stated --title "Gaia abita a Milano" --tag casa/milano --valid-from 2026-09-01
-added: 01M8DZ1WRK3PJQ9WT0GC7GVP4H
+added: 01M9FVNHTDJDE6DCBEAZSZ0ED2
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/trasloco.md --cell work --no-embed --source user --confidence stated --title "Trasloco: scatoloni da Torino" --tag casa
-added: 01M8DZ1WS4MNM3Q8X8ZE0RVV5K
+added: 01M9FVNHV7PZTKJ3524X87BFN8
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/nuovo-ufficio.md --cell work --no-embed --source user --confidence stated --title "Nuovo ufficio" --tag ufficio --valid-from 2027-04-01
-added: 01M8DZ1WSNMNSQBKS6PFRTCG6T
+added: 01M9FVNHW3E4EVQ6WNFR936E2P
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/lavoro-giulia.md --cell work --no-embed --source user --confidence stated --title "Il lavoro di Giulia" --tag amici
-added: 01M8DZ1WT6W5RQ1CR8QTQRWRCK
+added: 01M9FVNHWYC65H5W75XM0XY9SJ
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/acme-contratti.md --cell work --no-embed --source user --confidence stated --title "Contratti Acme" --tag lavoro/acme
-added: 01M8DZ1WTPS0FB7FY8D8TY108R
+added: 01M9FVNHXPPB29HT7KR9JQW3FZ
 [exit 0]
 
 $ nice -n 19 engramma add <tmp>/notes/acme-cfo.md --cell work --no-embed --source website --confidence external --title "CFO di Acme" --tag lavoro/acme
-added: 01M8DZ1WV8X79CX5276T0R3TGK
+added: 01M9FVNHYFW76YEQZ0FKK6QXTB
 [exit 0]
 
-$ nice -n 19 engramma supersede 01M8DZ1WR00QBP8YH8T9GBMKZH <tmp>/notes/ufficio-milano.md --cell work --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
-superseded: 01M8DZ1WR00QBP8YH8T9GBMKZH → 01M8DZ1WVRCMXFXCPYF339GJK6
+$ nice -n 19 engramma supersede 01M9FVNHSJKNC6747CAM78ER3N <tmp>/notes/ufficio-milano.md --cell work --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
+superseded: 01M9FVNHSJKNC6747CAM78ER3N → 01M9FVNHZ4H0V1TSYC6MYMWWTR
 [exit 0]
 
 $ nice -n 19 engramma embed --cell work
@@ -150,7 +201,7 @@ vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 8/8 note
 ### S2 · hero: a search that explains itself, then verify
 
 $ engramma search "where does Gaia live now?" --cell work
-1. [active] Gaia abita a Milano (GC7GVP4H)
+1. [active] Gaia abita a Milano (AZSZ0ED2)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: gai
@@ -163,7 +214,7 @@ $ engramma search "where does Gaia live now?" --cell work
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Il lavoro di Giulia (QTQRWRCK)
+2. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2726 (raw 0.1772)
    lists: vector
    semantic rank: 2
@@ -174,7 +225,7 @@ $ engramma search "where does Gaia live now?" --cell work
    validity: always → now
    source: user
 
-3. [active] Ufficio a Milano (F339GJK6)
+3. [active] Ufficio a Milano (6MYMWWTR)
    score 0.1090 (raw 0.0708)
    lists: vector
    semantic rank: 3
@@ -185,7 +236,7 @@ $ engramma search "where does Gaia live now?" --cell work
    validity: 2026-09-01 → now
    source: user
 
-4. [active] Trasloco: scatoloni da Torino (ZE0RVV5K)
+4. [active] Trasloco: scatoloni da Torino (4X87BFN8)
    score 0.0637 (raw 0.0414)
    lists: vector
    semantic rank: 4
@@ -202,9 +253,9 @@ log verified: 9 operations, hash chain, reconstruction and FTS index in place
 vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 8/8 notes
 [exit 0]
 
-$ engramma get 01M8DZ1WRK3PJQ9WT0GC7GVP4H --cell work
+$ engramma get 01M9FVNHTDJDE6DCBEAZSZ0ED2 --cell work
 ---
-id: 01M8DZ1WRK3PJQ9WT0GC7GVP4H
+id: 01M9FVNHTDJDE6DCBEAZSZ0ED2
 type: fact
 title: Gaia abita a Milano
 tags: [casa/milano]
@@ -212,8 +263,8 @@ source: user
 confidence: stated
 status: active
 valid_from: 2026-09-01
-created_at: 2026-11-27T07:38:25Z
-updated_at: 2026-11-27T07:38:25Z
+created_at: 2026-12-10T11:33:25Z
+updated_at: 2026-12-10T11:33:25Z
 ---
 Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.
 
@@ -222,7 +273,7 @@ Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.
 ### S3 · meaning: the same question in other words, in another language
 
 $ engramma search "Where does she live now?" --cell work
-1. [active] Gaia abita a Milano (GC7GVP4H)
+1. [active] Gaia abita a Milano (AZSZ0ED2)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -233,7 +284,7 @@ $ engramma search "Where does she live now?" --cell work
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Il lavoro di Giulia (QTQRWRCK)
+2. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.7917 (raw 0.5146)
    lists: vector
    semantic rank: 2
@@ -244,7 +295,7 @@ $ engramma search "Where does she live now?" --cell work
    validity: always → now
    source: user
 
-3. [active] Ufficio a Milano (F339GJK6)
+3. [active] Ufficio a Milano (6MYMWWTR)
    score 0.7113 (raw 0.4623)
    lists: vector
    semantic rank: 3
@@ -255,7 +306,7 @@ $ engramma search "Where does she live now?" --cell work
    validity: 2026-09-01 → now
    source: user
 
-4. [active] Trasloco: scatoloni da Torino (ZE0RVV5K)
+4. [active] Trasloco: scatoloni da Torino (4X87BFN8)
    score 0.4036 (raw 0.2623)
    lists: vector
    semantic rank: 4
@@ -270,7 +321,7 @@ $ engramma search "Where does she live now?" --cell work
 ### S4 · time: what is true today, and what was true in August
 
 $ engramma search office --cell work
-1. [active] Ufficio a Milano (F339GJK6)
+1. [active] Ufficio a Milano (6MYMWWTR)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -281,7 +332,7 @@ $ engramma search office --cell work
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5385 (raw 0.3500)
    lists: vector, graph
    semantic rank: 5
@@ -289,12 +340,12 @@ $ engramma search office --cell work
    cosine: 0.7493
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.64)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Contratti Acme (D8TY108R)
+3. [active] Contratti Acme (R9JQW3FZ)
    score 0.3599 (raw 0.2339)
    lists: vector
    semantic rank: 2
@@ -305,7 +356,7 @@ $ engramma search office --cell work
    validity: always → now
    source: user
 
-4. [active] Trasloco: scatoloni da Torino (ZE0RVV5K)
+4. [active] Trasloco: scatoloni da Torino (4X87BFN8)
    score 0.2901 (raw 0.1885)
    lists: vector
    semantic rank: 3
@@ -316,7 +367,7 @@ $ engramma search office --cell work
    validity: always → now
    source: user
 
-5. [active] Il lavoro di Giulia (QTQRWRCK)
+5. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2818 (raw 0.1832)
    lists: vector, graph
    semantic rank: 4
@@ -324,14 +375,14 @@ $ engramma search office --cell work
    cosine: 0.7799
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H) -mentions-> [[Giulia]] -mentions-> (note QTQRWRCK)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2) -mentions-> [[Giulia]] -mentions-> (note XM0XY9SJ)
    graph weight: 0.35 (gap 0.64)
    validity: always → now
    source: user
 [exit 0]
 
 $ engramma search office --cell work --as-of 2026-08-01
-1. [superseded] Ufficio a Torino (T9GBMKZH)
+1. [superseded] Ufficio a Torino (AM78ER3N)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -342,7 +393,7 @@ $ engramma search office --cell work --as-of 2026-08-01
    validity: 2026-01-05 → 2026-09-01
    source: user
 
-2. [active] Contratti Acme (D8TY108R)
+2. [active] Contratti Acme (R9JQW3FZ)
    score 0.1466 (raw 0.0953)
    lists: vector
    semantic rank: 2
@@ -353,7 +404,7 @@ $ engramma search office --cell work --as-of 2026-08-01
    validity: always → now
    source: user
 
-3. [active] Trasloco: scatoloni da Torino (ZE0RVV5K)
+3. [active] Trasloco: scatoloni da Torino (4X87BFN8)
    score 0.0424 (raw 0.0276)
    lists: vector
    semantic rank: 3
@@ -368,7 +419,7 @@ $ engramma search office --cell work --as-of 2026-08-01
 ### S5 · control: a claim from a web page waits outside the results
 
 $ engramma search "Who is Acme's CFO?" --cell work
-1. [active] Contratti Acme (D8TY108R)
+1. [active] Contratti Acme (R9JQW3FZ)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: acme
@@ -381,7 +432,7 @@ $ engramma search "Who is Acme's CFO?" --cell work
    validity: always → now
    source: user
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5701 (raw 0.3706)
    lists: vector, graph
    semantic rank: 4
@@ -389,12 +440,12 @@ $ engramma search "Who is Acme's CFO?" --cell work
    cosine: 0.7350
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.72, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2777 (raw 0.1805)
    lists: text, vector
    terms: acme
@@ -407,7 +458,7 @@ $ engramma search "Who is Acme's CFO?" --cell work
    validity: always → now
    source: user
 
-4. [active] Ufficio a Milano (F339GJK6)
+4. [active] Ufficio a Milano (6MYMWWTR)
    score 0.1988 (raw 0.1292)
    lists: vector
    semantic rank: 3
@@ -420,7 +471,7 @@ $ engramma search "Who is Acme's CFO?" --cell work
 [exit 0]
 
 $ engramma search "Who is Acme's CFO?" --cell work --include-quarantined --k 3
-1. [active] Contratti Acme (D8TY108R)
+1. [active] Contratti Acme (R9JQW3FZ)
    score 1.0000 (raw 0.5315)
    lists: text, vector
    terms: acme
@@ -433,7 +484,7 @@ $ engramma search "Who is Acme's CFO?" --cell work --include-quarantined --k 3
    validity: always → now
    source: user
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.6831 (raw 0.3631)
    lists: vector, graph
    semantic rank: 5
@@ -441,12 +492,12 @@ $ engramma search "Who is Acme's CFO?" --cell work --include-quarantined --k 3
    cosine: 0.7350
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.18, lists disagreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [quarantined] CFO di Acme (6T0R3TGK)
+3. [quarantined] CFO di Acme (FKK6QXTB)
    score 0.6114 (raw 0.3250)
    lists: text, vector
    terms: acme, cfo
@@ -493,36 +544,36 @@ $ claude -p "<remember one thing…>" \
 [exit 0]
   mcp_servers: ["engramma:connected"]
   tool_use: mcp__engramma__memory_propose {"text":"Auth moved to JWT; the sessions table was dropped.","title":"Auth: JWT","tags":["auth"],"confidence":"stated","reason":"Read in commit 4f1c"}
-  tool_result: {"decided_by":null,"existing":null,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q","note":null,"possible_duplicates":[{"cosine":0.7148450613021851,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.712465226650238,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.7101773619651794,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"},{"cosine":0.6961331963539124,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"},{"cosine":0.6889673471450806,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"}],"reason":null,"status":"pending"}
-  result: {"is_error":false,"num_turns":2,"result":"done"}
+  tool_result: {"status":"pending","id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.7148450613021851},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.712465226650238},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.7101773619651794},{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.6961331963539124},{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.6889673471450806}],"note":null}
+  result: {"is_error":false,"num_turns":2,"result":"done\n\nThe proposal (id `01M9FVNSPEKCZ5ZCGT2WCB6NCY`) is waiting for review, and nothing has been written yet. The server flagged 5 existing notes as possible duplicates, so check them when you review it."}
 
 ### S6 (continued) · you accept it, a second client reads
 
 $ engramma proposals --cell work
-[queued] EJKP3S2Q mcp:claude-code — Auth: JWT
+[queued] 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
 [exit 0]
 
-$ engramma proposals show 01M8DZ25VD1MDV2Q86EJKP3S2Q --cell work
+$ engramma proposals show 01M9FVNSPEKCZ5ZCGT2WCB6NCY --cell work
 ---
-id: 01M8DZ25VD1MDV2Q86EJKP3S2Q
+id: 01M9FVNSPEKCZ5ZCGT2WCB6NCY
 type: fact
 title: 'Auth: JWT'
 tags: [auth]
 source: mcp:claude-code
 confidence: stated
 status: quarantined
-created_at: 2026-11-27T07:38:34Z
-updated_at: 2026-11-27T07:38:34Z
+created_at: 2026-12-10T11:33:34Z
+updated_at: 2026-12-10T11:33:34Z
 ---
 Auth moved to JWT; the sessions table was dropped.
 
-proposed by mcp:claude-code at 2026-11-27T07:38:34Z
+proposed by mcp:claude-code at 2026-12-10T11:33:34Z
 reason: Read in commit 4f1c
 [exit 0]
 
 $ engramma search "How do we authenticate?" --cell work --k 2
-1. [active] Gaia abita a Milano (GC7GVP4H)
+1. [active] Gaia abita a Milano (AZSZ0ED2)
    score 1.0000 (raw 0.8498)
    lists: vector, graph
    semantic rank: 4
@@ -530,12 +581,12 @@ $ engramma search "How do we authenticate?" --cell work --k 2
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.01)
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Ufficio a Milano (F339GJK6)
+2. [active] Ufficio a Milano (6MYMWWTR)
    score 0.7649 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -547,40 +598,40 @@ $ engramma search "How do we authenticate?" --cell work --k 2
    source: user
 [exit 0]
 
-$ engramma proposals accept 01M8DZ25VD1MDV2Q86EJKP3S2Q --cell work
-accepted: 01M8DZ25VD1MDV2Q86EJKP3S2Q
+$ engramma proposals accept 01M9FVNSPEKCZ5ZCGT2WCB6NCY --cell work
+accepted: 01M9FVNSPEKCZ5ZCGT2WCB6NCY
 embedded: 1 (pending: 0)
 [exit 0]
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
+      decided by user@cli at 2026-12-10T11:33:39Z
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
 [exit 0]
 
-$ engramma history 01M8DZ25VD1MDV2Q86EJKP3S2Q --cell work
-proposed by mcp:claude-code at 2026-11-27T07:38:34Z — Read in commit 4f1c
-decided by user@cli at 2026-11-27T07:38:43Z
-v1  2026-11-27T07:38:34Z  Auth: JWT  [decide, user@cli]
+$ engramma history 01M9FVNSPEKCZ5ZCGT2WCB6NCY --cell work
+proposed by mcp:claude-code at 2026-12-10T11:33:34Z — Read in commit 4f1c
+decided by user@cli at 2026-12-10T11:33:39Z
+v1  2026-12-10T11:33:34Z  Auth: JWT  [decide, user@cli]
 [exit 0]
 
-$ engramma get 01M8DZ25VD1MDV2Q86EJKP3S2Q --cell work
+$ engramma get 01M9FVNSPEKCZ5ZCGT2WCB6NCY --cell work
 ---
-id: 01M8DZ25VD1MDV2Q86EJKP3S2Q
+id: 01M9FVNSPEKCZ5ZCGT2WCB6NCY
 type: fact
 title: 'Auth: JWT'
 tags: [auth]
 source: mcp:claude-code
 confidence: stated
 status: active
-created_at: 2026-11-27T07:38:34Z
-updated_at: 2026-11-27T07:38:43Z
+created_at: 2026-12-10T11:33:34Z
+updated_at: 2026-12-10T11:33:39Z
 ---
 Auth moved to JWT; the sessions table was dropped.
 [exit 0]
@@ -597,7 +648,7 @@ $ mcp-inspector --cli engramma mcp --cells work \
   "content": [
     {
       "type": "text",
-      "text": "{\n  \"hits\": [\n    {\n      \"explain\": {\n        \"bm25_rank\": null,\n        \"confidence\": \"stated\",\n        \"cosine\": 0.806820809841156,\n        \"fused_score\": 1.0,\n        \"lists\": [\n          \"vector\"\n        ],\n        \"matched_terms\": [],\n        \"semantic_rank\": 1,\n        \"source\": \"mcp:claude-code\",\n        \"support\": \"strong\",\n        \"valid_from\": null,\n        \"valid_to\": null,\n        \"via\": null,\n        \"winning_chunk\": 0\n      },\n      \"note\": {\n        \"body\": \"Auth moved to JWT; the sessions table was dropped.\",\n        \"confidence\": \"stated\",\n        \"created_at\": \"2026-11-27T07:38:34Z\",\n        \"id\": \"01M8DZ25VD1MDV2Q86EJKP3S2Q\",\n        \"source\": \"mcp:claude-code\",\n        \"status\": \"active\",\n        \"tags\": [\n          \"auth\"\n        ],\n        \"title\": \"Auth: JWT\",\n        \"type\": \"fact\",\n        \"updated_at\": \"2026-11-27T07:38:43Z\",\n        \"valid_from\": null,\n        \"valid_to\": null\n      },\n      \"raw_score\": 0.65,\n      \"score\": 1.0\n    },\n    {\n      \"explain\": {\n        \"bm25_rank\": null,\n        \"confidence\": \"stated\",\n        \"cosine\": 0.7328379154205322,\n        \"fused_score\": 0.3973055111939374,\n        \"lists\": [\n          \"vector\",\n          \"graph\"\n        ],\n        \"matched_terms\": [],\n        \"semantic_rank\": 5,\n        \"source\": \"user\",\n        \"support\": \"strong\",\n        \"valid_from\": \"2026-09-01\",\n        \"valid_to\": null,\n        \"via\": \"[[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)\",\n        \"winning_chunk\": 0\n      },\n      \"note\": {\n        \"body\": \"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\\n\",\n        \"confidence\": \"stated\",\n        \"created_at\": \"2026-11-27T07:38:25Z\",\n        \"id\": \"01M8DZ1WRK3PJQ9WT0GC7GVP4H\",\n        \"source\": \"user\",\n        \"status\": \"active\",\n        \"tags\": [\n          \"casa/milano\"\n        ],\n        \"title\": \"Gaia abita a Milano\",\n        \"type\": \"fact\",\n        \"updated_at\": \"2026-11-27T07:38:25Z\",\n        \"valid_from\": \"2026-09-01\",\n        \"valid_to\": null\n      },\n      \"raw_score\": 0.6082485822760593,\n      \"score\": 0.9357670496554757\n    }\n  ],\n  \"mode\": \"hybrid\",\n  \"query\": \"How do we authenticate?\"\n}"
+      "text": "{\n  \"query\": \"How do we authenticate?\",\n  \"mode\": \"hybrid\",\n  \"hits\": [\n    {\n      \"score\": 1.0,\n      \"raw_score\": 0.65,\n      \"explain\": {\n        \"matched_terms\": [],\n        \"bm25_rank\": null,\n        \"semantic_rank\": 1,\n        \"cosine\": 0.806820809841156,\n        \"fused_score\": 1.0,\n        \"lists\": [\n          \"vector\"\n        ],\n        \"support\": \"strong\",\n        \"winning_chunk\": 0,\n        \"via\": null,\n        \"confidence\": \"stated\",\n        \"valid_from\": null,\n        \"valid_to\": null,\n        \"source\": \"mcp:claude-code\"\n      },\n      \"note\": {\n        \"id\": \"01M9FVNSPEKCZ5ZCGT2WCB6NCY\",\n        \"type\": \"fact\",\n        \"title\": \"Auth: JWT\",\n        \"body\": \"Auth moved to JWT; the sessions table was dropped.\",\n        \"tags\": [\n          \"auth\"\n        ],\n        \"source\": \"mcp:claude-code\",\n        \"confidence\": \"stated\",\n        \"status\": \"active\",\n        \"valid_from\": null,\n        \"valid_to\": null,\n        \"created_at\": \"2026-12-10T11:33:34Z\",\n        \"updated_at\": \"2026-12-10T11:33:39Z\"\n      }\n    },\n    {\n      \"score\": 0.9357670496554757,\n      \"raw_score\": 0.6082485822760593,\n      \"explain\": {\n        \"matched_terms\": [],\n        \"bm25_rank\": null,\n        \"semantic_rank\": 5,\n        \"cosine\": 0.7328379154205322,\n        \"fused_score\": 0.3973055111939374,\n        \"lists\": [\n          \"vector\",\n          \"graph\"\n        ],\n        \"support\": \"strong\",\n        \"winning_chunk\": 0,\n        \"via\": \"[[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)\",\n        \"confidence\": \"stated\",\n        \"valid_from\": \"2026-09-01\",\n        \"valid_to\": null,\n        \"source\": \"user\"\n      },\n      \"note\": {\n        \"id\": \"01M9FVNHTDJDE6DCBEAZSZ0ED2\",\n        \"type\": \"fact\",\n        \"title\": \"Gaia abita a Milano\",\n        \"body\": \"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\\n\",\n        \"tags\": [\n          \"casa/milano\"\n        ],\n        \"source\": \"user\",\n        \"confidence\": \"stated\",\n        \"status\": \"active\",\n        \"valid_from\": \"2026-09-01\",\n        \"valid_to\": null,\n        \"created_at\": \"2026-12-10T11:33:25Z\",\n        \"updated_at\": \"2026-12-10T11:33:25Z\"\n      }\n    }\n  ]\n}"
     }
   ],
   "isError": false
@@ -633,79 +684,79 @@ max_auto_per_hour: 20
 
 $ engramma mcp --cells work --write work --actor cursor   (the client Cursor would run)
   memory_propose({"text":"Use pnpm, never npm, in this repo.","title":"Package manager","tags":["repo"],"confidence":"stated","reason":"The user said so in this chat"}) ->
-    {"decided_by":"reviewer:local","existing":null,"id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS","note":null,"possible_duplicates":[{"cosine":0.7451248168945312,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"},{"cosine":0.7402605414390564,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.733522355556488,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q"},{"cosine":0.7109583616256714,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.7030860185623169,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"},{"cosine":0.6851215362548828,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"}],"reason":"A stable fact the user stated","status":"accepted"}
+    {"status":"accepted","id":"01M9FVP10KQABGW9QS9ZJNHS3R","existing":null,"decided_by":"reviewer:local","reason":"A stable fact the user stated","possible_duplicates":[{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.7451248168945312},{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.7402605414390564},{"id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","cosine":0.733522355556488},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.7109583616256714},{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.7030860185623169},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.6851215362548828}],"note":null}
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
+      decided by reviewer:local at 2026-12-10T11:33:41Z
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
-DV16X35R  accept  reviewer:local  2026-11-27T07:38:45Z
-      proposal 2ERQ7WQS
+33MT0VDV  accept  reviewer:local  2026-12-10T11:33:41Z
+      proposal 9ZJNHS3R
       why: A stable fact the user stated
       reviewer local model ? confidence 0.9 prompt a3b3df60
 [exit 0]
 
 $ engramma mcp --cells work --write work --actor opencode   (the client OpenCode would run)
   memory_search({"query":"Which package manager?","limit":2}) ->
-    {"hits":[{"explain":{"bm25_rank":1,"confidence":"stated","cosine":0.9226946830749512,"fused_score":1,"lists":["text","vector"],"matched_terms":["packag","manag"],"semantic_rank":1,"source":"mcp:cursor","support":"strong","valid_from":null,"valid_to":null,"via":null,"winning_chunk":0},"note":{"body":"Use pnpm, never npm, in this repo.","confidence":"stated","created_at":"2026-11-27T07:38:45Z","id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS","source":"mcp:cursor","status":"active","tags":["repo"],"title":"Package manager","type":"fact","updated_at":"2026-11-27T07:38:45Z","valid_from":null,"valid_to":null},"raw_score":0.65,"score":1},{"explain":{"bm25_rank":null,"confidence":"stated","cosine":0.7052496075630188,"fused_score":0,"lists":["vector","graph"],"matched_terms":[],"semantic_rank":7,"source":"user","support":"weak","valid_from":"2026-09-01","valid_to":null,"via":"[[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)","winning_chunk":0},"note":{"body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","confidence":"stated","created_at":"2026-11-27T07:38:25Z","id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H","source":"user","status":"active","tags":["casa/milano"],"title":"Gaia abita a Milano","type":"fact","updated_at":"2026-11-27T07:38:25Z","valid_from":"2026-09-01","valid_to":null},"raw_score":0.35,"score":0.5384615384615384}],"mode":"hybrid","query":"Which package manager?"}
+    {"query":"Which package manager?","mode":"hybrid","hits":[{"score":1,"raw_score":0.65,"explain":{"matched_terms":["packag","manag"],"bm25_rank":1,"semantic_rank":1,"cosine":0.9226946830749512,"fused_score":1,"lists":["text","vector"],"support":"strong","winning_chunk":0,"via":null,"confidence":"stated","valid_from":null,"valid_to":null,"source":"mcp:cursor"},"note":{"id":"01M9FVP10KQABGW9QS9ZJNHS3R","type":"fact","title":"Package manager","body":"Use pnpm, never npm, in this repo.","tags":["repo"],"source":"mcp:cursor","confidence":"stated","status":"active","valid_from":null,"valid_to":null,"created_at":"2026-12-10T11:33:41Z","updated_at":"2026-12-10T11:33:41Z"}},{"score":0.5384615384615384,"raw_score":0.35,"explain":{"matched_terms":[],"bm25_rank":null,"semantic_rank":7,"cosine":0.7052496075630188,"fused_score":0,"lists":["vector","graph"],"support":"weak","winning_chunk":0,"via":"[[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)","confidence":"stated","valid_from":"2026-09-01","valid_to":null,"source":"user"},"note":{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","type":"fact","title":"Gaia abita a Milano","body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","tags":["casa/milano"],"source":"user","confidence":"stated","status":"active","valid_from":"2026-09-01","valid_to":null,"created_at":"2026-12-10T11:33:25Z","updated_at":"2026-12-10T11:33:25Z"}}]}
 
 ### S8 · hub, story 3: ChatGPT proposes something it read on a web page; Homun reads
 
 $ engramma mcp --cells work --write work --actor chatgpt   (the client ChatGPT's grant would carry)
   memory_propose({"text":"Acme's CFO is leaving in March.","title":"CFO di Acme","tags":["lavoro/acme"],"confidence":"inferred","reason":"Read on acme.example.com/news"}) ->
-    {"decided_by":null,"existing":null,"id":"01M8DZ2J43K4AHN18PES9N8MH0","note":null,"possible_duplicates":[{"cosine":0.8295828104019165,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"},{"cosine":0.7977344393730164,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"},{"cosine":0.7870046496391296,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.7688204050064087,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"},{"cosine":0.7639809250831604,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.722228467464447,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q"},{"cosine":0.7078759670257568,"id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS"}],"reason":null,"status":"pending"}
+    {"status":"pending","id":"01M9FVP2FN5905FPZTGERDF6AM","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.8295828104019165},{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.7977344393730164},{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.7870046496391296},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.7688204050064087},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.7639809250831604},{"id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","cosine":0.722228467464447},{"id":"01M9FVP10KQABGW9QS9ZJNHS3R","cosine":0.7078759670257568}],"note":null}
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
 [exit 0]
 
-$ engramma proposals show 01M8DZ2J43K4AHN18PES9N8MH0 --cell work
+$ engramma proposals show 01M9FVP2FN5905FPZTGERDF6AM --cell work
 ---
-id: 01M8DZ2J43K4AHN18PES9N8MH0
+id: 01M9FVP2FN5905FPZTGERDF6AM
 type: fact
 title: CFO di Acme
 tags: [lavoro/acme]
 source: mcp:chatgpt
 confidence: inferred
 status: quarantined
-created_at: 2026-11-27T07:38:47Z
-updated_at: 2026-11-27T07:38:47Z
+created_at: 2026-12-10T11:33:43Z
+updated_at: 2026-12-10T11:33:43Z
 ---
 Acme's CFO is leaving in March.
 
-proposed by mcp:chatgpt at 2026-11-27T07:38:47Z
+proposed by mcp:chatgpt at 2026-12-10T11:33:43Z
 declared client: site-capture-driver 0.0.1
 reason: Read on acme.example.com/news
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
-DV16X35R  accept  reviewer:local  2026-11-27T07:38:45Z
-      proposal 2ERQ7WQS
+33MT0VDV  accept  reviewer:local  2026-12-10T11:33:41Z
+      proposal 9ZJNHS3R
       why: A stable fact the user stated
       reviewer local model ? confidence 0.9 prompt a3b3df60
 [exit 0]
 
 $ engramma search "Who is Acme's CFO?" --cell work --k 3
-1. [active] Contratti Acme (D8TY108R)
+1. [active] Contratti Acme (R9JQW3FZ)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: acme
@@ -718,7 +769,7 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
    validity: always → now
    source: user
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.6119 (raw 0.3977)
    lists: vector, graph
    semantic rank: 5
@@ -726,12 +777,12 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
    cosine: 0.7350
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.70, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2975 (raw 0.1934)
    lists: text, vector
    terms: acme
@@ -747,51 +798,51 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
 
 $ engramma mcp --cells work --write work --actor homun   (the client Homun would run)
   memory_search({"query":"Who is Acme's CFO?","limit":3}) ->
-    {"hits":[{"explain":{"bm25_rank":1,"confidence":"stated","cosine":0.8582834005355835,"fused_score":1,"lists":["text","vector"],"matched_terms":["acme"],"semantic_rank":1,"source":"user","support":"strong","valid_from":null,"valid_to":null,"via":null,"winning_chunk":0},"note":{"body":"Acme firma solo contratti annuali.\n","confidence":"stated","created_at":"2026-11-27T07:38:25Z","id":"01M8DZ1WTPS0FB7FY8D8TY108R","source":"user","status":"active","tags":["lavoro/acme"],"title":"Contratti Acme","type":"fact","updated_at":"2026-11-27T07:38:25Z","valid_from":null,"valid_to":null},"raw_score":0.65,"score":1},{"explain":{"bm25_rank":null,"confidence":"stated","cosine":0.735042929649353,"fused_score":0.07343064476664278,"lists":["vector","graph"],"matched_terms":[],"semantic_rank":5,"source":"user","support":"weak","valid_from":"2026-09-01","valid_to":null,"via":"[[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)","winning_chunk":0},"note":{"body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","confidence":"stated","created_at":"2026-11-27T07:38:25Z","id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H","source":"user","status":"active","tags":["casa/milano"],"title":"Gaia abita a Milano","type":"fact","updated_at":"2026-11-27T07:38:25Z","valid_from":"2026-09-01","valid_to":null},"raw_score":0.3977299190983178,"score":0.6118921832281812},{"explain":{"bm25_rank":2,"confidence":"stated","cosine":0.7997913360595703,"fused_score":0.29754278728101935,"lists":["text","vector"],"matched_terms":["acme"],"semantic_rank":2,"source":"user","support":"strong","valid_from":null,"valid_to":null,"via":null,"winning_chunk":0},"note":{"body":"[[Giulia]] ha iniziato a novembre in [[Acme]]: si occupa di pricing.\n","confidence":"stated","created_at":"2026-11-27T07:38:25Z","id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK","source":"user","status":"active","tags":["amici"],"title":"Il lavoro di Giulia","type":"fact","updated_at":"2026-11-27T07:38:25Z","valid_from":null,"valid_to":null},"raw_score":0.19340281173266258,"score":0.29754278728101935}],"mode":"hybrid","query":"Who is Acme's CFO?"}
+    {"query":"Who is Acme's CFO?","mode":"hybrid","hits":[{"score":1,"raw_score":0.65,"explain":{"matched_terms":["acme"],"bm25_rank":1,"semantic_rank":1,"cosine":0.8582834005355835,"fused_score":1,"lists":["text","vector"],"support":"strong","winning_chunk":0,"via":null,"confidence":"stated","valid_from":null,"valid_to":null,"source":"user"},"note":{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","type":"fact","title":"Contratti Acme","body":"Acme firma solo contratti annuali.\n","tags":["lavoro/acme"],"source":"user","confidence":"stated","status":"active","valid_from":null,"valid_to":null,"created_at":"2026-12-10T11:33:26Z","updated_at":"2026-12-10T11:33:26Z"}},{"score":0.6118921832281812,"raw_score":0.3977299190983178,"explain":{"matched_terms":[],"bm25_rank":null,"semantic_rank":5,"cosine":0.735042929649353,"fused_score":0.07343064476664278,"lists":["vector","graph"],"support":"weak","winning_chunk":0,"via":"[[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)","confidence":"stated","valid_from":"2026-09-01","valid_to":null,"source":"user"},"note":{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","type":"fact","title":"Gaia abita a Milano","body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","tags":["casa/milano"],"source":"user","confidence":"stated","status":"active","valid_from":"2026-09-01","valid_to":null,"created_at":"2026-12-10T11:33:25Z","updated_at":"2026-12-10T11:33:25Z"}},{"score":0.29754278728101935,"raw_score":0.19340281173266258,"explain":{"matched_terms":["acme"],"bm25_rank":2,"semantic_rank":2,"cosine":0.7997913360595703,"fused_score":0.29754278728101935,"lists":["text","vector"],"support":"strong","winning_chunk":0,"via":null,"confidence":"stated","valid_from":null,"valid_to":null,"source":"user"},"note":{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","type":"fact","title":"Il lavoro di Giulia","body":"[[Giulia]] ha iniziato a novembre in [[Acme]]: si occupa di pricing.\n","tags":["amici"],"source":"user","confidence":"stated","status":"active","valid_from":null,"valid_to":null,"created_at":"2026-12-10T11:33:26Z","updated_at":"2026-12-10T11:33:26Z"}}]}
 
 ### S9 · the limit of confidence: the reviewer is not sure enough
 
 $ engramma mcp --cells work --write work --actor cursor   (the reviewer answers 0.6, under min_confidence 0.8)
   memory_propose({"text":"The stand-up is at 9:30.","title":"Stand-up","confidence":"stated","reason":"The user said so, once"}) ->
-    {"decided_by":null,"existing":null,"id":"01M8DZ2M41HBT11QVRDMDJ7SAF","note":null,"possible_duplicates":[{"cosine":0.7681463360786438,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"},{"cosine":0.7623705267906189,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.7614837288856506,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.7599204778671265,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"},{"cosine":0.7491957545280457,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q"},{"cosine":0.7212764024734497,"id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS"},{"cosine":0.7087185382843018,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"}],"reason":null,"status":"pending"}
+    {"status":"pending","id":"01M9FVP4C2BWRV793M6ZX8177C","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.7681463360786438},{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.7623705267906189},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.7614837288856506},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.7599204778671265},{"id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","cosine":0.7491957545280457},{"id":"01M9FVP10KQABGW9QS9ZJNHS3R","cosine":0.7212764024734497},{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.7087185382843018}],"note":null}
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
 [exit 0]
 
-$ engramma proposals show 01M8DZ2M41HBT11QVRDMDJ7SAF --cell work
+$ engramma proposals show 01M9FVP4C2BWRV793M6ZX8177C --cell work
 ---
-id: 01M8DZ2M41HBT11QVRDMDJ7SAF
+id: 01M9FVP4C2BWRV793M6ZX8177C
 type: fact
 title: Stand-up
 source: mcp:cursor
 confidence: stated
 status: quarantined
-created_at: 2026-11-27T07:38:49Z
-updated_at: 2026-11-27T07:38:49Z
+created_at: 2026-12-10T11:33:44Z
+updated_at: 2026-12-10T11:33:44Z
 ---
 The stand-up is at 9:30.
 
-proposed by mcp:cursor at 2026-11-27T07:38:49Z
+proposed by mcp:cursor at 2026-12-10T11:33:45Z
 declared client: site-capture-driver 0.0.1
 reason: The user said so, once
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
-DV16X35R  accept  reviewer:local  2026-11-27T07:38:45Z
-      proposal 2ERQ7WQS
+33MT0VDV  accept  reviewer:local  2026-12-10T11:33:41Z
+      proposal 9ZJNHS3R
       why: A stable fact the user stated
       reviewer local model ? confidence 0.9 prompt a3b3df60
 [exit 0]
@@ -847,33 +898,33 @@ $ engramma decisions --cell work --json
   "cell": "work",
   "decisions": [
     {
-      "actor": "user@cli",
-      "decided_at": "2026-11-27T07:38:43Z",
+      "op_id": "01M9FVNZFY9YYV6NMJ6KRMS23A",
+      "proposal": "01M9FVNSPEKCZ5ZCGT2WCB6NCY",
+      "target": null,
       "decision": "accept",
-      "op_id": "01M8DZ2EP8FYBP128CJ1CCVBGT",
-      "proposal": "01M8DZ25VD1MDV2Q86EJKP3S2Q",
+      "actor": "user@cli",
+      "decided_at": "2026-12-10T11:33:39Z",
       "reason": "accepted from the CLI",
-      "reverted_by": null,
       "review": null,
-      "state": "active",
-      "target": null
+      "reverted_by": null,
+      "state": "active"
     },
     {
-      "actor": "reviewer:local",
-      "decided_at": "2026-11-27T07:38:45Z",
+      "op_id": "01M9FVP125DQ0WS66K33MT0VDV",
+      "proposal": "01M9FVP10KQABGW9QS9ZJNHS3R",
+      "target": null,
       "decision": "accept",
-      "op_id": "01M8DZ2GJ5CT08BTNCDV16X35R",
-      "proposal": "01M8DZ2GGJ7QMCSZCW2ERQ7WQS",
+      "actor": "reviewer:local",
+      "decided_at": "2026-12-10T11:33:41Z",
       "reason": "A stable fact the user stated",
-      "reverted_by": null,
       "review": {
         "confidence": 0.9,
         "model": null,
         "name": "local",
         "prompt_hash": "a3b3df6091891f53c1800063c13edcacfd573f5f73bee4e7e80ba0d40883911e"
       },
-      "state": "active",
-      "target": null
+      "reverted_by": null,
+      "state": "active"
     }
   ]
 }
@@ -885,56 +936,56 @@ $ engramma policy set --cell work write=propose
 policy updated
 [exit 0]
 
-$ engramma mcp --cells work --write work --actor claude-code   (corrects the note 01M8DZ1WTPS0FB7FY8D8TY108R)
-  memory_propose({"text":"Acme signs quarterly contracts.","title":"Contratti Acme","tags":["lavoro/acme"],"confidence":"stated","reason":"The user corrected it","supersedes":"01M8DZ1WTPS0FB7FY8D8TY108R"}) ->
-    {"decided_by":null,"existing":null,"id":"01M8DZ2N7J3A42WB3CXTJBET9A","note":null,"possible_duplicates":[{"cosine":0.9477298855781555,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"},{"cosine":0.8159127235412598,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.7685341238975525,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"},{"cosine":0.7527779936790466,"id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS"},{"cosine":0.7445319294929504,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.7286145687103271,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"},{"cosine":0.7038776278495789,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q"}],"reason":null,"status":"pending"}
+$ engramma mcp --cells work --write work --actor claude-code   (corrects the note 01M9FVNHXPPB29HT7KR9JQW3FZ)
+  memory_propose({"text":"Acme signs quarterly contracts.","title":"Contratti Acme","tags":["lavoro/acme"],"confidence":"stated","reason":"The user corrected it","supersedes":"01M9FVNHXPPB29HT7KR9JQW3FZ"}) ->
+    {"status":"pending","id":"01M9FVP5AW7T3MVZYX4GV4TZ5X","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.9477298855781555},{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.8159127235412598},{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.7685341238975525},{"id":"01M9FVP10KQABGW9QS9ZJNHS3R","cosine":0.7527779936790466},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.7445319294929504},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.7286145687103271},{"id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","cosine":0.7038776278495789}],"note":null}
 
-$ engramma mcp --cells work --write work --actor codex   (corrects the note 01M8DZ1WTPS0FB7FY8D8TY108R)
-  memory_propose({"text":"Acme signs two-year contracts.","title":"Contratti Acme","tags":["lavoro/acme"],"confidence":"stated","reason":"The user corrected it on the phone","supersedes":"01M8DZ1WTPS0FB7FY8D8TY108R"}) ->
-    {"decided_by":null,"existing":null,"id":"01M8DZ2NYYGH1BXSDY7M5TN869","note":null,"possible_duplicates":[{"cosine":0.9510670304298401,"id":"01M8DZ1WTPS0FB7FY8D8TY108R"},{"cosine":0.8141228556632996,"id":"01M8DZ1WT6W5RQ1CR8QTQRWRCK"},{"cosine":0.772199809551239,"id":"01M8DZ1WVRCMXFXCPYF339GJK6"},{"cosine":0.7502134442329407,"id":"01M8DZ2GGJ7QMCSZCW2ERQ7WQS"},{"cosine":0.7479555010795593,"id":"01M8DZ1WS4MNM3Q8X8ZE0RVV5K"},{"cosine":0.746464729309082,"id":"01M8DZ1WRK3PJQ9WT0GC7GVP4H"},{"cosine":0.7016895413398743,"id":"01M8DZ25VD1MDV2Q86EJKP3S2Q"}],"reason":null,"status":"pending"}
+$ engramma mcp --cells work --write work --actor codex   (corrects the note 01M9FVNHXPPB29HT7KR9JQW3FZ)
+  memory_propose({"text":"Acme signs two-year contracts.","title":"Contratti Acme","tags":["lavoro/acme"],"confidence":"stated","reason":"The user corrected it on the phone","supersedes":"01M9FVNHXPPB29HT7KR9JQW3FZ"}) ->
+    {"status":"pending","id":"01M9FVP61S5DNCR9PGZTFWA0E6","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVNHXPPB29HT7KR9JQW3FZ","cosine":0.9510670304298401},{"id":"01M9FVNHWYC65H5W75XM0XY9SJ","cosine":0.8141228556632996},{"id":"01M9FVNHZ4H0V1TSYC6MYMWWTR","cosine":0.772199809551239},{"id":"01M9FVP10KQABGW9QS9ZJNHS3R","cosine":0.7502134442329407},{"id":"01M9FVNHV7PZTKJ3524X87BFN8","cosine":0.7479555010795593},{"id":"01M9FVNHTDJDE6DCBEAZSZ0ED2","cosine":0.746464729309082},{"id":"01M9FVNSPEKCZ5ZCGT2WCB6NCY","cosine":0.7016895413398743}],"note":null}
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
-[queued] XTJBET9A mcp:claude-code — Contratti Acme
+[queued] 4GV4TZ5X mcp:claude-code — Contratti Acme
       reason: The user corrected it
-      correction of D8TY108R
-[queued] 7M5TN869 mcp:codex — Contratti Acme
+      correction of R9JQW3FZ
+[queued] ZTFWA0E6 mcp:codex — Contratti Acme
       reason: The user corrected it on the phone
-      correction of D8TY108R
+      correction of R9JQW3FZ
 [exit 0]
 
-$ engramma proposals accept 01M8DZ2N7J3A42WB3CXTJBET9A --cell work
-accepted: 01M8DZ2N7J3A42WB3CXTJBET9A
+$ engramma proposals accept 01M9FVP5AW7T3MVZYX4GV4TZ5X --cell work
+accepted: 01M9FVP5AW7T3MVZYX4GV4TZ5X
 embedded: 4 (pending: 0)
 [exit 0]
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
- XTJBET9A mcp:claude-code — Contratti Acme
+ 4GV4TZ5X mcp:claude-code — Contratti Acme
       reason: The user corrected it
-      correction of D8TY108R
-      decided by user@cli at 2026-11-27T07:38:51Z
-[queued] 7M5TN869 mcp:codex — Contratti Acme
+      correction of R9JQW3FZ
+      decided by user@cli at 2026-12-10T11:33:47Z
+[queued] ZTFWA0E6 mcp:codex — Contratti Acme
       reason: The user corrected it on the phone
-      correction of D8TY108R
+      correction of R9JQW3FZ
 [exit 0]
 
 $ engramma conflicts --cell work
@@ -942,7 +993,7 @@ no conflict copies
 [exit 0]
 
 $ engramma search "Which contracts does Acme sign?" --cell work --k 4
-1. [active] Contratti Acme (XTJBET9A)
+1. [active] Contratti Acme (4GV4TZ5X)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: contract, acme, sign
@@ -955,7 +1006,7 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 4
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5640 (raw 0.3666)
    lists: vector, graph
    semantic rank: 6
@@ -963,12 +1014,12 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 4
    cosine: 0.7100
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.80, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2018 (raw 0.1312)
    lists: text, vector
    terms: acme
@@ -981,7 +1032,7 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 4
    validity: always → now
    source: user
 
-4. [active] Ufficio a Milano (F339GJK6)
+4. [active] Ufficio a Milano (6MYMWWTR)
    score 0.1135 (raw 0.0738)
    lists: vector, graph
    semantic rank: 4
@@ -989,31 +1040,31 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 4
    cosine: 0.7459
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H) -mentions-> [[Milano]] -mentions-> (note F339GJK6)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2) -mentions-> [[Milano]] -mentions-> (note 6MYMWWTR)
    graph weight: 0.35 (gap 0.80, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 [exit 0]
 
-$ engramma get 01M8DZ1WTPS0FB7FY8D8TY108R --cell work
+$ engramma get 01M9FVNHXPPB29HT7KR9JQW3FZ --cell work
 ---
-id: 01M8DZ1WTPS0FB7FY8D8TY108R
+id: 01M9FVNHXPPB29HT7KR9JQW3FZ
 type: fact
 title: Contratti Acme
 tags: [lavoro/acme]
 source: user
 confidence: stated
 status: superseded
-valid_to: 2026-11-27
-created_at: 2026-11-27T07:38:25Z
-updated_at: 2026-11-27T07:38:51Z
+valid_to: 2026-12-10
+created_at: 2026-12-10T11:33:26Z
+updated_at: 2026-12-10T11:33:47Z
 ---
 Acme firma solo contratti annuali.
 
 [exit 0]
 
-$ engramma history 01M8DZ1WTPS0FB7FY8D8TY108R --cell work
-v1  2026-11-27T07:38:25Z  Contratti Acme  [decide, user@cli]
+$ engramma history 01M9FVNHXPPB29HT7KR9JQW3FZ --cell work
+v1  2026-12-10T11:33:26Z  Contratti Acme  [decide, user@cli]
 [exit 0]
 
 $ engramma verify --cell work
@@ -1023,28 +1074,28 @@ vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 14/14 no
 
 ### S11b · the second correction is refused: exit 4, and it stays in the queue
 
-$ engramma proposals accept 01M8DZ2NYYGH1BXSDY7M5TN869 --cell work
-engramma: correction rejected: 01M8DZ1WTPS0FB7FY8D8TY108R is not the current version — already corrected by 01M8DZ2N7J3A42WB3CXTJBET9A — reject the proposal (`engramma proposals reject <id>`) or propose again on the current note (01M8DZ2N7J3A42WB3CXTJBET9A)
+$ engramma proposals accept 01M9FVP61S5DNCR9PGZTFWA0E6 --cell work
+engramma: correction rejected: 01M9FVNHXPPB29HT7KR9JQW3FZ is not the current version — already corrected by 01M9FVP5AW7T3MVZYX4GV4TZ5X — reject the proposal (`engramma proposals reject <id>`) or propose again on the current note (01M9FVP5AW7T3MVZYX4GV4TZ5X)
 [exit 4]
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
- XTJBET9A mcp:claude-code — Contratti Acme
+ 4GV4TZ5X mcp:claude-code — Contratti Acme
       reason: The user corrected it
-      correction of D8TY108R
-      decided by user@cli at 2026-11-27T07:38:51Z
-[queued] 7M5TN869 mcp:codex — Contratti Acme
+      correction of R9JQW3FZ
+      decided by user@cli at 2026-12-10T11:33:47Z
+[queued] ZTFWA0E6 mcp:codex — Contratti Acme
       reason: The user corrected it on the phone
-      correction of D8TY108R
+      correction of R9JQW3FZ
 [exit 0]
 
 $ engramma conflicts --cell work
@@ -1052,7 +1103,7 @@ no conflict copies
 [exit 0]
 
 $ engramma search "Which contracts does Acme sign?" --cell work --k 3
-1. [active] Contratti Acme (XTJBET9A)
+1. [active] Contratti Acme (4GV4TZ5X)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: contract, acme, sign
@@ -1065,7 +1116,7 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 3
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5640 (raw 0.3666)
    lists: vector, graph
    semantic rank: 6
@@ -1073,12 +1124,12 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 3
    cosine: 0.7100
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.80, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2018 (raw 0.1312)
    lists: text, vector
    terms: acme
@@ -1092,25 +1143,25 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 3
    source: user
 [exit 0]
 
-$ engramma get 01M8DZ1WTPS0FB7FY8D8TY108R --cell work
+$ engramma get 01M9FVNHXPPB29HT7KR9JQW3FZ --cell work
 ---
-id: 01M8DZ1WTPS0FB7FY8D8TY108R
+id: 01M9FVNHXPPB29HT7KR9JQW3FZ
 type: fact
 title: Contratti Acme
 tags: [lavoro/acme]
 source: user
 confidence: stated
 status: superseded
-valid_to: 2026-11-27
-created_at: 2026-11-27T07:38:25Z
-updated_at: 2026-11-27T07:38:51Z
+valid_to: 2026-12-10
+created_at: 2026-12-10T11:33:26Z
+updated_at: 2026-12-10T11:33:47Z
 ---
 Acme firma solo contratti annuali.
 
 [exit 0]
 
-$ engramma history 01M8DZ1WTPS0FB7FY8D8TY108R --cell work
-v1  2026-11-27T07:38:25Z  Contratti Acme  [decide, user@cli]
+$ engramma history 01M9FVNHXPPB29HT7KR9JQW3FZ --cell work
+v1  2026-12-10T11:33:26Z  Contratti Acme  [decide, user@cli]
 [exit 0]
 
 $ engramma verify --cell work
@@ -1135,7 +1186,7 @@ vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 14/14 no
 [exit 0]
 
 $ engramma search "How do we authenticate?" --cell work --k 3
-1. [active] Auth: JWT (EJKP3S2Q)
+1. [active] Auth: JWT (2WCB6NCY)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -1146,7 +1197,7 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.9358 (raw 0.6082)
    lists: vector, graph
    semantic rank: 6
@@ -1154,12 +1205,12 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.48)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.5306 (raw 0.3449)
    lists: vector, graph
    semantic rank: 4
@@ -1167,7 +1218,7 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    cosine: 0.7470
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H) -mentions-> [[Giulia]] -mentions-> (note QTQRWRCK)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2) -mentions-> [[Giulia]] -mentions-> (note XM0XY9SJ)
    graph weight: 0.35 (gap 0.48)
    validity: always → now
    source: user
@@ -1176,7 +1227,7 @@ $ engramma search "How do we authenticate?" --cell work --k 3
 ### S13 · what a reader gets in each story
 
 $ engramma search "How do we authenticate?" --cell work --k 3
-1. [active] Auth: JWT (EJKP3S2Q)
+1. [active] Auth: JWT (2WCB6NCY)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -1187,7 +1238,7 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.9358 (raw 0.6082)
    lists: vector, graph
    semantic rank: 6
@@ -1195,12 +1246,12 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.48)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.5306 (raw 0.3449)
    lists: vector, graph
    semantic rank: 4
@@ -1208,14 +1259,14 @@ $ engramma search "How do we authenticate?" --cell work --k 3
    cosine: 0.7470
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WVRCMXFXCPYF339GJK6]] -mentions-> [[Milano]] -mentions-> (note GC7GVP4H) -mentions-> [[Giulia]] -mentions-> (note QTQRWRCK)
+   via: [[note:01M9FVNHZ4H0V1TSYC6MYMWWTR]] -mentions-> [[Milano]] -mentions-> (note AZSZ0ED2) -mentions-> [[Giulia]] -mentions-> (note XM0XY9SJ)
    graph weight: 0.35 (gap 0.48)
    validity: always → now
    source: user
 [exit 0]
 
 $ engramma search "Which package manager?" --cell work --k 3
-1. [active] Package manager (2ERQ7WQS)
+1. [active] Package manager (9ZJNHS3R)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: packag, manag
@@ -1228,7 +1279,7 @@ $ engramma search "Which package manager?" --cell work --k 3
    validity: always → now
    source: mcp:cursor
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5385 (raw 0.3500)
    lists: vector, graph
    semantic rank: 7
@@ -1236,12 +1287,12 @@ $ engramma search "Which package manager?" --cell work --k 3
    cosine: 0.7052
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.83, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Contratti Acme (XTJBET9A)
+3. [active] Contratti Acme (4GV4TZ5X)
    score 0.1742 (raw 0.1132)
    lists: vector
    semantic rank: 2
@@ -1254,7 +1305,7 @@ $ engramma search "Which package manager?" --cell work --k 3
 [exit 0]
 
 $ engramma search "Who is Acme's CFO?" --cell work --k 3
-1. [active] Contratti Acme (XTJBET9A)
+1. [active] Contratti Acme (4GV4TZ5X)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: acme
@@ -1267,7 +1318,7 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.6070 (raw 0.3945)
    lists: vector, graph
    semantic rank: 5
@@ -1275,12 +1326,12 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
    cosine: 0.7350
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.72, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2777 (raw 0.1805)
    lists: text, vector
    terms: acme
@@ -1296,8 +1347,8 @@ $ engramma search "Who is Acme's CFO?" --cell work --k 3
 
 ### S14 · a real revert of the first correction: the second is decidable again
 
-$ engramma revert 01M8DZ2PBWWEVDCV7V8YJXM41S --cell work --dry-run
-would revert: the proposal goes back to the queue: XTJBET9A
+$ engramma revert 01M9FVP6DX4M4VYXKXBMTVEE0J --cell work --dry-run
+would revert: the proposal goes back to the queue: 4GV4TZ5X
 [exit 0]
 
 $ engramma verify --cell work
@@ -1305,39 +1356,39 @@ log verified: 21 operations, hash chain, reconstruction and FTS index in place
 vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 14/14 notes
 [exit 0]
 
-$ engramma revert 01M8DZ2PBWWEVDCV7V8YJXM41S --cell work --yes
-reverted: the proposal goes back to the queue: XTJBET9A
+$ engramma revert 01M9FVP6DX4M4VYXKXBMTVEE0J --cell work --yes
+reverted: the proposal goes back to the queue: 4GV4TZ5X
 [exit 0]
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
-[queued] XTJBET9A mcp:claude-code — Contratti Acme
+[queued] 4GV4TZ5X mcp:claude-code — Contratti Acme
       reason: The user corrected it
-      correction of D8TY108R
-[queued] 7M5TN869 mcp:codex — Contratti Acme
+      correction of R9JQW3FZ
+[queued] ZTFWA0E6 mcp:codex — Contratti Acme
       reason: The user corrected it on the phone
-      correction of D8TY108R
+      correction of R9JQW3FZ
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
-DV16X35R  accept  reviewer:local  2026-11-27T07:38:45Z
-      proposal 2ERQ7WQS
+33MT0VDV  accept  reviewer:local  2026-12-10T11:33:41Z
+      proposal 9ZJNHS3R
       why: A stable fact the user stated
       reviewer local model ? confidence 0.9 prompt a3b3df60
-8YJXM41S  accept  user@cli  2026-11-27T07:38:51Z
-      proposal XTJBET9A
+BMTVEE0J  accept  user@cli  2026-12-10T11:33:47Z
+      proposal 4GV4TZ5X
       why: accepted from the CLI
       reverted
 [exit 0]
@@ -1346,88 +1397,88 @@ $ engramma conflicts --cell work
 no conflict copies
 [exit 0]
 
-$ engramma get 01M8DZ1WTPS0FB7FY8D8TY108R --cell work
+$ engramma get 01M9FVNHXPPB29HT7KR9JQW3FZ --cell work
 ---
-id: 01M8DZ1WTPS0FB7FY8D8TY108R
+id: 01M9FVNHXPPB29HT7KR9JQW3FZ
 type: fact
 title: Contratti Acme
 tags: [lavoro/acme]
 source: user
 confidence: stated
 status: active
-created_at: 2026-11-27T07:38:25Z
-updated_at: 2026-11-27T07:38:55Z
+created_at: 2026-12-10T11:33:26Z
+updated_at: 2026-12-10T11:33:26Z
 ---
 Acme firma solo contratti annuali.
 
 [exit 0]
 
-$ engramma proposals accept 01M8DZ2NYYGH1BXSDY7M5TN869 --cell work
-accepted: 01M8DZ2NYYGH1BXSDY7M5TN869
+$ engramma proposals accept 01M9FVP61S5DNCR9PGZTFWA0E6 --cell work
+accepted: 01M9FVP61S5DNCR9PGZTFWA0E6
 embedded: 0 (pending: 0)
 [exit 0]
 
 ### S14b · you keep one correction and refuse the other
 
-$ engramma proposals accept 01M8DZ2N7J3A42WB3CXTJBET9A --cell work
-engramma: correction rejected: 01M8DZ1WTPS0FB7FY8D8TY108R is not the current version — already corrected by 01M8DZ2NYYGH1BXSDY7M5TN869 — reject the proposal (`engramma proposals reject <id>`) or propose again on the current note (01M8DZ2NYYGH1BXSDY7M5TN869)
+$ engramma proposals accept 01M9FVP5AW7T3MVZYX4GV4TZ5X --cell work
+engramma: correction rejected: 01M9FVNHXPPB29HT7KR9JQW3FZ is not the current version — already corrected by 01M9FVP61S5DNCR9PGZTFWA0E6 — reject the proposal (`engramma proposals reject <id>`) or propose again on the current note (01M9FVP61S5DNCR9PGZTFWA0E6)
 [exit 4]
 
-$ engramma proposals reject 01M8DZ2N7J3A42WB3CXTJBET9A --cell work --reason "The user said two-year contracts on the phone"
-rejected (tombstone): 01M8DZ2N7J3A42WB3CXTJBET9A
+$ engramma proposals reject 01M9FVP5AW7T3MVZYX4GV4TZ5X --cell work --reason "The user said two-year contracts on the phone"
+rejected (tombstone): 01M9FVP5AW7T3MVZYX4GV4TZ5X
 [exit 0]
 
 $ engramma proposals --cell work
- EJKP3S2Q mcp:claude-code — Auth: JWT
+ 2WCB6NCY mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:38:43Z
- 2ERQ7WQS mcp:cursor — Package manager
+      decided by user@cli at 2026-12-10T11:33:39Z
+ 9ZJNHS3R mcp:cursor — Package manager
       reason: The user said so in this chat
-      decided by reviewer:local at 2026-11-27T07:38:45Z
-[queued] ES9N8MH0 mcp:chatgpt — CFO di Acme
+      decided by reviewer:local at 2026-12-10T11:33:41Z
+[queued] GERDF6AM mcp:chatgpt — CFO di Acme
       reason: Read on acme.example.com/news
-[queued] DMDJ7SAF mcp:cursor — Stand-up
+[queued] 6ZX8177C mcp:cursor — Stand-up
       reason: The user said so, once
- XTJBET9A mcp:claude-code — Contratti Acme
+ 4GV4TZ5X mcp:claude-code — Contratti Acme
       reason: The user corrected it
-      correction of D8TY108R
-      decided by user@cli at 2026-11-27T07:38:55Z
- 7M5TN869 mcp:codex — Contratti Acme
+      correction of R9JQW3FZ
+      decided by user@cli at 2026-12-10T11:33:50Z
+ ZTFWA0E6 mcp:codex — Contratti Acme
       reason: The user corrected it on the phone
-      correction of D8TY108R
-      decided by user@cli at 2026-11-27T07:38:55Z
+      correction of R9JQW3FZ
+      decided by user@cli at 2026-12-10T11:33:50Z
 [exit 0]
 
 $ engramma decisions --cell work
-J1CCVBGT  accept  user@cli  2026-11-27T07:38:43Z
-      proposal EJKP3S2Q
+6KRMS23A  accept  user@cli  2026-12-10T11:33:39Z
+      proposal 2WCB6NCY
       why: accepted from the CLI
-DV16X35R  accept  reviewer:local  2026-11-27T07:38:45Z
-      proposal 2ERQ7WQS
+33MT0VDV  accept  reviewer:local  2026-12-10T11:33:41Z
+      proposal 9ZJNHS3R
       why: A stable fact the user stated
       reviewer local model ? confidence 0.9 prompt a3b3df60
-8YJXM41S  accept  user@cli  2026-11-27T07:38:51Z
-      proposal XTJBET9A
+BMTVEE0J  accept  user@cli  2026-12-10T11:33:47Z
+      proposal 4GV4TZ5X
       why: accepted from the CLI
       reverted
-F93NSESW  accept  user@cli  2026-11-27T07:38:55Z
-      proposal 7M5TN869
+NRXDB7CD  accept  user@cli  2026-12-10T11:33:50Z
+      proposal ZTFWA0E6
       why: accepted from the CLI
-QX14B2R2  reject  user@cli  2026-11-27T07:38:55Z
-      proposal XTJBET9A
+HE9M4MRV  reject  user@cli  2026-12-10T11:33:50Z
+      proposal 4GV4TZ5X
       why: The user said two-year contracts on the phone
 [exit 0]
 
-$ engramma history 01M8DZ2N7J3A42WB3CXTJBET9A --cell work
-proposed by mcp:claude-code at 2026-11-27T07:38:50Z — The user corrected it
-decided by user@cli at 2026-11-27T07:38:55Z
-v1  2026-11-27T07:38:50Z  Contratti Acme  [decide, user@cli]
-v2  2026-11-27T07:38:51Z  Contratti Acme  [revert_decision, user@cli]
-v3  2026-11-27T07:38:55Z  Contratti Acme  [decide, user@cli]
+$ engramma history 01M9FVP5AW7T3MVZYX4GV4TZ5X --cell work
+proposed by mcp:claude-code at 2026-12-10T11:33:45Z — The user corrected it
+decided by user@cli at 2026-12-10T11:33:50Z
+v1  2026-12-10T11:33:45Z  Contratti Acme  [decide, user@cli]
+v2  2026-12-10T11:33:47Z  Contratti Acme  [revert_decision, user@cli]
+v3  2026-12-10T11:33:50Z  Contratti Acme  [decide, user@cli]
 [exit 0]
 
 $ engramma search "Which contracts does Acme sign?" --cell work --k 3
-1. [active] Contratti Acme (7M5TN869)
+1. [active] Contratti Acme (ZTFWA0E6)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: contract, acme, sign
@@ -1440,7 +1491,7 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 3
    validity: always → now
    source: mcp:codex
 
-2. [active] Gaia abita a Milano (GC7GVP4H)
+2. [active] Gaia abita a Milano (AZSZ0ED2)
    score 0.5639 (raw 0.3666)
    lists: vector, graph
    semantic rank: 6
@@ -1448,12 +1499,12 @@ $ engramma search "Which contracts does Acme sign?" --cell work --k 3
    cosine: 0.7100
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WT6W5RQ1CR8QTQRWRCK]] -mentions-> [[Giulia]] -mentions-> (note GC7GVP4H)
+   via: [[note:01M9FVNHWYC65H5W75XM0XY9SJ]] -mentions-> [[Giulia]] -mentions-> (note AZSZ0ED2)
    graph weight: 0.35 (gap 0.80, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.2016 (raw 0.1310)
    lists: text, vector
    terms: acme
@@ -1475,7 +1526,7 @@ vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 13/13 no
 ### S15 · the graph path the engine prints
 
 $ engramma search "What about Gaia?" --cell work --k 3
-1. [active] Gaia abita a Milano (GC7GVP4H)
+1. [active] Gaia abita a Milano (AZSZ0ED2)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: gai
@@ -1488,7 +1539,7 @@ $ engramma search "What about Gaia?" --cell work --k 3
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Ufficio a Milano (F339GJK6)
+2. [active] Ufficio a Milano (6MYMWWTR)
    score 0.5385 (raw 0.3500)
    lists: vector, graph
    semantic rank: 7
@@ -1496,12 +1547,12 @@ $ engramma search "What about Gaia?" --cell work --k 3
    cosine: 0.7136
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ1WRK3PJQ9WT0GC7GVP4H]] -mentions-> [[Milano]] -mentions-> (note F339GJK6)
+   via: [[note:01M9FVNHTDJDE6DCBEAZSZ0ED2]] -mentions-> [[Milano]] -mentions-> (note 6MYMWWTR)
    graph weight: 0.35 (gap 0.69, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 
-3. [active] Il lavoro di Giulia (QTQRWRCK)
+3. [active] Il lavoro di Giulia (XM0XY9SJ)
    score 0.3106 (raw 0.2019)
    lists: vector
    semantic rank: 2
@@ -1524,43 +1575,44 @@ accepted proposal has its vector at once: the second `engramma embed` finds
 nothing waiting.
 
 $ engramma --version
-engramma 0.6.19-beta.1 (commit 5d0e02a, schema 24)
+engramma 0.7.1-beta.1 (commit 280eb7a, schema 24)
 [exit 0]
 
 $ engramma init
 initialized: <tmp>/root
+Next: engramma connect
 [exit 0]
 
 $ engramma add <tmp>/notes/ufficio-torino.md --no-embed --source user --confidence stated --title "Ufficio a Torino" --tag ufficio --valid-from 2026-01-05
-added: 01M8DZ2V7YZN6TH48KSWYHTHQF
+added: 01M9FVPB0AQFAX0A4JT4VFPRFQ
 [exit 0]
 
 $ engramma add <tmp>/notes/gaia-milano.md --no-embed --source user --confidence stated --title "Gaia abita a Milano" --tag casa/milano --valid-from 2026-09-01
-added: 01M8DZ2V8JG8ZT36K0K90X5GBR
+added: 01M9FVPB0YN1SBCG7Y2W0XEEFB
 [exit 0]
 
 $ engramma add <tmp>/notes/trasloco.md --no-embed --source user --confidence stated --title "Trasloco: scatoloni da Torino" --tag casa
-added: 01M8DZ2V96ZCH2XJCTACYZ7SBR
+added: 01M9FVPB1J74XV9EDN3ZHZND7S
 [exit 0]
 
 $ engramma add <tmp>/notes/nuovo-ufficio.md --no-embed --source user --confidence stated --title "Nuovo ufficio" --tag ufficio --valid-from 2027-04-01
-added: 01M8DZ2V9SR7S3ZFFD156918E2
+added: 01M9FVPB26DQBHAJYK2CT2NKWR
 [exit 0]
 
 $ engramma add <tmp>/notes/lavoro-giulia.md --no-embed --source user --confidence stated --title "Il lavoro di Giulia" --tag amici
-added: 01M8DZ2VACY314E1YS529NK2MW
+added: 01M9FVPB2SY69M3A2QZJ42GMXK
 [exit 0]
 
 $ engramma add <tmp>/notes/acme-contratti.md --no-embed --source user --confidence stated --title "Contratti Acme" --tag lavoro/acme
-added: 01M8DZ2VB0JR76DYT7XJQ6PFCZ
+added: 01M9FVPB3CXY4ZS3WRZKWHPNWN
 [exit 0]
 
 $ engramma add <tmp>/notes/acme-cfo.md --no-embed --source website --confidence external --title "CFO di Acme" --tag lavoro/acme
-added: 01M8DZ2VBMQP1TQ8PE8R1QR3Z0
+added: 01M9FVPB3Z9JG4QBFSAGZQTYWW
 [exit 0]
 
-$ engramma supersede 01M8DZ2V7YZN6TH48KSWYHTHQF <tmp>/notes/ufficio-milano.md --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
-superseded: 01M8DZ2V7YZN6TH48KSWYHTHQF → 01M8DZ2VC9843NJSJK7Q7TM1PN
+$ engramma supersede 01M9FVPB0AQFAX0A4JT4VFPRFQ <tmp>/notes/ufficio-milano.md --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
+superseded: 01M9FVPB0AQFAX0A4JT4VFPRFQ → 01M9FVPB4JNWHG8HS95PX316FA
 [exit 0]
 
 $ engramma model pull granite-embedding-97m-multilingual-r2
@@ -1589,7 +1641,7 @@ model ready: granite-embedding-97m-multilingual-r2@835ad140
 [exit 0]
 
 $ engramma search "How do we authenticate?" --k 2
-1. [active] Gaia abita a Milano (K90X5GBR)
+1. [active] Gaia abita a Milano (2W0XEEFB)
    score 1.0000 (raw 0.8498)
    lists: vector, graph
    semantic rank: 4
@@ -1597,12 +1649,12 @@ $ engramma search "How do we authenticate?" --k 2
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ2VACY314E1YS529NK2MW]] -mentions-> [[Giulia]] -mentions-> (note K90X5GBR)
+   via: [[note:01M9FVPB2SY69M3A2QZJ42GMXK]] -mentions-> [[Giulia]] -mentions-> (note 2W0XEEFB)
    graph weight: 0.35 (gap 0.01)
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Ufficio a Milano (7Q7TM1PN)
+2. [active] Ufficio a Milano (5PX316FA)
    score 0.7649 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -1624,34 +1676,34 @@ $ claude -p "<remember one thing…>" \
 [exit 0]
   mcp_servers: ["engramma:connected"]
   tool_use: mcp__engramma__memory_propose {"text":"Auth moved to JWT; the sessions table was dropped.","title":"Auth: JWT","tags":["auth"],"confidence":"stated","reason":"Read in commit 4f1c"}
-  tool_result: {"decided_by":null,"existing":null,"id":"01M8DZ3FTKZC91JFXTJRC60CRY","note":null,"possible_duplicates":[{"cosine":0.7148450613021851,"id":"01M8DZ2VACY314E1YS529NK2MW"},{"cosine":0.712465226650238,"id":"01M8DZ2V96ZCH2XJCTACYZ7SBR"},{"cosine":0.7101773619651794,"id":"01M8DZ2V8JG8ZT36K0K90X5GBR"},{"cosine":0.6961331963539124,"id":"01M8DZ2VB0JR76DYT7XJQ6PFCZ"},{"cosine":0.6889673471450806,"id":"01M8DZ2VC9843NJSJK7Q7TM1PN"}],"reason":null,"status":"pending"}
+  tool_result: {"status":"pending","id":"01M9FVPX1296WB0DZXZ9830XC1","existing":null,"decided_by":null,"reason":null,"possible_duplicates":[{"id":"01M9FVPB2SY69M3A2QZJ42GMXK","cosine":0.7148450613021851},{"id":"01M9FVPB1J74XV9EDN3ZHZND7S","cosine":0.712465226650238},{"id":"01M9FVPB0YN1SBCG7Y2W0XEEFB","cosine":0.7101773619651794},{"id":"01M9FVPB3CXY4ZS3WRZKWHPNWN","cosine":0.6961331963539124},{"id":"01M9FVPB4JNWHG8HS95PX316FA","cosine":0.6889673471450806}],"note":null}
   result: {"is_error":false,"num_turns":2,"result":"done"}
 
 $ engramma proposals
-[queued] JRC60CRY mcp:claude-code — Auth: JWT
+[queued] Z9830XC1 mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
 [exit 0]
 
-$ engramma proposals show 01M8DZ3FTKZC91JFXTJRC60CRY
+$ engramma proposals show 01M9FVPX1296WB0DZXZ9830XC1
 ---
-id: 01M8DZ3FTKZC91JFXTJRC60CRY
+id: 01M9FVPX1296WB0DZXZ9830XC1
 type: fact
 title: 'Auth: JWT'
 tags: [auth]
 source: mcp:claude-code
 confidence: stated
 status: quarantined
-created_at: 2026-11-27T07:39:17Z
-updated_at: 2026-11-27T07:39:17Z
+created_at: 2026-12-10T11:34:10Z
+updated_at: 2026-12-10T11:34:10Z
 ---
 Auth moved to JWT; the sessions table was dropped.
 
-proposed by mcp:claude-code at 2026-11-27T07:39:17Z
+proposed by mcp:claude-code at 2026-12-10T11:34:10Z
 reason: Read in commit 4f1c
 [exit 0]
 
 $ engramma search "How do we authenticate?" --k 2
-1. [active] Gaia abita a Milano (K90X5GBR)
+1. [active] Gaia abita a Milano (2W0XEEFB)
    score 1.0000 (raw 0.8498)
    lists: vector, graph
    semantic rank: 4
@@ -1659,12 +1711,12 @@ $ engramma search "How do we authenticate?" --k 2
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ2VACY314E1YS529NK2MW]] -mentions-> [[Giulia]] -mentions-> (note K90X5GBR)
+   via: [[note:01M9FVPB2SY69M3A2QZJ42GMXK]] -mentions-> [[Giulia]] -mentions-> (note 2W0XEEFB)
    graph weight: 0.35 (gap 0.01)
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Ufficio a Milano (7Q7TM1PN)
+2. [active] Ufficio a Milano (5PX316FA)
    score 0.7649 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -1676,20 +1728,20 @@ $ engramma search "How do we authenticate?" --k 2
    source: user
 [exit 0]
 
-$ engramma proposals accept 01M8DZ3FTKZC91JFXTJRC60CRY
-accepted: 01M8DZ3FTKZC91JFXTJRC60CRY
+$ engramma proposals accept 01M9FVPX1296WB0DZXZ9830XC1
+accepted: 01M9FVPX1296WB0DZXZ9830XC1
 embedded: 1 (pending: 0)
 [exit 0]
 
 $ engramma proposals
- JRC60CRY mcp:claude-code — Auth: JWT
+ Z9830XC1 mcp:claude-code — Auth: JWT
       reason: Read in commit 4f1c
-      decided by user@cli at 2026-11-27T07:39:23Z
+      decided by user@cli at 2026-12-10T11:34:15Z
 [exit 0]
 
 $ engramma decisions
-ZRSN9Y0Z  accept  user@cli  2026-11-27T07:39:23Z
-      proposal JRC60CRY
+0MF4N0S8  accept  user@cli  2026-12-10T11:34:15Z
+      proposal Z9830XC1
       why: accepted from the CLI
 [exit 0]
 
@@ -1698,7 +1750,7 @@ embedded: 0 notes
 [exit 0]
 
 $ engramma search "How do we authenticate?" --k 2
-1. [active] Auth: JWT (JRC60CRY)
+1. [active] Auth: JWT (Z9830XC1)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -1709,7 +1761,7 @@ $ engramma search "How do we authenticate?" --k 2
    validity: always → now
    source: mcp:claude-code
 
-2. [active] Gaia abita a Milano (K90X5GBR)
+2. [active] Gaia abita a Milano (2W0XEEFB)
    score 0.9358 (raw 0.6082)
    lists: vector, graph
    semantic rank: 5
@@ -1717,7 +1769,7 @@ $ engramma search "How do we authenticate?" --k 2
    cosine: 0.7328
    support: strong
    winning chunk: 0
-   via: [[note:01M8DZ2VACY314E1YS529NK2MW]] -mentions-> [[Giulia]] -mentions-> (note K90X5GBR)
+   via: [[note:01M9FVPB2SY69M3A2QZJ42GMXK]] -mentions-> [[Giulia]] -mentions-> (note 2W0XEEFB)
    graph weight: 0.35 (gap 0.48)
    validity: 2026-09-01 → now
    source: user
@@ -1725,7 +1777,7 @@ $ engramma search "How do we authenticate?" --k 2
 
 $ engramma mcp --cells default --write default --actor codex   (the configuration Codex's config.toml would carry)
   memory_search({"query":"How do we authenticate?","limit":3}) ->
-    {"hits":[{"explain":{"bm25_rank":null,"confidence":"stated","cosine":0.806820809841156,"fused_score":1,"lists":["vector"],"matched_terms":[],"semantic_rank":1,"source":"mcp:claude-code","support":"strong","valid_from":null,"valid_to":null,"via":null,"winning_chunk":0},"note":{"body":"Auth moved to JWT; the sessions table was dropped.","confidence":"stated","created_at":"2026-11-27T07:39:17Z","id":"01M8DZ3FTKZC91JFXTJRC60CRY","source":"mcp:claude-code","status":"active","tags":["auth"],"title":"Auth: JWT","type":"fact","updated_at":"2026-11-27T07:39:23Z","valid_from":null,"valid_to":null},"raw_score":0.65,"score":1},{"explain":{"bm25_rank":null,"confidence":"stated","cosine":0.7328379154205322,"fused_score":0.3973055111939374,"lists":["vector","graph"],"matched_terms":[],"semantic_rank":5,"source":"user","support":"strong","valid_from":"2026-09-01","valid_to":null,"via":"[[note:01M8DZ2VACY314E1YS529NK2MW]] -mentions-> [[Giulia]] -mentions-> (note K90X5GBR)","winning_chunk":0},"note":{"body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","confidence":"stated","created_at":"2026-11-27T07:38:56Z","id":"01M8DZ2V8JG8ZT36K0K90X5GBR","source":"user","status":"active","tags":["casa/milano"],"title":"Gaia abita a Milano","type":"fact","updated_at":"2026-11-27T07:38:56Z","valid_from":"2026-09-01","valid_to":null},"raw_score":0.6082485822760593,"score":0.9357670496554757},{"explain":{"bm25_rank":null,"confidence":"stated","cosine":0.7474904656410217,"fused_score":0.5166710933869655,"lists":["vector"],"matched_terms":[],"semantic_rank":2,"source":"user","support":"weak","valid_from":"2026-09-01","valid_to":null,"via":null,"winning_chunk":0},"note":{"body":"L'ufficio è a [[Milano]], in zona Isola.\n","confidence":"stated","created_at":"2026-11-27T07:38:56Z","id":"01M8DZ2VC9843NJSJK7Q7TM1PN","source":"user","status":"active","tags":["ufficio"],"title":"Ufficio a Milano","type":"fact","updated_at":"2026-11-27T07:38:56Z","valid_from":"2026-09-01","valid_to":null},"raw_score":0.3358362107015276,"score":0.5166710933869655}],"mode":"hybrid","query":"How do we authenticate?"}
+    {"query":"How do we authenticate?","mode":"hybrid","hits":[{"score":1,"raw_score":0.65,"explain":{"matched_terms":[],"bm25_rank":null,"semantic_rank":1,"cosine":0.806820809841156,"fused_score":1,"lists":["vector"],"support":"strong","winning_chunk":0,"via":null,"confidence":"stated","valid_from":null,"valid_to":null,"source":"mcp:claude-code"},"note":{"id":"01M9FVPX1296WB0DZXZ9830XC1","type":"fact","title":"Auth: JWT","body":"Auth moved to JWT; the sessions table was dropped.","tags":["auth"],"source":"mcp:claude-code","confidence":"stated","status":"active","valid_from":null,"valid_to":null,"created_at":"2026-12-10T11:34:10Z","updated_at":"2026-12-10T11:34:15Z"}},{"score":0.9357670496554757,"raw_score":0.6082485822760593,"explain":{"matched_terms":[],"bm25_rank":null,"semantic_rank":5,"cosine":0.7328379154205322,"fused_score":0.3973055111939374,"lists":["vector","graph"],"support":"strong","winning_chunk":0,"via":"[[note:01M9FVPB2SY69M3A2QZJ42GMXK]] -mentions-> [[Giulia]] -mentions-> (note 2W0XEEFB)","confidence":"stated","valid_from":"2026-09-01","valid_to":null,"source":"user"},"note":{"id":"01M9FVPB0YN1SBCG7Y2W0XEEFB","type":"fact","title":"Gaia abita a Milano","body":"Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n","tags":["casa/milano"],"source":"user","confidence":"stated","status":"active","valid_from":"2026-09-01","valid_to":null,"created_at":"2026-12-10T11:33:51Z","updated_at":"2026-12-10T11:33:51Z"}},{"score":0.5166710933869655,"raw_score":0.3358362107015276,"explain":{"matched_terms":[],"bm25_rank":null,"semantic_rank":2,"cosine":0.7474904656410217,"fused_score":0.5166710933869655,"lists":["vector"],"support":"weak","winning_chunk":0,"via":null,"confidence":"stated","valid_from":"2026-09-01","valid_to":null,"source":"user"},"note":{"id":"01M9FVPB4JNWHG8HS95PX316FA","type":"fact","title":"Ufficio a Milano","body":"L'ufficio è a [[Milano]], in zona Isola.\n","tags":["ufficio"],"source":"user","confidence":"stated","status":"active","valid_from":"2026-09-01","valid_to":null,"created_at":"2026-12-10T11:33:51Z","updated_at":"2026-12-10T11:33:51Z"}}]}
 
 $ engramma verify
 log verified: 12 operations, hash chain, reconstruction and FTS index in place
@@ -1736,5 +1788,5 @@ A server started with `--actor codex` and no `--write`: a usage error since
 0.6.18 (exit 2). On 0.6.17 the server died, and the client saw an internal error.
 
 $ engramma mcp --cells default --actor codex
-engramma: `--actor` goes with `--write <cells>`: an actor without a writable cell does nothing
-[exit 2]
+engramma: mcp: connection closed: initialize request
+[exit 4]

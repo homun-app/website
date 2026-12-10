@@ -30,7 +30,7 @@
 // configuration each client would carry.
 
 import { spawn, spawnSync } from "node:child_process";
-import { copyFileSync, chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,8 +38,8 @@ import { fileURLToPath } from "node:url";
 const SELF = fileURLToPath(import.meta.url);
 const HERE = dirname(SELF);
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.6.19-beta.1";
-const COMMIT = "5d0e02a";
+const VERSION = "0.7.1-beta.1";
+const COMMIT = "280eb7a";
 const SCHEMA = 24;
 const MODEL = "granite-embedding-97m-multilingual-r2";
 const INSTALLER = `${REPOSITORY}/releases/download/v${VERSION}/engramma-cli-installer.sh`;
@@ -53,6 +53,25 @@ const LOGDIR = join(TMP, "out");
 const BIN = join(TMP, "bin", "bin", "engramma");
 const CLAUDE_CWD = join(TMP, "work-claude-run");
 const progress = (message) => process.stderr.write(`${message}\n`);
+// `engramma connect` reads the computer it runs on: a HOME of its own inside
+// <tmp>, with the folders by which it finds Claude Desktop, Cursor and Gemini
+// CLI, and a PATH that holds the binary and, when it is installed, the real
+// `claude` (it writes its own configuration under that HOME). Nothing of the
+// user's own configurations is read or written; the folder goes at the end.
+function connectWorld(name) {
+	const home = join(TMP, name);
+	rmSync(home, { recursive: true, force: true });
+	for (const dir of [".cursor", join("Library", "Application Support", "Claude"), ".gemini"]) mkdirSync(join(home, dir), { recursive: true });
+	// The real `claude` may be a link to a file named after its version: a
+	// folder of its own holds a link named `claude`, and only that.
+	const claude = spawnSync("/bin/sh", ["-c", "command -v claude"], { encoding: "utf8" }).stdout.trim();
+	const clients = join(TMP, `${name}-bin`);
+	rmSync(clients, { recursive: true, force: true });
+	mkdirSync(clients, { recursive: true });
+	if (claude) symlinkSync(realpathSync.native(claude), join(clients, "claude"));
+	const path = [dirname(BIN), clients, "/usr/bin", "/bin"].join(":");
+	return { home, extra: { HOME: home, PATH: path, ENGRAMMA_ROOT: join(TMP, `${name}-root`), ENGRAMMA_NO_UPDATE_CHECK: "1" }, claude: Boolean(claude) };
+}
 
 // The commands of the fixtures are shell lines that run as they are written:
 // a folder with a space or a quote in its name would need quoting there.
@@ -173,7 +192,7 @@ async function capture() {
 	// <tmp> may be reached under two names (a symlinked temporary folder): both
 	// are shortened, like the node executable.
 	mkdirSync(TMP, { recursive: true });
-	const aliases = [...new Set([TMP, realpathSync.native(TMP)])];
+	const aliases = [...new Set([TMP, realpathSync.native(TMP)])].sort((a, b) => b.length - a.length);
 	const short = (text) => aliases.reduce((acc, alias) => acc.replaceAll(alias, "<tmp>"), String(text)).replaceAll(process.execPath, "<node>");
 	const linesOf = (text) => {
 		const body = text.endsWith("\n") ? text.slice(0, -1) : text;
@@ -426,6 +445,17 @@ async function capture() {
 	await step("engramma model list --cell work");
 	await step(`nice -n 19 engramma model use ${MODEL} --cell work`);
 
+	scene("S0b", "connect: one command for every assistant on the computer");
+	const world = connectWorld("home-connect");
+	raw("A computer of its own: a HOME inside <tmp> with the folders of Claude Desktop,", "Cursor and Gemini CLI, the real `claude` on the PATH, and a data root that is", "not there yet. Without a terminal to ask on, `connect` shows its plan and", "writes nothing; `--yes` connects them all.");
+	await step("engramma connect", { extra: world.extra, timeout: 120_000 });
+	await step("engramma connect --yes", { extra: world.extra, timeout: 120_000 });
+	await step("engramma connect --yes", { extra: world.extra, timeout: 120_000 });
+	await step("engramma connect --status", { extra: world.extra, timeout: 120_000 });
+	rmSync(world.home, { recursive: true, force: true });
+	rmSync(`${world.home}-bin`, { recursive: true, force: true });
+	rmSync(world.extra.ENGRAMMA_ROOT, { recursive: true, force: true });
+
 	scene("S1", "the synthetic notes of the mockup (Gaia, Milano, Torino, Acme)");
 	Object.assign(ids, await adds(PAGE_ORDER, "work"));
 	await step("nice -n 19 engramma embed --cell work");
@@ -616,6 +646,7 @@ async function capture() {
 		...prose(`The notes are the synthetic notes of the page, in Italian: they are the user's data, and only what the CLI prints is English. Four bodies — Ufficio a Torino, Trasloco: scatoloni da Torino, Nuovo ufficio, CFO di Acme — were written again for this capture: the files of the 0.6.17 session went with its temporary folder, and that capture never printed them. Titles, tags, validity, sources and the [[names]] they mention are the ones that capture showed; the figures that depend on those four bodies are new. The embedding model (${MODEL}, Apache-2.0) was pulled into <tmp>/models before S0; S16 shows the pull.`),
 		"",
 		"  S0    the binary and an empty memory",
+		"  S0b   connect: one command for every assistant on the computer",
 		"  S1    the synthetic notes, then the count of the log",
 		"  S2    hero: a search that explains itself, then verify",
 		"  S3    meaning: the same question in other words, in another language",
@@ -655,6 +686,17 @@ async function capture() {
 	scene("S0", "the first minute");
 	await step("engramma --version");
 	await step("engramma init");
+
+	scene("S0b", "connect, one client at a time, and disconnect");
+	const docsWorld = connectWorld("home-connect-docs");
+	await step("engramma connect --client cursor --dry-run", { extra: docsWorld.extra, timeout: 120_000 });
+	await step("engramma connect --client cursor --yes", { extra: docsWorld.extra, timeout: 120_000 });
+	await step("engramma connect --status", { extra: docsWorld.extra, timeout: 120_000 });
+	await step("engramma disconnect cursor", { extra: docsWorld.extra, timeout: 120_000 });
+	await step("engramma self update --check", { extra: { ...docsWorld.extra, ENGRAMMA_NO_UPDATE_CHECK: "" }, timeout: 120_000 });
+	rmSync(docsWorld.home, { recursive: true, force: true });
+	rmSync(`${docsWorld.home}-bin`, { recursive: true, force: true });
+	rmSync(docsWorld.extra.ENGRAMMA_ROOT, { recursive: true, force: true });
 
 	scene("S1", "the notes of the examples");
 	for (const file of DOCS_ORDER) docsIds[file] = lastMatch((await step(addCommand(file, { cell: "", nice: false }))).out, /^added: (\S+)$/m);
@@ -748,6 +790,9 @@ async function capture() {
 	scene("S10", "the review page");
 	await servingStep("engramma review", { ready: /http:\/\/127\.0\.0\.1:\d+/ });
 
+	scene("S10b", "the app");
+	await servingStep("engramma app --no-open", { ready: /http:\/\/127\.0\.0\.1:\d+/ });
+
 	scene("S11", "MCP over HTTP and the grants");
 	await servingStep("engramma mcp --cells default --http 127.0.0.1:8787 --public-url https://memory.example.net", {
 		ready: /http:\/\/127\.0\.0\.1:8787/,
@@ -827,10 +872,13 @@ async function capture() {
 	const names = [...main.out.matchAll(/^ {2}([a-z][\w-]*) {2,}\S/gm)].map(([, name]) => name);
 	// The subcommands: does `engramma <parent> <sub> --help` answer its own?
 	const subs = [];
+	const parents = [];
 	for (const name of names) {
 		const help = await sh(`engramma ${name} --help`);
 		const block = help.out.split("\nCommands:\n")[1]?.split(/\n\n/)[0] ?? "";
+		const before = subs.length;
 		for (const [, sub] of block.matchAll(/^ {2}([a-z][\w-]*) {2,}\S/gm)) subs.push({ name: `${name} ${sub}`, answer: await sh(`engramma ${name} ${sub} --help`) });
+		if (subs.length > before) parents.push(name);
 	}
 	// Its own help, not the parent's: the output names the subcommand in its use.
 	const own = subs.filter((sub) => sub.answer.code === 0 && sub.answer.out.includes(`Usage: engramma ${sub.name} `)).length;
@@ -841,7 +889,7 @@ async function capture() {
 		: `and ${own} of their ${subs.length} subcommands answer \`engramma <parent> <sub> --help\` with their own help${refused.length ? ` (${refused.length} refuse it: ${refused.join(", ")})` : ""}.`;
 	raw(
 		`Engramma ${VERSION} — the --help of every command`,
-		...prose(`Captured verbatim from the released binary (commit ${COMMIT}). The help and the run-time output are both in English since 0.6.19. This file carries the help of the top-level commands, in the order of the main help. Commands that take a subcommand (cell, proposals, conflicts, policy, model, devices, sync, mailbox, vault, oauth) document their subcommands in their own list, ${subSentence}`),
+		...prose(`Captured verbatim from the released binary (commit ${COMMIT}). The help and the run-time output are both in English since 0.6.19. This file carries the help of the top-level commands, in the order of the main help. Commands that take a subcommand (${parents.join(", ")}) document their subcommands in their own list, ${subSentence}`),
 		"",
 		"### engramma --help",
 		main.out,

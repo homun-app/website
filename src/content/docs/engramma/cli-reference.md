@@ -3,13 +3,13 @@ title: CLI reference
 slug: docs/engramma/cli-reference
 ---
 
-Every top-level command of the `engramma` binary, version `0.6.19-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. The help and the output the CLI prints at run time are both in English.
+Every top-level command of the `engramma` binary, version `0.7.1-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. The help and the output the CLI prints at run time are both in English.
 
 Global options, accepted by every command before the subcommand: `--root <ROOT>` (data root, default `~/.engramma`, or `$ENGRAMMA_ROOT`; cells live in `<root>/cells/<name>.sqlite`), `--cell <CELL>` (cell to operate on, default `default`; names are `[a-z0-9_-]+`), `--json` (stable JSON output), `-h, --help`, `-V, --version`.
 
 Exit codes: `0` success · `2` usage error · `3` note not found · `4` internal error, or a decision the engine refuses (`STALE_TARGET`: the correction of a note that is no longer the current version, or a revert under a later correction) · `5` pending work (a purge that could not finish) · `6` cell schema newer than the binary · `7` another sync service holds the root. Note ids accept a unique prefix or a suffix of at least 4 characters; the short ids the CLI prints are the last 8 of the ULID.
 
-Commands that take a subcommand — `cell`, `proposals`, `conflicts`, `policy`, `model`, `devices`, `sync`, `mailbox`, `vault`, `oauth` — document their subcommands in their own list below. Each of those 41 subcommands also answers `engramma <parent> <sub> --help` with its own help, where its own options are (for example `proposals accept --no-embed`).
+Commands that take a subcommand — `self`, `cell`, `proposals`, `conflicts`, `grants`, `policy`, `model`, `devices`, `sync`, `mailbox`, `vault`, `oauth` — document their subcommands in their own list below. Each of those 53 subcommands also answers `engramma <parent> <sub> --help` with its own help, where its own options are (for example `proposals accept --no-embed`).
 
 ## The command list
 
@@ -20,6 +20,9 @@ Usage: engramma [OPTIONS] <COMMAND>
 
 Commands:
   init         Create the data root and the default cell
+  connect      Find the MCP clients on this computer and connect them, each with its own identity of tool (v0.7.0.1)
+  disconnect   Remove a client's entry and revoke what its tool holds (v0.7.0.1)
+  self         Update engramma itself with the release installer (v0.7.0.1)
   cell         Manage cells
   add          Add a note (body from a file or stdin)
   get          Read a note (id or id prefix)
@@ -39,8 +42,11 @@ Commands:
   conflicts    The conflict copies to resolve (v0.6.4): who lost, when, in quarantine or not — the copy is a note, read it with `get`
   decisions    The decisions registry: who, when, what, why (v0.5)
   revert       Cancel decisions — the git revert of the registry (v0.5)
+  grants       The grants: who may do what on which cell — list, concede, restrict, revoke, the tools and the queue of requests (v0.7.0)
   policy       The cell's policy: who may propose, how far the machine may go (v0.5)
   review       The local review page: the queue, the decisions, the notes (127.0.0.1 only, Ctrl-C to stop) (v0.5)
+  serve        The local JSON API for the app, on the loopback only (Ctrl-C to stop) (v0.7.1)
+  app          The app: reuse a running serve, else start one (v0.7.1)
   restore      Restore a version
   import       Import a folder (Engramma export or `--obsidian` vault)
   export       Export the cell as an Engramma folder
@@ -71,6 +77,79 @@ Options:
 Create the data root and the default cell
 
 Usage: engramma init [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `connect`
+
+```text
+Find the MCP clients on this computer and connect them, each with its own identity of tool (v0.7.0.1)
+
+Usage: engramma connect [OPTIONS]
+
+Options:
+      --client <CLIENT>  Only these clients, by id (comma-separated)
+      --root <ROOT>      Data root (default: ~/.engramma)
+      --cell <CELL>      Cell to operate on (default: "default") [default: default]
+      --cells <CELLS>    The memory the assistants read (comma-separated; the `default` cell)
+      --json             Stable JSON output
+      --no-propose       The assistants only read: no proposals
+      --yes              Skip the questions (for scripts)
+      --dry-run          Show what would be written, change nothing
+      --status           Say what is connected, change nothing
+  -h, --help             Print help
+```
+
+## `disconnect`
+
+```text
+Remove a client's entry and revoke what its tool holds (v0.7.0.1)
+
+Usage: engramma disconnect [OPTIONS] <CLIENT>
+
+Arguments:
+  <CLIENT>  The client, by id
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `self`
+
+```text
+Update engramma itself with the release installer (v0.7.0.1)
+
+Usage: engramma self [OPTIONS] <COMMAND>
+
+Commands:
+  update  Take the newest release and install it over this one
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `cell`
+
+```text
+Manage cells
+
+Usage: engramma cell [OPTIONS] <COMMAND>
+
+Commands:
+  list    List cells
+  create  Create a cell
+  drop    Forget a whole cell: its notes, its files (WAL and snapshots included) and the note files of its bound views (v0.4.2) — irreversible
 
 Options:
       --root <ROOT>  Data root (default: ~/.engramma)
@@ -353,6 +432,46 @@ Options:
   -h, --help         Print help
 ```
 
+## `proposals`
+
+```text
+The proposals queue and its decisions (v0.5)
+
+Usage: engramma proposals [OPTIONS] [COMMAND]
+
+Commands:
+  show    One proposal in full: note, proposer, decision, reviewer metadata
+  accept  Accept it: the note becomes active (with --edit, fix the text first)
+  reject  Reject it: the lapide keeps the text, the revert can undo
+  review  Retry the FAILED automatic reviews (never the escalated ones)
+
+Options:
+      --root <ROOT>    Data root (default: ~/.engramma)
+      --state <STATE>  Only this state (pending | accepted | rejected | reverted)
+      --by <BY>        Only this proposer (exact or prefix, e.g. `mcp:`)
+      --cell <CELL>    Cell to operate on (default: "default") [default: default]
+      --json           Stable JSON output
+  -h, --help           Print help
+```
+
+## `conflicts`
+
+```text
+The conflict copies to resolve (v0.6.4): who lost, when, in quarantine or not — the copy is a note, read it with `get`
+
+Usage: engramma conflicts [OPTIONS] [COMMAND]
+
+Commands:
+  show     Read one copy in full (v0.6.5): the original's body, the copy's body and the fork's — the quarantined copies too, which `get` never shows
+  resolve  Resolve one copy: `--keep original` (the delete), `--keep copy` (the copy's body wins), `--keep merged --body-file <f>` (the hand merge; `-` = stdin)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
 ## `decisions`
 
 ```text
@@ -395,6 +514,51 @@ Options:
   -h, --help                       Print help
 ```
 
+## `grants`
+
+```text
+The grants: who may do what on which cell — list, concede, restrict, revoke, the tools and the queue of requests (v0.7.0)
+
+Usage: engramma grants [OPTIONS] <COMMAND>
+
+Commands:
+  list      The concessions of this root (the owner sees all), and the open requests
+  tools     The tools linked to this root
+  tool      The tools: link one by hand
+  concede   Give a subject some actions on a cell (`--on`; every cell when left out)
+  restrict  Narrow a concession by id: fewer actions, a nearer end (never wider)
+  revoke    End a concession by its id, or everything a subject holds (`--tool`, `--host`, `--all-hosts`; on one cell with `--on`)
+  request   Ask on behalf of a subject (what `memory_request_grant` writes)
+  queue     The open requests
+  deny      Say no to a request by id
+  answer    Grant what a request asked (the request closes)
+  explain   What the judge says now for an actor on a cell
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `policy`
+
+```text
+The cell's policy: who may propose, how far the machine may go (v0.5)
+
+Usage: engramma policy [OPTIONS] <COMMAND>
+
+Commands:
+  show  The current policy
+  set   Change it: `write=... reviewer=... min_confidence=... kinds=a,b allow_supersede=... max_auto_per_hour=...` (only from here — never from the web, never from MCP)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
 ## `review`
 
 ```text
@@ -407,6 +571,38 @@ Options:
       --root <ROOT>  Data root (default: ~/.engramma)
       --cell <CELL>  Cell to operate on (default: "default") [default: default]
       --open         Open the browser at the printed address
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `serve`
+
+```text
+The local JSON API for the app, on the loopback only (Ctrl-C to stop) (v0.7.1)
+
+Usage: engramma serve [OPTIONS]
+
+Options:
+      --port <PORT>      Port (default: any free one)
+      --root <ROOT>      Data root (default: ~/.engramma)
+      --cell <CELL>      Cell to operate on (default: "default") [default: default]
+      --listen <LISTEN>  The loopback address to listen on (default: 127.0.0.1; only 127.0.0.1 or ::1)
+      --json             Stable JSON output
+  -h, --help             Print help
+```
+
+## `app`
+
+```text
+The app: reuse a running serve, else start one (v0.7.1)
+
+Usage: engramma app [OPTIONS]
+
+Options:
+      --port <PORT>  Port (default: any free one)
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --no-open      Do not open the browser at the printed address
       --json         Stable JSON output
   -h, --help         Print help
 ```
@@ -465,179 +661,6 @@ Options:
   -h, --help         Print help
 ```
 
-## `embed`
-
-```text
-Embed pending notes with the configured embedder
-
-Usage: engramma embed [OPTIONS]
-
-Options:
-      --all          Re-embed every living note, even fresh ones
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
-## `verify`
-
-```text
-Verify the log (hash chain + replay)
-
-Usage: engramma verify [OPTIONS]
-
-Options:
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
-## `repair`
-
-```text
-Repair what verify found: the phantom notes' content moves to NEW ids, the old (purged) ids are forgotten by the rule
-
-Usage: engramma repair [OPTIONS]
-
-Options:
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
-## `compact`
-
-```text
-Compact the log: register a checkpoint (no second copy of the cell) and forget the old payloads
-
-Usage: engramma compact [OPTIONS]
-
-Options:
-      --keep-last <KEEP_LAST>  Keep the last N operations uncompacted (default 1000) [default: 1000]
-      --root <ROOT>            Data root (default: ~/.engramma)
-      --cell <CELL>            Cell to operate on (default: "default") [default: default]
-      --keep-snapshot          Also keep a snapshot FILE next to the cell (the v0.3.1 behavior: the logical state; purge scrubs it with the cell)
-      --experimental           v0.6.15 (F2): the compaction is experimental — without this flag the command refuses and says why (the declared defects of the cut are open: crates/engramma-core/tests/open-defects.txt). v0.6.19: `--sperimentale`, the beta's name, still answers
-      --json                   Stable JSON output
-  -h, --help                   Print help
-```
-
-## `consolidate`
-
-```text
-Consolidation candidates: near duplicates and probable contradictions — the engine proposes, the application decides (v0.3)
-
-Usage: engramma consolidate [OPTIONS]
-
-Options:
-      --limit <LIMIT>  Max candidates per kind [default: 20]
-      --root <ROOT>    Data root (default: ~/.engramma)
-      --cell <CELL>    Cell to operate on (default: "default") [default: default]
-      --json           Stable JSON output
-  -h, --help           Print help
-```
-
-## `mcp`
-
-```text
-Start the MCP server (stdio, or HTTP with --http)
-
-Usage: engramma mcp [OPTIONS]
-
-Options:
-      --cells <CELLS>            Exposed cells (comma-separated; without this flag no cell is exposed)
-      --root <ROOT>              Data root (default: ~/.engramma)
-      --cell <CELL>              Cell to operate on (default: "default") [default: default]
-      --write <WRITE>            Cells that also accept PROPOSALS through `memory_propose` (comma-separated; a subset of --cells)
-      --actor <ACTOR>            Who signs the proposals (`mcp:<actor>`); required with --write (stdio only: over HTTP the actor is the grant's label)
-      --json                     Stable JSON output
-      --http <HTTP>              Serve over HTTP on this loopback address instead of stdio (v0.5.2): `--http 127.0.0.1:8787`
-      --public-url <PUBLIC_URL>  The https URL the tunnel publishes for this server (required with --http)
-      --allow-dcr                Accept RFC 7591 dynamic client registration (off by default)
-      --compat <COMPAT>          Client compatibility shims: `chatgpt` adds the fixed-schema `search`/`fetch` tools its connectors want
-  -h, --help                     Print help
-```
-
-## `cell`
-
-```text
-Manage cells
-
-Usage: engramma cell [OPTIONS] <COMMAND>
-
-Commands:
-  list    List cells
-  create  Create a cell
-  drop    Forget a whole cell: its notes, its files (WAL and snapshots included) and the note files of its bound views (v0.4.2) — irreversible
-
-Options:
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
-## `proposals`
-
-```text
-The proposals queue and its decisions (v0.5)
-
-Usage: engramma proposals [OPTIONS] [COMMAND]
-
-Commands:
-  show    One proposal in full: note, proposer, decision, reviewer metadata
-  accept  Accept it: the note becomes active (with --edit, fix the text first)
-  reject  Reject it: the lapide keeps the text, the revert can undo
-  review  Retry the FAILED automatic reviews (never the escalated ones)
-
-Options:
-      --root <ROOT>    Data root (default: ~/.engramma)
-      --state <STATE>  Only this state (pending | accepted | rejected | reverted)
-      --by <BY>        Only this proposer (exact or prefix, e.g. `mcp:`)
-      --cell <CELL>    Cell to operate on (default: "default") [default: default]
-      --json           Stable JSON output
-  -h, --help           Print help
-```
-
-## `conflicts`
-
-```text
-The conflict copies to resolve (v0.6.4): who lost, when, in quarantine or not — the copy is a note, read it with `get`
-
-Usage: engramma conflicts [OPTIONS] [COMMAND]
-
-Commands:
-  show     Read one copy in full (v0.6.5): the original's body, the copy's body and the fork's — the quarantined copies too, which `get` never shows
-  resolve  Resolve one copy: `--keep original` (the delete), `--keep copy` (the copy's body wins), `--keep merged --body-file <f>` (the hand merge; `-` = stdin)
-
-Options:
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
-## `policy`
-
-```text
-The cell's policy: who may propose, how far the machine may go (v0.5)
-
-Usage: engramma policy [OPTIONS] <COMMAND>
-
-Commands:
-  show  The current policy
-  set   Change it: `write=... reviewer=... min_confidence=... kinds=a,b allow_supersede=... max_auto_per_hour=...` (only from here — never from the web, never from MCP)
-
-Options:
-      --root <ROOT>  Data root (default: ~/.engramma)
-      --cell <CELL>  Cell to operate on (default: "default") [default: default]
-      --json         Stable JSON output
-  -h, --help         Print help
-```
-
 ## `model`
 
 ```text
@@ -651,6 +674,21 @@ Commands:
   use   Set the cell's embedding model (blue/green: builds while the old one serves)
 
 Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `embed`
+
+```text
+Embed pending notes with the configured embedder
+
+Usage: engramma embed [OPTIONS]
+
+Options:
+      --all          Re-embed every living note, even fresh ones
       --root <ROOT>  Data root (default: ~/.engramma)
       --cell <CELL>  Cell to operate on (default: "default") [default: default]
       --json         Stable JSON output
@@ -722,6 +760,66 @@ Options:
   -h, --help         Print help
 ```
 
+## `verify`
+
+```text
+Verify the log (hash chain + replay)
+
+Usage: engramma verify [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `repair`
+
+```text
+Repair what verify found: the phantom notes' content moves to NEW ids, the old (purged) ids are forgotten by the rule
+
+Usage: engramma repair [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+## `compact`
+
+```text
+Compact the log: register a checkpoint (no second copy of the cell) and forget the old payloads
+
+Usage: engramma compact [OPTIONS]
+
+Options:
+      --keep-last <KEEP_LAST>  Keep the last N operations uncompacted (default 1000) [default: 1000]
+      --root <ROOT>            Data root (default: ~/.engramma)
+      --cell <CELL>            Cell to operate on (default: "default") [default: default]
+      --keep-snapshot          Also keep a snapshot FILE next to the cell (the v0.3.1 behavior: the logical state; purge scrubs it with the cell)
+      --experimental           v0.6.15 (F2): the compaction is experimental — without this flag the command refuses and says why (the declared defects of the cut are open: crates/engramma-core/tests/open-defects.txt). v0.6.19: `--sperimentale`, the beta's name, still answers
+      --json                   Stable JSON output
+  -h, --help                   Print help
+```
+
+## `consolidate`
+
+```text
+Consolidation candidates: near duplicates and probable contradictions — the engine proposes, the application decides (v0.3)
+
+Usage: engramma consolidate [OPTIONS]
+
+Options:
+      --limit <LIMIT>  Max candidates per kind [default: 20]
+      --root <ROOT>    Data root (default: ~/.engramma)
+      --cell <CELL>    Cell to operate on (default: "default") [default: default]
+      --json           Stable JSON output
+  -h, --help           Print help
+```
+
 ## `vault`
 
 ```text
@@ -762,4 +860,25 @@ Options:
       --cell <CELL>  Cell to operate on (default: "default") [default: default]
       --json         Stable JSON output
   -h, --help         Print help
+```
+
+## `mcp`
+
+```text
+Start the MCP server (stdio, or HTTP with --http)
+
+Usage: engramma mcp [OPTIONS]
+
+Options:
+      --cells <CELLS>            Exposed cells (comma-separated; without this flag no cell is exposed)
+      --root <ROOT>              Data root (default: ~/.engramma)
+      --cell <CELL>              Cell to operate on (default: "default") [default: default]
+      --write <WRITE>            Cells that also accept PROPOSALS through `memory_propose` (comma-separated; a subset of --cells)
+      --actor <ACTOR>            The label of this server's tool, `mcp:<actor>`: who signs the proposals (required with --write) and whose concessions `memory_grants` shows (v0.7.0: an identity for the reads too). stdio only: over HTTP the actor is the grant's label
+      --json                     Stable JSON output
+      --http <HTTP>              Serve over HTTP on this loopback address instead of stdio (v0.5.2): `--http 127.0.0.1:8787`
+      --public-url <PUBLIC_URL>  The https URL the tunnel publishes for this server (required with --http)
+      --allow-dcr                Accept RFC 7591 dynamic client registration (off by default)
+      --compat <COMPAT>          Client compatibility shims: `chatgpt` adds the fixed-schema `search`/`fetch` tools its connectors want
+  -h, --help                     Print help
 ```

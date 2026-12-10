@@ -15,7 +15,9 @@ What leaves your computer, and what never does. Each statement below was verifie
 
 **One thing, once: the model download.** `engramma model pull` downloads the embedding model — about 420 MB — from its own pinned revision, verifies each file's sha256 before renaming it into place (a failed check leaves no partial file), and never again. If you never pull a model, nothing is ever downloaded: search runs on words and graph.
 
-Nothing else, in this version, on any code path: no telemetry, no analytics, no crash reports, no update checks.
+**One request a day: the update check.** On a terminal, at most once every 24 hours, an interactive command leaves behind a single `GET` to the releases API of GitHub — no data of yours, nothing about your notes, devices or clients — and the next command says if a newer version is out. Never in `engramma mcp` (stdio or HTTP), never with `--json`, never in `sync serve`. `ENGRAMMA_NO_UPDATE_CHECK=1`, or `"update_check": false` in `<root>/config.json`, turns it off. `engramma self update --check` asks once, when you run it.
+
+Nothing else, in this version, on any code path: no telemetry, no analytics, no crash reports.
 
 If you configure them — and only then:
 

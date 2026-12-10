@@ -18,7 +18,7 @@ A note is a body of Markdown plus a header the command builds for you. Every wri
 ```console
 $ printf 'Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n' > gaia.md
 $ engramma add gaia.md --source user --confidence stated --title "Gaia abita a Milano" --tag casa/milano --valid-from 2026-09-01
-added: 01M8DZ3QN01TQ7W5N9AY3TSRFT
+added: 01M9FVQ5RFMYNDC69Q3KZ487E2
 ```
 
 `[[Milano]]` and `[[Giulia]]` are entities: the graph grows with your notes, and a question that mentions a name reaches notes that never spell it out.
@@ -27,7 +27,7 @@ added: 01M8DZ3QN01TQ7W5N9AY3TSRFT
 
 ```console
 $ engramma search "trasloco di Gaia"
-1. [active] Gaia abita a Milano (AY3TSRFT)
+1. [active] Gaia abita a Milano (3KZ487E2)
    score 1.0000 (raw 0.6500)
    lists: text
    terms: trasloc, gai
@@ -54,7 +54,7 @@ Now a question in other words, with no term in common with the note, still finds
 
 ```console
 $ engramma search "where does Gaia live now?"
-1. [active] Gaia abita a Milano (AY3TSRFT)
+1. [active] Gaia abita a Milano (3KZ487E2)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: gai
@@ -74,16 +74,18 @@ log verified: 17 operations, hash chain, reconstruction and FTS index in place
 vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 8/8 notes
 ```
 
-## The review page
+## The app
 
-When assistants start proposing facts, this is where you decide:
+To see the memory instead of reading it line by line:
 
 ```console
-$ engramma review
-review: http://127.0.0.1:50396/enter?token=...
+$ engramma app --no-open
+app: http://127.0.0.1:56240/enter?token=...
 ```
 
-It serves on `127.0.0.1` only, on any free port; `--open` opens the browser for you, Ctrl-C stops it. The queue, the decisions and the notes, on one page.
+Without `--no-open` it opens your browser on that address: the notes as a map, search that shows why each note matched, the proposals that wait in **Decisions**, the tools you connected and what each may do. It serves on `127.0.0.1` only, on any free port, and the token in the address is good for one way in Ctrl-C stops it. If a server is already running for the same memory, `engramma app` opens that one instead of starting another.
+
+`engramma review`, the earlier review page, is still there; the app does everything it does.
 
 ## From here
 

@@ -7,16 +7,22 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.7.0-beta.4/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.7.1-beta.1/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
 
-The same command, through the site's short address:
+The same command, through the site's short address — followed by `engramma connect`, which finds your assistants and asks which to connect ([connect your assistants](/docs/engramma/connect/)):
 
 ```sh
-curl -LsSf https://homun.app/engramma/install.sh | sh
+curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect
 ```
+
+`connect` reads the terminal, not the pipe: the pipe feeds `sh` only.
+
+## Updates
+
+On a terminal, Engramma says when a newer version is out — `engramma <new> is out (you have <old>) — engramma self update` — and, when the new version changes the sync rules, that every device must update. `engramma self update` installs it with the installer of the release, in the same place; `engramma self update --check` only says whether there is one. A binary that the installer did not put there (`cargo install`, a build of the source) has no receipt: `self update` says so and names the command to use instead. What the check sends, and how to turn it off: [privacy](/docs/engramma/privacy/).
 
 ## Platforms
 

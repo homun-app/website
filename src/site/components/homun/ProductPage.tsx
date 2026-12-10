@@ -75,7 +75,7 @@ export function SectionIntro({
 }: {
   eyebrow: string;
   title: string;
-  description?: string;
+  description?: ReactNode;
   centered?: boolean;
 }) {
   return (

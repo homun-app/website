@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.0-beta.4";
+const VERSION = "0.7.1-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -43,18 +43,20 @@ export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "C
 
 // The short install: homun.app/engramma/install.sh answers with a redirect to
 // the versioned installer above (nginx/default.conf; the test keeps the two
-// equal). The long form names the installer and works without the redirect.
-export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh";
+// equal), then `engramma connect` asks which assistants to connect — it reads
+// the terminal, since the pipe feeds `sh` only. The long form names the
+// installer and works without the redirect.
+export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect";
 export const ENGRAMMA_INSTALL_COMMAND = `curl --proto '=https' --tlsv1.2 -LsSf \\
   ${ENGRAMMA_RELEASE.installerUrl} | sh`;
 
 // ── The captures ────────────────────────────────────────────────────────────
 // A terminal line is a string, or a list where [tone, text] is coloured:
 // p the prompt, d dim, ok what the engine confirms, hl the value to read.
-const CAPTURED_WITH = "engramma 0.6.19-beta.1";
+const CAPTURED_WITH = "engramma 0.7.1-beta.1";
 // The version line of the binary the captures come from. It can lag behind
 // VERSION: a release that changes nothing the page shows does not redo them.
-export const ENGRAMMA_CAPTURE_LINE = `${CAPTURED_WITH} (commit 5d0e02a, schema 24)`;
+export const ENGRAMMA_CAPTURE_LINE = `${CAPTURED_WITH} (commit 280eb7a, schema 24)`;
 
 // The hero: a search that explains its first result, then the check.
 // `engramma search "where does Gaia live now?"` and `engramma verify`.
@@ -62,7 +64,7 @@ export const ENGRAMMA_HERO_TERMINAL = {
 	capturedWith: CAPTURED_WITH,
 	lines: [
 		[["p", "$"], " engramma search \"where does Gaia live now?\""],
-		["1. [active] Gaia abita a Milano ", ["d", "(GC7GVP4H)"]],
+		["1. [active] Gaia abita a Milano ", ["d", "(AZSZ0ED2)"]],
 		["   score ", ["hl", "1.0000"], " (raw 0.6500)"],
 		["   lists: ", ["ok", "text, vector"]],
 		["   terms: ", ["hl", "gai"]],
@@ -106,8 +108,8 @@ export const ENGRAMMA_HUB = {
 		{
 			from: "Claude Code", actor: "mcp:claude-code", policy: "write=propose",
 			fact: "Auth moved to JWT; the sessions table was dropped.", why: "Read in commit 4f1c",
-			proposedAt: "07:38:34Z",
-			decided: { actor: "user@cli", text: "accepted from the CLI", at: "07:38:43Z" },
+			proposedAt: "11:33:34Z",
+			decided: { actor: "user@cli", text: "accepted from the CLI", at: "11:33:39Z" },
 			to: "MCP Inspector", asks: "How do we authenticate?",
 			answer: "Auth moved to JWT; the sessions table was dropped.",
 			found: true,
@@ -115,8 +117,8 @@ export const ENGRAMMA_HUB = {
 		{
 			from: "Cursor", actor: "mcp:cursor", policy: "write=auto · reviewer local · min_confidence 0.8",
 			fact: "Use pnpm, never npm, in this repo.", why: "The user said so in this chat",
-			proposedAt: "07:38:45Z",
-			decided: { actor: "reviewer:local", text: "confidence 0.9", at: "07:38:45Z" },
+			proposedAt: "11:33:41Z",
+			decided: { actor: "reviewer:local", text: "confidence 0.9", at: "11:33:41Z" },
 			to: "OpenCode", asks: "Which package manager?",
 			answer: "Use pnpm, never npm, in this repo.",
 			found: true,
@@ -124,8 +126,8 @@ export const ENGRAMMA_HUB = {
 		{
 			from: "ChatGPT", actor: "mcp:chatgpt", policy: "write=auto · the reviewer passes it to a person",
 			fact: "Acme’s CFO is leaving in March.", why: "Read on acme.example.com/news",
-			proposedAt: "07:38:47Z",
-			decided: { actor: null, text: "queued · status: quarantined", at: "07:38:47Z" },
+			proposedAt: "11:33:43Z",
+			decided: { actor: null, text: "queued · status: quarantined", at: "11:33:43Z" },
 			to: "Homun", asks: "Who is Acme’s CFO?",
 			answer: "Nothing confirmed yet.",
 			found: false,
@@ -161,7 +163,7 @@ export const ENGRAMMA_MEANING = {
 // question: Gaia's note mentions Milano, which the office note mentions too.
 export const ENGRAMMA_GRAPH = {
 	query: "What about Gaia?",
-	via: "[[note:01M8DZ1WRK3PJQ9WT0GC7GVP4H]] -mentions-> [[Milano]] -mentions-> (note F339GJK6)",
+	via: "[[note:01M9FVNHTDJDE6DCBEAZSZ0ED2]] -mentions-> [[Milano]] -mentions-> (note 6MYMWWTR)",
 	nodes: {
 		start: "Gaia",
 		middle: "Milano",
@@ -279,7 +281,8 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "The app", body: "engramma app opens your memory in the browser: the map, search that shows why, the decisions that wait for you, the permissions. It runs on a local API, HTTP with OpenAPI, on this computer only.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: "0.7.0", title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: DESIGN },
 			{ version: "planned", title: "More platforms", body: "Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
 		],
 	},
@@ -287,7 +290,6 @@ export const ENGRAMMA_ROADMAP = {
 		label: "Next",
 		releases: [
 			{ version: "planned", title: "Your documents", body: "PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only." },
-			{ version: "0.7.1", title: "A local API", body: "A server on your own computer: HTTP with OpenAPI, every request signed by the tool’s key.", href: DESIGN },
 			{ version: "0.7.2", title: "Signed from your phone", body: "Passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
 			{ version: "planned", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes. Personal memory stays yours.", href: DESIGN },
 			{ version: "planned", title: "Protection at rest", body: "Encrypted company memory, keys on lease, device revocation.", href: DESIGN },
@@ -403,7 +405,7 @@ export const ENGRAMMA_CONNECT = {
 		"✓ Gemini CLI      ~/.gemini/settings.json",
 		"Connected 4 · 0 already up to date",
 	],
-	note: "On a terminal it lists the assistants it found and asks which to connect; --yes connects them all, --client claude-code just one. Run again, it changes nothing. Captured on 0.7.0-beta.3, on a computer of its own with the real Claude Code (scripts/fixtures/engramma-connect.txt).",
+	note: "On a terminal it lists the assistants it found and asks which to connect; --yes connects them all, --client claude-code just one. Run again, it changes nothing. Captured on this beta, on a computer of its own with the real Claude Code (scene S0b of scripts/fixtures/engramma-session.txt).",
 	clients: ["Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode"],
 };
 

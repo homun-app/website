@@ -1,3 +1,4 @@
+import { ENGRAMMA_RELEASE } from "../src/data/engramma.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -41,7 +42,7 @@ const changelog = vision.slice(vision.indexOf('id="changelog"'));
 // releases on GitHub change (6/12/2026 only the latest beta is kept).
 const homunBeta = releases.items.find(({ prerelease }) => prerelease)?.version;
 assert.ok(homunBeta, "the snapshot must hold the Homun beta");
-assert.ok(changelog.includes("v0.7.0-beta.4") && changelog.includes(homunBeta));
+assert.ok(changelog.includes(ENGRAMMA_RELEASE.tag) && changelog.includes(homunBeta));
 for (const system of ["homun", "engramma", "totum"]) {
 	assert.ok(vision.includes(`data-changelog-system="${system}"`), `Vision must include ${system} entries`);
 	const product = await read(`${system}/index.html`);
