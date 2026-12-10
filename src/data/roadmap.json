@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "contentUpdatedAt": "2026-12-07T15:50:37.925Z",
+  "contentUpdatedAt": "2026-12-10T20:47:52.038Z",
   "items": [
     {
       "slug": "operational-workspace",
@@ -51,8 +51,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 10,
-      "githubUrl": "https://github.com/homun-app/homun/issues/468",
-      "issueNumber": 468,
+      "githubUrl": "https://github.com/homun-app/homun/issues/486",
+      "issueNumber": 486,
       "votes": 0,
       "underReview": false
     },
@@ -118,8 +118,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 20,
-      "githubUrl": "https://github.com/homun-app/homun/issues/469",
-      "issueNumber": 469,
+      "githubUrl": "https://github.com/homun-app/homun/issues/487",
+      "issueNumber": 487,
       "votes": 0,
       "underReview": false
     },
@@ -154,8 +154,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 30,
-      "githubUrl": "https://github.com/homun-app/homun/issues/463",
-      "issueNumber": 463,
+      "githubUrl": "https://github.com/homun-app/homun/issues/488",
+      "issueNumber": 488,
       "votes": 0,
       "underReview": false
     },
@@ -190,8 +190,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 40,
-      "githubUrl": "https://github.com/homun-app/homun/issues/461",
-      "issueNumber": 461,
+      "githubUrl": "https://github.com/homun-app/homun/issues/489",
+      "issueNumber": 489,
       "votes": 0,
       "underReview": false
     },
@@ -226,8 +226,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 50,
-      "githubUrl": "https://github.com/homun-app/homun/issues/470",
-      "issueNumber": 470,
+      "githubUrl": "https://github.com/homun-app/homun/issues/490",
+      "issueNumber": 490,
       "votes": 0,
       "underReview": false
     },
@@ -282,8 +282,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 60,
-      "githubUrl": "https://github.com/homun-app/homun/issues/471",
-      "issueNumber": 471,
+      "githubUrl": "https://github.com/homun-app/homun/issues/491",
+      "issueNumber": 491,
       "votes": 0,
       "underReview": false
     },
@@ -318,8 +318,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 70,
-      "githubUrl": "https://github.com/homun-app/homun/issues/464",
-      "issueNumber": 464,
+      "githubUrl": "https://github.com/homun-app/homun/issues/492",
+      "issueNumber": 492,
       "votes": 0,
       "underReview": false
     },
@@ -352,8 +352,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "closed",
       "order": 80,
-      "githubUrl": "https://github.com/homun-app/homun/issues/472",
-      "issueNumber": 472,
+      "githubUrl": "https://github.com/homun-app/homun/issues/493",
+      "issueNumber": 493,
       "votes": 0,
       "underReview": false
     },
@@ -400,8 +400,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 110,
-      "githubUrl": "https://github.com/homun-app/homun/issues/473",
-      "issueNumber": 473,
+      "githubUrl": "https://github.com/homun-app/homun/issues/494",
+      "issueNumber": 494,
       "votes": 0,
       "underReview": false
     },
@@ -448,8 +448,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 120,
-      "githubUrl": "https://github.com/homun-app/homun/issues/474",
-      "issueNumber": 474,
+      "githubUrl": "https://github.com/homun-app/homun/issues/495",
+      "issueNumber": 495,
       "votes": 0,
       "underReview": false
     },
@@ -496,8 +496,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 130,
-      "githubUrl": "https://github.com/homun-app/homun/issues/475",
-      "issueNumber": 475,
+      "githubUrl": "https://github.com/homun-app/homun/issues/496",
+      "issueNumber": 496,
       "votes": 0,
       "underReview": false
     },
@@ -543,8 +543,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 140,
-      "githubUrl": "https://github.com/homun-app/homun/issues/476",
-      "issueNumber": 476,
+      "githubUrl": "https://github.com/homun-app/homun/issues/497",
+      "issueNumber": 497,
       "votes": 0,
       "underReview": false
     },
@@ -592,8 +592,8 @@
       "publicUpdateDate": "2026-07-16",
       "voting": "open",
       "order": 150,
-      "githubUrl": "https://github.com/homun-app/homun/issues/477",
-      "issueNumber": 477,
+      "githubUrl": "https://github.com/homun-app/homun/issues/498",
+      "issueNumber": 498,
       "votes": 0,
       "underReview": false
     }
