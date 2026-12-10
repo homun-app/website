@@ -20,14 +20,17 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-method", "engramma-embedding", "engramma-terminal", "engramma-app", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
 
-// The app: three screenshots of the released app, served from public/engramma.
-for (const shot of ["app-home", "app-search", "app-decide"]) {
-	assert.ok(existsSync(`public/engramma/${shot}.webp`), `The app screenshot ${shot} must be in public/engramma`);
-	assert.ok(section("engramma-app", "engramma-connect").includes(`/engramma/${shot}.webp`), `The app section shows ${shot}`);
+// The tour of the app, right after the hero: a clip and its still for each
+// tab, recorded from the released app (scripts/capture/app-demo/record.mjs).
+const tour = section("engramma-tour", "engramma-method");
+for (const scene of ["map", "search", "time", "decide", "grants"]) {
+	for (const file of [`${scene}.webm`, `${scene}.jpg`]) assert.ok(existsSync(`public/engramma/tour/${file}`), `The tour clip ${file} must be in public/engramma/tour`);
 }
-assert.match(plain(section("engramma-app", "engramma-connect")), /engramma app/, "The app section names the command");
+assert.ok(tour.includes("/engramma/tour/map.webm") && tour.includes("/engramma/tour/map.jpg"), "The tour opens on the map clip, with its still");
+assert.match(plain(tour), /engramma app/, "The tour names the command");
+for (const tab of ["Map", "Search", "Time", "Decide", "Grants"]) assert.match(tour, new RegExp(`role="tab"[^>]*>${tab}<`), `The tour has the tab ${tab}`);
 
 // The install: the short command, the installer of this version and its release.
 assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");

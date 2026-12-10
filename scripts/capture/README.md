@@ -34,3 +34,4 @@ Where things go:
 - `notes/` — the synthetic notes of the page (Gaia, Milano, Torino, Giulia, Acme). They are the user's data, in Italian: only what the CLI prints is English.
 - `reviewer-local.mjs` — the reviewer `local` of story 2: a fixture with a fixed rule, not a model.
 - `editor.sh` — the `$EDITOR` of the docs session: it appends one line to the note.
+- `app-demo/` — the tour of the app on the page (`#engramma-tour`). `memory.mjs` is a memory of 133 synthetic notes in English (Claudio, Gaia, Marco, Lumen, Orion), with corrections, proposals and tools; `build.mjs` builds it with the released binary and leaves `engramma serve` running; `record.mjs` drives the app in Chrome (Playwright, en-US, dark) and writes a clip and a still per scene to `public/engramma/tour/`. Decide accepts a proposal, so build again before recording again. Playwright records with its own ffmpeg: `npx playwright-core install ffmpeg` once.
