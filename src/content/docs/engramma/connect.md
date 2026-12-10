@@ -8,6 +8,33 @@ On Engramma 0.7.0-beta.3 and newer, run `engramma connect` to discover supported
 
 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Homun connect over **stdio**; ChatGPT and claude.ai — which only reach remote HTTPS servers — connect over **HTTP**, through a tunnel you choose, with OAuth 2.1.
 
+## One command
+
+```sh
+engramma connect
+```
+
+`engramma connect` finds the assistants on this computer — Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI and OpenCode, the ones that are there — shows what it would do, and on a terminal asks which to connect. Nothing is written before you answer.
+
+- It writes through the client's own command when the client has one (`claude mcp add`, `codex mcp add`, `code --add-mcp`, `opencode mcp add`), and into the client's file otherwise: only the `engramma` entry changes, the other servers stay as they are, a copy `.bak` sits beside the file, and a file that is not plain JSON is never rewritten.
+- The entry points at the absolute path of the binary that ran `connect` — the one thing a web page cannot know.
+- Each client is a tool with an identity of its own, `--actor <client>`: it may **read** the cells you chose and **propose** notes, which wait for your decision. Never write: that is yours to give, with `engramma grants concede`. `--no-propose` connects it read-only; `--cells` picks the cells.
+- Run again, it changes nothing and says so. An `engramma` entry that points at another binary is shown, and replaced only when you confirm.
+
+Without a terminal it shows its plan and stops (exit 2): `--yes` connects them all, `--client a,b` only those, `--dry-run` prints the diff of every file it would write and writes nothing. If the data root is not there yet, `connect` creates it as `engramma init` does.
+
+```sh
+engramma connect --client claude-code     # one client
+engramma connect --status                 # who is connected, with which identity
+engramma disconnect cursor                # the entry goes, and so do its concessions
+```
+
+`engramma connect --status` also says whether the entry still points at a binary that exists, and whether your version is the latest. ChatGPT and claude.ai reach remote servers only: `connect` does not configure them — see [the remote server](#the-remote-server-for-chatgpt-and-claudeai) below.
+
+A new cell refuses proposals until you open it (`write: off` is the default policy): `connect` says so, with the command that opens it — `engramma policy set default write=propose`, and every proposal then waits for you ([policies and reviewers](/docs/engramma/policies-and-reviewers/)).
+
+## By hand
+
 Local clients use the `default` cell, the one `engramma init` creates: a cell that does not exist is an error. Read-only first:
 
 ```sh
@@ -18,7 +45,7 @@ Five tools, none of them writes: `memory_search`, `memory_get`, `memory_neighbor
 
 The actor comes from the configuration, never from what the client says it is: `--actor claude-code` signs `mcp:claude-code`.
 
-## The eight local clients
+## The eight local clients, by hand
 
 **Claude Code** — terminal:
 

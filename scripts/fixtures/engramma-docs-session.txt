@@ -1,8 +1,8 @@
-Engramma 0.6.19-beta.1 — the capture behind the Engramma docs
+Engramma 0.7.1-beta.1 — the capture behind the Engramma docs
 ================================================================
 
 Every command and output quoted by the pages under /docs/engramma/ comes
-from this session: the released binary (commit 5d0e02a), installed by the
+from this session: the released binary (commit 280eb7a), installed by the
 release installer into a temporary folder, on a fresh data root
 (ENGRAMMA_ROOT and ENGRAMMA_MODEL_DIR inside <tmp>), with the synthetic
 notes of the site (Gaia, Milano, Torino, Acme). The CLI prints in English
@@ -35,75 +35,136 @@ on it: it names that correction, and goes through once that one is reverted.
 ### S0 · the first minute
 
 $ engramma --version
-engramma 0.6.19-beta.1 (commit 5d0e02a, schema 24)
+engramma 0.7.1-beta.1 (commit 280eb7a, schema 24)
 [exit 0]
 
 $ engramma init
 initialized: <tmp>/root
+Next: engramma connect
+[exit 0]
+
+### S0b · connect, one client at a time, and disconnect
+
+$ engramma connect --client cursor --dry-run
+Found 1 assistant on this computer:
+  Cursor          connect    ~/.cursor/mcp.json
+Memory: default
+Assistants may read it and propose notes, which wait for your decision; they never write.
+To give more: engramma grants concede --tool <id> --on default --actions write
+Would open default to proposals (policy write: propose): connect creates the data root, and every proposal waits for you.
+  would write: ~/.cursor/mcp.json
+  --- ~/.cursor/mcp.json
+  +++ ~/.cursor/mcp.json
+  @@ -1,0 +1,19 @@
+  +{
+  +  "mcpServers": {
+  +    "engramma": {
+  +      "type": "stdio",
+  +      "command": "<tmp>/bin/bin/engramma",
+  +      "args": [
+  +        "mcp",
+  +        "--root",
+  +        "<tmp>/home-connect-docs-root",
+  +        "--cells",
+  +        "default",
+  +        "--write",
+  +        "default",
+  +        "--actor",
+  +        "cursor"
+  +      ]
+  +    }
+  +  }
+  +}
+Dry run: nothing was written.
+[exit 0]
+
+$ engramma connect --client cursor --yes
+The data root <tmp>/home-connect-docs-root was not there: created it as `engramma init` does.
+Found 1 assistant on this computer:
+✓ Cursor          ~/.cursor/mcp.json
+Connected 1 · 0 already up to date
+default takes proposals now (policy write: propose) — every proposal waits for you; `engramma policy set write=off` closes it.
+[exit 0]
+
+$ engramma connect --status
+engramma 0.7.1-beta.1 at <tmp>/bin/bin/engramma
+root: <tmp>/home-connect-docs-root · memory: default · update: check off, ENGRAMMA_NO_UPDATE_CHECK is set
+· Claude Code     not connected
+· Claude Desktop  not connected
+✓ Cursor          mcp:cursor · read, propose · ~/.cursor/mcp.json
+· Gemini CLI      not connected
+[exit 0]
+
+$ engramma disconnect cursor
+disconnected: cursor — entry removed from ~/.cursor/mcp.json (backup: ~/.cursor/mcp.json.bak) · concessions of mcp:cursor revoked
+[exit 0]
+
+$ engramma self update --check
+engramma 0.7.1-beta.1 is the latest
 [exit 0]
 
 ### S1 · the notes of the examples
 
 $ engramma add <tmp>/notes/ufficio-torino.md --no-embed --source user --confidence stated --title "Ufficio a Torino" --tag ufficio --valid-from 2026-01-05
-added: 01M8DZ3QMAQ6XCMN0F9T31DV2N
+added: 01M9FVQ5QD3WPKSSBSZX5D7R81
 [exit 0]
 
 $ engramma add <tmp>/notes/gaia-milano.md --no-embed --source user --confidence stated --title "Gaia abita a Milano" --tag casa/milano --valid-from 2026-09-01
-added: 01M8DZ3QN01TQ7W5N9AY3TSRFT
+added: 01M9FVQ5RFMYNDC69Q3KZ487E2
 [exit 0]
 
 $ engramma add <tmp>/notes/lavoro-giulia.md --no-embed --source user --confidence stated --title "Il lavoro di Giulia" --tag amici
-added: 01M8DZ3QNRYB5JZGGTM2CV4HB1
+added: 01M9FVQ5SFSJKYV9YK7EBA1RVM
 [exit 0]
 
 $ engramma add <tmp>/notes/acme-contratti.md --no-embed --source user --confidence stated --title "Contratti Acme" --tag lavoro/acme
-added: 01M8DZ3QPFYBQ6FR2V2ZX14189
+added: 01M9FVQ5TDWH3VCPSW7N7E4K78
 [exit 0]
 
 $ engramma add <tmp>/notes/acme-cfo.md --no-embed --source website --confidence external --title "CFO di Acme" --tag lavoro/acme
-added: 01M8DZ3QQ75DVDY0HXJCS8XKP9
+added: 01M9FVQ5V7DDS2VEYFCPY0DGZ8
 [exit 0]
 
-$ engramma supersede 01M8DZ3QMAQ6XCMN0F9T31DV2N <tmp>/notes/ufficio-milano.md --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
-superseded: 01M8DZ3QMAQ6XCMN0F9T31DV2N → 01M8DZ3QR2ARDM7T22T92A340M
+$ engramma supersede 01M9FVQ5QD3WPKSSBSZX5D7R81 <tmp>/notes/ufficio-milano.md --source user --confidence stated --title "Ufficio a Milano" --tag ufficio --valid-from 2026-09-01
+superseded: 01M9FVQ5QD3WPKSSBSZX5D7R81 → 01M9FVQ5W04E03NYQT289H7MYF
 [exit 0]
 
 ### S2 · search before any model: words and graph
 
 $ engramma search "trasloco di Gaia"
-1. [active] Gaia abita a Milano (AY3TSRFT)
+1. [active] Gaia abita a Milano (3KZ487E2)
    score 1.0000 (raw 0.6500)
    lists: text
    terms: trasloc, gai
    BM25 rank: 1
    support: strong
    graph weight: 0.35 (gap 0.00)
-   validity: always → now
-   source: 
+   validity: 2026-09-01 → now
+   source: user
 
-2. [active] Il lavoro di Giulia (M2CV4HB1)
+2. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.2692 (raw 0.1750)
    lists: graph
    graph rank: 1
    support: strong
-   via: [[note:01M8DZ3QN01TQ7W5N9AY3TSRFT]] -mentions-> [[Giulia]] -mentions-> (note M2CV4HB1)
+   via: [[note:01M9FVQ5RFMYNDC69Q3KZ487E2]] -mentions-> [[Giulia]] -mentions-> (note 7EBA1RVM)
    graph weight: 0.35 (gap 0.00)
    validity: always → now
    source: user
 
-3. [active] Ufficio a Milano (T92A340M)
+3. [active] Ufficio a Milano (289H7MYF)
    score 0.2598 (raw 0.1689)
    lists: graph
    graph rank: 2
    support: strong
-   via: [[note:01M8DZ3QN01TQ7W5N9AY3TSRFT]] -mentions-> [[Milano]] -mentions-> (note T92A340M)
+   via: [[note:01M9FVQ5RFMYNDC69Q3KZ487E2]] -mentions-> [[Milano]] -mentions-> (note 289H7MYF)
    graph weight: 0.35 (gap 0.00)
    validity: 2026-09-01 → now
    source: user
 [exit 0]
 
 $ engramma search "CFO di Acme"
-1. [active] Contratti Acme (2ZX14189)
+1. [active] Contratti Acme (7N7E4K78)
    score 1.0000 (raw 0.4875)
    lists: text
    terms: acme
@@ -111,9 +172,9 @@ $ engramma search "CFO di Acme"
    support: strong
    graph weight: 0.35 (gap 0.24)
    validity: always → now
-   source: 
+   source: user
 
-2. [active] Il lavoro di Giulia (M2CV4HB1)
+2. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.7576 (raw 0.3693)
    lists: text
    terms: acme
@@ -121,31 +182,31 @@ $ engramma search "CFO di Acme"
    support: strong
    graph weight: 0.35 (gap 0.24)
    validity: always → now
-   source: 
+   source: user
 
-3. [active] Gaia abita a Milano (AY3TSRFT)
+3. [active] Gaia abita a Milano (3KZ487E2)
    score 0.3590 (raw 0.1750)
    lists: graph
    graph rank: 1
    support: strong
-   via: [[note:01M8DZ3QNRYB5JZGGTM2CV4HB1]] -mentions-> [[Giulia]] -mentions-> (note AY3TSRFT)
+   via: [[note:01M9FVQ5SFSJKYV9YK7EBA1RVM]] -mentions-> [[Giulia]] -mentions-> (note 3KZ487E2)
    graph weight: 0.35 (gap 0.24)
    validity: 2026-09-01 → now
    source: user
 
-4. [active] Ufficio a Milano (T92A340M)
+4. [active] Ufficio a Milano (289H7MYF)
    score 0.0122 (raw 0.0059)
    lists: graph
    graph rank: 2
    support: strong
-   via: [[note:01M8DZ3QNRYB5JZGGTM2CV4HB1]] -mentions-> [[Giulia]] -mentions-> (note AY3TSRFT) -mentions-> [[Milano]] -mentions-> (note T92A340M)
+   via: [[note:01M9FVQ5SFSJKYV9YK7EBA1RVM]] -mentions-> [[Giulia]] -mentions-> (note 3KZ487E2) -mentions-> [[Milano]] -mentions-> (note 289H7MYF)
    graph weight: 0.35 (gap 0.24)
    validity: 2026-09-01 → now
    source: user
 [exit 0]
 
 $ engramma search "CFO di Acme" --include-quarantined
-1. [active] Contratti Acme (2ZX14189)
+1. [active] Contratti Acme (7N7E4K78)
    score 1.0000 (raw 0.4875)
    lists: text
    terms: acme
@@ -153,9 +214,9 @@ $ engramma search "CFO di Acme" --include-quarantined
    support: strong
    graph weight: 0.35 (gap 0.00)
    validity: always → now
-   source: 
+   source: user
 
-2. [active] Il lavoro di Giulia (M2CV4HB1)
+2. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.9839 (raw 0.4796)
    lists: text
    terms: acme
@@ -163,9 +224,9 @@ $ engramma search "CFO di Acme" --include-quarantined
    support: strong
    graph weight: 0.35 (gap 0.00)
    validity: always → now
-   source: 
+   source: user
 
-3. [quarantined] CFO di Acme (JCS8XKP9)
+3. [quarantined] CFO di Acme (CPY0DGZ8)
    score 0.6667 (raw 0.3250)
    lists: text
    terms: cfo, acme
@@ -173,24 +234,24 @@ $ engramma search "CFO di Acme" --include-quarantined
    support: strong
    graph weight: 0.35 (gap 0.00)
    validity: always → now
-   source: 
+   source: website
 
-4. [active] Gaia abita a Milano (AY3TSRFT)
+4. [active] Gaia abita a Milano (3KZ487E2)
    score 0.3590 (raw 0.1750)
    lists: graph
    graph rank: 1
    support: strong
-   via: [[note:01M8DZ3QNRYB5JZGGTM2CV4HB1]] -mentions-> [[Giulia]] -mentions-> (note AY3TSRFT)
+   via: [[note:01M9FVQ5SFSJKYV9YK7EBA1RVM]] -mentions-> [[Giulia]] -mentions-> (note 3KZ487E2)
    graph weight: 0.35 (gap 0.00)
    validity: 2026-09-01 → now
    source: user
 
-5. [active] Ufficio a Milano (T92A340M)
+5. [active] Ufficio a Milano (289H7MYF)
    score 0.0117 (raw 0.0057)
    lists: graph
    graph rank: 2
    support: strong
-   via: [[note:01M8DZ3QNRYB5JZGGTM2CV4HB1]] -mentions-> [[Giulia]] -mentions-> (note AY3TSRFT) -mentions-> [[Milano]] -mentions-> (note T92A340M)
+   via: [[note:01M9FVQ5SFSJKYV9YK7EBA1RVM]] -mentions-> [[Giulia]] -mentions-> (note 3KZ487E2) -mentions-> [[Milano]] -mentions-> (note 289H7MYF)
    graph weight: 0.35 (gap 0.00)
    validity: 2026-09-01 → now
    source: user
@@ -218,7 +279,7 @@ model ready: granite-embedding-97m-multilingual-r2@835ad140
 [exit 0]
 
 $ engramma search "where does Gaia live now?"
-1. [active] Gaia abita a Milano (AY3TSRFT)
+1. [active] Gaia abita a Milano (3KZ487E2)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: gai
@@ -231,7 +292,7 @@ $ engramma search "where does Gaia live now?"
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Il lavoro di Giulia (M2CV4HB1)
+2. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.2726 (raw 0.1772)
    lists: vector
    semantic rank: 2
@@ -242,7 +303,7 @@ $ engramma search "where does Gaia live now?"
    validity: always → now
    source: user
 
-3. [active] Ufficio a Milano (T92A340M)
+3. [active] Ufficio a Milano (289H7MYF)
    score 0.1090 (raw 0.0708)
    lists: vector
    semantic rank: 3
@@ -255,7 +316,7 @@ $ engramma search "where does Gaia live now?"
 [exit 0]
 
 $ engramma search "Where does she live now?"
-1. [active] Gaia abita a Milano (AY3TSRFT)
+1. [active] Gaia abita a Milano (3KZ487E2)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -266,7 +327,7 @@ $ engramma search "Where does she live now?"
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Il lavoro di Giulia (M2CV4HB1)
+2. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.7917 (raw 0.5146)
    lists: vector
    semantic rank: 2
@@ -277,7 +338,7 @@ $ engramma search "Where does she live now?"
    validity: always → now
    source: user
 
-3. [active] Ufficio a Milano (T92A340M)
+3. [active] Ufficio a Milano (289H7MYF)
    score 0.7113 (raw 0.4623)
    lists: vector
    semantic rank: 3
@@ -290,7 +351,7 @@ $ engramma search "Where does she live now?"
 [exit 0]
 
 $ engramma search "ufficio" --as-of 2026-08-01
-1. [superseded] Ufficio a Torino (9T31DV2N)
+1. [superseded] Ufficio a Torino (ZX5D7R81)
    score 1.0000 (raw 0.6500)
    lists: text, vector
    terms: ufficio, uffici
@@ -303,7 +364,7 @@ $ engramma search "ufficio" --as-of 2026-08-01
    validity: 2026-01-05 → 2026-09-01
    source: user
 
-2. [active] Contratti Acme (2ZX14189)
+2. [active] Contratti Acme (7N7E4K78)
    score 0.0375 (raw 0.0244)
    lists: vector
    semantic rank: 2
@@ -316,13 +377,13 @@ $ engramma search "ufficio" --as-of 2026-08-01
 [exit 0]
 
 $ engramma neighbors Milano
-<- mentions note:01M8DZ3QN01TQ7W5N9AY3TSRFT (note AY3TSRFT)
-<- mentions note:01M8DZ3QR2ARDM7T22T92A340M (note T92A340M)
+<- mentions note:01M9FVQ5RFMYNDC69Q3KZ487E2 (note 3KZ487E2)
+<- mentions note:01M9FVQ5W04E03NYQT289H7MYF (note 289H7MYF)
 [exit 0]
 
 $ engramma timeline Giulia
-2026-09-01 → now  Gaia abita a Milano (AY3TSRFT)
-always → now  Il lavoro di Giulia (M2CV4HB1)
+2026-09-01 → now  Gaia abita a Milano (3KZ487E2)
+always → now  Il lavoro di Giulia (7EBA1RVM)
 [exit 0]
 
 $ engramma tags
@@ -342,49 +403,54 @@ Torino
 [exit 0]
 
 $ engramma path Milano Acme
-[[Milano]] -mentions-> [[note:01M8DZ3QN01TQ7W5N9AY3TSRFT]] -mentions-> [[Giulia]] -mentions-> [[note:01M8DZ3QNRYB5JZGGTM2CV4HB1]] -mentions-> [[Acme]]
+[[Milano]] -mentions-> [[note:01M9FVQ5RFMYNDC69Q3KZ487E2]] -mentions-> [[Giulia]] -mentions-> [[note:01M9FVQ5SFSJKYV9YK7EBA1RVM]] -mentions-> [[Acme]]
 [exit 0]
 
 ### S4 · a note, read and edited
 
 $ engramma search Gaia --k 1 --json
 {
-  "embed_ms": 8.515458,
+  "query": "Gaia",
+  "mode": "hybrid",
+  "embed_ms": 8.233832999999999,
+  "search_ms": 0.771083,
   "graph_pushed_edges": 51,
   "hits": [
     {
+      "score": 1.0,
+      "raw_score": 0.65,
       "explain": {
+        "matched_terms": [
+          "gai"
+        ],
         "bm25_rank": 1,
-        "confidence": "stated",
+        "semantic_rank": 1,
+        "graph_rank": null,
         "cosine": 0.8901200890541077,
         "fused_score": 1.0,
-        "graph": {
-          "agreement": true,
-          "gap": 0.8032336020659997,
-          "off": null,
-          "weight": 0.35
-        },
-        "graph_rank": null,
         "lists": [
           "text",
           "vector"
         ],
-        "matched_terms": [
-          "gai"
-        ],
-        "semantic_rank": 1,
-        "source": "user",
         "support": "strong",
+        "winning_chunk": 0,
+        "via": null,
+        "graph": {
+          "weight": 0.35,
+          "off": null,
+          "gap": 0.8032336020659997,
+          "agreement": true
+        },
+        "confidence": "stated",
         "valid_from": "2026-09-01",
         "valid_to": null,
-        "via": null,
-        "winning_chunk": 0
+        "source": "user"
       },
       "note": {
         "body": "Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.\n",
         "confidence": "stated",
-        "created_at": "2026-11-27T07:39:25Z",
-        "id": "01M8DZ3QN01TQ7W5N9AY3TSRFT",
+        "created_at": "2026-12-10T11:34:19Z",
+        "id": "01M9FVQ5RFMYNDC69Q3KZ487E2",
         "source": "user",
         "status": "active",
         "supersedes": [],
@@ -393,22 +459,17 @@ $ engramma search Gaia --k 1 --json
         ],
         "title": "Gaia abita a Milano",
         "type": "fact",
-        "updated_at": "2026-11-27T07:39:25Z",
+        "updated_at": "2026-12-10T11:34:19Z",
         "valid_from": "2026-09-01"
-      },
-      "raw_score": 0.65,
-      "score": 1.0
+      }
     }
-  ],
-  "mode": "hybrid",
-  "query": "Gaia",
-  "search_ms": 0.7994169999999999
+  ]
 }
 [exit 0]
 
-$ engramma get 01M8DZ3QN01TQ7W5N9AY3TSRFT
+$ engramma get 01M9FVQ5RFMYNDC69Q3KZ487E2
 ---
-id: 01M8DZ3QN01TQ7W5N9AY3TSRFT
+id: 01M9FVQ5RFMYNDC69Q3KZ487E2
 type: fact
 title: Gaia abita a Milano
 tags: [casa/milano]
@@ -416,18 +477,18 @@ source: user
 confidence: stated
 status: active
 valid_from: 2026-09-01
-created_at: 2026-11-27T07:39:25Z
-updated_at: 2026-11-27T07:39:25Z
+created_at: 2026-12-10T11:34:19Z
+updated_at: 2026-12-10T11:34:19Z
 ---
 Gaia ha traslocato a [[Milano]] con [[Giulia]] a settembre 2026.
 
 [exit 0]
 
-$ engramma edit 01M8DZ3QN01TQ7W5N9AY3TSRFT
-updated: 01M8DZ3QN01TQ7W5N9AY3TSRFT
+$ engramma edit 01M9FVQ5RFMYNDC69Q3KZ487E2
+updated: 01M9FVQ5RFMYNDC69Q3KZ487E2
 [exit 0]
 
-$ engramma history 01M8DZ3QN01TQ7W5N9AY3TSRFT --diff
+$ engramma history 01M9FVQ5RFMYNDC69Q3KZ487E2 --diff
 v1 → now  (current state)
   + A settembre hanno anche imbiancato la casa.
 [exit 0]
@@ -452,69 +513,69 @@ $ engramma mcp --cells default --write default --actor claude-code
 [the driver: initialize, then tools/call memory_propose]
 [tools/call memory_propose →]
 {
-  "decided_by": null,
+  "status": "pending",
+  "id": "01M9FVQ8HC49TKJF0NYN8GDSXB",
   "existing": null,
-  "id": "01M8DZ3TPM2HWMAFXTCJCTDEJB",
-  "note": null,
+  "decided_by": null,
+  "reason": null,
   "possible_duplicates": [
     {
-      "cosine": 0.8288561105728149,
-      "id": "01M8DZ3QN01TQ7W5N9AY3TSRFT"
+      "id": "01M9FVQ5RFMYNDC69Q3KZ487E2",
+      "cosine": 0.8288561105728149
     },
     {
-      "cosine": 0.8028644323348999,
-      "id": "01M8DZ3QNRYB5JZGGTM2CV4HB1"
+      "id": "01M9FVQ5SFSJKYV9YK7EBA1RVM",
+      "cosine": 0.8028644323348999
     },
     {
-      "cosine": 0.7593333721160889,
-      "id": "01M8DZ3QR2ARDM7T22T92A340M"
+      "id": "01M9FVQ5W04E03NYQT289H7MYF",
+      "cosine": 0.7593333721160889
     },
     {
-      "cosine": 0.7421386241912842,
-      "id": "01M8DZ3QPFYBQ6FR2V2ZX14189"
+      "id": "01M9FVQ5TDWH3VCPSW7N7E4K78",
+      "cosine": 0.7421386241912842
     }
   ],
-  "reason": null,
-  "status": "pending"
+  "note": null
 }
 [driver stopped]
 
 $ engramma proposals
-[queued] CJCTDEJB mcp:claude-code — Corso di ceramica
+[queued] YN8GDSXB mcp:claude-code — Corso di ceramica
 [exit 0]
 
 $ engramma decisions
 no decisions
 [exit 0]
 
-$ engramma proposals show CJCTDEJB
+$ engramma proposals show YN8GDSXB
 ---
-id: 01M8DZ3TPM2HWMAFXTCJCTDEJB
+id: 01M9FVQ8HC49TKJF0NYN8GDSXB
 type: fact
 title: Corso di ceramica
 tags: [hobby]
 source: mcp:claude-code
 confidence: inferred
 status: quarantined
-created_at: 2026-11-27T07:39:28Z
-updated_at: 2026-11-27T07:39:28Z
+created_at: 2026-12-10T11:34:21Z
+updated_at: 2026-12-10T11:34:21Z
 ---
 Gaia è iscritta al corso di ceramica il giovedì.
 
-proposed by mcp:claude-code at 2026-11-27T07:39:28Z
+proposed by mcp:claude-code at 2026-12-10T11:34:22Z
 declared client: site-capture-driver 0.0.1
 [exit 0]
 
 ### S5c · accept, then change your mind
 
-$ engramma proposals accept CJCTDEJB
-accepted: 01M8DZ3TPM2HWMAFXTCJCTDEJB
+$ engramma proposals accept YN8GDSXB
+accepted: 01M9FVQ8HC49TKJF0NYN8GDSXB
 embedded: 2 (pending: 0)
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
 [exit 0]
 
@@ -523,16 +584,16 @@ $ engramma decisions --json
   "cell": "default",
   "decisions": [
     {
-      "actor": "user@cli",
-      "decided_at": "2026-11-27T07:39:29Z",
+      "op_id": "01M9FVQ8Z8P7GQ8HQ79X7WE9JC",
+      "proposal": "01M9FVQ8HC49TKJF0NYN8GDSXB",
+      "target": null,
       "decision": "accept",
-      "op_id": "01M8DZ3V5JHXDXZNXR2DVWWP9Z",
-      "proposal": "01M8DZ3TPM2HWMAFXTCJCTDEJB",
+      "actor": "user@cli",
+      "decided_at": "2026-12-10T11:34:22Z",
       "reason": "accepted from the CLI",
-      "reverted_by": null,
       "review": null,
-      "state": "active",
-      "target": null
+      "reverted_by": null,
+      "state": "active"
     }
   ]
 }
@@ -543,8 +604,8 @@ log verified: 11 operations, hash chain, reconstruction and FTS index in place
 vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 7/7 notes
 [exit 0]
 
-$ engramma revert 01M8DZ3V5JHXDXZNXR2DVWWP9Z --dry-run
-would revert: the proposal goes back to the queue: CJCTDEJB
+$ engramma revert 01M9FVQ8Z8P7GQ8HQ79X7WE9JC --dry-run
+would revert: the proposal goes back to the queue: YN8GDSXB
 [exit 0]
 
 $ engramma verify
@@ -552,17 +613,17 @@ log verified: 11 operations, hash chain, reconstruction and FTS index in place
 vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 7/7 notes
 [exit 0]
 
-$ engramma revert 01M8DZ3V5JHXDXZNXR2DVWWP9Z --yes
-reverted: the proposal goes back to the queue: CJCTDEJB
+$ engramma revert 01M9FVQ8Z8P7GQ8HQ79X7WE9JC --yes
+reverted: the proposal goes back to the queue: YN8GDSXB
 [exit 0]
 
 $ engramma proposals
-[queued] CJCTDEJB mcp:claude-code — Corso di ceramica
+[queued] YN8GDSXB mcp:claude-code — Corso di ceramica
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
 [exit 0]
@@ -570,7 +631,7 @@ $ engramma decisions
 ### S6 · quarantine and forgetting
 
 $ engramma search "CFO"
-1. [active] Ufficio a Milano (T92A340M)
+1. [active] Ufficio a Milano (289H7MYF)
    score 1.0000 (raw 0.6500)
    lists: vector
    semantic rank: 1
@@ -581,7 +642,7 @@ $ engramma search "CFO"
    validity: 2026-09-01 → now
    source: user
 
-2. [active] Contratti Acme (2ZX14189)
+2. [active] Contratti Acme (7N7E4K78)
    score 0.9756 (raw 0.6341)
    lists: vector
    semantic rank: 2
@@ -592,7 +653,7 @@ $ engramma search "CFO"
    validity: always → now
    source: user
 
-3. [active] Gaia abita a Milano (AY3TSRFT)
+3. [active] Gaia abita a Milano (3KZ487E2)
    score 0.5385 (raw 0.3500)
    lists: vector, graph
    semantic rank: 4
@@ -600,12 +661,12 @@ $ engramma search "CFO"
    cosine: 0.6988
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ3QR2ARDM7T22T92A340M]] -mentions-> [[Milano]] -mentions-> (note AY3TSRFT)
+   via: [[note:01M9FVQ5W04E03NYQT289H7MYF]] -mentions-> [[Milano]] -mentions-> (note 3KZ487E2)
    graph weight: 0.35 (gap 0.02)
    validity: 2026-09-01 → now
    source: user
 
-4. [active] Il lavoro di Giulia (M2CV4HB1)
+4. [active] Il lavoro di Giulia (7EBA1RVM)
    score 0.1090 (raw 0.0709)
    lists: vector
    semantic rank: 3
@@ -617,12 +678,12 @@ $ engramma search "CFO"
    source: user
 [exit 0]
 
-$ engramma confirm 01M8DZ3QQ75DVDY0HXJCS8XKP9
-confirmed: 01M8DZ3QQ75DVDY0HXJCS8XKP9
+$ engramma confirm 01M9FVQ5V7DDS2VEYFCPY0DGZ8
+confirmed: 01M9FVQ5V7DDS2VEYFCPY0DGZ8
 [exit 0]
 
 $ engramma search "CFO"
-1. [active] Il lavoro di Giulia (M2CV4HB1)
+1. [active] Il lavoro di Giulia (7EBA1RVM)
    score 1.0000 (raw 0.3688)
    lists: vector, graph
    semantic rank: 4
@@ -630,12 +691,12 @@ $ engramma search "CFO"
    cosine: 0.7072
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ3QQ75DVDY0HXJCS8XKP9]] -mentions-> [[Acme]] -mentions-> (note M2CV4HB1)
+   via: [[note:01M9FVQ5V7DDS2VEYFCPY0DGZ8]] -mentions-> [[Acme]] -mentions-> (note 7EBA1RVM)
    graph weight: 0.35 (gap 0.74, lists agreeing)
    validity: always → now
    source: user
 
-2. [active] CFO di Acme (JCS8XKP9)
+2. [active] CFO di Acme (CPY0DGZ8)
    score 0.8813 (raw 0.3250)
    lists: text, vector
    terms: cfo
@@ -648,7 +709,7 @@ $ engramma search "CFO"
    validity: always → now
    source: website
 
-3. [active] Ufficio a Milano (T92A340M)
+3. [active] Ufficio a Milano (289H7MYF)
    score 0.4666 (raw 0.1720)
    lists: vector
    semantic rank: 2
@@ -659,7 +720,7 @@ $ engramma search "CFO"
    validity: 2026-09-01 → now
    source: user
 
-4. [active] Contratti Acme (2ZX14189)
+4. [active] Contratti Acme (7N7E4K78)
    score 0.4552 (raw 0.1678)
    lists: vector
    semantic rank: 3
@@ -670,7 +731,7 @@ $ engramma search "CFO"
    validity: always → now
    source: user
 
-5. [active] Gaia abita a Milano (AY3TSRFT)
+5. [active] Gaia abita a Milano (3KZ487E2)
    score 0.2847 (raw 0.1050)
    lists: vector, graph
    semantic rank: 5
@@ -678,14 +739,14 @@ $ engramma search "CFO"
    cosine: 0.6988
    support: weak
    winning chunk: 0
-   via: [[note:01M8DZ3QR2ARDM7T22T92A340M]] -mentions-> [[Milano]] -mentions-> (note AY3TSRFT)
+   via: [[note:01M9FVQ5W04E03NYQT289H7MYF]] -mentions-> [[Milano]] -mentions-> (note 3KZ487E2)
    graph weight: 0.35 (gap 0.74, lists agreeing)
    validity: 2026-09-01 → now
    source: user
 [exit 0]
 
-$ engramma purge 01M8DZ3QQ75DVDY0HXJCS8XKP9 --reason "Gaia asked to forget it" --yes
-purged: 01M8DZ3QQ75DVDY0HXJCS8XKP9 (2 payloads forgotten)
+$ engramma purge 01M9FVQ5V7DDS2VEYFCPY0DGZ8 --reason "Gaia asked to forget it" --yes
+purged: 01M9FVQ5V7DDS2VEYFCPY0DGZ8 (2 payloads forgotten)
 [exit 0]
 
 ### S7 · export, vault, import
@@ -698,12 +759,12 @@ $ engramma vault init <tmp>/vault
 vault initialized: <tmp>/vault
 [exit 0]
 
-$ printf '\nA novembre hanno anche cambiato la porta del bagno.\n' >> <tmp>/vault/fact/gaia-abita-a-milano-AY3TSRFT.md
+$ printf '\nA novembre hanno anche cambiato la porta del bagno.\n' >> <tmp>/vault/fact/gaia-abita-a-milano-3KZ487E2.md
 [exit 0]
 
 $ engramma vault sync <tmp>/vault
 notes updated from files: 1
-  - fact/gaia-abita-a-milano-AY3TSRFT.md
+  - fact/gaia-abita-a-milano-3KZ487E2.md
 [exit 0]
 
 $ engramma import <tmp>/obsidian --obsidian
@@ -724,12 +785,12 @@ vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 8/8 note
 ### S9 · sync: pairing, without a second device
 
 $ engramma devices init
-device c7cf23c7 (list: 1 live)
+device c2a04f4e (list: 1 live)
 [exit 0]
 
 $ engramma devices invite --no-relay --name portatile
 ticket (ten minutes, one use):
-engramma-invite-v1.b2uwkqvzqk3xtttssgcpoeuker52x5ix3g2tph5gu5fdor64tcsqaaabuin7whhbaaaaeerrgayc4nrufyyc4mjzgq5dkmbsgu2remjzgixdcnryfyyc4mjyhi2tamrvgxpsrkjxfs6i3shtln2tnagqnokq
+engramma-invite-v1.eslt4ywvdrafk43fbh5fobo7skqiwmdur5hnl5nkzitnki4vrgqqaaabujp4juydaaaaeerrgayc4nrufyyc4mjzgq5dmnbrgy2bemjzgixdcnryfyyc4mjyhi3dimjwgqozna3vdom5yg4zjezqe5upnmda
 waiting for the device to join…
 
 [stopped with Ctrl-C]
@@ -739,7 +800,7 @@ engramma: NO_MAILBOX: no mailbox configured: `engramma mailbox add` first
 [exit 4]
 
 $ engramma devices list
-laptop  c7cf23c7  0ea96542
+laptop  c2a04f4e  24973e62
 [exit 0]
 
 $ engramma sync status
@@ -749,7 +810,14 @@ no cell is shared from here
 ### S10 · the review page
 
 $ engramma review
-review: http://127.0.0.1:50396/enter?token=59921d9dc6e1c3cdcc75da89a0f1a0ec6f35c43fd72240554009724c57ba97b5
+review: http://127.0.0.1:56239/enter?token=334da0a1fe0e5d3c2184534804f54342b91b9cd7029bb4f4fc2410968817ba90
+
+[stopped with Ctrl-C]
+
+### S10b · the app
+
+$ engramma app --no-open
+app: http://127.0.0.1:56240/enter?token=d3b1950b4814d1a4f3da04592ef11014cd1faa740b6fd7a97b703d7cde5c22a5
 
 [stopped with Ctrl-C]
 
@@ -776,58 +844,58 @@ $ engramma mcp --cells default --write default --actor claude-code
 [the driver: initialize, then tools/call memory_propose]
 [tools/call memory_propose →]
 {
-  "decided_by": null,
+  "status": "pending",
+  "id": "01M9FVQBNC6RQ7BHMH84X6BSEH",
   "existing": null,
-  "id": "01M8DZ3Y53YDKBD4KZJM4Y8G4V",
-  "note": null,
+  "decided_by": null,
+  "reason": null,
   "possible_duplicates": [
     {
-      "cosine": 0.8045286536216736,
-      "id": "01M8DZ3WPE14AZ8B4REZMTJ3W1"
+      "id": "01M9FVQABTQ0VK92JK126MGF71",
+      "cosine": 0.8045286536216736
     },
     {
-      "cosine": 0.7867421507835388,
-      "id": "01M8DZ3QN01TQ7W5N9AY3TSRFT"
+      "id": "01M9FVQ5RFMYNDC69Q3KZ487E2",
+      "cosine": 0.7867421507835388
     },
     {
-      "cosine": 0.7812116742134094,
-      "id": "01M8DZ3WPDW5TSV9FF5ZRM01KA"
+      "id": "01M9FVQABSD3507J3RQKS21N83",
+      "cosine": 0.7812116742134094
     },
     {
-      "cosine": 0.7810887694358826,
-      "id": "01M8DZ3QNRYB5JZGGTM2CV4HB1"
+      "id": "01M9FVQ5SFSJKYV9YK7EBA1RVM",
+      "cosine": 0.7810887694358826
     },
     {
-      "cosine": 0.7642771005630493,
-      "id": "01M8DZ3QR2ARDM7T22T92A340M"
+      "id": "01M9FVQ5W04E03NYQT289H7MYF",
+      "cosine": 0.7642771005630493
     },
     {
-      "cosine": 0.7473854422569275,
-      "id": "01M8DZ3QPFYBQ6FR2V2ZX14189"
+      "id": "01M9FVQ5TDWH3VCPSW7N7E4K78",
+      "cosine": 0.7473854422569275
     }
   ],
-  "reason": null,
-  "status": "pending"
+  "note": null
 }
 [driver stopped]
 
 $ engramma proposals
-[queued] CJCTDEJB mcp:claude-code — Corso di ceramica
-[queued] JM4Y8G4V mcp:claude-code — Corso di ceramica
+[queued] YN8GDSXB mcp:claude-code — Corso di ceramica
+[queued] 84X6BSEH mcp:claude-code — Corso di ceramica
 [exit 0]
 
-$ engramma proposals accept CJCTDEJB
-accepted: 01M8DZ3TPM2HWMAFXTCJCTDEJB
+$ engramma proposals accept YN8GDSXB
+accepted: 01M9FVQ8HC49TKJF0NYN8GDSXB
 embedded: 1 (pending: 0)
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-23FHYGF8  accept  user@cli  2026-11-27T07:39:32Z
-      proposal CJCTDEJB
+CKBKE2DN  accept  user@cli  2026-12-10T11:34:25Z
+      proposal YN8GDSXB
       why: accepted from the CLI
 [exit 0]
 
@@ -845,19 +913,19 @@ reverted 1, conflicts 0, purged 0
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-23FHYGF8  accept  user@cli  2026-11-27T07:39:32Z
-      proposal CJCTDEJB
+CKBKE2DN  accept  user@cli  2026-12-10T11:34:25Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
 [exit 0]
 
 $ engramma proposals
-[queued] CJCTDEJB mcp:claude-code — Corso di ceramica
-[queued] JM4Y8G4V mcp:claude-code — Corso di ceramica
+[queued] YN8GDSXB mcp:claude-code — Corso di ceramica
+[queued] 84X6BSEH mcp:claude-code — Corso di ceramica
 [exit 0]
 
 ### S12b · a revert under a later correction is refused
@@ -866,43 +934,43 @@ $ engramma mcp --cells default --write default --actor claude-code
 [the driver: initialize, then tools/call memory_propose]
 [tools/call memory_propose →]
 {
-  "decided_by": null,
+  "status": "pending",
+  "id": "01M9FVQCTK0M64GEEQ588JMYF1",
   "existing": null,
-  "id": "01M8DZ3ZE6HA1FHPMHQ5VJHFHV",
-  "note": null,
+  "decided_by": null,
+  "reason": null,
   "possible_duplicates": [
     {
-      "cosine": 0.9934555292129517,
-      "id": "01M8DZ3QNRYB5JZGGTM2CV4HB1"
+      "id": "01M9FVQ5SFSJKYV9YK7EBA1RVM",
+      "cosine": 0.9934555292129517
     },
     {
-      "cosine": 0.8404160737991333,
-      "id": "01M8DZ3QN01TQ7W5N9AY3TSRFT"
+      "id": "01M9FVQ5RFMYNDC69Q3KZ487E2",
+      "cosine": 0.8404160737991333
     },
     {
-      "cosine": 0.815589189529419,
-      "id": "01M8DZ3WPDW5TSV9FF5ZRM01KA"
+      "id": "01M9FVQABSD3507J3RQKS21N83",
+      "cosine": 0.815589189529419
     },
     {
-      "cosine": 0.8096257448196411,
-      "id": "01M8DZ3QR2ARDM7T22T92A340M"
+      "id": "01M9FVQ5W04E03NYQT289H7MYF",
+      "cosine": 0.8096257448196411
     },
     {
-      "cosine": 0.8027316331863403,
-      "id": "01M8DZ3QPFYBQ6FR2V2ZX14189"
+      "id": "01M9FVQ5TDWH3VCPSW7N7E4K78",
+      "cosine": 0.8027316331863403
     },
     {
-      "cosine": 0.7915996313095093,
-      "id": "01M8DZ3WPE14AZ8B4REZMTJ3W1"
+      "id": "01M9FVQABTQ0VK92JK126MGF71",
+      "cosine": 0.7915996313095093
     }
   ],
-  "reason": null,
-  "status": "pending"
+  "note": null
 }
 [driver stopped]
 
-$ engramma proposals accept Q5VJHFHV
-accepted: 01M8DZ3ZE6HA1FHPMHQ5VJHFHV
+$ engramma proposals accept 588JMYF1
+accepted: 01M9FVQCTK0M64GEEQ588JMYF1
 embedded: 1 (pending: 0)
 [exit 0]
 
@@ -910,98 +978,98 @@ $ engramma mcp --cells default --write default --actor codex
 [the driver: initialize, then tools/call memory_propose]
 [tools/call memory_propose →]
 {
-  "decided_by": null,
+  "status": "pending",
+  "id": "01M9FVQDWVK2X4FENNQRFSF2GG",
   "existing": null,
-  "id": "01M8DZ40NB7EZTDAY2ARQ8MSHC",
-  "note": null,
+  "decided_by": null,
+  "reason": null,
   "possible_duplicates": [
     {
-      "cosine": 0.982933759689331,
-      "id": "01M8DZ3ZE6HA1FHPMHQ5VJHFHV"
+      "id": "01M9FVQCTK0M64GEEQ588JMYF1",
+      "cosine": 0.982933759689331
     },
     {
-      "cosine": 0.8507343530654907,
-      "id": "01M8DZ3QN01TQ7W5N9AY3TSRFT"
+      "id": "01M9FVQ5RFMYNDC69Q3KZ487E2",
+      "cosine": 0.8507343530654907
     },
     {
-      "cosine": 0.8422588109970093,
-      "id": "01M8DZ3WPDW5TSV9FF5ZRM01KA"
+      "id": "01M9FVQABSD3507J3RQKS21N83",
+      "cosine": 0.8422588109970093
     },
     {
-      "cosine": 0.820284366607666,
-      "id": "01M8DZ3QR2ARDM7T22T92A340M"
+      "id": "01M9FVQ5W04E03NYQT289H7MYF",
+      "cosine": 0.820284366607666
     },
     {
-      "cosine": 0.8082504272460938,
-      "id": "01M8DZ3QPFYBQ6FR2V2ZX14189"
+      "id": "01M9FVQ5TDWH3VCPSW7N7E4K78",
+      "cosine": 0.8082504272460938
     },
     {
-      "cosine": 0.7922661900520325,
-      "id": "01M8DZ3WPE14AZ8B4REZMTJ3W1"
+      "id": "01M9FVQABTQ0VK92JK126MGF71",
+      "cosine": 0.7922661900520325
     }
   ],
-  "reason": null,
-  "status": "pending"
+  "note": null
 }
 [driver stopped]
 
-$ engramma proposals accept ARQ8MSHC
-accepted: 01M8DZ40NB7EZTDAY2ARQ8MSHC
+$ engramma proposals accept QRFSF2GG
+accepted: 01M9FVQDWVK2X4FENNQRFSF2GG
 embedded: 1 (pending: 0)
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-23FHYGF8  accept  user@cli  2026-11-27T07:39:32Z
-      proposal CJCTDEJB
+CKBKE2DN  accept  user@cli  2026-12-10T11:34:25Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-FZZQJJB6  accept  user@cli  2026-11-27T07:39:34Z
-      proposal Q5VJHFHV
+B2DHQQY2  accept  user@cli  2026-12-10T11:34:26Z
+      proposal 588JMYF1
       why: accepted from the CLI
-H8CRFYV2  accept  user@cli  2026-11-27T07:39:35Z
-      proposal ARQ8MSHC
+WZ8WPZQA  accept  user@cli  2026-12-10T11:34:27Z
+      proposal QRFSF2GG
       why: accepted from the CLI
 [exit 0]
 
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --dry-run
-would not revert: 01M8DZ40NB7EZTDAY2ARQ8MSHC corrects this note: revert that correction first
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --dry-run
+would not revert: 01M9FVQDWVK2X4FENNQRFSF2GG corrects this note: revert that correction first
 [exit 0]
 
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --yes
-engramma: conflict: 01M8DZ40NB7EZTDAY2ARQ8MSHC corrects this note: revert that correction first
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --yes
+engramma: conflict: 01M9FVQDWVK2X4FENNQRFSF2GG corrects this note: revert that correction first
 [exit 4]
 
-$ engramma revert 01M8DZ410T87NPQS36H8CRFYV2 --yes
-reverted: the proposal goes back to the queue: ARQ8MSHC
+$ engramma revert 01M9FVQE7X890JF29RWZ8WPZQA --yes
+reverted: the proposal goes back to the queue: QRFSF2GG
 [exit 0]
 
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --dry-run
-would revert: the proposal goes back to the queue: Q5VJHFHV
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --dry-run
+would revert: the proposal goes back to the queue: 588JMYF1
 [exit 0]
 
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --yes
-reverted: the proposal goes back to the queue: Q5VJHFHV
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --yes
+reverted: the proposal goes back to the queue: 588JMYF1
 [exit 0]
 
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-23FHYGF8  accept  user@cli  2026-11-27T07:39:32Z
-      proposal CJCTDEJB
+CKBKE2DN  accept  user@cli  2026-12-10T11:34:25Z
+      proposal YN8GDSXB
       why: accepted from the CLI
       reverted
-FZZQJJB6  accept  user@cli  2026-11-27T07:39:34Z
-      proposal Q5VJHFHV
+B2DHQQY2  accept  user@cli  2026-12-10T11:34:26Z
+      proposal 588JMYF1
       why: accepted from the CLI
       reverted
-H8CRFYV2  accept  user@cli  2026-11-27T07:39:35Z
-      proposal ARQ8MSHC
+WZ8WPZQA  accept  user@cli  2026-12-10T11:34:27Z
+      proposal QRFSF2GG
       why: accepted from the CLI
       reverted
 [exit 0]
@@ -1010,6 +1078,7 @@ H8CRFYV2  accept  user@cli  2026-11-27T07:39:35Z
 
 $ engramma policy set write=auto reviewer=local min_confidence=0.8 kinds=fact,preference max_auto_per_hour=10
 policy updated
+warning: no reviewer `local` in <tmp>/root/reviewers.yaml: until it is there, every proposal waits for you (`proposals review` retries them)
 [exit 0]
 
 $ engramma policy show

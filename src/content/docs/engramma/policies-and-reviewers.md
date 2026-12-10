@@ -57,12 +57,12 @@ max_auto_per_hour: 10
 `engramma decisions` is the registry: who, when, what, why.
 
 ```console
-$ engramma proposals accept CJCTDEJB
-accepted: 01M8DZ3TPM2HWMAFXTCJCTDEJB
+$ engramma proposals accept YN8GDSXB
+accepted: 01M9FVQ8HC49TKJF0NYN8GDSXB
 embedded: 2 (pending: 0)
 $ engramma decisions
-2DVWWP9Z  accept  user@cli  2026-11-27T07:39:29Z
-      proposal CJCTDEJB
+9X7WE9JC  accept  user@cli  2026-12-10T11:34:22Z
+      proposal YN8GDSXB
       why: accepted from the CLI
 ```
 
@@ -84,17 +84,17 @@ The bulk form takes `--by` (an exact actor or a prefix, e.g. `reviewer:`) narrow
 A revert is refused while a later correction stands on it. Two corrections in a row — one closes the note, the next closes the note the first made current — and the first cannot go back before the second: the revert names the correction to revert first.
 
 ```console
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --dry-run
-would not revert: 01M8DZ40NB7EZTDAY2ARQ8MSHC corrects this note: revert that correction first
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --yes
-engramma: conflict: 01M8DZ40NB7EZTDAY2ARQ8MSHC corrects this note: revert that correction first
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --dry-run
+would not revert: 01M9FVQDWVK2X4FENNQRFSF2GG corrects this note: revert that correction first
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --yes
+engramma: conflict: 01M9FVQDWVK2X4FENNQRFSF2GG corrects this note: revert that correction first
 ```
 
 Once the later correction is reverted, the first one goes back too:
 
 ```console
-$ engramma revert 01M8DZ410T87NPQS36H8CRFYV2 --yes
-reverted: the proposal goes back to the queue: ARQ8MSHC
-$ engramma revert 01M8DZ3ZSSWHPJRPCCFZZQJJB6 --yes
-reverted: the proposal goes back to the queue: Q5VJHFHV
+$ engramma revert 01M9FVQE7X890JF29RWZ8WPZQA --yes
+reverted: the proposal goes back to the queue: QRFSF2GG
+$ engramma revert 01M9FVQD60Y3NECJWYB2DHQQY2 --yes
+reverted: the proposal goes back to the queue: 588JMYF1
 ```

@@ -3,7 +3,7 @@ import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectio
 import { EngrammaEmbeddingStory } from "@/components/homun/EngrammaEngineStory";
 import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
 import Site from "../layouts/Site.astro";
-import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
+import { EngrammaAppSection, EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
 import {
 	EngrammaConnectSection,
 	EngrammaHorizons,
@@ -26,6 +26,7 @@ import {
 			<EngrammaMemoryDemo client:visible />
 		</div>
 	</section>
+	<EngrammaAppSection />
 	<EngrammaMetricsAndComparison />
 	<EngrammaConnectSection client:visible />
 	<EngrammaInstallSection client:visible />

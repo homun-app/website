@@ -20,7 +20,14 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-method", "engramma-embedding", "engramma-terminal", "engramma-app", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+
+// The app: three screenshots of the released app, served from public/engramma.
+for (const shot of ["app-home", "app-search", "app-decide"]) {
+	assert.ok(existsSync(`public/engramma/${shot}.webp`), `The app screenshot ${shot} must be in public/engramma`);
+	assert.ok(section("engramma-app", "engramma-connect").includes(`/engramma/${shot}.webp`), `The app section shows ${shot}`);
+}
+assert.match(plain(section("engramma-app", "engramma-connect")), /engramma app/, "The app section names the command");
 
 // The install: the short command, the installer of this version and its release.
 assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");
@@ -128,7 +135,7 @@ assert.ok(capture.some((row) => row.includes("--proposed-by mcp:claude-code")), 
 assert.ok(capture.some((row) => row.includes("is not the current version — already corrected by")), "The capture must show the second correction refused");
 const proposalId = (text) => {
 	const at = capture.findIndex((row) => row.includes("memory_propose(") && row.includes(`"text":"${text}"`));
-	return at < 0 ? null : (/\{"decided_by":[^\n]*?"id":"([0-9A-HJKMNP-TV-Z]{26})"/.exec(capture[at + 1] ?? "")?.[1] ?? null);
+	return at < 0 ? null : (/^\s*\{[^\n]*?"id":"([0-9A-HJKMNP-TV-Z]{26})"/.exec(capture[at + 1] ?? "")?.[1] ?? null);
 };
 const sides = [ENGRAMMA_CONFLICT.left, ENGRAMMA_CONFLICT.right];
 const kept = sides.find(({ text }) => text === ENGRAMMA_CONFLICT.verdict.kept);
@@ -208,7 +215,10 @@ for (const { label, shipped } of notShipped) {
 
 // The short install is a redirect of nginx to the installer of the current
 // release: the rule and the data must say the same address.
-assert.ok(ENGRAMMA_SHORT_INSTALL.endsWith("homun.app/engramma/install.sh | sh"));
+// After the install, `engramma connect` asks which assistants to connect: it
+// reads the terminal, since the pipe feeds `sh` only.
+assert.ok(ENGRAMMA_SHORT_INSTALL.startsWith("curl -LsSf https://homun.app/engramma/install.sh | sh"));
+assert.ok(ENGRAMMA_SHORT_INSTALL.endsWith(" && ~/.cargo/bin/engramma connect"));
 assert.ok(!existsSync("dist/engramma/install.sh"), "The site must not ship a copy of the installer");
 const nginx = readFileSync("nginx/default.conf", "utf8");
 const rule = nginx.match(/location = \/engramma\/install\.sh\s*\{[^}]*return\s+(\d{3})\s+(\S+);/);
