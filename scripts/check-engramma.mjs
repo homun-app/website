@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import * as brand from "../src/data/brand.mjs";
 import {
 	ENGRAMMA_RELEASE, ENGRAMMA_SHORT_INSTALL, ENGRAMMA_HERO_TERMINAL, ENGRAMMA_HUB,
@@ -224,18 +225,25 @@ for (const { label, shipped } of notShipped) {
 	assert.ok(!shipped && ENGRAMMA_PLATFORMS_LINE.includes(label.split(" · ").pop()), `${label} is listed as not shipped`);
 }
 
-// The short install is a redirect of nginx to the installer of the current
-// release: the rule and the data must say the same address.
-// After the install, `engramma connect` asks which assistants to connect: it
-// reads the terminal, since the pipe feeds `sh` only.
-assert.ok(ENGRAMMA_SHORT_INSTALL.startsWith("curl -LsSf https://homun.app/engramma/install.sh | sh"));
-assert.ok(ENGRAMMA_SHORT_INSTALL.endsWith(" && ~/.cargo/bin/engramma connect"));
-assert.ok(!existsSync("dist/engramma/install.sh"), "The site must not ship a copy of the installer");
+// The short install is a script of this site, written at build time from the
+// release data: it runs the installer of the current release, then
+// `engramma setup` on the terminal (the pipe feeds `sh` only).
+assert.equal(ENGRAMMA_SHORT_INSTALL, "curl -LsSf https://homun.app/engramma/install.sh | sh");
+const script = "dist/engramma/install.sh";
+assert.ok(existsSync(script), "The site must serve /engramma/install.sh");
+const installSh = readFileSync(script, "utf8");
+assert.ok(installSh.startsWith("#!/bin/sh\n"), "install.sh is a POSIX sh script");
+assert.ok(installSh.includes(`installer="${ENGRAMMA_RELEASE.installerUrl}"`), "install.sh must run the installer of the current release");
+assert.ok(installSh.includes("--proto '=https' --tlsv1.2"), "install.sh fetches the installer over TLS 1.2+ only");
+assert.ok(installSh.includes('exec "$bin" setup </dev/tty >/dev/tty 2>&1'), "install.sh hands the terminal to engramma setup");
+assert.ok(installSh.includes("--no-setup"), "install.sh can skip the setup");
+const syntax = spawnSync("sh", ["-n", script]);
+assert.equal(syntax.status, 0, `install.sh must parse: ${syntax.stderr}`);
 const nginx = readFileSync("nginx/default.conf", "utf8");
-const rule = nginx.match(/location = \/engramma\/install\.sh\s*\{[^}]*return\s+(\d{3})\s+(\S+);/);
+const rule = nginx.match(/location = \/engramma\/install\.sh\s*\{([^}]*)\}/);
 assert.ok(rule, "nginx must answer /engramma/install.sh");
-assert.equal(rule[1], "302", "The redirect must not be cached: the address changes with every release");
-assert.equal(rule[2], ENGRAMMA_RELEASE.installerUrl, "The redirect must point at the installer of the current release");
+assert.ok(!/return\s+30\d/.test(rule[1]), "install.sh is served, not redirected");
+assert.ok(rule[1].includes('Cache-Control "no-cache"'), "install.sh must not stay cached: it names the release");
 
 assert.ok(brand.ENGRAMMA_LETTERS?.[0]);
 assert.ok(readFileSync("src/assets/brand/engramma-wordmark-light.svg", "utf8").includes(brand.ENGRAMMA_LETTERS[0]));
