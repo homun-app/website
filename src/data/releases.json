@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-11T11:16:59.018Z",
+  "contentUpdatedAt": "2026-12-11T11:17:59.004Z",
   "items": [
     {
       "version": "v0.3.1001-beta.29",
@@ -44,7 +44,9 @@
           "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/latest-mac.yml"
         }
       ],
-      "projectSlugs": []
+      "projectSlugs": [
+        "operational-workspace"
+      ]
     },
     {
       "version": "v0.3.1001-beta.28",
