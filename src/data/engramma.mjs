@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.2-beta.1";
+const VERSION = "0.7.4-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -42,12 +42,11 @@ export const ENGRAMMA_PLATFORMS_LINE = "macOS (Apple Silicon), Linux (x86_64, ar
 // Clients named in the hero's "works with" row; each has its card in #connect.
 export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode", "Homun"];
 
-// The short install: homun.app/engramma/install.sh answers with a redirect to
-// the versioned installer above (nginx/default.conf; the test keeps the two
-// equal), then `engramma connect` asks which assistants to connect — it reads
-// the terminal, since the pipe feeds `sh` only. The long form names the
-// installer and works without the redirect.
-export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect";
+// The short install: homun.app/engramma/install.sh is a script of this site
+// (src/data/engramma-install.mjs) that runs the versioned installer above,
+// then `engramma setup`, which walks through memory, assistants and model on
+// the terminal. The long form names the installer and works without the site.
+export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh";
 export const ENGRAMMA_INSTALL_COMMAND = `curl --proto '=https' --tlsv1.2 -LsSf \\
   ${ENGRAMMA_RELEASE.installerUrl} | sh`;
 
