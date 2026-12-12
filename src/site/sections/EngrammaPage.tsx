@@ -65,6 +65,52 @@ const CAPABILITIES = [
   },
 ] as const;
 
+// Why a memory of its own: the scene everyone has lived, then the layers.
+// The interface and the assistant change; what you know should not.
+const LAYERS = [
+  { place: "Where you talk", body: "A chat, an editor, your voice. You pick it, and you will pick another.", fate: "changes" },
+  { place: "Who does the work", body: "Claude, Cursor, ChatGPT, Codex, or the one that comes out next month.", fate: "changes" },
+  { place: "What you know", body: "Engramma, on your computer: one memory every assistant reads, and nothing enters it unless you say yes.", fate: "stays" },
+] as const;
+
+/** Static: why the memory lives outside the assistants. */
+export function EngrammaWhy() {
+  return (
+    <section className="border-t border-border bg-background py-24 sm:py-28" id="engramma-why">
+      <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionIntro
+            eyebrow="Why a memory of its own"
+            title="Every assistant starts from zero."
+            description="What you explain to one stays inside it. Open a new chat or switch tools, and you explain it all again."
+          />
+          <div aria-label="A conversation with an assistant that has forgotten" className="mt-8 space-y-3" role="img">
+            <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-surface-1 px-4 py-3 text-sm text-foreground">As I told you yesterday, the client wants the quote by Friday.</p>
+            <p className="max-w-[85%] rounded-2xl rounded-bl-md border border-border px-4 py-3 text-sm text-muted-foreground">I have no record of that conversation. Could you explain it again?</p>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <h3 className="text-2xl font-semibold text-foreground">Your tools change. Your memory stays.</h3>
+          <ol className="mt-6 space-y-4">
+            {LAYERS.map((layer) => (
+              <li className={`flex gap-5 rounded-2xl border p-5 ${layer.fate === "stays" ? "border-brand-engramma/50 bg-card" : "border-border"}`} key={layer.place}>
+                <span className={`w-16 shrink-0 font-mono text-[11px] ${layer.fate === "stays" ? "text-brand-engramma" : "text-muted-foreground"}`}>{layer.fate}</span>
+                <div>
+                  <p className="font-semibold text-foreground">{layer.place}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{layer.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-sm leading-relaxed text-foreground">
+            In practice: Claude asks <span className="font-mono text-[13px]">“Save this?”</span> and you say yes in the chat. The next morning Cursor already knows.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Hydrated: the hero's primary action is the Engramma install button. */
 export function EngrammaHero() {
   return (

@@ -3,7 +3,7 @@ title: CLI reference
 slug: docs/engramma/cli-reference
 ---
 
-Every top-level command of the `engramma` binary, version `0.7.1-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. Two commands came after that capture, in `0.7.4-beta.1`: [`setup`](#setup), the guided first run, and [`self uninstall`](#self-uninstall); their help is quoted below from the `0.7.4-beta.1` source. The help and the output the CLI prints at run time are both in English.
+Every top-level command of the `engramma` binary, version `0.7.1-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. Three commands came after that capture: in `0.7.4-beta.1`, [`setup`](#setup), the guided first run, and [`self uninstall`](#self-uninstall); in `0.7.5-beta.1`, [`service`](#service), the background service. Their help is quoted below from the source of those releases. The help and the output the CLI prints at run time are both in English.
 
 Global options, accepted by every command before the subcommand: `--root <ROOT>` (data root, default `~/.engramma`, or `$ENGRAMMA_ROOT`; cells live in `<root>/cells/<name>.sqlite`), `--cell <CELL>` (cell to operate on, default `default`; names are `[a-z0-9_-]+`), `--json` (stable JSON output), `-h, --help`, `-V, --version`.
 
@@ -101,7 +101,7 @@ Options:
   -h, --help         Print help
 ```
 
-The first run, guided (0.7.4-beta.1): it creates the memory as `init` does and opens it to proposals, connects the assistants it finds with the engine of `connect`, offers the two hooks of Claude Code, and downloads the search model. Each step is complete in itself; run again, it says in one line what is already in place. The short installer, `curl -LsSf https://homun.app/engramma/install.sh | sh`, ends in it.
+The first run, guided (0.7.4-beta.1): it creates the memory as `init` does and opens it to proposals, connects the assistants it finds with the engine of `connect`, offers the two hooks of Claude Code, asks where you decide what is kept — in the chat (`write: confirm`), in the Queue (`propose`) or by a reviewer (0.7.5) — downloads the search model, and offers to keep Engramma running in the background with [`service`](#service) (0.7.5). Each step is complete in itself; run again, it says in one line what is already in place. The short installer, `curl -LsSf https://homun.app/engramma/install.sh | sh`, ends in it.
 
 ## `connect`
 
@@ -643,6 +643,75 @@ Options:
       --json         Stable JSON output
   -h, --help         Print help
 ```
+
+### `service`
+
+```text
+Manage the background user service for `serve`
+
+Usage: engramma service [OPTIONS] <COMMAND>
+
+Commands:
+  install    Install and start the background service for this data root
+  uninstall  Stop and remove the background service for this data root
+  status     Show whether the background service is installed and running
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Keeps `serve` running in the background (0.7.5-beta.1), so the app is one click away with no terminal open: a LaunchAgent on macOS (`~/Library/LaunchAgents/app.homun.engramma.plist`, its log in `~/Library/Logs/Engramma/serve.log`), a systemd user unit on Linux. It starts at login and starts again if it stops by mistake. A data root other than the default gets a service of its own, its name ending in a short hash of the root. On Linux and in WSL without systemd it says so and changes nothing. `engramma setup` offers it; `engramma app` starts it when it is installed and stopped, and restarts it when its version is not the binary's; `engramma self update` restarts it; `engramma self uninstall` removes it.
+
+### `service install`
+
+```text
+Install and start the background service for this data root
+
+Usage: engramma service install [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Writes the service and starts it. When another `serve` already holds the root, the service is installed and stays idle, and the line says which process holds it. The service runs `serve` in a mode of its own, which never writes the app's entry address to its log.
+
+### `service uninstall`
+
+```text
+Stop and remove the background service for this data root
+
+Usage: engramma service uninstall [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Stops the service and removes it; its log stays. `self uninstall` removes the log too.
+
+### `service status`
+
+```text
+Show whether the background service is installed and running
+
+Usage: engramma service status [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Whether it is installed, running (with its pid and port) or stopped, the binary it runs and whether that binary is still there, and the version of the running server next to the binary's. `--json` gives the same, with `held_by` when another process holds the root.
 
 ## `restore`
 

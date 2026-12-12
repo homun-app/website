@@ -3,7 +3,7 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.4-beta.1** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.5-beta.1** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
 
 **Disponibile**
 - Dentro Homun: note leggibili con fonti, date e quarantena, sul tuo computer.
@@ -12,6 +12,8 @@ Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.4-beta.1** �
 - Chi può fare che cosa: ogni strumento collegato ha una sua chiave e può solo ciò che gli concedi — quale memoria, leggere, proporre o scrivere, fino a quando. Una revoca scritta su un dispositivo arriva anche agli altri, pure a quelli rimasti offline.
 - Windows, dentro WSL2: il binario Linux gira nel Linux che Windows include; `engramma app` si apre nel browser di Windows e `engramma connect` collega anche gli assistenti installati su Windows (Claude Desktop, Cursor, VS Code, ChatGPT, Gemini CLI).
 - L'app e l'API locale: `engramma app` apre nel browser la mappa della memoria, la ricerca, le decisioni da prendere e i permessi; tutto passa da un server sul tuo computer, in HTTP, raggiungibile solo da lì.
+- Il primo avvio guidato: una riga installa Engramma e finisce in `engramma setup`, che crea la memoria, collega gli assistenti e scarica il modello di ricerca; `engramma self uninstall` toglie tutto.
+- Decidi in chat, e l'app è sempre lì: un assistente che può chiedere ti domanda «Lo salvo?» direttamente in chat, uno che non può lascia la proposta nella Coda. `engramma service` tiene l'app accesa in background, avviata al login, senza un terminale aperto.
 
 **Dopo**
 - Altre piattaforme: Windows nativo e i Mac Intel, quando le loro build passano tutti i test.
