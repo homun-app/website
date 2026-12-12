@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "homun",
   "source": "https://github.com/homun-app/homun/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-12T15:05:14.028Z",
+  "contentUpdatedAt": "2026-12-12T17:54:30.014Z",
   "items": [
+    {
+      "version": "v0.3.1001-beta.31",
+      "date": "2026-12-12",
+      "prerelease": true,
+      "summary": "A fix for the buttons at the top left when the sidebar is closed.",
+      "body": "A fix for the buttons at the top left when the sidebar is closed.\n\n### Fixes\n\n- **The top-left buttons work again with the sidebar closed.** \"Open the\n  sidebar\", \"New\" and \"Search\", and the summary pill beside them, could not\n  be clicked: the window treated those clicks as an attempt to drag it. The\n  same happened to the buttons at the top of the sidebar drawer on narrow\n  windows. They now respond to every click.",
+      "source": "changelog",
+      "publishedAt": "2026-12-12T17:53:55Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.31"
+    },
     {
       "version": "v0.3.1001-beta.30",
       "date": "2026-12-12",
