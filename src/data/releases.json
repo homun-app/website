@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-12T14:25:50.322Z",
+  "contentUpdatedAt": "2026-12-12T14:40:14.827Z",
   "items": [
     {
       "version": "v0.3.1001-beta.30",
@@ -51,50 +51,6 @@
         {
           "name": "latest-mac.yml",
           "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.30/latest-mac.yml"
-        }
-      ],
-      "projectSlugs": []
-    },
-    {
-      "version": "v0.3.1001-beta.29",
-      "name": "0.3.1001-beta.29",
-      "publishedAt": "2026-12-11T11:16:25Z",
-      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.29",
-      "prerelease": true,
-      "summary": "A lighter, calmer chat and the right warning in the bot's computer panel.",
-      "highlights": [],
-      "improvements": [
-        "**A lighter chat.** Your messages sit on a light grey bubble instead of a black one, there is more space between messages and between the parts of an answer, and the lines that record a decision (\"You wrote: …\", \"Always allowed · …\") are aligned to the left with the time on the right.",
-        "**The system font.** Homun now uses your system's own font (San Francisco on the Mac). Chat messages are 15 px with more comfortable line spacing; documents in the Library and the guide stay at 16 px.",
-        "**Thin scroll bars everywhere.** Scroll bars are narrow and translucent and become more visible only when you hover over them.",
-        "**Team chats breathe like one-to-one chats,** with the same spacing between messages."
-      ],
-      "fixes": [
-        "**No more false \"Docker Desktop is needed\" warning.** The bot's computer panel now checks the engine Homun really uses: with Apple's container engine running, no warning appears. When the engine is off, the panel says so and offers the right button (Start, Install the kernel or Install), with Retry beside it."
-      ],
-      "platforms": [
-        "macOS"
-      ],
-      "assets": [
-        {
-          "name": "Homun-0.3.1001-beta.29-arm64.dmg",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/Homun-0.3.1001-beta.29-arm64.dmg"
-        },
-        {
-          "name": "Homun-0.3.1001-beta.29-arm64.zip",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/Homun-0.3.1001-beta.29-arm64.zip"
-        },
-        {
-          "name": "Homun-0.3.1001-beta.29-arm64.zip.blockmap",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/Homun-0.3.1001-beta.29-arm64.zip.blockmap"
-        },
-        {
-          "name": "SHA256SUMS-mac.txt",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/SHA256SUMS-mac.txt"
-        },
-        {
-          "name": "latest-mac.yml",
-          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.29/latest-mac.yml"
         }
       ],
       "projectSlugs": [
