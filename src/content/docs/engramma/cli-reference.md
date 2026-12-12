@@ -3,7 +3,7 @@ title: CLI reference
 slug: docs/engramma/cli-reference
 ---
 
-Every top-level command of the `engramma` binary, version `0.7.1-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. The help and the output the CLI prints at run time are both in English.
+Every top-level command of the `engramma` binary, version `0.7.1-beta.1`, with every option its own `--help` prints — captured verbatim from the released binary. Two commands came after that capture, in `0.7.4-beta.1`: [`setup`](#setup), the guided first run, and [`self uninstall`](#self-uninstall); their help is quoted below from the `0.7.4-beta.1` source. The help and the output the CLI prints at run time are both in English.
 
 Global options, accepted by every command before the subcommand: `--root <ROOT>` (data root, default `~/.engramma`, or `$ENGRAMMA_ROOT`; cells live in `<root>/cells/<name>.sqlite`), `--cell <CELL>` (cell to operate on, default `default`; names are `[a-z0-9_-]+`), `--json` (stable JSON output), `-h, --help`, `-V, --version`.
 
@@ -85,6 +85,24 @@ Options:
   -h, --help         Print help
 ```
 
+### `setup`
+
+```text
+Set up Engramma: your memory, your assistants, the search model
+
+Usage: engramma setup [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --yes          The default answers, without questions (for scripts)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --no-model     Skip the search model
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+The first run, guided (0.7.4-beta.1): it creates the memory as `init` does and opens it to proposals, connects the assistants it finds with the engine of `connect`, offers the two hooks of Claude Code, and downloads the search model. Each step is complete in itself; run again, it says in one line what is already in place. The short installer, `curl -LsSf https://homun.app/engramma/install.sh | sh`, ends in it.
+
 ## `connect`
 
 ```text
@@ -138,6 +156,25 @@ Options:
       --json         Stable JSON output
   -h, --help         Print help
 ```
+
+### `self uninstall`
+
+```text
+Take Engramma away: the assistants, the model, the memory, the binary
+
+Usage: engramma self uninstall [OPTIONS]
+
+Options:
+      --root <ROOT>    Data root (default: ~/.engramma)
+      --yes            No questions: the defaults
+      --cell <CELL>    Cell to operate on (default: "default") [default: default]
+      --delete-memory  Delete the memory too
+      --json           Stable JSON output
+      --keep-model     Keep the search model
+  -h, --help           Print help
+```
+
+Takes Engramma away (0.7.4-beta.1): every question first — the plan, the model, the memory — and nothing touched until the last answer. It disconnects every assistant, removes the search model, and the binary last. The memory goes only with `--delete-memory` or a typed `delete`, after an offer to export it; `--yes` alone never deletes it. The hidden alias `uninstall` runs the same command.
 
 ## `cell`
 

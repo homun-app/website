@@ -45,6 +45,26 @@ for (const [name, body] of sections) {
 	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
 }
 
+// `setup` and `self uninstall` came after the reference capture (0.7.4-beta.1):
+// their help is a fixture of its own, quoted by the reference as verbatim as
+// the rest, under a `### ` heading of its own.
+const laterHelp = readFileSync("scripts/fixtures/engramma-setup-help.txt", "utf8");
+const laterSections = new Map();
+current = null;
+for (const line of laterHelp.split("\n")) {
+	const match = /^### (.+)$/.exec(line);
+	if (match) {
+		current = match[1];
+		laterSections.set(current, []);
+	} else if (current) laterSections.get(current).push(line);
+}
+assert.deepEqual([...laterSections.keys()], ["setup", "self uninstall"], "the later fixture carries setup and self uninstall");
+for (const [name, body] of laterSections) {
+	assert.match(body.join("\n"), new RegExp(`^Usage: engramma ${name}\\b`, "m"), `the later fixture must be the help of ${name}`);
+	commands.add(name);
+	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
+}
+
 // The fixture carries the help of the top-level commands. The options of a
 // subcommand (`proposals accept --no-embed`, `devices invite --name`) are
 // proven by the two captured sessions, where the released binary really ran
@@ -99,6 +119,7 @@ const foreignFlags = new Set([
 	"--url", // codex mcp add
 	"--locked", "--release", "--package", // cargo
 	"--options", // codesign
+	"--no-setup", // homun.app/engramma/install.sh: installs without the setup
 ]);
 
 const spec = [
@@ -218,8 +239,8 @@ for (const command of commands) {
 	// A single command is covered by its own section; a subcommand by its
 	// parent's section, whose verbatim list names it.
 	const [parent, sub] = command.split(" ");
-	const covered = referenceCommands.includes(parent)
-		&& (sub === undefined || new RegExp(`^\\s{2}${sub}\\s{2,}`, "m").test(referenceText));
+	const covered = referenceCommands.includes(command) || (referenceCommands.includes(parent)
+		&& (sub === undefined || new RegExp(`^\\s{2}${sub}\\s{2,}`, "m").test(referenceText)));
 	assert.ok(covered, `the CLI reference must cover the command: ${command}`);
 }
 for (const option of helpOptions) {
@@ -245,6 +266,21 @@ for (const [name, body] of sections) {
 	assert.ok(blocks.has(name), `the CLI reference must quote \`${name}\``);
 	assert.equal(blocks.get(name), body.join("\n").replace(/\n+$/, ""), `the CLI reference must quote \`${name}\` as the help prints it`);
 }
+
+// The commands that came after the capture: a `### ` heading each, its help
+// in a text block, as the later fixture has it.
+for (const [name, body] of laterSections) {
+	const at = referenceLines.indexOf(`### \`${name}\``);
+	assert.ok(at >= 0, `the CLI reference must have a section for \`${name}\``);
+	assert.equal(referenceLines[at + 2], "```text", `the CLI reference must quote \`${name}\` in a text block`);
+	let end = at + 3;
+	while (end < referenceLines.length && referenceLines[end] !== "```") end++;
+	assert.equal(referenceLines.slice(at + 3, end).join("\n"), body.join("\n").replace(/\n+$/, ""), `the CLI reference must quote \`${name}\` as the help prints it`);
+	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) {
+		assert.ok(referenceText.includes(flag), `the CLI reference must cover the option: ${flag}`);
+	}
+}
+assert.ok(!laterHelp.includes("/Users/") && !laterHelp.includes("/home/"), "the later fixture is public: no personal path in it");
 
 // The fixture is a capture of the released binary, and carries no paths of
 // whoever captured it.
