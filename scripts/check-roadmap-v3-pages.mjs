@@ -49,7 +49,9 @@ for (const system of ["homun", "engramma", "totum"]) {
 	const direction = product.indexOf(`id="${system}-roadmap"`);
 	const changelog = product.indexOf(`id="${system}-changelog"`);
 	assert.ok(direction >= 0 && changelog > direction, `${system} must show Now & Next before its changelog`);
-	assert.ok(product.includes(`href="/vision/?system=${system}#changelog"`));
+	// Homun and Engramma have a page with every version; Totum's milestones are on Vision.
+	const fullChangelog = { homun: "/changelog/", engramma: "/engramma/changelog/" }[system] ?? `/vision/?system=${system}#changelog`;
+	assert.ok(product.includes(`href="${fullChangelog}"`), `${system}: «Full changelog» must lead to ${fullChangelog}`);
 	// Up to three recent entries: Homun keeps only its latest beta on GitHub (6/12/2026).
 	const entries = [...product.matchAll(new RegExp(`data-changelog-system="${system}"`, "g"))].length;
 	assert.ok(entries >= 1 && entries <= 3, `${system} shows ${entries} changelog entries, not 1 to 3`);

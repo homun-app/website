@@ -11,6 +11,8 @@ const VERSION = "0.7.4-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
+// Every version, newest first (src/pages/engramma/changelog/index.astro).
+export const ENGRAMMA_CHANGELOG = "/engramma/changelog/";
 const CLI = `${DOCS}/cli.md`;
 
 export const ENGRAMMA_RELEASE = {
@@ -282,8 +284,9 @@ export const ENGRAMMA_ROADMAP = {
 		label: "Now",
 		releases: [
 			{ version: `${VERSION.split("-")[0]} · beta`, title: "Windows, inside WSL2", body: "The Linux binary runs in the Linux that Windows ships: the app opens in the Windows browser, and engramma connect reaches Claude, Cursor, VS Code, ChatGPT and Gemini CLI installed on Windows.", href: ENGRAMMA_RELEASE.releaseUrl },
-			{ version: "0.7.1", title: "The app", body: "engramma app opens your memory in the browser: the map, search that shows why, the decisions that wait for you, the permissions. It runs on a local API, HTTP with OpenAPI, on this computer only.", href: `${REPOSITORY}/releases/tag/v0.7.1-beta.1` },
-			{ version: "0.7.0", title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: DESIGN },
+			// The versions before the current one are not listed here by hand: the
+			// changelog page has every one, from Engramma's CHANGELOG.md.
+			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
 			{ version: "planned", title: "More platforms", body: "Native Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
 		],
 	},

@@ -89,7 +89,7 @@ const html = readFileSync("dist/homun/index.html", "utf8");
 const changelogStart = html.indexOf('id="homun-changelog"');
 assert.ok(changelogStart >= 0, "Homun must render a product changelog");
 const recent = html.slice(changelogStart, html.indexOf("</section>", changelogStart));
-assert.ok(recent.includes('href="/vision/?system=homun#changelog"'));
+assert.ok(recent.includes('href="/changelog/"'), "«Full changelog» leads to every version");
 for (const { version, githubUrl } of newest.slice(0, 3)) {
 	assert.ok(recent.includes(version), `Product changelog missing ${version}`);
 	assert.ok(recent.includes(githubUrl), `Product changelog missing release notes for ${version}`);

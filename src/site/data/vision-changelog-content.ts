@@ -1,5 +1,8 @@
-import { allReleases, latestRelease } from "../../lib/product-data";
-import { ENGRAMMA_RELEASE, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
+import homunHistory from "../../data/changelog/homun.json";
+import engrammaHistory from "../../data/changelog/engramma.json";
+import homunEnglishNotes from "../../data/homun-release-notes-en.json";
+import { ENGRAMMA_CHANGELOG, ENGRAMMA_RELEASE, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
+import { bulletsOf, historyEntries, versionAnchor } from "../../lib/changelog.mjs";
 import type { ProductId } from "./homun-content";
 
 export interface VisionSystemRole {
@@ -156,41 +159,45 @@ const releaseDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-const entries: ChangelogEntry[] = [
-  ...allReleases.map((release): ChangelogEntry => {
-    const notes = [...new Set([...release.highlights, ...release.improvements, ...release.fixes])]
-      .map((note) => note.replace(/\*\*(.+?)\*\*|`([^`]+)`/g, "$1$2"));
-    const summary = release.summary || notes.shift() || "No release notes were published for this version.";
+// The cards show the latest versions of each product; every version is on the
+// product's changelog page.
+const RECENT_VERSIONS = 6;
+
+/** The changelog page of each product that has one. */
+export const CHANGELOG_PAGES: Partial<Record<ProductId, string>> = {
+  homun: "/changelog/",
+  engramma: ENGRAMMA_CHANGELOG,
+};
+
+type HistoryEntry = ReturnType<typeof historyEntries>[number];
+
+function versionEntries(
+  product: "homun" | "engramma",
+  name: string,
+  history: HistoryEntry[],
+  prereleaseStatus: ChangelogEntry["status"],
+): ChangelogEntry[] {
+  const latestStable = history.find(({ prerelease }) => !prerelease);
+  return history.slice(0, RECENT_VERSIONS).map((entry): ChangelogEntry => {
+    const notes = bulletsOf(entry.body);
     return {
-      id: `homun-${release.version}`,
-      product: "homun",
-      version: release.version,
-      date: releaseDate.format(new Date(release.publishedAt)),
-      publishedAt: release.publishedAt,
-      status: release.prerelease ? "Pre-release" : release === latestRelease ? "Latest" : "Stable",
-      title: release.name,
-      summary,
+      id: `${product}-${entry.version}`,
+      product,
+      version: entry.version,
+      date: releaseDate.format(new Date(`${entry.date}T12:00:00Z`)),
+      publishedAt: entry.publishedAt ?? `${entry.date}T12:00:00Z`,
+      status: entry.prerelease ? prereleaseStatus : entry === latestStable ? "Latest" : "Stable",
+      title: `${name} ${entry.version.replace(/^v/, "")}`,
+      summary: entry.summary || notes.shift() || "No notes were published for this version.",
       highlights: notes,
-      platforms: release.platforms.length ? release.platforms : undefined,
-      href: release.githubUrl,
+      href: entry.githubUrl ?? `${CHANGELOG_PAGES[product]}#${versionAnchor(entry.version)}`,
     };
-  }),
-  {
-    id: `engramma-${ENGRAMMA_RELEASE.version}`,
-    product: "engramma",
-    version: ENGRAMMA_RELEASE.tag,
-    date: releaseDate.format(new Date("2026-12-10T11:19:52Z")),
-    publishedAt: "2026-12-10T11:19:52Z",
-    status: ENGRAMMA_RELEASE.version.includes("-") ? "Beta" : "Latest",
-    title: "The app",
-    summary: "engramma app opens your memory in the browser, on a local API that answers on this computer only.",
-    highlights: [
-      "The memory as a map of notes and tags, search that shows why each note matched, the proposals that wait in Decisions, and the permissions of each connected tool.",
-      "A local HTTP API with OpenAPI, on the loopback only: engramma serve runs it, and engramma app reuses a running one or starts it.",
-    ],
-    platforms: ENGRAMMA_RELEASE.platforms.filter(({ shipped }) => shipped).map(({ label }) => label),
-    href: ENGRAMMA_RELEASE.releaseUrl,
-  },
+  });
+}
+
+const entries: ChangelogEntry[] = [
+  ...versionEntries("homun", "Homun", historyEntries(homunHistory, homunEnglishNotes), "Pre-release"),
+  ...versionEntries("engramma", "Engramma", historyEntries(engrammaHistory), "Beta"),
   ...ENGRAMMA_ROADMAP.shipped.flatMap(({ releases }) => releases).reverse().map((release): ChangelogEntry => ({
     id: `engramma-${release.version}`,
     product: "engramma",

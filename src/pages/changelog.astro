@@ -1,23 +1,22 @@
 ---
+import { getCollection } from "astro:content";
+import VersionTimeline from "../components/changelog/VersionTimeline.astro";
 import { baseVersion, compareVersions, MIN_PUBLIC_VERSION } from "../lib/versions.mjs";
 import Page from "../layouts/Page.astro";
-import { allReleases, prereleases, projectBySlug, releases as stableReleases } from "../lib/product-data";
+import { projectBySlug } from "../lib/product-data";
 
-// Stable releases and pre-releases share one timeline, newest first. "Latest"
-// belongs to the newest stable one: a pre-release is a channel you opt into,
-// never what the download buttons give.
-const latestStable = stableReleases[0];
-const latestPrerelease = prereleases[0];
-
-const id = (version: string) => version.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
-const fmt = (value: string) => new Date(value).toLocaleDateString("en-US", {
-	year: "numeric",
-	month: "long",
-	day: "numeric",
-});
+// Every Homun version, from Homun's CHANGELOG.md (src/data/changelog/homun.json):
+// a version stays here when its GitHub release is deleted, only its link goes.
+const entries = await getCollection("homunChangelog");
+const lineOf = (version: string) =>
+	compareVersions(baseVersion(version), MIN_PUBLIC_VERSION) < 0 ? "Homun 2" : null;
+const projectsOf = (slugs: string[]) => slugs
+	.map(projectBySlug)
+	.filter((project) => project !== undefined)
+	.map((project) => ({ title: project.title, href: `/roadmap/${project.slug}/` }));
 ---
 
-<Page title="Changelog — Homun" description="Published Homun desktop releases, directly connected to the product roadmap.">
+<Page title="Changelog — Homun" description="Every Homun desktop version, newest first, with its release notes and the roadmap projects it ships.">
 	<section class="relative overflow-hidden pb-12 pt-36 sm:pt-44">
 		<div class="atmosphere absolute inset-0 -z-10" aria-hidden="true"></div>
 		<div class="glow left-1/2 top-0 h-72 w-[38rem] -translate-x-1/2 opacity-25" aria-hidden="true"></div>
@@ -30,62 +29,13 @@ const fmt = (value: string) => new Date(value).toLocaleDateString("en-US", {
 				</a>
 			</div>
 			<h1 class="reveal text-gradient mt-5 text-5xl font-semibold sm:text-6xl">Every release.<br />Connected to the work.</h1>
-			<p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted">Desktop versions from GitHub, newest first: the stable ones, with the projects they bring to life, and the pre-releases of the version to come.</p>
+			<p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted">Every Homun desktop version, newest first: the stable ones, with the projects they bring to life, the pre-releases of the version to come, and the Homun 2 versions before them. The notes are those of <a class="link-accent" href="https://github.com/homun-app/homun/blob/main/CHANGELOG.md">Homun's changelog</a>.</p>
 		</div>
 	</section>
 
 	<section class="pb-28">
 		<div class="mx-auto max-w-3xl px-5">
-			{allReleases.length > 0 ? (
-				<div class="relative border-l border-line pl-7 sm:pl-9">
-					{allReleases.map((release) => {
-						const projects = release.projectSlugs.map(projectBySlug).filter(Boolean);
-						return (
-							<article id={id(release.version)} class="reveal relative scroll-mt-28 pb-16">
-								<span class={`absolute -left-[34px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-bg sm:-left-[42px] ${release === latestStable ? "bg-accent-bright shadow-[0_0_18px_rgba(80,223,197,.45)]" : "bg-accent-deep"}`}></span>
-								<div class="flex flex-wrap items-center gap-2.5">
-									<time class="font-mono text-xs text-faint">{fmt(release.publishedAt)}</time>
-									<span class="rounded border border-line-strong px-2 py-1 font-mono text-[11px] text-accent-bright">{release.version}</span>
-									{release.prerelease
-										? <span class="pill py-1 text-[10px]">Pre-release</span>
-										: compareVersions(baseVersion(release.version), MIN_PUBLIC_VERSION) < 0 && <span class="pill text-xs">Homun 2</span>}
-									{release === latestStable && <span class="pill py-1 text-[10px]">Latest</span>}
-									{release === latestPrerelease && <span class="pill py-1 text-[10px]">Latest pre-release</span>}
-								</div>
-								<h2 class="mt-4 text-2xl font-semibold tracking-tight text-cream">Homun {release.name}</h2>
-
-								{release.summary && <p class="mt-4 text-sm leading-relaxed text-muted">{release.summary}</p>}
-								{release.prerelease && !release.summary && release.highlights.length + release.improvements.length + release.fixes.length === 0 && (
-									<p class="mt-4 text-sm leading-relaxed text-muted">A pre-release of the version to come. Its notes are on the GitHub release.</p>
-								)}
-
-								{release.highlights.length > 0 && (
-									<div class="mt-5"><h3 class="metric-label">Highlights</h3><ul class="mt-3 space-y-2">{release.highlights.map((item) => <li class="flex gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent-bright">+</span><span>{item}</span></li>)}</ul></div>
-								)}
-								{release.improvements.length > 0 && (
-									<div class="mt-5"><h3 class="metric-label">Improvements</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">{release.improvements.map((item) => <li>{item}</li>)}</ul></div>
-								)}
-								{release.fixes.length > 0 && (
-									<div class="mt-5"><h3 class="metric-label">Fixes</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">{release.fixes.map((item) => <li>{item}</li>)}</ul></div>
-								)}
-
-								<div class="mt-6 flex flex-wrap gap-2">{release.platforms.map((platform) => <span class="pill text-[11px]">{platform}</span>)}</div>
-
-								{projects.length > 0 && (
-									<div class="mt-7 rounded-xl border border-line bg-surface/45 p-4">
-										<p class="metric-label">Roadmap projects shipped</p>
-										<div class="mt-3 flex flex-wrap gap-2">{projects.map((project) => project && <a href={`/roadmap/${project.slug}/`} class="pill hover:border-accent/40 hover:text-cream">{project.title} →</a>)}</div>
-									</div>
-								)}
-
-								<a href={release.githubUrl} target="_blank" rel="noopener" class="link-accent mt-7 inline-flex items-center gap-2 text-sm">Open the GitHub release ↗</a>
-							</article>
-						);
-					})}
-				</div>
-			) : (
-				<div class="card p-8 text-center text-muted">No public releases yet.</div>
-			)}
+			<VersionTimeline entries={entries} product="Homun" lineOf={lineOf} projectsOf={projectsOf} />
 		</div>
 	</section>
 </Page>

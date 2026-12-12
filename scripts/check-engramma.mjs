@@ -202,7 +202,8 @@ assert.match(capturedVersion, /^\d+\.\d+\.\d+-beta\.\d+$/, "The capture names th
 const roadmap = section("engramma-roadmap", "engramma-faq");
 assert.ok(plain(roadmap).includes("Now and next for Engramma"));
 assert.ok(plain(roadmap).includes("PDF, Office files & web pages"));
-assert.ok(roadmap.includes('href="/vision/?system=engramma#changelog"'));
+// «Full changelog» leads to every version, on the Engramma changelog page.
+assert.ok(roadmap.includes('href="/engramma/changelog/"'));
 assert.ok(roadmap.includes(ENGRAMMA_RELEASE.releaseUrl));
 const vision = readFileSync("dist/vision/index.html", "utf8");
 for (const { releases } of ENGRAMMA_ROADMAP.shipped) {

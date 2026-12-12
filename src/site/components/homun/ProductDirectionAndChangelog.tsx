@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProductId } from "@/data/homun-content";
-import { CHANGELOG_ENTRIES, PRODUCT_DIRECTIONS } from "@/data/vision-changelog-content";
+import { CHANGELOG_ENTRIES, CHANGELOG_PAGES, PRODUCT_DIRECTIONS } from "@/data/vision-changelog-content";
 import { ProductMascot } from "./Mascots";
 
 const PRODUCT_STYLES: Record<
@@ -166,7 +166,7 @@ export function ProductDirectionAndChangelog({
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{spec.changelogDescription}</p>
             </div>
             <Button asChild size="sm" variant="surface">
-              <a href={`/vision/?system=${product}#changelog`}>
+              <a href={CHANGELOG_PAGES[product] ?? `/vision/?system=${product}#changelog`}>
                 Full {productName} changelog <ArrowRight className="size-3.5" />
               </a>
             </Button>
