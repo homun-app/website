@@ -3,7 +3,7 @@ title: Connect your assistants
 slug: docs/engramma/connect
 ---
 
-On Engramma 0.7.0-beta.3 and newer, run `engramma connect` to discover supported local assistants and select which ones to configure. Run `engramma connect --client claude-code` to configure only Claude Code, or `engramma connect --status` to check existing connections. The manual setup below covers local and remote clients.
+The short installer ends in `engramma setup`, which runs this step for you ([install](/docs/engramma/install/)). To do it again, or on Engramma 0.7.0-beta.3 and newer, run `engramma connect` to discover supported local assistants and select which ones to configure. Run `engramma connect --client claude-code` to configure only Claude Code, or `engramma connect --status` to check existing connections. The manual setup below covers local and remote clients.
 
 
 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Homun connect over **stdio**; ChatGPT and claude.ai — which only reach remote HTTPS servers — connect over **HTTP**, through a tunnel you choose, with OAuth 2.1.

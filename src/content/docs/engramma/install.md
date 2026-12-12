@@ -7,18 +7,18 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.7.2-beta.1/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.7.4-beta.1/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
 
-The same command, through the site's short address — followed by `engramma connect`, which finds your assistants and asks which to connect ([connect your assistants](/docs/engramma/connect/)):
+Or the short form: the same installer through the site's address, which then hands the terminal to `engramma setup` — the guided first run. It creates your memory in `~/.engramma`, connects the assistants it finds ([connect your assistants](/docs/engramma/connect/)), offers the hooks of Claude Code, and downloads the search model (once, about 420 MB):
 
 ```sh
-curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect
+curl -LsSf https://homun.app/engramma/install.sh | sh
 ```
 
-`connect` reads the terminal, not the pipe: the pipe feeds `sh` only.
+The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a terminal (CI, a container) the script installs, prints the command to run, and exits; `sh -s -- --no-setup` (or `ENGRAMMA_NO_SETUP=1`) installs without the setup. Installed with the long form, run `engramma setup` yourself — it can be run again whenever you like, and says what is already in place.
 
 ## Updates
 
@@ -39,10 +39,10 @@ The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu
 
 ## Windows, inside WSL2
 
-Since 0.7.2-beta.1 Engramma runs on Windows as the **Linux binary inside WSL2**, the Linux that Windows ships. Set up WSL2 with Ubuntu first — Microsoft's installer, run once in PowerShell as administrator ([the steps](https://github.com/homun-app/engramma/blob/main/docs/windows.md#1-install-wsl2)); then, in the Ubuntu terminal, the same two commands as on Linux:
+Since 0.7.2-beta.1 Engramma runs on Windows as the **Linux binary inside WSL2**, the Linux that Windows ships. Set up WSL2 with Ubuntu first — Microsoft's installer, run once in PowerShell as administrator ([the steps](https://github.com/homun-app/engramma/blob/main/docs/windows.md#1-install-wsl2)); then, in the Ubuntu terminal, the same command as on Linux:
 
 ```sh
-curl -LsSf https://homun.app/engramma/install.sh | sh && ~/.cargo/bin/engramma connect
+curl -LsSf https://homun.app/engramma/install.sh | sh
 ```
 
 - **Keep the memory in the Linux home** (`~/.engramma`, the default). A memory on the Windows drive (`/mnt/c`) works, but its file locks are not reliable there: Engramma says so on stderr.
@@ -88,11 +88,10 @@ Inside the root: `cells/<name>.sqlite` (one file per memory space), `config.json
 
 ## Uninstall
 
-Remove the binary and, if you want the memory gone with it, the data root:
-
 ```sh
-rm ~/.cargo/bin/engramma
-rm -rf ~/.engramma
+engramma self uninstall
 ```
 
-The notes are plain Markdown with a header; `engramma export` writes them to a folder first, if you want to keep them ([import and the vault](/docs/engramma/import-and-the-vault/)).
+It asks everything first — the plan, the search model, the memory — and touches nothing until the last answer: Ctrl-C at any question stops it all. Then it disconnects every assistant it connected (the hooks of Claude Code with them), removes the search model, and removes the binary last. **Your memory stays** unless you say otherwise: asked to delete it, it shows what would go — the notes and proposals of each cell, the size, the other devices it syncs with — offers an export to `~/engramma-export` first, and asks you to type `delete`. `--yes` takes the defaults without asking and never deletes the memory; `--delete-memory` does, `--keep-model` keeps the model. It refuses while `engramma app` or a sync service runs on the memory.
+
+A binary the installer did not put there (`cargo install`, a build of the source) has no receipt: the rest is done, the binary stays, and the command says how to remove it. The notes are plain Markdown with a header; `engramma export` writes them to a folder whenever you want ([import and the vault](/docs/engramma/import-and-the-vault/)).
