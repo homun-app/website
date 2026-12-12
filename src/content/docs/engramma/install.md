@@ -7,12 +7,12 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.7.4-beta.1/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.7.5-beta.1/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
 
-Or the short form: the same installer through the site's address, which then hands the terminal to `engramma setup` — the guided first run. It creates your memory in `~/.engramma`, connects the assistants it finds ([connect your assistants](/docs/engramma/connect/)), offers the hooks of Claude Code, and downloads the search model (once, about 420 MB):
+Or the short form: the same installer through the site's address, which then hands the terminal to `engramma setup` — the guided first run. It creates your memory in `~/.engramma`, connects the assistants it finds ([connect your assistants](/docs/engramma/connect/)), offers the hooks of Claude Code, asks where you decide what is kept (in the chat, by default), downloads the search model (once, about 420 MB), and offers to keep Engramma running in the background, so the app is one click away with no terminal open:
 
 ```sh
 curl -LsSf https://homun.app/engramma/install.sh | sh

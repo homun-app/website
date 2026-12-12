@@ -45,7 +45,7 @@ for (const [name, body] of sections) {
 	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
 }
 
-// `setup` and `self uninstall` came after the reference capture (0.7.4-beta.1):
+// `setup` and `self uninstall` (0.7.4-beta.1) and `service` (0.7.5-beta.1) came after the reference capture:
 // their help is a fixture of its own, quoted by the reference as verbatim as
 // the rest, under a `### ` heading of its own.
 const laterHelp = readFileSync("scripts/fixtures/engramma-setup-help.txt", "utf8");
@@ -58,7 +58,7 @@ for (const line of laterHelp.split("\n")) {
 		laterSections.set(current, []);
 	} else if (current) laterSections.get(current).push(line);
 }
-assert.deepEqual([...laterSections.keys()], ["setup", "self uninstall"], "the later fixture carries setup and self uninstall");
+assert.deepEqual([...laterSections.keys()], ["setup", "self uninstall", "service", "service install", "service uninstall", "service status"], "the later fixture carries setup, self uninstall and service");
 for (const [name, body] of laterSections) {
 	assert.match(body.join("\n"), new RegExp(`^Usage: engramma ${name}\\b`, "m"), `the later fixture must be the help of ${name}`);
 	commands.add(name);

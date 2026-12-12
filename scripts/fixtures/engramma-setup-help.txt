@@ -1,8 +1,9 @@
-Engramma 0.7.4-beta.1 — the --help of the commands added after the reference capture
-Captured verbatim from a build of the v0.7.4-beta.1 source (tag v0.7.4-beta.1,
-commit 05f7917): `setup` (the guided first run) and `self uninstall`.
-`engramma update` and `engramma uninstall` are hidden aliases of the `self`
-forms and print the same options.
+Engramma 0.7.5-beta.1 — the --help of the commands added after the reference capture
+Captured verbatim from builds of the release source: `setup` (the guided first
+run) and `self uninstall` from v0.7.4-beta.1 (commit 05f7917); `service` and its
+three subcommands from the v0.7.5-beta.1 release branch. `engramma update` and
+`engramma uninstall` are hidden aliases of the `self` forms and print the same
+options. `setup` prints the same help in both releases.
 
 ### setup
 Set up Engramma: your memory, your assistants, the search model
@@ -30,3 +31,52 @@ Options:
       --json           Stable JSON output
       --keep-model     Keep the search model
   -h, --help           Print help
+
+### service
+Manage the background user service for `serve`
+
+Usage: engramma service [OPTIONS] <COMMAND>
+
+Commands:
+  install    Install and start the background service for this data root
+  uninstall  Stop and remove the background service for this data root
+  status     Show whether the background service is installed and running
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### service install
+Install and start the background service for this data root
+
+Usage: engramma service install [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### service uninstall
+Stop and remove the background service for this data root
+
+Usage: engramma service uninstall [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### service status
+Show whether the background service is installed and running
+
+Usage: engramma service status [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default") [default: default]
+      --json         Stable JSON output
+  -h, --help         Print help

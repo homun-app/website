@@ -16,9 +16,9 @@ max_auto_per_hour: 20
 
 ## `write`
 
-- `off` — the default. A cell nobody has opened stays closed, on every surface: proposals are refused even if the server was started with `--write`.
+- `off` — a cell nobody has opened stays closed, on every surface: proposals are refused even if the server was started with `--write`.
 - `propose` — everything lands in the queue.
-- `confirm` — a client that supports forms (Claude Desktop) asks you in the chat; a client without forms behaves as `propose`.
+- `confirm` — what `engramma setup` and `engramma connect` open a cell with, since 0.7.5. An assistant that supports MCP forms (elicitation) asks you “Save this?” in the chat — Claude Code and Cursor do; one that doesn't, such as Claude Desktop, leaves the proposal in the Queue, as `propose` would. Closing the form without an answer leaves it waiting there too.
 - `auto` — a reviewer you configured decides.
 
 ```console

@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.4-beta.1";
+const VERSION = "0.7.5-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -283,7 +283,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Windows, inside WSL2", body: "The Linux binary runs in the Linux that Windows ships: the app opens in the Windows browser, and engramma connect reaches Claude, Cursor, VS Code, ChatGPT and Gemini CLI installed on Windows.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "You decide in the chat, the app is always there", body: "An assistant that can ask says “Save this?” right in the chat; one that can’t leaves it in the Queue. engramma service keeps the app running in the background, started at login, with no terminal open.", href: ENGRAMMA_RELEASE.releaseUrl },
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
@@ -316,6 +316,10 @@ export const ENGRAMMA_FAQ = [
 	{
 		question: "Can several tools use the same memory at once?",
 		answer: "Yes. Each connects with its own name; reads are shared, writes are proposals signed by that tool and handled by the memory space’s policy. Reads are not written to the log: only changes are signed.",
+	},
+	{
+		question: "Do I have to keep a terminal open?",
+		answer: "No. <code>engramma setup</code> offers to keep Engramma running in the background — a login item on macOS, a user service on Linux — so the app is one click away. <code>engramma service status</code> says how it is doing; <code>engramma service uninstall</code> takes it away.",
 	},
 	{
 		question: "Does it need an API key or a GPU?",
