@@ -16,6 +16,7 @@ import {
 import { syncChangelog } from "./sync-changelogs.mjs";
 import { compareTags, historyEntries, newestFirst } from "../src/lib/changelog.mjs";
 import { ENGRAMMA_RELEASE } from "../src/data/engramma.mjs";
+import { renderNotes } from "../src/lib/changelog-markdown.mjs";
 
 // --- Versions in order ---------------------------------------------------
 assert.ok(compareTags("v0.3.1001-beta.10", "v0.3.1001-beta.9") > 0, "beta.10 comes after beta.9");
@@ -102,6 +103,18 @@ assert.ok(!engramma.some(({ body }) => body.includes("Work in progress") || body
 assert.equal(engramma[1].summary, "", "a version that opens with a section has no summary paragraph");
 assert.throws(() => parseChangelog("## [1.0.0] — 2026-01-01\n\nA.\n\n## [1.0.0] — 2026-01-02\n\nB."), /twice/);
 assert.throws(() => parseChangelog("## [1.0.0]\n\nNo date."), /no date/);
+
+// --- The notes reach the page as safe HTML ---------------------------------------
+// A CHANGELOG is another repository's text, committed by an unattended sync.
+const hostile = await renderNotes([
+	"Intro <script>alert(1)</script> <img src=x onerror=alert(1)>",
+	"",
+	"- [link](javascript:alert(1)) and **bold** and `<cell>`",
+	"",
+	"<iframe src=\"https://example.com\"></iframe>",
+].join("\n"));
+assert.ok(!/<script|<img|<iframe|onerror|javascript:/i.test(hostile), `unsafe HTML in rendered notes: ${hostile}`);
+assert.ok(hostile.includes("<strong>bold</strong>") && hostile.includes("<code>&#x3C;cell></code>"), "Markdown still renders");
 
 // --- Append-only ------------------------------------------------------------
 const release = (version, extra = {}) => ({

@@ -7,6 +7,7 @@ import homunHistory from "./data/changelog/homun.json";
 import engrammaHistory from "./data/changelog/engramma.json";
 import homunEnglishNotes from "./data/homun-release-notes-en.json";
 import { historyEntries } from "./lib/changelog.mjs";
+import { renderNotes } from "./lib/changelog-markdown.mjs";
 
 // Marketplace add-ons — one Markdown file per add-on (frontmatter = card, body =
 // detail page). The catalog stays static; PocketBase will gate installs later.
@@ -47,11 +48,12 @@ const versionSchema = z.object({
 function historyLoader(name: string, snapshot: { items: unknown[] }, overlay = {}): Loader {
 	return {
 		name,
-		async load({ store, parseData, renderMarkdown }) {
+		async load({ store, parseData }) {
 			store.clear();
 			for (const entry of historyEntries(snapshot, overlay)) {
 				const data = await parseData({ id: entry.version, data: entry });
-				store.set({ id: entry.version, data, body: entry.body, rendered: await renderMarkdown(entry.body) });
+				// Not Astro's renderMarkdown: that one keeps raw HTML (changelog-markdown.mjs).
+				store.set({ id: entry.version, data, body: entry.body, rendered: { html: await renderNotes(entry.body) } });
 			}
 		},
 	};
