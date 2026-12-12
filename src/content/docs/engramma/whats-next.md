@@ -9,6 +9,8 @@ Where Engramma goes from here. The full plan, phase by phase, is § 12 of the de
 
 **Since 0.7.4-beta.1, a guided first run.** One line installs Engramma and ends in `engramma setup`: your memory, your assistants connected, search by meaning on — and `engramma self uninstall` takes it all away, deleting the memory only on an explicit choice ([install](/docs/engramma/install/)).
 
+**Since 0.7.3-beta.1, Claude Code remembers in Engramma.** `engramma connect` adds two hooks to Claude Code: a fact to keep goes to your memory as a proposal instead of Claude's own file memory, and every session starts with an index of your notes.
+
 **Since 0.7.2-beta.1, Windows inside WSL2.** The Linux binary runs in the Linux that Windows ships: `engramma app` opens in the Windows browser, and `engramma connect` reaches the assistants installed on Windows — [install on Windows](/docs/engramma/install/#windows-inside-wsl2).
 
 **Before it — 0.7.1, the app.** `engramma app` opens your memory in the browser: the notes as a map, search that shows why each note matched, the proposals that wait for your decision, the permissions of each tool. It runs on a local API — HTTP with OpenAPI, on this computer only. It builds on 0.7.0, who may do what: each tool you connect gets its own key and holds only what you grant — which memory, read, propose or write, until when — and a revocation written on one device reaches the others, offline ones included.
