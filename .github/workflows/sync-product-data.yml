@@ -56,18 +56,25 @@ jobs:
           HOMUN_PROJECT_NUMBER: ${{ secrets.HOMUN_PROJECT_NUMBER }}
         run: npm run sync:product-data -- --write --allow-empty
 
+      # Every version of Homun and Engramma, from their CHANGELOG.md: the
+      # history snapshots are append-only (scripts/lib/changelog-history.mjs).
+      - name: Synchronize changelogs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run sync:changelogs -- --write
+
       - name: Validate generated snapshots
-        run: npm run test:product-data
+        run: npm run test:product-data && npm run test:changelog-history
 
       - name: Commit semantic changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data/roadmap.json src/data/releases.json; then
+          if git diff --quiet -- src/data/roadmap.json src/data/releases.json src/data/changelog/; then
             echo "Public product data is already current."
             exit 0
           fi
           git config user.name "homun-product-sync"
           git config user.email "actions@users.noreply.github.com"
-          git add src/data/roadmap.json src/data/releases.json
+          git add src/data/roadmap.json src/data/releases.json src/data/changelog/
           git commit -m "chore: sync public product data"
           git push origin HEAD:${{ github.event.repository.default_branch }}

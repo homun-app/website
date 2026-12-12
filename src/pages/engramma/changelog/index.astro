@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import VersionTimeline from "../../../components/changelog/VersionTimeline.astro";
+import Page from "../../../layouts/Page.astro";
+
+// Every Engramma version, from Engramma's CHANGELOG.md
+// (src/data/changelog/engramma.json, kept by `npm run sync:changelogs`).
+const entries = await getCollection("engrammaChangelog");
+---
+
+<Page title="Changelog — Engramma" description="Every Engramma version, newest first, with its release notes.">
+	<section class="relative overflow-hidden pb-12 pt-36 sm:pt-44">
+		<div class="atmosphere absolute inset-0 -z-10" aria-hidden="true"></div>
+		<div class="glow left-1/2 top-0 h-72 w-[38rem] -translate-x-1/2 opacity-25" aria-hidden="true"></div>
+		<div class="mx-auto max-w-3xl px-5">
+			<div class="flex items-center justify-between gap-4">
+				<p class="eyebrow reveal"><a href="/engramma/" class="hover:underline">Engramma</a> · Changelog</p>
+				<a href="/engramma/changelog/rss.xml" class="pill reveal text-xs hover:border-line-strong">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke-linecap="round"></path><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"></circle></svg>
+					RSS
+				</a>
+			</div>
+			<h1 class="reveal text-gradient mt-5 text-5xl font-semibold sm:text-6xl">Every version<br />of Engramma.</h1>
+			<p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted">Newest first, with the notes of <a class="link-accent" href="https://github.com/homun-app/engramma/blob/main/CHANGELOG.md">Engramma's changelog</a>: what each version adds, changes and fixes. Engramma is in beta: every version is a pre-release.</p>
+		</div>
+	</section>
+
+	<section class="pb-28">
+		<div class="mx-auto max-w-3xl px-5">
+			<VersionTimeline entries={entries} product="Engramma" />
+		</div>
+	</section>
+</Page>

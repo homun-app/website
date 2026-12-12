@@ -1,19 +1,15 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { allReleases } from "../../lib/product-data";
-
-const id = (version: string) => version.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
+import { getCollection } from "astro:content";
+import { feedItems } from "../../lib/changelog-feed";
 
 export async function GET(context: APIContext) {
 	return rss({
 		title: "Homun — Changelog",
-		description: "Published Homun desktop releases.",
+		description: "Every Homun desktop version, with its release notes.",
 		site: context.site ?? "https://homun.app",
-		items: allReleases.map((release) => ({
-			title: `Homun ${release.version}${release.prerelease ? " (pre-release)" : ""}`,
-			pubDate: new Date(release.publishedAt),
-			description: release.summary || release.highlights.join(" · ") || "Published Homun desktop release.",
-			link: `/changelog/#${id(release.version)}`,
-		})),
+		// The links end in an anchor: a trailing slash would break it.
+		trailingSlash: false,
+		items: feedItems(await getCollection("homunChangelog"), "Homun", "/changelog/"),
 	});
 }

@@ -1,4 +1,94 @@
 {
+  "v0.3.1001-beta.26": {
+    "summary": "A maintenance release: it updates the libraries Homun is built on.",
+    "fixes": [
+      "**Safer libraries.** The libraries with known security flaws are updated: the one that starts MCP servers, the one that connects to the models and the one that cleans up diagrams. Nothing changes for you."
+    ]
+  },
+  "v0.3.1001-beta.25": {
+    "summary": "Bots can work with the files on your Mac, in the folders you choose.",
+    "highlights": [
+      "**The bot's folders.** Every bot's settings have a Folders section: you link the folders the bot can see, read-only or also writable. The others stay closed.",
+      "**Searching and reading your files.** The bot searches by name or by text and reads PDF, Word (old `.doc` files too), Excel, PowerPoint and text files, in pieces when they are long.",
+      "**The bot asks first.** If it needs a folder you have not linked, a card asks your permission: just this once, always for this bot, or no.",
+      "**Writing a file.** The bot writes only in writable folders and shows you a card with the path and the first lines every time. If it replaces a file, the old one goes to the Trash.",
+      "**Commands on the Mac, protected.** The bot can run commands on the Mac inside a protection: no network, no SSH keys, passwords or browser profiles, and it writes only in the folders you gave it."
+    ],
+    "fixes": [
+      "**The box starts on its own.** If Apple's container service is off, Homun starts it again when needed instead of stopping."
+    ]
+  },
+  "v0.3.1001-beta.24": {
+    "summary": "Homun has a new look, cleaner and the same on every screen.",
+    "highlights": [
+      "**A new look.** In light mode the background is white, in dark mode a neutral graphite, and the sidebar stands apart from the rest. Primary buttons are green and mark the action that matters.",
+      "**Choices are told apart from actions.** In selectors (such as System · Light · Dark) and in open filters the chosen item is neutral, not coloured: green is kept for buttons that do something.",
+      "**The same controls everywhere.** Chat, sidebar, settings, plugins, library, activity, right panel, team and onboarding use the same buttons, switches and selectors."
+    ],
+    "fixes": [
+      "**A disabled button looks off**: it is grey, no longer a faded colour that could be mistaken for an active one. A button that is waiting keeps its colour, with a spinner.",
+      "**Round icon-only buttons** always have a name for screen readers, and no longer hold text or counters."
+    ]
+  },
+  "v0.3.1001-beta.23": {
+    "summary": "Memory moves to Engramma's new engine, with a backup copy before the upgrade, and the chat cards all look the same.",
+    "highlights": [
+      "**The memory engine is upgraded (Engramma 0.6.20).** On first launch Homun copies your memories next to the original folder, and only then upgrades them. Your notes stay as you left them. If the disk has no room for the copy, memory waits and tells you how much space to free: the rest of the app works. How to go back from the copy is explained in the memory guide.",
+      "**Memory uses less RAM**: about 250 MB less when idle.",
+      "**The chat cards are all built the same way.** Server, plugin and app proposals, approval requests, proposed rules and the team queue share the same header, body and buttons, in light and dark mode."
+    ],
+    "fixes": [
+      "**Errors in plain words.** When a proposal or the memory fails, the reason is written in everyday language; the technical text is under \"Technical details\".",
+      "**The memory panel shows errors** when you save, confirm, discard, delete or restore a note, instead of saying nothing.",
+      "**A memory upgraded by a newer Engramma** is not damaged: the memory asks you to update Homun and leaves it as it is.",
+      "**Your changes to memory count as yours**: confirmations, discards and deletions made from the panel no longer appear as made by the bot.",
+      "**The team queue shows the bots' names** and reads \"1 command\", \"1 web page read\".",
+      "**\"Expired\"** is translated on expired requests, and every request uses the same \"Decline\"."
+    ]
+  },
+  "v0.3.1001-beta.22": {
+    "summary": "Homun's pages are now built from the same pieces: bars, searches, filters and rows behave the same way everywhere.",
+    "highlights": [
+      "**One search and the same filters on every page.** Library, Plugins, Activity, To approve and Log share the same bar: search on the left, pill filters next to it, the view on the right. Filter drop-downs become pills (\"Bot: All bots ▾\", \"Type: All types ▾\").",
+      "**Plugins › Connected fits on one line.** Connection routes are chosen from the \"Route: all ▾\" pill, and \"Needs fixing\" is a switch that says how many there are.",
+      "**Cleaner settings:** rows sit flush, without the grey boxes around them.",
+      "**Activity:** the bot's name is back in the text colour, and the bot's colour is in its dot.",
+      "**Links in documents stand out**, underlined as in messages."
+    ],
+    "fixes": [
+      "**The Library shows the grid/list selector only once**, and the type pill reads \"Type\" instead of a code.",
+      "**With the keyboard you always see where you are:** the ring around Library cards, decision rows and Settings rows no longer disappears.",
+      "**Bots and team members no longer swap places** in the sidebar when they are idle in the same way.",
+      "**Cancelling the local model download no longer leaves errors** behind.",
+      "**The \"+\" of the Team heading is named \"New bot\"**, for screen readers."
+    ]
+  },
+  "v0.3.1001": {
+    "summary": "Fixes from the comparison with Rakazo and from the installation test of 0.3.1000.",
+    "fixes": [
+      "**Emails to mail servers added by hand really go out.** If you connect a server that is not in the catalogue, every send still becomes a draft you see before confirming; and if there is only one sending tool for that channel, the draft already knows how to use it. Before, the email stood still and the error showed up only when you clicked Send.",
+      "**Automatic messages no longer pass as yours.** The round the bot makes when you come back and scheduled routines show in the chat as small system lines (\"⏱ Routine «Backup»\", \"When you're back\"), not as if you had written them.",
+      "**A routine you ask for is born with a single consent.** Before, the bot created it paused and another confirmation was needed to turn it on; now a single card shows you name, time and prompt, and approving it starts the routine.",
+      "**Corrections mid-task arrive at once.** If you write while a bot is busy, the message joins the work in progress instead of waiting in the queue.",
+      "**The bot panel no longer covers the chat.** In a narrow window the panel sits alongside, narrowing the sidebar; when there is really no room, it becomes a sheet over the chat, with the rest dimmed.",
+      "**Your messages always have the same colour.** The bubbles on the right of the chat no longer take the bot's colour: the chat stays neutral as in messaging apps, and the bot's colour stays with its mascot and identity.",
+      "**With the panel open only the ✕ remains.** The top-right button disappears when the panel is already open (not two controls for the same thing), and focus returns to it on close.",
+      "**The pill with the bot's name opens and closes the panel.** A click on the name at the top centre shows or hides the bot's panel (in a team, the members' one); the rest of the bar still drags the window."
+    ]
+  },
+  "v0.3.1000": {
+    "summary": "Homun is back: this version is the complete renewal of Homun 2, with the team of bots living on your Mac. Homun 2's conversations and bots are not imported: they stay where they are, in ~/Library/Application Support/Homun2, and you can keep or delete them whenever you like.",
+    "highlights": [
+      "**A renewal, not an import.** Homun 0.3 is the same app as ever (same bundle, same automatic updates) with a rebuilt engine: bots, routines, the vault and the bots' computer all run locally.",
+      "**The daemon is safer.** The process that keeps bots alive when you close the window is now the app itself (no more \"bare Node\" mode): signed builds close that path, and the vault keys are tied to the app's signature, so another program trying to read them brings up the macOS prompt.",
+      "**Docker and git are found outside the Terminal too.** Opening the app from the Finder no longer affects the box's path: if Docker Desktop is missing, the app tells you in words with the link to install it.",
+      "**Updates never in silence.** When a new version is out the app tells you, you download while watching the progress, and you choose whether to restart now or install on quit. The check runs only in the installed app."
+    ],
+    "fixes": [
+      "**Dialogs really widen**: Settings now take up to 1080 px and \"New bot\" no longer overflows horizontally.",
+      "**The page is served by the app itself** (the `homun://` protocol), not from `file://`, with browser permissions kept to the bare minimum."
+    ]
+  },
   "v0.3.1001-beta.20": {
     "summary": "Homun now uses a consistent design across the app and recovers from empty model responses without flooding the chat with alerts.",
     "highlights": [
