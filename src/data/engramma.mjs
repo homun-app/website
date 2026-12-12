@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.4-beta.1";
+const VERSION = "0.7.5-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -281,7 +281,10 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Windows, inside WSL2", body: "The Linux binary runs in the Linux that Windows ships: the app opens in the Windows browser, and engramma connect reaches Claude, Cursor, VS Code, ChatGPT and Gemini CLI installed on Windows.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "You decide in the chat, the app is always there", body: "An assistant that can ask says “Save this?” right in the chat; one that can’t leaves it in the Queue. engramma service keeps the app running in the background, started at login, with no terminal open.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: "0.7.4", title: "A guided first run", body: "One line installs Engramma and ends in engramma setup: your memory, your assistants connected, search by meaning on. engramma self uninstall takes it all away.", href: `${REPOSITORY}/releases/tag/v0.7.4-beta.1` },
+			{ version: "0.7.3", title: "Claude Code remembers in Engramma", body: "engramma connect adds two hooks to Claude Code: a fact to keep goes to your memory as a proposal instead of Claude’s own file memory, and every session starts with an index of your notes.", href: `${REPOSITORY}/releases/tag/v0.7.3-beta.1` },
+			{ version: "0.7.2", title: "Windows, inside WSL2", body: "The Linux binary runs in the Linux that Windows ships: the app opens in the Windows browser, and engramma connect reaches Claude, Cursor, VS Code, ChatGPT and Gemini CLI installed on Windows.", href: `${REPOSITORY}/releases/tag/v0.7.2-beta.1` },
 			{ version: "0.7.1", title: "The app", body: "engramma app opens your memory in the browser: the map, search that shows why, the decisions that wait for you, the permissions. It runs on a local API, HTTP with OpenAPI, on this computer only.", href: `${REPOSITORY}/releases/tag/v0.7.1-beta.1` },
 			{ version: "0.7.0", title: "Who may do what", body: "Each tool you connect gets its own key and holds only what you grant: which memory, read or write, until when. Revoke from any device. Public binaries, installer, the compatibility promise.", href: DESIGN },
 			{ version: "planned", title: "More platforms", body: "Native Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
@@ -313,6 +316,10 @@ export const ENGRAMMA_FAQ = [
 	{
 		question: "Can several tools use the same memory at once?",
 		answer: "Yes. Each connects with its own name; reads are shared, writes are proposals signed by that tool and handled by the memory space’s policy. Reads are not written to the log: only changes are signed.",
+	},
+	{
+		question: "Do I have to keep a terminal open?",
+		answer: "No. <code>engramma setup</code> offers to keep Engramma running in the background — a login item on macOS, a user service on Linux — so the app is one click away. <code>engramma service status</code> says how it is doing; <code>engramma service uninstall</code> takes it away.",
 	},
 	{
 		question: "Does it need an API key or a GPU?",

@@ -21,7 +21,7 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
 
 // The video right after the hero: Claude proposes, the app accepts, ChatGPT
 // reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links

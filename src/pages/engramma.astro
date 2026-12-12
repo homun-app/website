@@ -5,7 +5,7 @@ import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
 import { EngrammaTour } from "@/components/homun/EngrammaTour";
 import { EngrammaVideo } from "@/components/homun/EngrammaVideo";
 import Site from "../layouts/Site.astro";
-import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection } from "@/sections/EngrammaPage";
+import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection, EngrammaWhy } from "@/sections/EngrammaPage";
 import {
 	EngrammaConnectSection,
 	EngrammaHorizons,
@@ -20,6 +20,7 @@ import {
 	ogDescription="One local memory for every assistant, with embedded multilingual search, source history, approval policies, and verifiable changes."
 >
 	<EngrammaHero client:load />
+	<EngrammaWhy />
 	<EngrammaVideo client:visible />
 	<EngrammaTour client:visible />
 	<EngrammaBody />
