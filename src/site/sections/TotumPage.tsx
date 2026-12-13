@@ -38,12 +38,13 @@ const IMPLEMENTED = [
   { code: "D4 & D7", title: "Embedded redb journal & registry", text: "Epoch-tracked event journal, snapshots, retention floors, and deterministic adapter lifecycle reconciliation." },
   { code: "D5 & M3", title: "Local admin & controller channels", text: "Peer-UID verified Unix sockets and SID-protected named pipes with watch, decide, and reply CLI." },
   { code: "D8–D10", title: "Policy authz, cursors & redacted logs", text: "Hierarchical grants, idempotent command dispatch, opaque stream cursors, and prompt-free diagnostic logs." },
+  { code: "D11–D13", title: "Hub identity, QR pairing & pinned TLS channel", text: "A software hub key with an explicit reset, SPAKE2+ pairing from a QR code, and a resident mutual TLS 1.3 controller channel with a pinned certificate." },
+  { code: "M1–M7", title: "Claude Code adapter & live approvals", text: "Normalized Claude Code sessions, approvals, input replies, and background runs supervised by the resident hub." },
 ] as const;
 
 const UPCOMING = [
-  { phase: "Phase 2", title: "QR Pairing & E2EE Channel", text: "Account-free pairing via PAKE/Noise with hardware-backed keys on Android, iOS, and desktop." },
-  { phase: "Phase 4", title: "First Real Product Adapters", text: "Out-of-process adapters starting with Claude Code, followed by Codex, Gemini CLI, Cursor, and Homun." },
-  { phase: "Phase 5–7", title: "Flutter Mobile App & Relay", text: "Native Android/iOS client with direct LAN connection and untrusted E2EE relay fallback." },
+  { phase: "Phase 4", title: "More Product Adapters", text: "Codex, Gemini CLI, Cursor, and Homun on the same hub model, after Claude Code." },
+  { phase: "Phase 5–7", title: "Flutter App Distribution & Relay", text: "The Android and iOS client on the pinned TLS channel, then an untrusted E2EE relay fallback." },
 ] as const;
 
 function useAmbientVideoRef() {

@@ -197,9 +197,9 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     name: "Totum",
     suggestUrl: LINKS.totumIssue,
     milestones: [
-      { stage: "Shipped", title: "Rust Daemon (D1–D10, M3)", description: "Per-account OS isolation, redb journal, authz, local CLI." },
-      { stage: "Building", title: "QR Pairing & Claude Adapter", description: "Account-free PAKE/Noise E2EE + first real agent adapter." },
-      { stage: "Next", title: "Flutter Mobile App", description: "Android/iOS Cover, Full & Flex UI for all your agents." },
+      { stage: "Shipped", title: "Rust Daemon (D1–D13, M1–M7)", description: "Per-account OS isolation, redb journal, authz, QR pairing, a pinned TLS 1.3 channel, and the Claude Code adapter." },
+      { stage: "Building", title: "Flutter Mobile App", description: "Android/iOS Cover, Full & Flex UI connected over the pinned TLS channel." },
+      { stage: "Next", title: "More Product Adapters", description: "Codex, Gemini CLI, Cursor, and Homun on the same hub model." },
       { stage: "Vision", title: "Direct + E2EE Relay", description: "Approve & reply to every agent anywhere—no Homun account." },
     ],
   },
