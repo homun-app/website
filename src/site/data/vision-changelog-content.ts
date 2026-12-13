@@ -100,6 +100,38 @@ export interface ChangelogEntry {
 
 const TOTUM_MILESTONES: ChangelogEntry[] = [
   {
+    id: "totum-daemon-d11-d13",
+    product: "totum",
+    version: "D11–D13",
+    date: "2026",
+    status: "Milestone",
+    title: "Hub identity, QR pairing & pinned TLS 1.3 channel",
+    summary:
+      "The daemon now owns a software hub key with an explicit reset, pairs a controller through a PAKE ceremony from a QR code, and serves the controller channel over mutual TLS 1.3 on a resident listener.",
+    highlights: [
+      "SPAKE2+ pairing from a QR code, with the short code verified on the computer and an explicit identity reset.",
+      "Mutual TLS 1.3 with a pinned hub certificate, per-controller recognition, and revoked controllers closed with no retry.",
+    ],
+    platforms: ["Rust daemon"],
+    href: "https://github.com/homun-app/totum-daemon",
+  },
+  {
+    id: "totum-m1-m7",
+    product: "totum",
+    version: "M1–M7",
+    date: "2026",
+    status: "Milestone",
+    title: "Claude Code adapter: live sessions, approvals & background runs",
+    summary:
+      "The first real product adapter supervises Claude Code end to end: normalized sessions and requests stream into the hub, approvals and input replies follow the same policy, and background runs stay observable.",
+    highlights: [
+      "Claude Code states, requests, and discovery hints normalized into the shared hub model.",
+      "Approvals and input replies dispatched through the same policy and receipt path, including background PTY runs.",
+    ],
+    platforms: ["Rust daemon", "Claude Code"],
+    href: "https://github.com/homun-app/totum-daemon",
+  },
+  {
     id: "totum-daemon-d8-d10",
     product: "totum",
     version: "D8–D10",
