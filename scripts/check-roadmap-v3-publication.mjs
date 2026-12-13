@@ -67,8 +67,8 @@ const upgradeCandidates = preview.items.map((item, index) => {
 });
 const upgraded = publicationModule.upgradePublishedRoadmap(previousV2, upgradeCandidates, manifest);
 assert.equal(upgraded.schemaVersion, 3);
-assert.equal(upgraded.items.length, 13);
-assert.equal(upgraded.items.filter(({ itemType }) => itemType === "strategic_program").length, 8);
+assert.equal(upgraded.items.length, 12);
+assert.equal(upgraded.items.filter(({ itemType }) => itemType === "strategic_program").length, 7);
 assert.equal(upgraded.items.filter(({ itemType }) => itemType === "workflow_idea").length, 5);
 
 const missingCandidate = upgradeCandidates.slice(1);

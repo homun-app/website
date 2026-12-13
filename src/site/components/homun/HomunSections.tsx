@@ -131,7 +131,7 @@ export function HomunRoadmapSection({ groups, progress }: { groups: HomunRoadmap
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
-            description="What shipped in Homun 0.2 and the 0.3 beta, what is being built now with Homun Flow, and where the desktop workspace is heading next."
+            description="What shipped in Homun 0.2 and 0.3, what is being built now with Homun Flow, and where the desktop workspace is heading next."
             eyebrow="Homun releases & roadmap"
             title="Where Homun is going."
           />

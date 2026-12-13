@@ -21,7 +21,7 @@ export function EngrammaInstallButton({ children = "Get Engramma", size = "sm", 
     const copied = await copyText(ENGRAMMA_INSTALL_COMMAND);
     setCopied(copied);
     // Only a copy that worked is tracked: a refusal leaves the command to select by hand.
-    if (copied) window.umami?.track("engramma-install-copy", { where: "install_button" });
+    if (copied) window.umami?.track("install_copy", { product: "engramma", where: "install_button" });
   }
 
   return (

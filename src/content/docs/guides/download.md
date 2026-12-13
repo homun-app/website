@@ -1,13 +1,12 @@
 ---
 title: Download
-description: Get Homun for macOS — today the 0.3 beta for Apple Silicon.
+description: Get Homun for macOS — today the stable 0.3 for Apple Silicon.
 ---
 
 The [homepage](/#download) offers the current release for your system and picks
-the right installer. Today that is the **0.3 beta for macOS**: there is no
-stable 0.3 yet, and the site will offer it on its own as soon as one ships.
+the right installer. Today that is the **stable 0.3 for macOS**.
 
-## macOS (beta · Apple Silicon)
+## macOS (stable · Apple Silicon)
 
 Download the `.dmg`, open it and drag **Homun** into `Applications`. The app is
 signed and notarized, so it opens without a warning. The installer fits

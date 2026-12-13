@@ -128,7 +128,7 @@ export function EngrammaEmbeddingStory() {
   async function copyCommands() {
     if (await copyText(ENGRAMMA_EMBEDDING_MODEL.commands.join("\n"))) {
       setCopied(true);
-      window.umami?.track("engramma-install-copy", { where: "embedding_story" });
+      window.umami?.track("install_copy", { product: "engramma", where: "embedding_story" });
     } else toast.info("Clipboard unavailable. Select the commands below to copy them.");
   }
 

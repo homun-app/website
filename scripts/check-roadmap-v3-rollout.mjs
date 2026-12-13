@@ -48,26 +48,26 @@ const plan = buildRolloutPlan(inventory, manifest, issues);
 assert.deepEqual(plan.fieldsToCreate.map(({ name }) => name), [
 	"Roadmap stage", "Item type", "Evaluation status", "Public area",
 ]);
-assert.equal(plan.issuesToCreate.length, 10);
+assert.equal(plan.issuesToCreate.length, 9);
 assert.equal(plan.issuesToTransform.length, 3);
 assert.deepEqual(plan.issuesToTransform.map(({ number, slug }) => [number, slug]), [
 	[5, "homun-mobile"], [7, "team-spaces-roles"], [8, "voice-meeting-capture"],
 ]);
 assert.equal(plan.itemsToArchive.length, 7);
 assert.deepEqual(plan.itemsToArchive.map(({ number }) => number), [2, 3, 4, 6, 9, 10, 11]);
-assert.match(plan.itemsToArchive.find(({ number }) => number === 2).comment, /homun-flow/);
+assert.match(plan.itemsToArchive.find(({ number }) => number === 2).comment, /adaptive-company-intelligence/);
 assert.match(plan.itemsToArchive.find(({ number }) => number === 6).comment, /retained for historical context/i);
 assert.match(issueBodyFor(manifest.items.find(({ slug }) => slug === "client-work")), /## Target team/);
-assert.match(issueBodyFor(manifest.items.find(({ slug }) => slug === "homun-flow")), /- \[ \] Visible board/);
+assert.match(issueBodyFor(manifest.items.find(({ slug }) => slug === "adaptive-company-intelligence")), /- \[ \] Specialized SLM/);
 
-const reusedIssues = [...issues, ...manifest.items.slice(0, 10).map((item, index) => ({
+const reusedIssues = [...issues, ...manifest.items.map((item, index) => ({
 	number: 100 + index,
 	title: item.title,
 	body: issueBodyFor(item),
 	url: `https://github.com/homun-app/homun/issues/${100 + index}`,
 	state: "OPEN",
 }))];
-assert.ok(buildRolloutPlan(inventory, manifest, reusedIssues).issuesToCreate.length < 10);
+assert.ok(buildRolloutPlan(inventory, manifest, reusedIssues).issuesToCreate.length < 9);
 
 const convergedInventory = {
 	...inventory,
@@ -112,7 +112,7 @@ const convergedIssues = [
 const noOp = buildRolloutPlan(convergedInventory, manifest, convergedIssues);
 assert.equal(noOp.operationCount, 0);
 const publish = buildPublishPlan(convergedInventory, manifest);
-assert.equal(publish.itemsToPublish.length, 13);
+assert.equal(publish.itemsToPublish.length, 12);
 assert.ok(publish.itemsToPublish.every(({ from, to }) => from === "Review" && to === "Published"));
 assert.deepEqual(parseRolloutArgs(["--project-number", "1", "--dry-run"]), { projectNumber: 1, mode: "dry-run" });
 assert.deepEqual(parseRolloutArgs(["--project-number", "1", "--apply"]), { projectNumber: 1, mode: "apply" });

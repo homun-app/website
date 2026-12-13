@@ -32,7 +32,7 @@ const lines = ({ lang, code }) => {
 			{ENGRAMMA_CLIENTS.map(({ id, name, kind, file, lang, code, note }) => (
 				<div class="panel" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} data-panel>
 					<p class="kind">{name} · {kind === "local" ? "local, over stdio" : "remote, over HTTPS with OAuth 2.1"} · <code>{file}</code></p>
-					<Terminal product="engramma" lines={lines({ lang, code })} label={`${name} configuration`} copy copyEvent="engramma-connect-copy" copyClient={id} />
+					<Terminal product="engramma" lines={lines({ lang, code })} label={`${name} configuration`} copy copyEvent="config_copy" copyClient={name} />
 					{note && <p class="note">{note}</p>}
 				</div>
 			))}

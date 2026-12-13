@@ -381,12 +381,13 @@ assert.ok(!/Windows\s+beta|Linux\s+beta/.test(homepage), "no platform is called 
 
 const englishDownload = await readFile(new URL("../dist/guides/download/index.html", import.meta.url), "utf8");
 const italianDownload = await readFile(new URL("../dist/it/guides/download/index.html", import.meta.url), "utf8");
-for (const page of [englishDownload, italianDownload]) {
-	for (const expected of ["homun-releases/releases", ".dmg", "Apple Silicon", "beta"]) {
+// The guide names the channel the site offers: 0.3 is stable since 0.3.1002.
+for (const [page, channel] of [[englishDownload, "stable 0.3"], [italianDownload, "0.3 stabile"]]) {
+	for (const expected of ["homun-releases/releases", ".dmg", "Apple Silicon", channel]) {
 		assert.ok(page.includes(expected), `Download guide is missing ${expected}`);
 	}
 	// GitHub's «latest» skips pre-releases: today it would lead to the retired 0.2.
-	for (const forbidden of ["releases/latest", "aren't published", "public release pending", "non sono pubblicati", "Windows (beta)", "Linux (beta)"]) {
+	for (const forbidden of ["releases/latest", "aren't published", "public release pending", "non sono pubblicati", "Windows (beta)", "Linux (beta)", "0.3 beta", "beta 0.3", "beta · Apple Silicon", "no stable 0.3 yet", "non esiste ancora una 0.3 stabile"]) {
 		assert.ok(!page.includes(forbidden), `Stale download claim remains: ${forbidden}`);
 	}
 }

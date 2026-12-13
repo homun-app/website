@@ -1,4 +1,4 @@
-const EXPECTED_STRATEGIC_COUNT = 8;
+const EXPECTED_STRATEGIC_COUNT = 7;
 const EXPECTED_WORKFLOW_COUNT = 5;
 
 function publicRecord(candidate) {

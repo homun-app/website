@@ -3,20 +3,15 @@ import { getCollection } from "astro:content";
 import VersionTimeline from "../components/changelog/VersionTimeline.astro";
 import { baseVersion, compareVersions, MIN_PUBLIC_VERSION } from "../lib/versions.mjs";
 import Page from "../layouts/Page.astro";
-import { projectBySlug } from "../lib/product-data";
 
 // Every Homun version, from Homun's CHANGELOG.md (src/data/changelog/homun.json):
 // a version stays here when its GitHub release is deleted, only its link goes.
 const entries = await getCollection("homunChangelog");
 const lineOf = (version: string) =>
 	compareVersions(baseVersion(version), MIN_PUBLIC_VERSION) < 0 ? "Homun 2" : null;
-const projectsOf = (slugs: string[]) => slugs
-	.map(projectBySlug)
-	.filter((project) => project !== undefined)
-	.map((project) => ({ title: project.title, href: `/roadmap/${project.slug}/` }));
 ---
 
-<Page title="Changelog — Homun" description="Every Homun desktop version, newest first, with its release notes and the roadmap projects it ships.">
+<Page title="Changelog — Homun" description="Every Homun desktop version, newest first, with its release notes.">
 	<section class="relative overflow-hidden pb-12 pt-36 sm:pt-44">
 		<div class="atmosphere absolute inset-0 -z-10" aria-hidden="true"></div>
 		<div class="glow left-1/2 top-0 h-72 w-[38rem] -translate-x-1/2 opacity-25" aria-hidden="true"></div>
@@ -29,13 +24,13 @@ const projectsOf = (slugs: string[]) => slugs
 				</a>
 			</div>
 			<h1 class="reveal text-gradient mt-5 text-5xl font-semibold sm:text-6xl">Every release.<br />Connected to the work.</h1>
-			<p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted">Every Homun desktop version, newest first: the stable ones, with the projects they bring to life, the pre-releases of the version to come, and the Homun 2 versions before them. The notes are those of <a class="link-accent" href="https://github.com/homun-app/homun/blob/main/CHANGELOG.md">Homun's changelog</a>.</p>
+			<p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted">Every Homun desktop version, newest first: the stable ones, the pre-releases of the version to come, and the Homun 2 versions before them. The notes are those of <a class="link-accent" href="https://github.com/homun-app/homun/blob/main/CHANGELOG.md">Homun's changelog</a>.</p>
 		</div>
 	</section>
 
 	<section class="pb-28">
 		<div class="mx-auto max-w-3xl px-5">
-			<VersionTimeline entries={entries} product="Homun" lineOf={lineOf} projectsOf={projectsOf} />
+			<VersionTimeline entries={entries} product="Homun" lineOf={lineOf} />
 		</div>
 	</section>
 </Page>

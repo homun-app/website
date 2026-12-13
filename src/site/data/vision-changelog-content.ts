@@ -1,7 +1,7 @@
 import homunHistory from "../../data/changelog/homun.json";
 import engrammaHistory from "../../data/changelog/engramma.json";
 import homunEnglishNotes from "../../data/homun-release-notes-en.json";
-import { ENGRAMMA_CHANGELOG, ENGRAMMA_DIRECTION, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
+import { ENGRAMMA_CHANGELOG, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
 import { bulletsOf, historyEntries, versionAnchor } from "../../lib/changelog.mjs";
 import type { ProductId } from "./homun-content";
 
@@ -11,7 +11,6 @@ export interface VisionSystemRole {
   role: string;
   summary: string;
   to: "/homun/" | "/engramma/" | "/totum/";
-  roadmapHref: string;
 }
 
 export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
@@ -22,7 +21,6 @@ export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
     summary:
       "Built for small businesses and freelancers to organize company information, coordinate daily actions, and automate work with bots—designed so multiple Homun instances communicate with each other under explicit permissions.",
     to: "/homun/",
-    roadmapHref: "/homun/#homun-roadmap",
   },
   {
     id: "engramma",
@@ -31,7 +29,6 @@ export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
     summary:
       "Created both as the memory engine that shares verified knowledge across agents and as the trust layer that transfers scoped permissions cleanly between Homun instances.",
     to: "/engramma/",
-    roadmapHref: "/engramma/#engramma-roadmap",
   },
   {
     id: "totum",
@@ -40,7 +37,6 @@ export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
     summary:
       "The supervision layer that brings everything together—letting you manage different AIs, agents, and models from one place without locking into a single assistant.",
     to: "/totum/",
-    roadmapHref: "/totum/#totum-roadmap",
   },
 ];
 
@@ -217,132 +213,21 @@ export const CHANGELOG_ENTRIES = entries.sort((a, b) =>
   (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
 );
 
-export interface ProductDirectionSpec {
-  product: ProductId;
-  sectionId: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  now: {
-    badge: string;
-    title: string;
-    description: string;
-    highlights: string[];
-    steps?: string[];
-    href?: string;
-    hrefLabel?: string;
-  };
-  next: Array<{
-    tag: string;
-    title: string;
-    description: string;
-    href?: string;
-  }>;
+export interface ProductChangelogSpec {
   changelogTitle: string;
   changelogDescription: string;
 }
 
-export const PRODUCT_DIRECTIONS: Record<ProductId, ProductDirectionSpec> = {
+export const PRODUCT_CHANGELOGS: Record<ProductId, ProductChangelogSpec> = {
   homun: {
-    product: "homun",
-    sectionId: "homun-roadmap",
-    eyebrow: "What we are building · Homun",
-    title: "Now and next for Homun.",
-    description:
-      "Turning local bot teams into visible company workflows—then connecting multiple Homun instances with explicit permissions and local models.",
-    now: {
-      badge: "Homun Flow · Active build",
-      title: "Recurring work, made visible.",
-      description:
-        "Durable task, approval, and audit foundations are verified. Next in the workspace: the visible process board and structured human review handoffs.",
-      steps: ["Request", "Work", "Review", "Deliver"],
-      highlights: [
-        "Durable task, approval, and audit foundations verified in the engine.",
-        "Visible process board so teams see every recurring job at a glance.",
-        "Structured review and handoff gates before deliverables go out.",
-      ],
-      href: "/roadmap/homun-flow/",
-      hrefLabel: "Homun Flow notes",
-    },
-    next: [
-      {
-        tag: "Inter-Homun collaboration",
-        title: "Team Spaces & Roles",
-        description:
-          "Let people and multiple Homun instances communicate inside a company with explicit scopes, responsibilities, and permissions.",
-        href: "/roadmap/team-spaces-roles/",
-      },
-      {
-        tag: "Reach & channels",
-        title: "Mobile & company channels",
-        description:
-          "Keep projects moving, approve sensitive actions on the go, and reach Homun inside the communication tools your business already uses.",
-        href: "/roadmap/more-ways-to-reach-homun/",
-      },
-      {
-        tag: "Local autonomy",
-        title: "Company Intelligence & own local models",
-        description:
-          "Adapt progressively to company knowledge and review criteria, moving over time toward optimized models running completely locally.",
-        href: "/roadmap/adaptive-company-intelligence/",
-      },
-    ],
     changelogTitle: "Latest Homun releases.",
     changelogDescription: "Recent Homun desktop builds, including pre-releases.",
   },
   engramma: {
-    product: "engramma",
-    sectionId: "engramma-roadmap",
-    eyebrow: "What we are building · Engramma",
-    title: "Now and next for Engramma.",
-    description:
-      "From verifiable personal memory to scoped permission transfer across every assistant and Homun instance inside a company.",
-    // From engramma.mjs: a new release changes VERSION only.
-    now: ENGRAMMA_DIRECTION.now,
-    next: ENGRAMMA_DIRECTION.next,
     changelogTitle: "Latest Engramma releases.",
     changelogDescription: "Recent tagged versions shipped in the open-source Engramma repository.",
   },
   totum: {
-    product: "totum",
-    sectionId: "totum-roadmap",
-    eyebrow: "What we are building · Totum",
-    title: "Now and next for Totum.",
-    description:
-      "The local Rust daemon is already built. Next is connecting your real AI tools and putting supervision in your pocket across Android, iOS, and foldables.",
-    now: {
-      badge: "Phase 2 & 4 · Active build",
-      title: "Account-free QR pairing & first real adapters.",
-      description:
-        "Zero-account PAKE/Noise end-to-end encrypted pairing with hardware-backed keys, paired with out-of-process adapters starting with Claude Code.",
-      highlights: [
-        "Scan once to pair desktop daemons and phones over PAKE/Noise with no central account.",
-        "First real out-of-process adapter for Claude Code, followed by Codex, Gemini CLI, Cursor, and Homun.",
-        "Every agent speaks the same compact operational state and approval language.",
-      ],
-      href: "https://github.com/homun-app/totum-daemon",
-      hrefLabel: "Follow totum-daemon",
-    },
-    next: [
-      {
-        tag: "Phase 5 · Mobile",
-        title: "Flutter app for Android, iOS & foldables",
-        description:
-          "Cover, Full, and Flex layouts built for rapid triage swipes, multi-pane timelines, and clear file diffs.",
-      },
-      {
-        tag: "Phase 6–7 · Connectivity",
-        title: "Direct LAN & untrusted E2EE relay",
-        description:
-          "Connect directly on your local network or seamlessly fall back to an untrusted end-to-end encrypted relay anywhere.",
-      },
-      {
-        tag: "Concept exploration",
-        title: "Desk companion hardware",
-        description:
-          "Exploring a dedicated tactile object paired with the Totum app for instant glanceable notifications and physical approvals.",
-      },
-    ],
     changelogTitle: "Latest Totum milestones.",
     changelogDescription: "Implemented foundations already shipped inside the open-source Rust daemon.",
   },

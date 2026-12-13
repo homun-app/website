@@ -31,22 +31,6 @@ for (const source of ["hero", "navigation", "footer"]) {
 	);
 }
 
-const roadmap = await readFile(
-	new URL("../dist/roadmap/archive/index.html", import.meta.url),
-	"utf8",
-);
-assert.ok(
-	roadmap.includes('data-analytics-roadmap-action="suggest"'),
-	"Roadmap is missing the suggest analytics marker",
-);
-// The roadmap issues were deleted on 2026-12-10: the archive must not link to them.
-for (const action of ["vote", "discuss"]) {
-	assert.ok(
-		!roadmap.includes(`data-analytics-roadmap-action="${action}"`),
-		`Roadmap still renders the ${action} analytics marker`,
-	);
-}
-
 const englishSecurity = await readFile(
 	new URL("../dist/guides/security/index.html", import.meta.url),
 	"utf8",

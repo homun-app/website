@@ -33,7 +33,6 @@ const ROADMAP_SOURCES = new Set([
 const PRODUCTION_HOSTNAMES = new Set(["homun.app", "www.homun.app"]);
 export const ROADMAP_PROJECT_ALLOWLIST = new Set([
 	"operational-workspace",
-	"homun-flow",
 	"team-spaces-roles",
 	"homun-mobile",
 	"more-ways-to-reach-homun",

@@ -33,7 +33,7 @@ export function EcosystemSection() {
                   <h3 className="text-xl font-bold text-foreground">Homun</h3>
                 </div>
                 <span className="rounded-md border border-brand-homun/30 bg-brand-homun/10 px-2.5 py-0.5 font-mono text-[11px] text-brand-homun">
-                  Desktop Beta
+                  Desktop 0.3
                 </span>
               </div>
 
@@ -53,8 +53,7 @@ export function EcosystemSection() {
                 Your bot team. On your computer.
               </p>
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Give each bot one job, connected apps, and a computer apart from yours. Homun Flow
-                turns recurring work into visible processes your team can review and improve.
+                Give each bot one job, connected apps, and a computer apart from yours.
               </p>
 
               <div className="mt-6 border-t border-border pt-4">

@@ -10,11 +10,27 @@ import react from '@astrojs/react';
 export default defineConfig({
 	site: 'https://homun.app',
 	redirects: {
-		'/roadmap': '/vision/',
 		'/it': '/it/docs/',
-		'/roadmap/mobile-companion': '/roadmap/homun-mobile',
-		'/roadmap/shared-spaces': '/roadmap/team-spaces-roles',
-		'/roadmap/voice-capture': '/roadmap/voice-meeting-capture',
+		// The public roadmap is no longer published: every old URL leads to Vision & Changelog.
+		...Object.fromEntries([
+			'',
+			'homun-flow',
+			'operational-workspace',
+			'team-spaces-roles',
+			'homun-mobile',
+			'more-ways-to-reach-homun',
+			'adaptive-company-intelligence',
+			'voice-meeting-capture',
+			'developer-platform',
+			'client-work',
+			'sales-operations',
+			'content-marketing',
+			'internal-operations',
+			'customer-support',
+			'mobile-companion',
+			'shared-spaces',
+			'voice-capture',
+		].map((slug) => [slug ? `/roadmap/${slug}` : '/roadmap', '/vision/'])),
 		// Homun 2 docs pages with no counterpart in Homun 0.3.
 		'/guides/channels': '/guides/connectors/',
 		'/guides/proactivity': '/guides/automations/',

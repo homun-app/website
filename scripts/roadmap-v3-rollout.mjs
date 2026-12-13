@@ -96,7 +96,7 @@ function archiveComment(number, replacements) {
 }
 
 export function buildRolloutPlan(inventory, manifest, issues) {
-	if (manifest?.schemaVersion !== 3 || manifest.items?.length !== 13) throw new Error("Invalid roadmap v3 manifest");
+	if (manifest?.schemaVersion !== 3 || manifest.items?.length !== 12) throw new Error("Invalid roadmap v3 manifest");
 	if (!inventory?.project?.id || !Array.isArray(inventory.fields) || !Array.isArray(inventory.items)) throw new Error("Invalid Project inventory");
 	const fieldsByName = new Map(inventory.fields.map((field) => [field.name, field]));
 	const fieldsToCreate = FIELD_SPECS.filter((spec) => {
@@ -307,7 +307,7 @@ async function ensureActiveIssuesAndItems(projectNumber, manifest, gh) {
 }
 
 export async function applyRollout(projectNumber, manifest, gh = runGh) {
-	await confirmExact("roadmap-v3", "This creates or updates roadmap issues and Project fields, archives seven legacy records, and leaves thirteen active records in Review.");
+	await confirmExact("roadmap-v3", "This creates or updates roadmap issues and Project fields, archives seven legacy records, and leaves twelve active records in Review.");
 	let inventory = await fetchProjectInventory(projectNumber, gh);
 	let plan = buildRolloutPlan(inventory, manifest, await listIssues(gh));
 	for (const field of plan.fieldsToCreate) await gh(fieldCreateArgs(projectNumber, field));
@@ -338,7 +338,7 @@ export async function applyRollout(projectNumber, manifest, gh = runGh) {
 }
 
 export async function publishRollout(projectNumber, manifest, gh = runGh) {
-	await confirmExact("publish-v3", "This publishes the thirteen reviewed roadmap v3 records.");
+	await confirmExact("publish-v3", "This publishes the twelve reviewed roadmap v3 records.");
 	let inventory = await fetchProjectInventory(projectNumber, gh);
 	const plan = buildPublishPlan(inventory, manifest);
 	await setFields(inventory, plan.itemsToPublish.map((item) => ({ ...item, set: { "Publication status": "Published" } })), gh);

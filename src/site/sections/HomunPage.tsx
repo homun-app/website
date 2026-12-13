@@ -138,7 +138,7 @@ export function HomunCta({ offer }: { offer: DownloadOffer }) {
   return (
     <PageCta
       primaryAction={<HomunDownload offer={offer} source="download_section" />}
-      description="Download the signed and notarized macOS beta for Apple Silicon. Your bots, chats, routines, Library and memory stay on your computer."
+      description="Download Homun for macOS on Apple Silicon, signed and notarized. Your bots, chats, routines, Library and memory stay on your computer."
       primaryHref={LINKS.releases}
       primaryLabel="Get Homun for your computer"
       secondaryHref={docsHref("getting-started")}

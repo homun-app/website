@@ -5,6 +5,9 @@ GitHub Issues hold the public outcome, discussion and thumbs-up votes; the Proje
 controls editorial state; published Releases remain the evidence for what has shipped.
 Votes and issue activity never create commitments automatically.
 
+The website no longer publishes roadmap pages: the snapshots feed the synchronization
+and its checks only, and every `/roadmap/...` URL leads to `/vision/`.
+
 ## Editorial model
 
 Every active record has one product state and one publication state:
@@ -65,7 +68,7 @@ issues or Project items and does not publish records during its preparation phas
    npm run roadmap:v3-rollout -- --project-number 1 --apply
    ```
 
-   Type `roadmap-v3` at the prompt. The command leaves all thirteen active records in
+   Type `roadmap-v3` at the prompt. The command leaves all twelve active records in
    Review, comments before closing legacy issues, re-fetches the Project and fails if
    any preparation operation remains.
 
@@ -76,9 +79,9 @@ issues or Project items and does not publish records during its preparation phas
    npm run check
    ```
 
-   The dry-run must report zero operations. Review the thirteen live Project records
-   in Review together with `/roadmap/`, `/roadmap/homun-flow/`,
-   `/roadmap/client-work/` and the legacy redirects. The branch-only fixtures provide
+   The dry-run must report zero operations. Review the twelve live Project records
+   in Review. The public roadmap pages are no longer published: every
+   `/roadmap/...` URL leads to `/vision/`. The branch-only fixtures provide
    this pre-publication preview but must never be merged.
 
 4. After separate approval of the reviewed public output, publish only the active

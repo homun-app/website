@@ -5,7 +5,7 @@ import * as brand from "../src/data/brand.mjs";
 import {
 	ENGRAMMA_RELEASE, ENGRAMMA_SHORT_INSTALL, ENGRAMMA_HERO_TERMINAL, ENGRAMMA_HUB,
 	ENGRAMMA_RULES, ENGRAMMA_CONFLICT, ENGRAMMA_MEANING, ENGRAMMA_GRAPH, ENGRAMMA_TIME, ENGRAMMA_CONTROL,
-	ENGRAMMA_NUMBERS, ENGRAMMA_CLIENTS, ENGRAMMA_ROADMAP, ENGRAMMA_DIRECTION, ENGRAMMA_PLATFORMS_LINE, ENGRAMMA_CAPTURE_LINE
+	ENGRAMMA_NUMBERS, ENGRAMMA_CLIENTS, ENGRAMMA_ROADMAP, ENGRAMMA_PLATFORMS_LINE, ENGRAMMA_CAPTURE_LINE
 } from "../src/data/engramma.mjs";
 
 const output = "dist/engramma/index.html";
@@ -21,7 +21,7 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-roadmap", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
 
 // The video right after the hero: Claude proposes, the app accepts, ChatGPT
 // reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links
@@ -167,7 +167,7 @@ for (const { value, source } of ENGRAMMA_NUMBERS) {
 	assert.ok(source.url.startsWith(ENGRAMMA_RELEASE.repository), `The figure ${value} must come from the repository`);
 }
 
-const connect = section("engramma-connect", "engramma-roadmap");
+const connect = section("engramma-connect", "engramma-changelog");
 assert.ok(connect.includes("One command for every assistant."));
 assert.ok(connect.includes('href="/docs/engramma/connect/"'));
 assert.ok(connect.includes("engramma connect --yes"));
@@ -198,27 +198,11 @@ assert.ok(codex.note.includes("Not re-run on this beta"), "Codex's note must say
 assert.ok(capture.some((row) => row.includes("--actor codex") && row.includes("the configuration Codex's config.toml would carry")), "The capture must show Codex as a driver on this release");
 assert.match(capturedVersion, /^\d+\.\d+\.\d+-beta\.\d+$/, "The capture names the release it was taken on");
 
-// Product direction is followed by the current release and the latest tagged phases.
-const roadmap = section("engramma-roadmap", "engramma-faq");
-assert.ok(plain(roadmap).includes("Now and next for Engramma"));
-assert.ok(plain(roadmap).includes("PDF, Office files & web pages"));
+// The product changelog follows the page: the current release and the latest tagged phases.
+const changelogSection = section("engramma-changelog", "engramma-faq");
+assert.ok(plain(changelogSection).includes("Latest Engramma releases."));
 // «Full changelog» leads to every version, on the Engramma changelog page.
-assert.ok(roadmap.includes('href="/engramma/changelog/"'));
-assert.ok(roadmap.includes(ENGRAMMA_RELEASE.releaseUrl));
-// «Now» is the current release, and «Next» never names a version that has
-// already shipped: releases are numbered by what ships, not by the plan.
-assert.ok(plain(roadmap).includes(`${ENGRAMMA_RELEASE.version} · Active build`), "«Now» names the current release");
-assert.ok(plain(roadmap).includes(`${ENGRAMMA_RELEASE.version} release`), "«Now» links the current release by name");
-const versionKey = (text) => (text.match(/\d+\.\d+(?:\.\d+)?/g) ?? []).map((v) => v.split(".").map(Number).concat(0, 0).slice(0, 3));
-const current = versionKey(ENGRAMMA_RELEASE.version)[0];
-const after = (a, b) => a[0] !== b[0] ? a[0] > b[0] : a[1] !== b[1] ? a[1] > b[1] : a[2] > b[2];
-const planned = [
-	...ENGRAMMA_ROADMAP.next.releases.map(({ version }) => version),
-	...ENGRAMMA_DIRECTION.next.map(({ tag }) => tag),
-];
-for (const label of planned) {
-	for (const version of versionKey(label)) assert.ok(after(version, current), `«Next» names ${label}, but ${ENGRAMMA_RELEASE.version} has shipped`);
-}
+assert.ok(changelogSection.includes('href="/engramma/changelog/"'));
 const vision = readFileSync("dist/vision/index.html", "utf8");
 for (const { releases } of ENGRAMMA_ROADMAP.shipped) {
 	for (const { href } of releases) assert.ok(vision.includes(href), `Missing tagged Engramma phase: ${href}`);

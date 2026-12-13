@@ -177,7 +177,6 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     suggestUrl: LINKS.homunIssue,
     milestones: [
       { stage: "Shipped", title: "Desktop Beta 0.3 & 0.2.1004", description: "Isolated bots’ computer, apps, local/cloud models, approvals, and Linux AppImage auto-update." },
-      { stage: "Building", title: "Homun Flow", description: "Durable task, approval and audit foundations with visible process boards and review handoffs." },
       { stage: "Next", title: "Team Spaces, Mobile & Channels", description: "Team Spaces & Roles, Homun Mobile, and more channels to reach Homun." },
       { stage: "Vision", title: "Company Intelligence & Workflows", description: "Adaptive Company Intelligence, Voice & Meeting Capture, and a Developer Platform." },
     ],
@@ -243,7 +242,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "systems",
     question: "Which systems does it run on?",
     answer:
-      "macOS first, on Apple Silicon: the download offers the 0.3 beta, signed and notarized. Intel Macs, Windows and Linux are on the way.",
+      "macOS first, on Apple Silicon: the download offers the stable 0.3, signed and notarized. Intel Macs, Windows and Linux are on the way.",
     linkLabel: "Download",
     linkHref: docsHref("download"),
   },

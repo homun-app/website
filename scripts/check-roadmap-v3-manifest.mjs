@@ -13,7 +13,6 @@ const checkedInReleases = await readJson("./fixtures/public-releases-v2.json");
 
 const strategicSlugs = [
 	"operational-workspace",
-	"homun-flow",
 	"team-spaces-roles",
 	"homun-mobile",
 	"more-ways-to-reach-homun",
@@ -21,6 +20,10 @@ const strategicSlugs = [
 	"voice-meeting-capture",
 	"developer-platform",
 ];
+// Items refreshed after the July snapshot keep their own publication date.
+const publicUpdateDates = {
+	"operational-workspace": "2026-12-13",
+};
 const workflowSlugs = [
 	"client-work",
 	"sales-operations",
@@ -38,8 +41,7 @@ assert.deepEqual(
 	manifest.items.filter(({ itemType }) => itemType === "workflow_idea").map(({ slug }) => slug),
 	workflowSlugs,
 );
-assert.equal(manifest.items.filter(({ featured }) => featured).length, 1);
-assert.equal(manifest.items.find(({ featured }) => featured).slug, "homun-flow");
+assert.equal(manifest.items.filter(({ featured }) => featured).length, 0);
 assert.deepEqual(manifest.legacy.transform, {
 	5: "homun-mobile",
 	7: "team-spaces-roles",
@@ -53,7 +55,7 @@ for (const item of manifest.items) {
 		"firstRelease", "milestones", "notIncludedYet", "featured", "voting", "order",
 		"publicUpdate", "publicUpdateDate",
 	]) assert.ok(Object.hasOwn(item, field), `${item.slug} is missing ${field}`);
-	assert.equal(item.publicUpdateDate, "2026-07-16");
+	assert.equal(item.publicUpdateDate, publicUpdateDates[item.slug] ?? "2026-07-16");
 	assert.ok(!Object.hasOwn(item, "progress"), `${item.slug} contains arbitrary progress`);
 	assert.ok(!Object.hasOwn(item, "targetRelease"), `${item.slug} contains a target-release promise`);
 }

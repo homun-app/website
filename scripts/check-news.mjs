@@ -70,7 +70,8 @@ for (const [index, release] of stables.entries()) {
 // The work ahead: each card is a program of the snapshot, in the stage of its column.
 const stages = { now: "building", next: "next", later: "exploring" };
 for (const [lane, stage] of Object.entries(stages)) {
-	assert.ok(model[lane].releases.length >= 1, `The ${lane} column is empty`);
+	// No program is in building: the Now column stays empty until one is.
+	if (lane !== "now") assert.ok(model[lane].releases.length >= 1, `The ${lane} column is empty`);
 	for (const { href } of model[lane].releases) {
 		const slug = href.split("/").filter(Boolean).at(-1);
 		const item = roadmapSnapshot.items.find((item) => item.slug === slug);

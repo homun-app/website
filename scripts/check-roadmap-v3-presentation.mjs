@@ -7,14 +7,14 @@ const roadmap = JSON.parse(
 );
 const programs = roadmap.items.filter(({ itemType }) => itemType === "strategic_program");
 const workflows = roadmap.items.filter(({ itemType }) => itemType === "workflow_idea");
-const flow = programs.find(({ slug }) => slug === "homun-flow");
+const operational = programs.find(({ slug }) => slug === "operational-workspace");
 const clientWork = workflows.find(({ slug }) => slug === "client-work");
 const voice = programs.find(({ slug }) => slug === "voice-meeting-capture");
 
-assert.equal(programs.length, 8);
+assert.equal(programs.length, 7);
 assert.equal(workflows.length, 5);
-assert.equal(selectFeaturedProject(programs).slug, "homun-flow");
-assert.equal(roadmapPresentation(flow).canVote, false);
+assert.equal(selectFeaturedProject(programs), undefined);
+assert.equal(roadmapPresentation(operational).canVote, false);
 
 const linkedClientWork = {
 	...clientWork,

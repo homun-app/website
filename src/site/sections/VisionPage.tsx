@@ -87,9 +87,6 @@ export function VisionAndChangelogPage() {
                     <a className={`inline-flex items-center gap-1 font-medium hover:underline ${PRODUCT_TEXT[system.id]}`} href={system.to}>
                       Explore {system.name} <ArrowRight className="size-3.5" />
                     </a>
-                    <a className="font-mono text-[11px] text-muted-foreground hover:text-foreground" href={system.roadmapHref}>
-                      Now &amp; Next →
-                    </a>
                   </div>
                 </div>
               </article>

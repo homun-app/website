@@ -201,7 +201,7 @@ export function EngrammaInstallSection() {
     if (await copyText(ENGRAMMA_INSTALL_COMMAND)) {
       setCopied(true);
       toast.success("Install command copied");
-      window.umami?.track("engramma-install-copy", { where: "install_section" });
+      window.umami?.track("install_copy", { product: "engramma", where: "install_section" });
       window.setTimeout(() => setCopied(false), 1800);
     } else {
       toast.info(`Clipboard unavailable. Select the command and copy it: ${ENGRAMMA_INSTALL_COMMAND}`);

@@ -6,9 +6,6 @@ import releases from "../src/data/releases.json" with { type: "json" };
 const en = "Being updated for the new Homun — some pages describe the previous version.";
 const it = "In aggiornamento per il nuovo Homun: alcune pagine descrivono la versione precedente.";
 const page = (route) => readFileSync("dist/" + route + "index.html", "utf8");
-for (const route of ["roadmap/archive/", "roadmap/team-spaces-roles/"]) {
-	assert.ok(page(route).includes(en), "English notice missing on " + route);
-}
 // The Homun docs describe 0.3, so they carry no transition notice.
 for (const route of ["", "vision/", "docs/", "it/docs/", "guides/getting-started/", "it/guides/getting-started/", "docs/engramma/", "it/docs/engramma/"]) {
 	assert.ok(!page(route).includes(en) && !page(route).includes(it), "Unexpected notice on " + route);

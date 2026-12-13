@@ -36,53 +36,8 @@
       "featured": false,
       "voting": "closed",
       "order": 10,
-      "publicUpdate": "Available in current Homun desktop releases; shipped improvements remain in the changelog.",
-      "publicUpdateDate": "2026-07-16"
-    },
-    {
-      "slug": "homun-flow",
-      "title": "Homun Flow",
-      "itemType": "strategic_program",
-      "stage": "building",
-      "evaluationState": null,
-      "area": "Team processes",
-      "outcome": "Turn recurring work into a visible process that people and Homun can complete, review and hand over together.",
-      "whyNow": "Homun already has durable tasks, approvals, tools and agent execution; the next product step is to turn those foundations into understandable team processes.",
-      "firstRelease": [
-        "Processes with explicit activities and dependencies",
-        "A lightweight native board derived from process state",
-        "Assignment to a person, role or Homun",
-        "Producer-to-reviewer handoffs",
-        "Explicit completion criteria",
-        "Artifacts and evidence linked to activities",
-        "Approval checkpoints",
-        "Process history and audit",
-        "Governed execution through available capabilities",
-        "Synchronization with selected external boards"
-      ],
-      "milestones": [
-        { "title": "Process foundation", "completed": false },
-        { "title": "Visible board", "completed": false },
-        { "title": "Review handoffs", "completed": false },
-        { "title": "Connected execution", "completed": false },
-        { "title": "Pilot workflow", "completed": false },
-        { "title": "Team beta", "completed": false }
-      ],
-      "notIncludedYet": [
-        "A second agent engine",
-        "A general-purpose team chat replacement",
-        "Open third-party workflow development"
-      ],
-      "strategicRole": "The reusable foundation for every official business workflow developed next.",
-      "targetTeam": null,
-      "exampleProcess": [],
-      "likelySystems": [],
-      "expectedOutput": null,
-      "featured": true,
-      "voting": "closed",
-      "order": 20,
-      "publicUpdate": "Durable task, approval and audit foundations are verified; the product process model and visible board come next.",
-      "publicUpdateDate": "2026-07-16"
+      "publicUpdate": "Stable since Homun 0.3.1002 (December 13, 2026); improvements are in the changelog.",
+      "publicUpdateDate": "2026-12-13"
     },
     {
       "slug": "team-spaces-roles",
@@ -384,9 +339,9 @@
       "8": "voice-meeting-capture"
     },
     "archive": {
-      "2": ["homun-flow", "adaptive-company-intelligence"],
+      "2": ["adaptive-company-intelligence"],
       "3": ["client-work", "sales-operations", "content-marketing", "internal-operations", "customer-support", "developer-platform"],
-      "4": ["homun-flow"],
+      "4": [],
       "6": [],
       "9": ["operational-workspace"],
       "10": ["operational-workspace"],

@@ -2,7 +2,7 @@
 import Site from "../layouts/Site.astro";
 import { HomunCta, HomunHero, HomunMethod, HomunMiddle } from "@/sections/HomunPage";
 import { TeamSection } from "@/components/homun/TeamSection";
-import { ProductDirectionAndChangelog } from "@/components/homun/ProductDirectionAndChangelog";
+import { ProductChangelog } from "@/components/homun/ProductChangelog";
 import { buildTimeOfferProp } from "../lib/download-offer.mjs";
 
 const offer = buildTimeOfferProp();
@@ -17,6 +17,6 @@ const offer = buildTimeOfferProp();
 	<HomunMethod />
 	<TeamSection client:visible />
 	<HomunMiddle />
-	<ProductDirectionAndChangelog product="homun" />
+	<ProductChangelog product="homun" />
 	<HomunCta client:visible offer={offer} />
 </Site>

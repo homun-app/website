@@ -1,13 +1,12 @@
 ---
 title: Download
-description: Scarica Homun per macOS — oggi la beta 0.3 per Apple Silicon.
+description: Scarica Homun per macOS — oggi la 0.3 stabile per Apple Silicon.
 ---
 
 La [homepage](/#download) offre la release corrente per il tuo sistema e sceglie
-l'installer giusto. Oggi è la **beta 0.3 per macOS**: non esiste ancora una 0.3
-stabile, e il sito la proporrà da solo appena uscirà.
+l'installer giusto. Oggi è la **0.3 stabile per macOS**.
 
-## macOS (beta · Apple Silicon)
+## macOS (stabile · Apple Silicon)
 
 Scarica il `.dmg`, aprilo e trascina **Homun** in `Applicazioni`. L'app è firmata
 e notarizzata, quindi si apre senza avvisi. L'installer è per i Mac con **Apple

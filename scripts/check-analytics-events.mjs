@@ -5,6 +5,8 @@ import {
 	initAnalyticsTracking,
 	ROADMAP_PROJECT_ALLOWLIST,
 } from "../src/scripts/analytics.mjs";
+import { initCopyButtons } from "../src/scripts/copy.mjs";
+import { initDownloadControls } from "../src/scripts/downloads.mjs";
 
 const roadmap = JSON.parse(
 	await readFile(new URL("../src/data/roadmap.json", import.meta.url), "utf8"),
@@ -344,6 +346,175 @@ assert.equal(
 	"template" in offListTemplate.data,
 	false,
 	"off-list template values must not reach analytics",
+);
+
+// The copy and share events. Every call goes through window.umami?.track, and a
+// copy or a share is tracked only when it worked: these fixtures prove the event
+// and the branch it sits in.
+const umamiCalls = [];
+globalThis.window = {
+	umami: {
+		track: (name, data) =>
+			umamiCalls.push(data === undefined ? { name } : { name, data }),
+	},
+};
+let clipboardWorks = true;
+Object.defineProperty(globalThis, "navigator", {
+	value: {
+		clipboard: {
+			writeText: async () => {
+				if (!clipboardWorks) throw new DOMException("denied", "NotAllowedError");
+			},
+		},
+	},
+	configurable: true,
+});
+
+function copyFixture(dataset) {
+	const button = {
+		textContent: "Copy",
+		dataset: {},
+		handler: null,
+		addEventListener: (_, listener) => (button.handler = listener),
+	};
+	const code = {
+		cloneNode: () => ({
+			querySelectorAll: () => [],
+			textContent: "curl -LsSf https://homun.app/engramma/install.sh | sh",
+		}),
+	};
+	const block = {
+		dataset,
+		querySelector: (selector) => (selector === "[data-copy]" ? button : code),
+	};
+	globalThis.document = { querySelectorAll: () => [block] };
+	initCopyButtons();
+	return button;
+}
+
+// install_copy: the command of InstallCommand.astro, copied.
+umamiCalls.length = 0;
+await copyFixture({
+	copyEvent: "install_copy",
+	copyEventProduct: "engramma",
+	copyEventWhere: "install_command",
+}).handler();
+assert.deepEqual(umamiCalls, [
+	{ name: "install_copy", data: { product: "engramma", where: "install_command" } },
+]);
+
+// config_copy: the configuration of a client of ConnectClients.astro, copied.
+umamiCalls.length = 0;
+await copyFixture({ copyEvent: "config_copy", copyEventClient: "Claude Desktop" }).handler();
+assert.deepEqual(umamiCalls, [{ name: "config_copy", data: { client: "Claude Desktop" } }]);
+
+// A refused copy is not tracked, and the button says what to do instead.
+umamiCalls.length = 0;
+clipboardWorks = false;
+const refusedCopy = copyFixture({
+	copyEvent: "install_copy",
+	copyEventProduct: "engramma",
+	copyEventWhere: "install_command",
+});
+await refusedCopy.handler();
+assert.deepEqual(umamiCalls, [], "a refused copy must not be tracked");
+assert.equal(refusedCopy.textContent, "Select and copy");
+
+// A block without an event copies as before, untracked.
+umamiCalls.length = 0;
+clipboardWorks = true;
+await copyFixture({}).handler();
+assert.deepEqual(umamiCalls, []);
+
+// The components declare the events the fixtures above stand for.
+const installCommand = await readFile(
+	new URL("../src/components/engramma/InstallCommand.astro", import.meta.url),
+	"utf8",
+);
+assert.ok(installCommand.includes('data-copy-event="install_copy"'));
+assert.ok(installCommand.includes('data-copy-event-product="engramma"'));
+const connectClients = await readFile(
+	new URL("../src/components/engramma/ConnectClients.astro", import.meta.url),
+	"utf8",
+);
+assert.ok(connectClients.includes('copyEvent="config_copy"'));
+assert.ok(connectClients.includes("copyClient={name}"));
+
+for (const [path, where] of [
+	["../src/site/components/homun/EngrammaSections.tsx", "connect_section"],
+	["../src/site/components/homun/EngrammaEngineStory.tsx", "embedding_story"],
+	["../src/site/sections/EngrammaPage.tsx", "install_section"],
+	["../src/site/components/homun/EngrammaInstallButton.tsx", "install_button"],
+]) {
+	const source = await readFile(new URL(path, import.meta.url), "utf8");
+	assert.ok(
+		source.includes(
+			`window.umami?.track("install_copy", { product: "engramma", where: "${where}" })`,
+		),
+		`${path} must track install_copy for ${where}`,
+	);
+	assert.equal(
+		source.includes("engramma-install-copy"),
+		false,
+		`${path} must not keep the old event name`,
+	);
+}
+
+// share_link: the share control of DownloadButton.astro, through its own handler.
+function shareFixture(navigatorLike) {
+	const listeners = new Map();
+	const label = { textContent: "Share or copy the link" };
+	const shareButton = {
+		addEventListener: (type, listener) => listeners.set(type, listener),
+		querySelector: (selector) => (selector === "[data-share-label]" ? label : null),
+	};
+	const root = {
+		querySelectorAll: (selector) =>
+			selector === "[data-download-options] [data-share-link]" ? [shareButton] : [],
+	};
+	initDownloadControls(root, navigatorLike, {
+		loadOffer: () => Promise.reject(new Error("offline")),
+	});
+	return { label, click: () => listeners.get("click")() };
+}
+
+umamiCalls.length = 0;
+const shared = shareFixture({ share: async () => {} });
+await shared.click();
+assert.deepEqual(umamiCalls, [{ name: "share_link" }]);
+assert.equal(shared.label.textContent, "Link copied");
+
+umamiCalls.length = 0;
+await shareFixture({ clipboard: { writeText: async () => {} } }).click();
+assert.deepEqual(umamiCalls, [{ name: "share_link" }]);
+
+umamiCalls.length = 0;
+const cancelled = shareFixture({
+	share: async () => {
+		throw new DOMException("cancelled", "AbortError");
+	},
+});
+await cancelled.click();
+assert.deepEqual(umamiCalls, [], "a cancelled share must not be tracked");
+assert.equal(cancelled.label.textContent, "Share or copy the link");
+
+umamiCalls.length = 0;
+await shareFixture({}).click();
+assert.deepEqual(
+	umamiCalls,
+	[],
+	"a browser without share and clipboard must not be tracked",
+);
+
+// The share link is tracked on success, so the button carries no click event.
+const downloadButton = await readFile(
+	new URL("../src/components/home/DownloadButton.astro", import.meta.url),
+	"utf8",
+);
+assert.equal(
+	/data-umami-event="share/.test(downloadButton),
+	false,
+	"the share link must not be tracked on click as well",
 );
 
 console.log("Analytics event contract passed");

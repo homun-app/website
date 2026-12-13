@@ -301,6 +301,12 @@ function wireShareControls(root = document, navigatorLike = navigator) {
 				return;
 			}
 			label.textContent = "Link copied";
+			// Only a share or a copy that worked is tracked.
+			try {
+				window.umami?.track("share_link");
+			} catch {
+				// A tracker that throws is a tracker that is not there.
+			}
 		});
 	}
 }

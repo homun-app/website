@@ -12,11 +12,9 @@ interface Props {
 	product: string;
 	/** A badge for the product line a version belongs to, such as "Homun 2". */
 	lineOf?: (version: string) => string | null;
-	/** The roadmap projects a version ships, when the product has a roadmap. */
-	projectsOf?: (slugs: string[]) => { title: string; href: string }[];
 }
 
-const { entries, product, lineOf = () => null, projectsOf = () => [] } = Astro.props;
+const { entries, product, lineOf = () => null } = Astro.props;
 const sorted = [...entries].sort((a, b) => newestFirst(a.data, b.data));
 const latestStable = sorted.find(({ data }) => !data.prerelease);
 const latestPrerelease = sorted.find(({ data }) => data.prerelease);
@@ -35,7 +33,6 @@ const fmt = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString("
 		{versions.map(({ entry, Content }) => {
 			const { data } = entry;
 			const line = lineOf(data.version);
-			const projects = projectsOf(data.projectSlugs ?? []);
 			const isLatest = entry === latestStable;
 			const isLatestPrerelease = entry === latestPrerelease && (!latestStable || newestFirst(entry.data, latestStable.data) < 0);
 			return (
@@ -54,13 +51,6 @@ const fmt = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString("
 					{data.body
 						? <div class="version-notes mt-4"><Content /></div>
 						: <p class="mt-4 text-sm leading-relaxed text-muted">No notes were published for this version.</p>}
-
-					{projects.length > 0 && (
-						<div class="mt-7 rounded-xl border border-line bg-surface/45 p-4">
-							<p class="metric-label">Roadmap projects shipped</p>
-							<div class="mt-3 flex flex-wrap gap-2">{projects.map((project) => <a href={project.href} class="pill hover:border-accent/40 hover:text-cream">{project.title} →</a>)}</div>
-						</div>
-					)}
 
 					{data.githubUrl && <a href={data.githubUrl} target="_blank" rel="noopener" class="link-accent mt-7 inline-flex items-center gap-2 text-sm">Open the GitHub release ↗</a>}
 				</article>

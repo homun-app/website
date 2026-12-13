@@ -15,7 +15,6 @@ const lanes = [
 		repo: "https://github.com/homun-app/homun",
 		steps: [
 			{ state: "done", tag: "✓ Shipped", title: "Desktop Bot Team (0.3)", desc: "Isolated sandbox computer, apps, local/cloud models, approvals." },
-			{ state: "now", tag: "● Building", title: "Homun Flow", desc: "Structured team processes with review handoffs & audit." },
 			{ state: "next", tag: "○ Next", title: "Win / Linux + Roles", desc: "Cross-platform desktop & scoped team permissions." },
 			{ state: "vision", tag: "◎ Vision", title: "Multi-Homun Company", desc: "Multiple Homun instances collaborating across departments." },
 		],
@@ -58,7 +57,7 @@ const lanes = [
 				<a href={`${lane.repo}/issues/new`} target="_blank" rel="noopener" class="lane-suggest">Suggest ↗</a>
 			</div>
 
-			<div class="timeline">
+			<div class="timeline" style={`--steps: ${lane.steps.length}`}>
 				<div class="track-line" aria-hidden="true"></div>
 				{lane.steps.map((s) => (
 					<div class={`milestone st-${s.state}`}>
@@ -125,7 +124,7 @@ const lanes = [
 	.timeline {
 		position: relative;
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
 		gap: 16px;
 	}
 	.track-line {

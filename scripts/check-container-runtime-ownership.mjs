@@ -46,15 +46,15 @@ const server = createServer((request, response) => {
 	} else if (request.url === "/vision/") {
 		response.end("Vision &amp; Changelog");
 	} else if (request.url === "/roadmap/homun-flow/") {
-		response.end("Homun Flow");
+		response.end('url=/vision/');
 	} else if (request.url === "/roadmap/client-work/") {
-		response.end("Client Work");
+		response.end('url=/vision/');
 	} else if (request.url === "/roadmap/mobile-companion/") {
-		response.end("url=/roadmap/homun-mobile");
+		response.end('url=/vision/');
 	} else if (request.url === "/roadmap/shared-spaces/") {
-		response.end("url=/roadmap/team-spaces-roles");
+		response.end('url=/vision/');
 	} else if (request.url === "/roadmap/voice-capture/") {
-		response.end("url=/roadmap/voice-meeting-capture");
+		response.end('url=/vision/');
 	} else if (request.url === "/visitor@example.com/private-workspace") {
 		response.statusCode = 404;
 		response.end('Page not found. <a href="/privacy/">Privacy notice</a>');

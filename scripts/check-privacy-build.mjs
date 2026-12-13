@@ -6,9 +6,25 @@ const websiteId = "f3bdb523-4352-430b-b2a2-c7fdf4c0131f";
 const knownRedirects = new Map([
 	["/it/", "/it/docs/"],
 	["/roadmap/", "/vision/"],
-	["/roadmap/mobile-companion/", "/roadmap/homun-mobile"],
-	["/roadmap/shared-spaces/", "/roadmap/team-spaces-roles"],
-	["/roadmap/voice-capture/", "/roadmap/voice-meeting-capture"],
+	// The public roadmap is no longer published: every old URL leads to Vision & Changelog.
+	...[
+		"homun-flow",
+		"operational-workspace",
+		"team-spaces-roles",
+		"homun-mobile",
+		"more-ways-to-reach-homun",
+		"adaptive-company-intelligence",
+		"voice-meeting-capture",
+		"developer-platform",
+		"client-work",
+		"sales-operations",
+		"content-marketing",
+		"internal-operations",
+		"customer-support",
+		"mobile-companion",
+		"shared-spaces",
+		"voice-capture",
+	].map((slug) => [`/roadmap/${slug}/`, "/vision/"]),
 	// Homun 2 docs pages without a 0.3 counterpart.
 	...[
 		["guides/channels", "guides/connectors/"],
