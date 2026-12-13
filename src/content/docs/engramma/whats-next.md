@@ -19,8 +19,8 @@ Where Engramma goes from here. The full plan, phase by phase, is § 12 of the de
 
 **Next.**
 
-- **Your documents** (planned): PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only — [import and the vault](/docs/engramma/import-and-the-vault/).
-- **0.7.2 — Signed from your phone**: passkeys sign the permissions; narrowing one needs you present, widening one needs the admin's passkey.
+- **Your documents** (next, in design): PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only — [import and the vault](/docs/engramma/import-and-the-vault/).
+- **Signed by each tool and your phone** (planned): every request to the local API carries the key of the tool that sent it, and passkeys sign the permissions; narrowing one needs you present, widening one needs the admin's passkey.
 - **Organizations** (planned): shared memory with signed rules — who reads, who proposes, who writes — while personal memory stays yours alone.
 - **Protection at rest** (planned): encrypted company memory, keys on lease, device revocation.
 - **0.8 — Engramma server**: many spaces in one service, single sign-on, an optional control panel, read audit.

@@ -5,7 +5,7 @@ import * as brand from "../src/data/brand.mjs";
 import {
 	ENGRAMMA_RELEASE, ENGRAMMA_SHORT_INSTALL, ENGRAMMA_HERO_TERMINAL, ENGRAMMA_HUB,
 	ENGRAMMA_RULES, ENGRAMMA_CONFLICT, ENGRAMMA_MEANING, ENGRAMMA_GRAPH, ENGRAMMA_TIME, ENGRAMMA_CONTROL,
-	ENGRAMMA_NUMBERS, ENGRAMMA_CLIENTS, ENGRAMMA_ROADMAP, ENGRAMMA_PLATFORMS_LINE, ENGRAMMA_CAPTURE_LINE
+	ENGRAMMA_NUMBERS, ENGRAMMA_CLIENTS, ENGRAMMA_ROADMAP, ENGRAMMA_DIRECTION, ENGRAMMA_PLATFORMS_LINE, ENGRAMMA_CAPTURE_LINE
 } from "../src/data/engramma.mjs";
 
 const output = "dist/engramma/index.html";
@@ -205,6 +205,20 @@ assert.ok(plain(roadmap).includes("PDF, Office files & web pages"));
 // «Full changelog» leads to every version, on the Engramma changelog page.
 assert.ok(roadmap.includes('href="/engramma/changelog/"'));
 assert.ok(roadmap.includes(ENGRAMMA_RELEASE.releaseUrl));
+// «Now» is the current release, and «Next» never names a version that has
+// already shipped: releases are numbered by what ships, not by the plan.
+assert.ok(plain(roadmap).includes(`${ENGRAMMA_RELEASE.version} · Active build`), "«Now» names the current release");
+assert.ok(plain(roadmap).includes(`${ENGRAMMA_RELEASE.version} release`), "«Now» links the current release by name");
+const versionKey = (text) => (text.match(/\d+\.\d+(?:\.\d+)?/g) ?? []).map((v) => v.split(".").map(Number).concat(0, 0).slice(0, 3));
+const current = versionKey(ENGRAMMA_RELEASE.version)[0];
+const after = (a, b) => a[0] !== b[0] ? a[0] > b[0] : a[1] !== b[1] ? a[1] > b[1] : a[2] > b[2];
+const planned = [
+	...ENGRAMMA_ROADMAP.next.releases.map(({ version }) => version),
+	...ENGRAMMA_DIRECTION.next.map(({ tag }) => tag),
+];
+for (const label of planned) {
+	for (const version of versionKey(label)) assert.ok(after(version, current), `«Next» names ${label}, but ${ENGRAMMA_RELEASE.version} has shipped`);
+}
 const vision = readFileSync("dist/vision/index.html", "utf8");
 for (const { releases } of ENGRAMMA_ROADMAP.shipped) {
 	for (const { href } of releases) assert.ok(vision.includes(href), `Missing tagged Engramma phase: ${href}`);

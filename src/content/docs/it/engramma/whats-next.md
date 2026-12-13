@@ -18,8 +18,9 @@ Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.6-beta.1** �
 - In background per tutti: `engramma app` e `engramma self update` propongono il servizio anche a chi ha aggiornato, e si ricordano un no. Le note accettate nell'app si trovano anche per significato, una correzione che aggiunge solo un `[[collegamento]]` viene accettata, e su macOS il servizio restituisce la memoria del modello un minuto dopo l'ultima scrittura.
 
 **Dopo**
+- I tuoi documenti (il prossimo, in progettazione): PDF, file Office e pagine web diventano note con la loro fonte. Oggi Engramma legge solo Markdown.
 - Altre piattaforme: Windows nativo e i Mac Intel, quando le loro build passano tutti i test.
-- Le firme dal telefono: le passkey firmano i permessi; per restringerli serve la tua presenza, per allargarli la passkey dell'amministratore.
+- Le firme di ogni strumento e del telefono: ogni richiesta all'API locale porta la chiave dello strumento che la manda, e le passkey firmano i permessi; per restringerli serve la tua presenza, per allargarli la passkey dell'amministratore.
 - Organizzazioni: una memoria condivisa per il team, con regole firmate su chi può leggere, proporre e scrivere; la memoria personale resta solo tua.
 - Protezione a riposo: memoria aziendale cifrata, chiavi in affitto e revoca dei dispositivi.
 
