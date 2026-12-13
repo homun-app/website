@@ -2,8 +2,34 @@
   "schemaVersion": 1,
   "product": "homun",
   "source": "https://github.com/homun-app/homun/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-12T17:55:01.145Z",
+  "contentUpdatedAt": "2026-12-13T09:07:02.623Z",
   "items": [
+    {
+      "version": "v0.3.1002",
+      "date": "2026-12-13",
+      "prerelease": false,
+      "summary": "The first stable release of the new Homun: a team of bots that works on your Mac, in a safe computer of its own, and asks you before anything that matters. It gathers six weeks of test versions (0.3.1001-beta.1 to beta.32).",
+      "body": "The first stable release of the new Homun: a team of bots that works on your\nMac, in a safe computer of its own, and asks you before anything that matters.\nIt gathers six weeks of test versions (0.3.1001-beta.1 to beta.32).\n\n### What's new\n\n- **A team of bots, not a single assistant.** Create bots with their own\n  name, colour and model, group them into teams, and talk to a team in one\n  chat: a coordinator hands out the work, the others report back, and a\n  summary for you closes the round. Bots can ask each other for help, and\n  helpers answer in your language.\n- **\"To approve\": every request in one place.** Whatever a bot wants to do\n  that needs your say (sending an email, paying, opening a site, running a\n  command on your Mac) waits above the message field and in the \"To approve\"\n  page. You can allow it once, for a mission, or for good, for one bot or for\n  all of them, and every decision is kept in a log.\n- **A safe computer for each bot.** Bots browse, read and write files and run\n  commands inside an isolated computer that starts on its own. You can watch\n  its screen live, pop it out into a window of its own, and take control\n  whenever you want; \"I'm done\" hands it back.\n- **Your folders, when you allow it.** Give a bot one of your Mac folders and\n  it can search and read your files there; writing a file and running\n  commands on your Mac always ask first.\n- **Plugins and connectors.** A Plugins page with a catalogue of apps and\n  skills, MCP servers you can add by hand or import from Cursor, Claude or\n  ZCode, a test that tells you at once whether a server works, and a Vault\n  for tokens and keys.\n- **Memory that stays on your Mac.** The Engramma memory engine remembers\n  what matters across conversations, uses little RAM, and shows you what it\n  keeps.\n- **Routines and a delivery window.** Bots can run scheduled work and hold\n  non-urgent messages for the hours you choose.\n- **Models your way.** Use local models through Ollama, or providers such as\n  DeepSeek, Z.ai, Anthropic and OpenAI-compatible servers. A fallback model\n  takes over if the main one does not answer, and \"Usage and costs\" shows\n  what each model spends, with custom prices for those that have none.\n\n### Improvements\n\n- **One design for the whole app.** The system font, the same controls on\n  every page, thin scroll bars, a header that blurs what scrolls under it, and\n  a light and a dark theme that match.\n- **A sidebar you can arrange.** Pin bots and teams to the top, drag sections\n  into the order you want, move bots between sections, close the sidebar\n  completely, or use it as a drawer on narrow windows.\n- **A compact bot panel.** One line with the mascot, the name and the model,\n  one row of tabs (Summary · Computer · Library), a status box and folding\n  groups for helpers, commands, routines and today's work.\n- **A calmer chat.** System messages fold into one line, notices are grey and\n  in plain words, and the reasoning of the model stays out of your way.\n- **Updates that install themselves.** Homun downloads a new version, restarts\n  on its own and keeps your data where it is.\n\n### Fixes\n\n- Dozens of fixes from the test versions: Homun opens at the first click, the\n  window never shows up empty, long jobs no longer stop halfway, MCP servers\n  that use `npx` start, the bot's browser no longer asks to restore pages, and\n  the buttons at the top left always respond.",
+      "source": "changelog",
+      "publishedAt": "2026-12-13T01:18:06Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1002",
+      "projectSlugs": [
+        "operational-workspace"
+      ]
+    },
+    {
+      "version": "v0.3.1001-beta.32",
+      "date": "2026-12-13",
+      "prerelease": true,
+      "summary": "A compact bot panel, control of the detached screen, and a round of small fixes.",
+      "body": "A compact bot panel, control of the detached screen, and a round of small fixes.\n\n### What's new\n\n- **A compact bot panel.** The right column now opens with a single line:\n  the bot's mascot, its name, the model as a small pill you can click to\n  change it, a \"⋯\" menu and the close button. Below it there is one row of\n  tabs, Summary · Computer · Library, instead of two. The Summary starts with\n  a status box (\"Working · updated 19:29\", amber when the bot is waiting for\n  you), then folding groups for Helpers, Commands, Computer, Routines and\n  today's work, with one short row per item. The team's member panel uses\n  the same single-line header and compact rows.\n- **Take control from the detached screen.** When you pop the bot's screen\n  out into its own window, \"Take control\" is now there too, and \"I'm done\"\n  hands it back. Only one place controls the screen at a time, and closing\n  the window releases control.\n\n### Improvements\n\n- **Ollama cloud models are no longer called local.** Models tagged `:cloud`\n  are paid per token: they get a price field in \"Usage and costs\", their\n  usage counts toward the total, and the Ollama provider row says that some\n  of its models run in Ollama's cloud.\n- **Model groups are easier to tell apart.** In the model picker each\n  provider (Ollama, DeepSeek, Z.ai…) has its own heading and some space\n  around it.\n- **The CI runs once, on releases.** Tests now run in the same job that builds\n  and signs a release, and a failing test stops the release before anything\n  is uploaded.\n\n### Fixes\n\n- **Titles no longer slide under the top-left buttons.** With the sidebar\n  closed, the title of a chat, a document or a page starts after the\n  buttons and is shortened with \"…\" when it does not fit.\n- **The bot's browser no longer asks \"Restore pages?\".** The browser profile\n  is marked as cleanly closed before every start.\n- **\"Move to › New section…\" creates the section,** and \"Rename\" keeps the\n  focus in the name field.\n- **Switches are centred,** and the delivery-window times show in full.\n- **The \"Pinned\" label is gone:** a thin line separates pinned items from\n  the rest.\n- **The Plugins filters have room above them.**",
+      "source": "changelog",
+      "publishedAt": "2026-12-13T00:56:48Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.32",
+      "projectSlugs": [
+        "operational-workspace"
+      ]
+    },
     {
       "version": "v0.3.1001-beta.31",
       "date": "2026-12-12",

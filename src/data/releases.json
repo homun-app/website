@@ -1,7 +1,116 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-12T17:54:59.641Z",
+  "contentUpdatedAt": "2026-12-13T09:07:01.159Z",
   "items": [
+    {
+      "version": "v0.3.1002",
+      "name": "0.3.1002",
+      "publishedAt": "2026-12-13T01:18:06Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1002",
+      "prerelease": false,
+      "summary": "The first stable release of the new Homun: a team of bots that works on your Mac, in a safe computer of its own, and asks you before anything that matters. It gathers six weeks of test versions (0.3.1001-beta.1 to beta.32).",
+      "highlights": [
+        "**A team of bots, not a single assistant.** Create bots with their own name, colour and model, group them into teams, and talk to a team in one chat: a coordinator hands out the work, the others report back, and a summary for you closes the round. Bots can ask each other for help, and helpers answer in your language.",
+        "**\"To approve\": every request in one place.** Whatever a bot wants to do that needs your say (sending an email, paying, opening a site, running a command on your Mac) waits above the message field and in the \"To approve\" page. You can allow it once, for a mission, or for good, for one bot or for all of them, and every decision is kept in a log.",
+        "**A safe computer for each bot.** Bots browse, read and write files and run commands inside an isolated computer that starts on its own. You can watch its screen live, pop it out into a window of its own, and take control whenever you want; \"I'm done\" hands it back.",
+        "**Your folders, when you allow it.** Give a bot one of your Mac folders and it can search and read your files there; writing a file and running commands on your Mac always ask first.",
+        "**Plugins and connectors.** A Plugins page with a catalogue of apps and skills, MCP servers you can add by hand or import from Cursor, Claude or ZCode, a test that tells you at once whether a server works, and a Vault for tokens and keys.",
+        "**Memory that stays on your Mac.** The Engramma memory engine remembers what matters across conversations, uses little RAM, and shows you what it keeps.",
+        "**Routines and a delivery window.** Bots can run scheduled work and hold non-urgent messages for the hours you choose.",
+        "**Models your way.** Use local models through Ollama, or providers such as DeepSeek, Z.ai, Anthropic and OpenAI-compatible servers. A fallback model takes over if the main one does not answer, and \"Usage and costs\" shows what each model spends, with custom prices for those that have none."
+      ],
+      "improvements": [
+        "**One design for the whole app.** The system font, the same controls on every page, thin scroll bars, a header that blurs what scrolls under it, and a light and a dark theme that match.",
+        "**A sidebar you can arrange.** Pin bots and teams to the top, drag sections into the order you want, move bots between sections, close the sidebar completely, or use it as a drawer on narrow windows.",
+        "**A compact bot panel.** One line with the mascot, the name and the model, one row of tabs (Summary · Computer · Library), a status box and folding groups for helpers, commands, routines and today's work.",
+        "**A calmer chat.** System messages fold into one line, notices are grey and in plain words, and the reasoning of the model stays out of your way.",
+        "**Updates that install themselves.** Homun downloads a new version, restarts on its own and keeps your data where it is."
+      ],
+      "fixes": [
+        "Dozens of fixes from the test versions: Homun opens at the first click, the window never shows up empty, long jobs no longer stop halfway, MCP servers that use `npx` start, the bot's browser no longer asks to restore pages, and the buttons at the top left always respond."
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "assets": [
+        {
+          "name": "Homun-0.3.1002-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1002/Homun-0.3.1002-arm64.dmg"
+        },
+        {
+          "name": "Homun-0.3.1002-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1002/Homun-0.3.1002-arm64.zip"
+        },
+        {
+          "name": "Homun-0.3.1002-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1002/Homun-0.3.1002-arm64.zip.blockmap"
+        },
+        {
+          "name": "SHA256SUMS-mac.txt",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1002/SHA256SUMS-mac.txt"
+        },
+        {
+          "name": "latest-mac.yml",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1002/latest-mac.yml"
+        }
+      ],
+      "projectSlugs": [
+        "operational-workspace"
+      ]
+    },
+    {
+      "version": "v0.3.1001-beta.32",
+      "name": "0.3.1001-beta.32",
+      "publishedAt": "2026-12-13T00:56:48Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1001-beta.32",
+      "prerelease": true,
+      "summary": "A compact bot panel, control of the detached screen, and a round of small fixes.",
+      "highlights": [
+        "**A compact bot panel.** The right column now opens with a single line: the bot's mascot, its name, the model as a small pill you can click to change it, a \"⋯\" menu and the close button. Below it there is one row of tabs, Summary · Computer · Library, instead of two. The Summary starts with a status box (\"Working · updated 19:29\", amber when the bot is waiting for you), then folding groups for Helpers, Commands, Computer, Routines and today's work, with one short row per item. The team's member panel uses the same single-line header and compact rows.",
+        "**Take control from the detached screen.** When you pop the bot's screen out into its own window, \"Take control\" is now there too, and \"I'm done\" hands it back. Only one place controls the screen at a time, and closing the window releases control."
+      ],
+      "improvements": [
+        "**Ollama cloud models are no longer called local.** Models tagged `:cloud` are paid per token: they get a price field in \"Usage and costs\", their usage counts toward the total, and the Ollama provider row says that some of its models run in Ollama's cloud.",
+        "**Model groups are easier to tell apart.** In the model picker each provider (Ollama, DeepSeek, Z.ai…) has its own heading and some space around it.",
+        "**The CI runs once, on releases.** Tests now run in the same job that builds and signs a release, and a failing test stops the release before anything is uploaded."
+      ],
+      "fixes": [
+        "**Titles no longer slide under the top-left buttons.** With the sidebar closed, the title of a chat, a document or a page starts after the buttons and is shortened with \"…\" when it does not fit.",
+        "**The bot's browser no longer asks \"Restore pages?\".** The browser profile is marked as cleanly closed before every start.",
+        "**\"Move to › New section…\" creates the section,** and \"Rename\" keeps the focus in the name field.",
+        "**Switches are centred,** and the delivery-window times show in full.",
+        "**The \"Pinned\" label is gone:** a thin line separates pinned items from the rest.",
+        "**The Plugins filters have room above them.**"
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "assets": [
+        {
+          "name": "Homun-0.3.1001-beta.32-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.32/Homun-0.3.1001-beta.32-arm64.dmg"
+        },
+        {
+          "name": "Homun-0.3.1001-beta.32-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.32/Homun-0.3.1001-beta.32-arm64.zip"
+        },
+        {
+          "name": "Homun-0.3.1001-beta.32-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.32/Homun-0.3.1001-beta.32-arm64.zip.blockmap"
+        },
+        {
+          "name": "SHA256SUMS-mac.txt",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.32/SHA256SUMS-mac.txt"
+        },
+        {
+          "name": "latest-mac.yml",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1001-beta.32/latest-mac.yml"
+        }
+      ],
+      "projectSlugs": [
+        "operational-workspace"
+      ]
+    },
     {
       "version": "v0.3.1001-beta.31",
       "name": "0.3.1001-beta.31",
