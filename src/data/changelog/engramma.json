@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-12T15:19:24.663Z",
+  "contentUpdatedAt": "2026-12-13T00:50:07.597Z",
   "items": [
+    {
+      "version": "v0.7.6-beta.1",
+      "date": "2026-12-13",
+      "prerelease": true,
+      "summary": "For the beta developers — *the background service for everyone, and the app's notes found by meaning*: engramma app and engramma self update now offer the background service to people who upgraded, and remember a no. Notes written from the app get their vectors, a correction that only adds a [[link]] is accepted, and on macOS the service gives the model's memory back a minute after its last write. The data format, the sync rules (sync/13), the MCP tools and the binding's API are those of 0.7.5-beta.1; the MCP server's instructions gain one line.",
+      "body": "For the beta developers — **the background service for everyone, and the\napp's notes found by meaning**: `engramma app` and `engramma self update`\nnow offer the background service to people who upgraded, and remember a\nno. Notes written from the app get their vectors, a correction that only\nadds a `[[link]]` is accepted, and on macOS the service gives the model's\nmemory back a minute after its last write. The data format, the sync rules\n(`sync/13`), the MCP tools and the binding's API are those of\n0.7.5-beta.1; the MCP server's instructions gain one line.\n\n### Changed\n\n- **The background service now reaches people who upgrade or installed the\n  binary on its own.** If you open `engramma app` or update with\n  `engramma self update` without the background service set up yet,\n  Engramma now asks if you want to keep it running in the background so\n  opening the app does not tie up a terminal window. Saying no — or\n  removing the service later with `engramma service uninstall` — is\n  remembered on this computer so you are not asked again, and\n  `engramma service install` turns it back on whenever you want. Without a\n  terminal, with `--json`, as root, in CI, or inside a container, nothing\n  is installed on its own, and running `engramma app` in the terminal now\n  tells you clearly that closing the terminal stops the app.\n- **Assistants link what they remember.** The MCP server's instructions\n  now ask assistants to name people, projects and places as `[[Name]]`,\n  so their notes join the graph that `memory_timeline` and\n  `memory_neighbors` read.\n\n### Fixed\n\n- Notes accepted in the app get their vector, so search finds them by meaning\n  too; the app also catches up the notes accepted before, and on macOS the\n  background service gives the model's memory back to the system a minute\n  after its last write.\n- **A correction that only adds a link is no longer refused.** Proposing a\n  correction (`supersedes`) whose only change was a `[[link]]`, the case or\n  the spacing was refused as a duplicate of the very note it corrects. It\n  now reaches the queue; a correction identical to the note, or a twin of\n  another note, is still refused.\n\nsync-rules: 13",
+      "source": "changelog",
+      "publishedAt": "2026-12-13T00:45:10Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.7.6-beta.1"
+    },
     {
       "version": "v0.7.5-beta.1",
       "date": "2026-12-12",
