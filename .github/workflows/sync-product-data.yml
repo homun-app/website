@@ -10,8 +10,11 @@ on:
         type: boolean
   repository_dispatch:
     types: [product-data-sync]
+  # Releases trigger a sync on their own (homun-releases dispatches
+  # product-data-sync when one is published). The daily run only picks up
+  # roadmap edits in the GitHub Project, which send no event to Actions.
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 4 * * *"
 
 permissions:
   contents: write
