@@ -103,7 +103,8 @@ const TOTUM_MILESTONES: ChangelogEntry[] = [
     id: "totum-daemon-d11-d13",
     product: "totum",
     version: "D11–D13",
-    date: "2026",
+    date: "Dec 13, 2026",
+    publishedAt: "2026-12-13T12:00:00Z",
     status: "Milestone",
     title: "Hub identity, QR pairing & pinned TLS 1.3 channel",
     summary:
@@ -119,7 +120,8 @@ const TOTUM_MILESTONES: ChangelogEntry[] = [
     id: "totum-m1-m7",
     product: "totum",
     version: "M1–M7",
-    date: "2026",
+    date: "Dec 10, 2026",
+    publishedAt: "2026-12-10T12:00:00Z",
     status: "Milestone",
     title: "Claude Code adapter: live sessions, approvals & background runs",
     summary:
@@ -132,10 +134,28 @@ const TOTUM_MILESTONES: ChangelogEntry[] = [
     href: "https://github.com/homun-app/totum-daemon",
   },
   {
+    id: "totum-daemon-d5-m3",
+    product: "totum",
+    version: "D5 & M3",
+    date: "Dec 5, 2026",
+    publishedAt: "2026-12-05T12:00:00Z",
+    status: "Milestone",
+    title: "Local admin sockets, controller channels & CLI",
+    summary:
+      "Peer-UID verified Unix sockets and SID-protected named pipes paired with a local CLI to watch, decide, and reply to running agents.",
+    highlights: [
+      "OS-verified local control channels across macOS, Linux, and Windows.",
+      "Local watch, decide, and reply commands exercising the unified agent state model.",
+    ],
+    platforms: ["Rust daemon", "CLI"],
+    href: "https://github.com/homun-app/totum-daemon",
+  },
+  {
     id: "totum-daemon-d8-d10",
     product: "totum",
     version: "D8–D10",
-    date: "2026",
+    date: "Dec 3, 2026",
+    publishedAt: "2026-12-03T12:00:00Z",
     status: "Milestone",
     title: "Policy authz, opaque stream cursors & redacted logs",
     summary:
@@ -149,26 +169,11 @@ const TOTUM_MILESTONES: ChangelogEntry[] = [
     href: "https://github.com/homun-app/totum-daemon",
   },
   {
-    id: "totum-daemon-d5-m3",
-    product: "totum",
-    version: "D5 & M3",
-    date: "2026",
-    status: "Milestone",
-    title: "Local admin sockets, controller channels & CLI",
-    summary:
-      "Peer-UID verified Unix sockets and SID-protected named pipes paired with a local CLI to watch, decide, and reply to running agents.",
-    highlights: [
-      "OS-verified local control channels across macOS, Linux, and Windows.",
-      "Local watch, decide, and reply commands exercising the unified agent state model.",
-    ],
-    platforms: ["Rust daemon", "CLI"],
-    href: "https://github.com/homun-app/totum-daemon",
-  },
-  {
     id: "totum-daemon-d1-d4-d7",
     product: "totum",
     version: "D1–D4 & D7",
-    date: "2026",
+    date: "Dec 3, 2026",
+    publishedAt: "2026-12-03T11:00:00Z",
     status: "Milestone",
     title: "Per-account OS isolation, redb journal & adapter registry",
     summary:
