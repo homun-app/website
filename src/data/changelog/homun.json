@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "homun",
   "source": "https://github.com/homun-app/homun/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-13T22:36:55.120Z",
+  "contentUpdatedAt": "2026-12-13T22:37:18.129Z",
   "items": [
     {
       "version": "v0.3.1003-beta.1",
@@ -12,7 +12,10 @@
       "body": "A calmer, more consistent look: one accent colour, a quieter sidebar and bot\npanel, and the same spacing everywhere.\n\n### Improvements\n\n- **One accent colour.** A single green marks what is active or needs you;\n  the rest of the interface is in greys, with better contrast in light and\n  dark mode.\n- **A quieter sidebar.** No more coloured dots: a small spinner shows a bot\n  at work, a green dot a chat that needs you, a grey dot one with news. The\n  time stays on the right and turns into \"⋯\" when you hover a row. Section\n  titles are small capitals, rows are evenly spaced and the lines between\n  them are gone.\n- **A cleaner bot panel.** The header shows the mascot and the model, the\n  tabs are lighter, and the status box says it in one sentence (\"Paused — no\n  work in progress\"). Every group in the Summary has the same layout and a\n  short note when it is empty (\"none recent\", \"nothing scheduled\").\n- **The same spacing everywhere.** Group headings in the model picker and in\n  menus look the same as in the panel, with a little space before each\n  group. Dialogs have even margins, the close button lines up with the\n  title, and every dialog title has the same size.\n- **A still mascot in the chat.** The bot's mascot next to its messages is\n  smaller and no longer moves.",
       "source": "changelog",
       "publishedAt": "2026-12-13T22:36:24Z",
-      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1003-beta.1"
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1003-beta.1",
+      "projectSlugs": [
+        "operational-workspace"
+      ]
     },
     {
       "version": "v0.3.1002",
