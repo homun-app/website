@@ -4,6 +4,8 @@ import { CORE_REPOSITORY_URL } from "../../scripts/downloads.mjs";
 import { fetchStarCount, formatStars } from "../../lib/github-stars.mjs";
 
 const stars = await fetchStarCount();
+// The repository the star link points at, as Umami reads it: owner/name.
+const repo = CORE_REPOSITORY_URL.replace("https://github.com/", "");
 ---
 
 <section id="community-roadmap" class="cr-section" aria-labelledby="cr-title">
@@ -15,7 +17,7 @@ const stars = await fetchStarCount();
 			</header>
 
 			<div class="gh-bar">
-				<a class="btn-star" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">
+				<a class="btn-star" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener" data-umami-event="github-star" data-umami-event-repo={repo} data-umami-event-location="community_roadmap">
 					★ Star on GitHub {stars !== null && <span>({formatStars(stars)})</span>}
 				</a>
 				<a class="btn-suggest" href={`${CORE_REPOSITORY_URL}/issues/new`} target="_blank" rel="noopener">
