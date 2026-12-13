@@ -1,7 +1,7 @@
 import homunHistory from "../../data/changelog/homun.json";
 import engrammaHistory from "../../data/changelog/engramma.json";
 import homunEnglishNotes from "../../data/homun-release-notes-en.json";
-import { ENGRAMMA_CHANGELOG, ENGRAMMA_RELEASE, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
+import { ENGRAMMA_CHANGELOG, ENGRAMMA_DIRECTION, ENGRAMMA_ROADMAP } from "../../data/engramma.mjs";
 import { bulletsOf, historyEntries, versionAnchor } from "../../lib/changelog.mjs";
 import type { ProductId } from "./homun-content";
 
@@ -297,41 +297,9 @@ export const PRODUCT_DIRECTIONS: Record<ProductId, ProductDirectionSpec> = {
     title: "Now and next for Engramma.",
     description:
       "From verifiable personal memory to scoped permission transfer across every assistant and Homun instance inside a company.",
-    now: {
-      badge: "0.7.0 beta · Active build",
-      title: "Who may read, write, and transfer permissions.",
-      description:
-        "Per-tool cryptographic keys, scoped read/write grants with expiration, cross-device revocation, public binaries, and Windows/Intel Mac builds.",
-      highlights: [
-        "Scoped grants per tool or Homun instance: which space, read or write, and until when.",
-        "Instant revocation propagated across every synced device.",
-        "Windows inside WSL2 since 0.7.2-beta.1; native Windows and Intel Macs once their tests pass.",
-      ],
-      href: ENGRAMMA_RELEASE.releaseUrl,
-      hrefLabel: "0.7.0-beta.2 release",
-    },
-    next: [
-      {
-        tag: "Documents",
-        title: "PDF, Office files & web pages",
-        description:
-          "Turn everyday business documents and web pages into sourced, verifiable notes alongside Markdown vaults.",
-      },
-      {
-        tag: "0.7.1 – 0.7.2",
-        title: "Signed Local API & phone passkeys",
-        description:
-          "A local OpenAPI server signed by each tool's key, plus passkey signatures from your phone when widening or narrowing permissions.",
-        href: "https://github.com/homun-app/engramma/blob/main/docs/DESIGN.md",
-      },
-      {
-        tag: "0.8 – 0.9 · Companies",
-        title: "Organizations, encrypted rest & optional server",
-        description:
-          "Role-based shared company memory with leased keys, device revocation, optional SSO control panel, and full read audit.",
-        href: "https://github.com/homun-app/engramma/blob/main/docs/DESIGN.md",
-      },
-    ],
+    // From engramma.mjs: a new release changes VERSION only.
+    now: ENGRAMMA_DIRECTION.now,
+    next: ENGRAMMA_DIRECTION.next,
     changelogTitle: "Latest Engramma releases.",
     changelogDescription: "Recent tagged versions shipped in the open-source Engramma repository.",
   },

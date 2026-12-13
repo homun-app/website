@@ -293,8 +293,8 @@ export const ENGRAMMA_ROADMAP = {
 	next: {
 		label: "Next",
 		releases: [
-			{ version: "planned", title: "Your documents", body: "PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only." },
-			{ version: "0.7.2", title: "Signed from your phone", body: "Passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
+			{ version: "next", title: "Your documents", body: "PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only." },
+			{ version: "planned", title: "Signed by each tool and your phone", body: "Every request to the local API carries the key of the tool that sent it, and passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
 			{ version: "planned", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes. Personal memory stays yours.", href: DESIGN },
 			{ version: "planned", title: "Protection at rest", body: "Encrypted company memory, keys on lease, device revocation.", href: DESIGN },
 			{ version: "0.8", title: "Engramma server", body: "Many spaces in one service, SSO, optional control panel, read audit.", href: DESIGN },
@@ -305,6 +305,47 @@ export const ENGRAMMA_ROADMAP = {
 		{ title: "You", body: "One person’s memory, on their own devices, shared with the assistants they choose." },
 		{ title: "Your team", body: "Spaces shared by role, with rules everyone can verify and no central server required." },
 		{ title: "Your company", body: "An optional server, single sign-on and audit, scaling to a cluster." },
+	],
+};
+
+// The «Now and next» card of the Engramma page (ProductDirectionAndChangelog).
+// Its version comes from VERSION; «next» names no version number unless the
+// DESIGN gives the phase one, because releases are numbered by what ships.
+export const ENGRAMMA_DIRECTION = {
+	now: {
+		badge: `${VERSION} · Active build`,
+		title: "Your memory, on its own.",
+		description:
+			"An app, a guided first run and a background service: Engramma works with Claude, ChatGPT, Cursor and the other MCP assistants, with or without Homun.",
+		highlights: [
+			"engramma setup connects your assistants and turns on search by meaning; engramma app shows the map, the search and the Queue.",
+			"Decide in the chat: an assistant that can ask says “Save this?”, one that can't leaves the proposal in the Queue.",
+			"In the background on macOS, Linux and Windows inside WSL2, with a key per tool that decides what each assistant may do.",
+		],
+		href: ENGRAMMA_RELEASE.releaseUrl,
+		hrefLabel: `${VERSION} release`,
+	},
+	next: [
+		{
+			tag: "Next · Documents",
+			title: "PDF, Office files & web pages",
+			description:
+				"Turn everyday business documents and web pages into sourced, verifiable notes alongside Markdown vaults.",
+		},
+		{
+			tag: "Planned · Signatures",
+			title: "Signed by each tool and your phone",
+			description:
+				"Every request to the local API carries the key of the tool that sent it, and passkeys on your phone sign permission changes: narrowing needs you present, widening needs the admin's passkey.",
+			href: DESIGN,
+		},
+		{
+			tag: "Planned · Companies",
+			title: "Organizations, encrypted rest & optional server",
+			description:
+				"Role-based shared company memory with leased keys, device revocation, then an optional server (0.8) with SSO, control panel and full read audit.",
+			href: DESIGN,
+		},
 	],
 };
 
