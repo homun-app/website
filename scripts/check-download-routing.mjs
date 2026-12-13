@@ -369,10 +369,12 @@ for (const marker of [
 ]) {
 	assert.ok(homepage.includes(marker), `Homepage is missing download integration: ${marker}`);
 }
-// The hero chips follow the offer: macOS is the beta, the others say «soon».
+// The hero chips follow the build-time offer: macOS is offered (called «beta» only
+// while the offer is a prerelease; a stable offer carries no badge), the others say «soon».
 const heroPlatforms = homepage.match(/<(div|p)\b[^>]*\bdata-hero-platforms(?=[\s>=])[^>]*>([\s\S]*?)<\/\1>/)?.[2] ?? "";
 const heroPlatformText = heroPlatforms.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-assert.equal((heroPlatformText.match(/\bbeta\b/gi) ?? []).length, 1, "only the offered platform is the beta");
+assert.ok((heroPlatformText.match(/\bbeta\b/gi) ?? []).length <= 1, "at most the offered platform is the beta");
+assert.ok(!/\bbeta\b/i.test(heroPlatformText) || /macOS\s+beta/.test(heroPlatformText), "only the offered platform can be the beta");
 assert.equal((heroPlatformText.match(/\bsoon\b/gi) ?? []).length, 2, "the platforms the offer does not cover say «soon»");
 assert.match(heroPlatformText, /Apple Silicon/);
 assert.ok(!/Windows\s+beta|Linux\s+beta/.test(homepage), "no platform is called beta unless the offer ships it");
