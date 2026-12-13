@@ -3,7 +3,7 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.5-beta.1** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.6-beta.1** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
 
 **Disponibile**
 - Dentro Homun: note leggibili con fonti, date e quarantena, sul tuo computer.
@@ -15,6 +15,7 @@ Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.5-beta.1** �
 - L'app e l'API locale: `engramma app` apre nel browser la mappa della memoria, la ricerca, le decisioni da prendere e i permessi; tutto passa da un server sul tuo computer, in HTTP, raggiungibile solo da lì.
 - Il primo avvio guidato: una riga installa Engramma e finisce in `engramma setup`, che crea la memoria, collega gli assistenti e scarica il modello di ricerca; `engramma self uninstall` toglie tutto.
 - Decidi in chat, e l'app è sempre lì: un assistente che può chiedere ti domanda «Lo salvo?» direttamente in chat, uno che non può lascia la proposta nella Coda. `engramma service` tiene l'app accesa in background, avviata al login, senza un terminale aperto.
+- In background per tutti: `engramma app` e `engramma self update` propongono il servizio anche a chi ha aggiornato, e si ricordano un no. Le note accettate nell'app si trovano anche per significato, una correzione che aggiunge solo un `[[collegamento]]` viene accettata, e su macOS il servizio restituisce la memoria del modello un minuto dopo l'ultima scrittura.
 
 **Dopo**
 - Altre piattaforme: Windows nativo e i Mac Intel, quando le loro build passano tutti i test.

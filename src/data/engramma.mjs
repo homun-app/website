@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.5-beta.1";
+const VERSION = "0.7.6-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -283,7 +283,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "You decide in the chat, the app is always there", body: "An assistant that can ask says “Save this?” right in the chat; one that can’t leaves it in the Queue. engramma service keeps the app running in the background, started at login, with no terminal open.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Running in the background for everyone", body: "engramma app and self update offer the background service to people who upgraded, and remember a no. Notes you accept in the app are found by meaning too, and on macOS the service gives the model’s memory back a minute after its last write.", href: ENGRAMMA_RELEASE.releaseUrl },
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },

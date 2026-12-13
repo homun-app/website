@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.7.5-beta.1, you decide in the chat, and the app is always there.** An assistant that can ask says “Save this?” right in the chat, and one that can't leaves it in the Queue ([policies](/docs/engramma/policies-and-reviewers/)). `engramma service` keeps the app running in the background, started at login, with no terminal open ([`service`](/docs/engramma/cli-reference/#service)).
+**Now — 0.7.6-beta.1, running in the background for everyone.** `engramma app` and `engramma self update` now offer the background service to people who upgraded, and remember a no ([`service`](/docs/engramma/cli-reference/#service)). Notes you accept in the app are found by meaning too, a correction that only adds a `[[link]]` is accepted, and on macOS the service gives the model's memory back a minute after its last write.
+
+**Since 0.7.5-beta.1, you decide in the chat, and the app is always there.** An assistant that can ask says “Save this?” right in the chat, and one that can't leaves it in the Queue ([policies](/docs/engramma/policies-and-reviewers/)). `engramma service` keeps the app running in the background, started at login, with no terminal open ([`service`](/docs/engramma/cli-reference/#service)).
 
 **Since 0.7.4-beta.1, a guided first run.** One line installs Engramma and ends in `engramma setup`: your memory, your assistants connected, search by meaning on — and `engramma self uninstall` takes it all away, deleting the memory only on an explicit choice ([install](/docs/engramma/install/)).
 
