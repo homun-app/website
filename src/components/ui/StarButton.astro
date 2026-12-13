@@ -4,12 +4,16 @@ import { formatStars } from "../../lib/github-stars.mjs";
 
 interface Props {
 	count?: number | null;
+	/** Where the button sits, as the Umami event reads it. */
+	location?: string;
 }
 
-const { count = null } = Astro.props;
+const { count = null, location = "footer" } = Astro.props;
+// The repository the link points at, as Umami reads it: owner/name.
+const repo = CORE_REPOSITORY_URL.replace("https://github.com/", "");
 ---
 
-<a href={CORE_REPOSITORY_URL} class="star-link">
+<a href={CORE_REPOSITORY_URL} class="star-link" data-umami-event="github-star" data-umami-event-repo={repo} data-umami-event-location={location}>
 	Star on GitHub
 	{count !== null && <span aria-label={`${count} stars`}>★ {formatStars(count)}</span>}
 </a>

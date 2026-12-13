@@ -18,10 +18,13 @@ interface Props {
 	motion?: "visible" | "now";
 	/** A copy button that copies exactly the text of the window. */
 	copy?: boolean;
+	/** The Umami event of a copy that worked, and the client it belongs to. */
+	copyEvent?: string;
+	copyClient?: string;
 	class?: string;
 }
 
-const { product, lines, label, caption, motion, copy, class: className } = Astro.props;
+const { product, lines, label, caption, motion, copy, copyEvent, copyClient, class: className } = Astro.props;
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // A `$` prompt is drawn, not copied: the copy button leaves it out.
@@ -38,7 +41,7 @@ const body = lines
 	.join("\n");
 ---
 
-<figure class:list={["term", className]} data-product={product} data-motion={motion ? (motion === "now" ? "now" : "") : undefined} data-command>
+<figure class:list={["term", className]} data-product={product} data-motion={motion ? (motion === "now" ? "now" : "") : undefined} data-command data-copy-event={copyEvent} data-copy-event-client={copyClient}>
 	<div class="window">
 		<div class="bar">
 			<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>

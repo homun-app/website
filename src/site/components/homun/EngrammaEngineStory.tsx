@@ -126,8 +126,10 @@ export function EngrammaEmbeddingStory() {
   const step = ENGRAMMA_ENGINE_STEPS.find((item) => item.id === stepId) ?? ENGRAMMA_ENGINE_STEPS[0];
 
   async function copyCommands() {
-    if (await copyText(ENGRAMMA_EMBEDDING_MODEL.commands.join("\n"))) setCopied(true);
-    else toast.info("Clipboard unavailable. Select the commands below to copy them.");
+    if (await copyText(ENGRAMMA_EMBEDDING_MODEL.commands.join("\n"))) {
+      setCopied(true);
+      window.umami?.track("engramma-install-copy", { where: "embedding_story" });
+    } else toast.info("Clipboard unavailable. Select the commands below to copy them.");
   }
 
   function selectStep(id: EngineStepId) {

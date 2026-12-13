@@ -2,6 +2,9 @@
 import ProductSymbol from "../brand/ProductSymbol.astro";
 import DownloadButton from "./DownloadButton.astro";
 import { CORE_REPOSITORY_URL } from "../../scripts/downloads.mjs";
+
+// The repository the star link points at, as Umami reads it: owner/name.
+const repo = CORE_REPOSITORY_URL.replace("https://github.com/", "");
 ---
 
 <section id="download" class="closing-band" aria-labelledby="download-title">
@@ -17,7 +20,7 @@ import { CORE_REPOSITORY_URL } from "../../scripts/downloads.mjs";
 		<div class="closing-actions">
 			<DownloadButton source="closing" closing />
 			<div class="closing-links">
-				<a class="c-pill" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">★ Star on GitHub</a>
+				<a class="c-pill" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener" data-umami-event="github-star" data-umami-event-repo={repo} data-umami-event-location="closing">★ Star on GitHub</a>
 				<a class="c-pill ghost" href={`${CORE_REPOSITORY_URL}/issues/new`} target="_blank" rel="noopener">Suggest a feature ↗</a>
 			</div>
 		</div>

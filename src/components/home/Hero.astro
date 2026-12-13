@@ -8,6 +8,8 @@ import { fetchStarCount, formatStars } from "../../lib/github-stars.mjs";
 
 const stars = await fetchStarCount();
 const offer = buildTimeOffer();
+// The repository the star link points at, as Umami reads it: owner/name.
+const repo = CORE_REPOSITORY_URL.replace("https://github.com/", "");
 const runChips = [
 	{ platform: "macos", label: "macOS" },
 	{ platform: "windows", label: "Windows" },
@@ -35,7 +37,7 @@ const runChips = [
 		<div class="hero-actions" data-download-block>
 			<div class="cta-row">
 				<DownloadButton source="hero" />
-				<a class="btn-star-hero" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener">
+				<a class="btn-star-hero" href={CORE_REPOSITORY_URL} target="_blank" rel="noopener" data-umami-event="github-star" data-umami-event-repo={repo} data-umami-event-location="hero">
 					★ Star on GitHub {stars !== null && <span>{formatStars(stars)}</span>}
 				</a>
 			</div>

@@ -7,6 +7,7 @@ import { ProductMascot } from "./Mascots";
 import { EngrammaInstallButton } from "./EngrammaInstallButton";
 import { DownloadLink } from "./DownloadLink";
 import type { DownloadOffer } from "@/lib/downloads";
+import { detectPlatform } from "../../../scripts/downloads.mjs";
 
 const ACTIVE_NAV = {
   homun: "bg-primary-soft text-foreground",
@@ -27,6 +28,19 @@ const PRODUCT_CTAS = {
   engramma: { label: "Get Engramma", mobileLabel: "Install Engramma", href: docsHref("engramma-install"), repo: "https://github.com/homun-app/engramma", external: false },
   totum: { label: "Join waitlist", mobileLabel: "Join the Totum waitlist", href: "/totum/#totum-waitlist", repo: "https://github.com/homun-app/totum-daemon", external: false },
 } as const;
+
+// The Umami events of the header. The tracker is optional: a blocked, unavailable
+// or not yet loaded one leaves every click exactly as it was.
+function trackGetHomun(location: string) {
+  window.umami?.track("get-homun", { location, platform: detectPlatform(navigator) });
+}
+
+function trackGithubStar(repo: string, location: string) {
+  window.umami?.track("github-star", {
+    repo: repo.replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, ""),
+    location,
+  });
+}
 
 export function productForPath(pathname: string): ProductId {
   const clean = pathname.replace(/\/+$/, "");
@@ -83,13 +97,13 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
 
         <div className="hidden items-center gap-2.5 md:flex">
           <Button asChild size="sm" variant="ghost">
-            <a aria-label={`Star ${productLabel} on GitHub`} href={cta.repo} rel="noreferrer" target="_blank">
+            <a aria-label={`Star ${productLabel} on GitHub`} href={cta.repo} onClick={() => trackGithubStar(cta.repo, "navigation")} rel="noreferrer" target="_blank">
               <Github className="size-4" /> GitHub
             </a>
           </Button>
           {product === "engramma" ? <EngrammaInstallButton /> : product === "homun" ? (
             <Button asChild size="sm" variant="signal">
-              <DownloadLink label={cta.label} offer={offer} source="navigation" />
+              <DownloadLink label={cta.label} offer={offer} onDownload={() => trackGetHomun("navigation")} source="navigation" />
             </Button>
           ) : <Button asChild size="sm" variant="totum">
             <a href={cta.href} rel={cta.external ? "noreferrer" : undefined} target={cta.external ? "_blank" : undefined}>
@@ -126,7 +140,7 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
           <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
             {product === "engramma" ? <EngrammaInstallButton>{cta.mobileLabel}</EngrammaInstallButton> : product === "homun" ? (
               <Button asChild size="sm" variant="signal">
-                <DownloadLink offer={offer} source="navigation" />
+                <DownloadLink offer={offer} onDownload={() => trackGetHomun("navigation_mobile")} source="navigation" />
               </Button>
             ) : <Button asChild size="sm" variant="totum">
               <a href={cta.href} onClick={() => setMobileOpen(false)} rel={cta.external ? "noreferrer" : undefined} target={cta.external ? "_blank" : undefined}>
@@ -134,7 +148,7 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
               </a>
             </Button>}
             <Button asChild size="sm" variant="surface">
-              <a href={cta.repo} rel="noreferrer" target="_blank">
+              <a href={cta.repo} onClick={() => trackGithubStar(cta.repo, "navigation_mobile")} rel="noreferrer" target="_blank">
                 <Github className="size-3.5" /> Star on GitHub
               </a>
             </Button>

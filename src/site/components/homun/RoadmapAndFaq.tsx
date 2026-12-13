@@ -121,7 +121,7 @@ export function RoadmapAndFaq({
                   <Download className="size-4" /> {busy ? "Finding the latest installer…" : label}
                 </a>
               </Button>
-              <Button asChild size="lg" variant="surface"><a href={LINKS.repo} rel="noreferrer" target="_blank"><Star className="size-4 text-signal-amber" /> Star on GitHub</a></Button>
+              <Button asChild size="lg" variant="surface"><a href={LINKS.repo} onClick={() => window.umami?.track("github-star", { repo: LINKS.repo.replace("https://github.com/", ""), location: "download_section" })} rel="noreferrer" target="_blank"><Star className="size-4 text-signal-amber" /> Star on GitHub</a></Button>
               <Button onClick={handleCopyLink} size="lg" type="button" variant="surface"><Copy className="size-4" /> Copy link</Button>
             </div>
             <div className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-3" data-download-list>

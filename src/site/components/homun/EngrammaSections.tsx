@@ -79,6 +79,7 @@ export function EngrammaConnectSection() {
     if (await copyText(run.command)) {
       setCopied(true);
       toast.success("Copied to clipboard");
+      window.umami?.track("engramma-install-copy", { where: "connect_section" });
       window.setTimeout(() => setCopied(false), 1600);
     } else {
       toast.info(`Clipboard unavailable. Select the command and copy it: ${run.command}`);
