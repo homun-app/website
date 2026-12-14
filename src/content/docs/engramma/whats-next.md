@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.7.6-beta.1, running in the background for everyone.** `engramma app` and `engramma self update` now offer the background service to people who upgraded, and remember a no ([`service`](/docs/engramma/cli-reference/#service)). Notes you accept in the app are found by meaning too, a correction that only adds a `[[link]]` is accepted, and on macOS the service gives the model's memory back a minute after its last write.
+**Now — 0.7.7-beta.1, your documents, cited page by page.** PDF, Word, PowerPoint, Excel and web pages become passages you search next to your memory, each with its page, section and box. The app opens the original on the page with the passage lit, and a date or a name read wrong is corrected in place, the original untouched ([your documents](/docs/engramma/documents/)). The sync rules change: update every device together.
+
+**Since 0.7.6-beta.1, running in the background for everyone.** `engramma app` and `engramma self update` now offer the background service to people who upgraded, and remember a no ([`service`](/docs/engramma/cli-reference/#service)). Notes you accept in the app are found by meaning too, a correction that only adds a `[[link]]` is accepted, and on macOS the service gives the model's memory back a minute after its last write.
 
 **Since 0.7.5-beta.1, you decide in the chat, and the app is always there.** An assistant that can ask says “Save this?” right in the chat, and one that can't leaves it in the Queue ([policies](/docs/engramma/policies-and-reviewers/)). `engramma service` keeps the app running in the background, started at login, with no terminal open ([`service`](/docs/engramma/cli-reference/#service)).
 
@@ -19,7 +21,7 @@ Where Engramma goes from here. The full plan, phase by phase, is § 12 of the de
 
 **Next.**
 
-- **Your documents** (next, in design): PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only — [import and the vault](/docs/engramma/import-and-the-vault/).
+- **Scans too** (next): scanned pages and photos of pages read on your computer (OCR), with the uncertain words shown for you to correct; then facts drawn from your documents, each with its citation, decided like every proposal.
 - **Signed by each tool and your phone** (planned): every request to the local API carries the key of the tool that sent it, and passkeys sign the permissions; narrowing one needs you present, widening one needs the admin's passkey.
 - **Organizations** (planned): shared memory with signed rules — who reads, who proposes, who writes — while personal memory stays yours alone.
 - **Protection at rest** (planned): encrypted company memory, keys on lease, device revocation.

@@ -7,7 +7,7 @@ Two ways to live next to your Markdown: bring a folder in once, or keep a folder
 
 ## Import: `--obsidian`
 
-Any plain Obsidian vault (Markdown only — PDF, Office files and web pages are not ingested yet; they are on the roadmap):
+Any plain Obsidian vault (Markdown only: PDF, Office files and web pages go through [`engramma docs add`](/docs/engramma/documents/), which `engramma import` reminds you of when it skips them):
 
 ```console
 $ engramma import <vault> --obsidian

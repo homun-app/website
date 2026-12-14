@@ -1,9 +1,11 @@
-Engramma 0.7.5-beta.1 — the --help of the commands added after the reference capture
+Engramma 0.7.7-beta.1 — the --help of the commands added after the reference capture
 Captured verbatim from builds of the release source: `setup` (the guided first
 run) and `self uninstall` from v0.7.4-beta.1 (commit 05f7917); `service` and its
-three subcommands from the v0.7.5-beta.1 release branch. `engramma update` and
+three subcommands from the v0.7.5-beta.1 release branch; `docs` and its six
+subcommands from the v0.7.7-beta.1 release branch. `engramma update` and
 `engramma uninstall` are hidden aliases of the `self` forms and print the same
-options. `setup` prints the same help in both releases.
+options. `setup` printed the same help in 0.7.4 and 0.7.5; from 0.7.7 the
+`--cell` line of every command also names the `docs` default.
 
 ### setup
 Set up Engramma: your memory, your assistants, the search model
@@ -80,3 +82,111 @@ Options:
       --cell <CELL>  Cell to operate on (default: "default") [default: default]
       --json         Stable JSON output
   -h, --help         Print help
+
+### docs
+Add, inspect, and forget documents (PDF, Office, web pages)
+
+Usage: engramma docs [OPTIONS] <COMMAND>
+
+Commands:
+  add     Add one or more document files (PDF, DOCX, PPTX, XLSX, HTML) or web URLs
+  list    List documents in the documents cell
+  show    Show a document and its passages with anchors
+  fix     Correct the extracted text of a passage (keeps original file and anchor intact)
+  rename  Rename a document's display title (keeps full_title and updates citations)
+  forget  Forget a document, all its passages, and its unreferenced original blob
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### docs add
+Add one or more document files (PDF, DOCX, PPTX, XLSX, HTML) or web URLs
+
+Usage: engramma docs add [OPTIONS] <INPUTS>...
+
+Arguments:
+  <INPUTS>...  File paths or HTTP(S) URLs to add
+
+Options:
+      --no-embed     Skip the embedding pass at the end (passages stay pending)
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### docs list
+List documents in the documents cell
+
+Usage: engramma docs list [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### docs show
+Show a document and its passages with anchors
+
+Usage: engramma docs show [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Document id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### docs fix
+Correct the extracted text of a passage (keeps original file and anchor intact)
+
+Usage: engramma docs fix [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Passage id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --text <TEXT>  Corrected text for the passage
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --file <FILE>  Read the corrected text from a file (`-` for stdin)
+      --json         Stable JSON output
+      --no-embed     Skip the embedding pass after writing (passage stays pending)
+  -h, --help         Print help
+
+### docs rename
+Rename a document's display title (keeps full_title and updates citations)
+
+Usage: engramma docs rename [OPTIONS] <ID> <TITLE>
+
+Arguments:
+  <ID>     Document id (or unique id prefix/suffix)
+  <TITLE>  New display title for the document
+
+Options:
+      --no-embed     Skip the embedding pass after writing
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+
+### docs forget
+Forget a document, all its passages, and its unreferenced original blob
+
+Usage: engramma docs forget [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Document id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>      Data root (default: ~/.engramma)
+      --yes              Skip the interactive confirmation (required without a terminal)
+      --cell <CELL>      Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --reason <REASON>  Why (kept in the purge log; never the content)
+      --json             Stable JSON output
+  -h, --help             Print help
