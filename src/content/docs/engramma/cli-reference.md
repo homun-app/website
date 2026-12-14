@@ -713,6 +713,149 @@ Options:
 
 Whether it is installed, running (with its pid and port) or stopped, the binary it runs and whether that binary is still there, and the version of the running server next to the binary's. `--json` gives the same, with `held_by` when another process holds the root.
 
+### `docs`
+
+```text
+Add, inspect, and forget documents (PDF, Office, web pages)
+
+Usage: engramma docs [OPTIONS] <COMMAND>
+
+Commands:
+  add     Add one or more document files (PDF, DOCX, PPTX, XLSX, HTML) or web URLs
+  list    List documents in the documents cell
+  show    Show a document and its passages with anchors
+  fix     Correct the extracted text of a passage (keeps original file and anchor intact)
+  rename  Rename a document's display title (keeps full_title and updates citations)
+  forget  Forget a document, all its passages, and its unreferenced original blob
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Documents live in a cell of their own kind, `docs` unless `--cell` names another one, created on the first `engramma docs add`. Every file is read in a separate low-priority process with limits on time, memory and size; the original is kept once, by its hash, and never changes. See [your documents](/docs/engramma/documents/).
+
+### `docs add`
+
+```text
+Add one or more document files (PDF, DOCX, PPTX, XLSX, HTML) or web URLs
+
+Usage: engramma docs add [OPTIONS] <INPUTS>...
+
+Arguments:
+  <INPUTS>...  File paths or HTTP(S) URLs to add
+
+Options:
+      --no-embed     Skip the embedding pass at the end (passages stay pending)
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+Files and `http(s)` URLs, several at once. A web page is saved as it was when you added it. The same file added twice is recognised and not added again. Passages get their vectors at the end, unless `--no-embed`.
+
+### `docs list`
+
+```text
+List documents in the documents cell
+
+Usage: engramma docs list [OPTIONS]
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+One line per document: its short id, type, pages, passages, date, size and title.
+
+### `docs show`
+
+```text
+Show a document and its passages with anchors
+
+Usage: engramma docs show [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Document id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+The document and its passages in order, each with its page, section and box, and `corrected` on the ones you corrected.
+
+### `docs fix`
+
+```text
+Correct the extracted text of a passage (keeps original file and anchor intact)
+
+Usage: engramma docs fix [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Passage id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --text <TEXT>  Corrected text for the passage
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --file <FILE>  Read the corrected text from a file (`-` for stdin)
+      --json         Stable JSON output
+      --no-embed     Skip the embedding pass after writing (passage stays pending)
+  -h, --help         Print help
+```
+
+A new version of the passage with your text: same id, page, box and section; the original file does not change. The text comes from `--text`, from `--file` (`-` for stdin), or from stdin. `engramma restore` brings back the text that was read.
+
+### `docs rename`
+
+```text
+Rename a document's display title (keeps full_title and updates citations)
+
+Usage: engramma docs rename [OPTIONS] <ID> <TITLE>
+
+Arguments:
+  <ID>     Document id (or unique id prefix/suffix)
+  <TITLE>  New display title for the document
+
+Options:
+      --no-embed     Skip the embedding pass after writing
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help
+```
+
+The title the citations use from now on. The title found in the file stays in the document as its full title.
+
+### `docs forget`
+
+```text
+Forget a document, all its passages, and its unreferenced original blob
+
+Usage: engramma docs forget [OPTIONS] <ID>
+
+Arguments:
+  <ID>  Document id (or unique id prefix/suffix)
+
+Options:
+      --root <ROOT>      Data root (default: ~/.engramma)
+      --yes              Skip the interactive confirmation (required without a terminal)
+      --cell <CELL>      Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --reason <REASON>  Why (kept in the purge log; never the content)
+      --json             Stable JSON output
+  -h, --help             Print help
+```
+
+Shows what goes — the document, its passages, their vectors, and the original if no other document shares it — and asks. Without a terminal it needs `--yes`. `--reason` is kept in the purge log; the content never is.
+
 ## `restore`
 
 ```text

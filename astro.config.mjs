@@ -146,6 +146,7 @@ export default defineConfig({
 						{ slug: 'docs/engramma/policies-and-reviewers' },
 						{ slug: 'docs/engramma/sync', label: 'Sync between devices' },
 						{ slug: 'docs/engramma/import-and-the-vault', label: 'Import and the vault' },
+						{ slug: 'docs/engramma/documents', label: 'Your documents' },
 						{ slug: 'docs/engramma/embed-it', label: 'Embed it' },
 						{ slug: 'docs/engramma/compatibility' },
 						{ slug: 'docs/engramma/privacy' },

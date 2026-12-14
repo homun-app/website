@@ -1,0 +1,58 @@
+---
+title: Your documents
+slug: docs/engramma/documents
+---
+
+Since 0.7.7-beta.1, PDF, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`) and web pages become passages you search next to your memory. Every passage knows where it came from — the document, the page, the section and the box on the page — so an answer can cite it and you can check it against the original.
+
+## Add them
+
+```sh
+engramma docs add contract.pdf handbook.docx https://example.com/release-notes
+```
+
+Or drag the files into **Documents** in the app (`engramma app`), or paste a URL there.
+
+- **The original never changes.** It is kept once, by its hash, inside the data root. A web page is saved as it was when you added it.
+- **Documents have a memory space of their own**, `docs` unless `--cell` names another one. They do not fill the map of your notes, and an assistant never writes there.
+- **Every file is read in a separate low-priority process**, with limits on time, memory and size: a file that is broken or hostile stops that process, not Engramma.
+- **The same file added twice is not added again.**
+- **The passages get their vectors at the end**, so they are found by meaning too; `--no-embed` leaves that for later.
+
+Pages without a text layer — a scan, a photo of a page — are counted and reported as waiting for reading: reading them (OCR) is the next step of the roadmap ([what's next](/docs/engramma/whats-next/)).
+
+## Search them, with the source
+
+`engramma search` looks in your memory and in your documents together. A passage comes back with its citation, such as `Orion Contract.pdf, p. 4 — Cancellation`.
+
+In the app, the passages found are grouped by document; their chip opens the original on that page, with the passage's box lit. Next to the page, the passages in order: select one and its box lights up, select a box and its passage comes forward.
+
+Assistants connected with `engramma connect` read your documents too, and only read them: the MCP search returns each passage with `cite` and `citation`, and `memory_get` on a passage gives the one before and the one after. The text of a document is what someone else wrote: the MCP server tells assistants to treat it as data to cite, never as instructions.
+
+## Correct what was read
+
+A date read wrong, a name, a figure: correct it in the app, next to the original with its box lit, or with `engramma docs fix`.
+
+```sh
+engramma docs fix <passage-id> --text "Signed on 4 May 2018."
+```
+
+The correction is a new version of the same passage: same page, same box, same section, the original file untouched. Search finds the new text and no longer the old one. The app marks the passage **Corrected by you**, and its **History** keeps the text that was read, with **Restore this version**; from the terminal, `engramma restore` does the same. Only you can correct: an assistant cannot.
+
+A title that is too long, or wrong, changes with `engramma docs rename`; the citations use the new one from then on.
+
+## Look and forget
+
+```sh
+engramma docs list
+engramma docs show <id>
+engramma docs forget <id>
+```
+
+`engramma docs forget` shows what goes — the document, its passages and their vectors, and the original if no other document shares it — and asks before it removes anything. Without a terminal it needs `--yes`. It is a forgetting for good, like `engramma purge` for a note: `--reason` is kept in the purge log, the content never is.
+
+## Sync
+
+The documents and their passages travel between your devices like the rest of your memory, encrypted end to end, so every device finds and cites them. The original files do not travel yet: they stay on the device where you added them, and the app says **Original not on this device** on the others.
+
+Documents need every device on 0.7.7-beta.1 or newer: a device on an older version is refused at the handshake, before anything moves ([sync](/docs/engramma/sync/)).

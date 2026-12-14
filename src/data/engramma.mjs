@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.6-beta.1";
+const VERSION = "0.7.7-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -283,7 +283,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Running in the background for everyone", body: "engramma app and self update offer the background service to people who upgraded, and remember a no. Notes you accept in the app are found by meaning too, and on macOS the service gives the model’s memory back a minute after its last write.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Your documents, cited page by page", body: "PDF, Office files and web pages become passages you search next to your memory, each with its page and section. The app opens the original with the passage lit, and you correct what was read without touching the file.", href: ENGRAMMA_RELEASE.releaseUrl },
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
@@ -293,7 +293,7 @@ export const ENGRAMMA_ROADMAP = {
 	next: {
 		label: "Next",
 		releases: [
-			{ version: "next", title: "Your documents", body: "PDF, Office files and web pages become sourced notes. Today Engramma reads Markdown only." },
+			{ version: "next", title: "Scans too", body: "Scanned pages and photos of pages read on your computer (OCR), with the uncertain words shown for you to correct; then facts drawn from your documents, each with its citation." },
 			{ version: "planned", title: "Signed by each tool and your phone", body: "Every request to the local API carries the key of the tool that sent it, and passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
 			{ version: "planned", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes. Personal memory stays yours.", href: DESIGN },
 			{ version: "planned", title: "Protection at rest", body: "Encrypted company memory, keys on lease, device revocation.", href: DESIGN },
@@ -311,7 +311,7 @@ export const ENGRAMMA_ROADMAP = {
 export const ENGRAMMA_FAQ = [
 	{
 		question: "Does it replace a RAG stack?",
-		answer: "For your notes and conversations, yes: it embeds and searches them by words, meaning and graph in one file, with no vector database and no embedding API, and says why each result matched. Point it at a Markdown folder or an Obsidian vault with <code>engramma import</code>. PDF, Office files and web pages are not ingested yet: they are on the roadmap.",
+		answer: "For your notes and conversations, yes: it embeds and searches them by words, meaning and graph in one file, with no vector database and no embedding API, and says why each result matched. Point it at a Markdown folder or an Obsidian vault with <code>engramma import</code>. PDF, Office files and web pages become passages with their page and section, cited in every answer: <code>engramma docs add</code>.",
 	},
 	{
 		question: "Can several tools use the same memory at once?",
