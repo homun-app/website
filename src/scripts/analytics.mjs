@@ -34,6 +34,7 @@ const PRODUCTION_HOSTNAMES = new Set(["homun.app", "www.homun.app"]);
 export const ROADMAP_PROJECT_ALLOWLIST = new Set([
 	"operational-workspace",
 	"team-spaces-roles",
+	"homun-flow",
 	"homun-mobile",
 	"more-ways-to-reach-homun",
 	"adaptive-company-intelligence",

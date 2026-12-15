@@ -63,10 +63,15 @@ for (const item of manifest.items) {
 assert.equal(preview.schemaVersion, 3);
 assert.deepEqual(preview.items.map(({ slug }) => slug), [...strategicSlugs, ...workflowSlugs]);
 const withoutRuntimeMetadata = ({ githubUrl, issueNumber, votes, underReview, ...item }) => item;
-assert.deepEqual(
-	checkedInRoadmap.items.map(withoutRuntimeMetadata),
-	preview.items.map(withoutRuntimeMetadata),
-);
+// The live GitHub sync added #487 after the preview and restored the
+// workspace status from the original July issue. Keep the preview frozen.
+const published = preview.items.map(withoutRuntimeMetadata);
+assert.equal(published[0].slug, "operational-workspace");
+published[0].publicUpdate = "Available in current Homun desktop releases; shipped improvements remain in the changelog.";
+published[0].publicUpdateDate = "2026-07-16";
+published.splice(1, 0, await readJson("./fixtures/roadmap-homun-flow.json"));
+assert.equal(checkedInRoadmap.items[1].issueNumber, 487);
+assert.deepEqual(checkedInRoadmap.items.map(withoutRuntimeMetadata), published);
 const checkedInReleaseVersions = new Set(
 	checkedInReleases.items.map(({ version }) => version),
 );
