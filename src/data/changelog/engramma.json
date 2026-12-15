@@ -2,8 +2,38 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-14T20:48:11.767Z",
+  "contentUpdatedAt": "2026-12-15T23:44:45.893Z",
   "items": [
+    {
+      "version": "v0.7.7-beta.4",
+      "date": "2026-12-15",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Added\n\n- Reprocess text-based invoices to detect aligned item tables with Italian\n  or English headers. Review the extracted rows next to the original PDF.\n- Use **Edit page** to correct text and table cells together. **Save page**\n  updates search and retains passage history. Passages spanning multiple\n  pages remain available through individual correction.\n- Invoice extraction handles centred labels, bilingual column headings,\n  numbered products and stacked billing-period headers. Review the extracted\n  amounts against the PDF before using them.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-15T23:41:58Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.7.7-beta.4"
+    },
+    {
+      "version": "v0.7.7-beta.3",
+      "date": "2026-12-15",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Added\n\n- Choose **Reprocess** in Documents to rebuild the search index from a saved\n  original, including offline web snapshots. The document keeps its ID and\n  title. Links to replaced passages can change. Manual corrections block\n  reprocessing to protect your edits.\n- Preview detected PDF fields beside the original, filter them, and switch to\n  Edit to correct individual passages. Drag to pan above 100% zoom.\n\n### Fixed\n\n- PDF text extraction now respects clipped cells and indexes detected labels\n  with their values separately. Reprocess existing PDFs to apply the fix.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-15T20:27:56Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.7.7-beta.3"
+    },
+    {
+      "version": "v0.7.7-beta.2",
+      "date": "2026-12-15",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Changed\n\n- Search notes and documents directly from Memory, or filter the passages of\n  one open document. Saved web pages have a reading view and numbered passages.\n- Document searches skip graph expansion by default to avoid unrelated passages\n  from the same file. Memory still uses one hop. Explicit CLI and MCP hop\n  settings continue to apply.\n- New imports keep aligned labels and numeric values together in compact PDF\n  forms and preserve more word boundaries on web pages. Existing documents\n  and manual corrections remain unchanged.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-15T15:52:50Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.7.7-beta.2"
+    },
     {
       "version": "v0.7.7-beta.1",
       "date": "2026-12-14",

@@ -21,7 +21,7 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-documents", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
 
 // The video right after the hero: Claude proposes, the app accepts, ChatGPT
 // reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links
@@ -33,7 +33,17 @@ assert.ok(!/\sautoplay\b/.test(video), "No autoplay in the markup: the page star
 
 // The tour of the app, after the video: a clip and its still for each
 // tab, recorded from the released app (scripts/capture/app-demo/record.mjs).
-const tour = section("engramma-tour", "engramma-method");
+const tour = section("engramma-tour", "engramma-documents");
+for (const [prefix, lang] of [["", "en"], ["it/", "it"]]) {
+	const guide = readFileSync(`dist/${prefix}docs/engramma/documents/index.html`, "utf8");
+	for (const suffix of ["", "-edit"]) {
+		const asset = `/engramma/invoice-${lang}${suffix}.webp`;
+		assert.ok(guide.includes(asset) && existsSync("dist" + asset), asset);
+	}
+}
+const documents = section("engramma-documents", "engramma-method");
+assert.ok(documents.includes('src="/engramma/invoice-en.webp"'));
+assert.ok(documents.includes('href="/docs/engramma/documents/"'));
 for (const scene of ["map", "search", "time", "decide", "grants"]) {
 	for (const file of [`${scene}.webm`, `${scene}.jpg`]) assert.ok(existsSync(`public/engramma/tour/${file}`), `The tour clip ${file} must be in public/engramma/tour`);
 }
