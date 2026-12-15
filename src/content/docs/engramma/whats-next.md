@@ -5,7 +5,7 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.7.7-beta.1, your documents, cited page by page.** PDF, Word, PowerPoint, Excel and web pages become passages you search next to your memory, each with its page, section and box. The app opens the original on the page with the passage lit, and a date or a name read wrong is corrected in place, the original untouched ([your documents](/docs/engramma/documents/)). The sync rules change: update every device together.
+**Now — 0.7.7-beta.4.** Review invoice tables beside the original PDF. Correct text and cells in one pass, then search the saved changes. [Reprocess an existing document](/docs/engramma/documents/) to try the new extraction.
 
 **Since 0.7.6-beta.1, running in the background for everyone.** `engramma app` and `engramma self update` now offer the background service to people who upgraded, and remember a no ([`service`](/docs/engramma/cli-reference/#service)). Notes you accept in the app are found by meaning too, a correction that only adds a `[[link]]` is accepted, and on macOS the service gives the model's memory back a minute after its last write.
 

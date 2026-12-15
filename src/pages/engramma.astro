@@ -15,13 +15,26 @@ import {
 
 <Site
 	title="Engramma — An Open-Source Local Memory Engine"
-	description="A local memory engine in Rust with optional multilingual embeddings, graph search, temporal facts, signed proposals, and a replayable hash-chained log."
+	description="A local memory engine in Rust with optional multilingual embeddings, document search, invoice tables, temporal facts, signed proposals, and a replayable hash-chained log."
 	ogDescription="One local memory for every assistant, with embedded multilingual search, source history, approval policies, and verifiable changes."
 >
 	<EngrammaHero client:load />
 	<EngrammaWhy />
 	<EngrammaVideo client:visible />
 	<EngrammaTour client:visible />
+	<section class="border-t border-border bg-background py-16 sm:py-20" id="engramma-documents">
+		<div class="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
+			<div>
+				<p class="mb-3 font-mono text-sm text-primary">Documents</p>
+				<h2 class="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Check an invoice against the PDF</h2>
+				<p class="my-5 leading-relaxed text-muted-foreground">Compare quantities, discounts and amounts row by row. Correct text and table cells together, then search the saved page. The original stays untouched.</p>
+				<a class="font-medium text-primary underline underline-offset-4" href="/docs/engramma/documents/">Learn how to reprocess a document</a>
+			</div>
+			<a href="/engramma/invoice-en.webp">
+				<img class="w-full rounded-xl border border-border shadow-sm" src="/engramma/invoice-en.webp" width="1352" height="948" loading="lazy" alt="View full size. An example invoice beside the table extracted by Engramma, with a discount on the first row." />
+			</a>
+		</div>
+	</section>
 	<EngrammaBody />
 	<EngrammaEmbeddingStory client:visible />
 	<section class="border-t border-border bg-background py-20 sm:py-24" id="engramma-terminal">

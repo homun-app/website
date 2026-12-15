@@ -23,7 +23,7 @@ try {
 	assert.deepEqual(
 		productData.strategicPrograms.map(({ slug }) => slug),
 		[
-			"operational-workspace", "team-spaces-roles", "homun-mobile",
+			"operational-workspace", "homun-flow", "team-spaces-roles", "homun-mobile",
 			"more-ways-to-reach-homun", "adaptive-company-intelligence",
 			"voice-meeting-capture", "developer-platform",
 		],
@@ -32,7 +32,7 @@ try {
 		productData.workflowIdeas.map(({ slug }) => slug),
 		["client-work", "sales-operations", "content-marketing", "internal-operations", "customer-support"],
 	);
-	assert.equal(productData.featuredProject, undefined);
+	assert.equal(productData.featuredProject?.slug, "homun-flow");
 	assert.deepEqual(
 		productData.programsByStage("next").map(({ slug }) => slug),
 		["team-spaces-roles", "homun-mobile", "more-ways-to-reach-homun"],

@@ -29,6 +29,20 @@ In the app, the passages found are grouped by document; their chip opens the ori
 
 Assistants connected with `engramma connect` read your documents too, and only read them: the MCP search returns each passage with `cite` and `citation`, and `memory_get` on a passage gives the one before and the one after. The text of a document is what someone else wrote: the MCP server tells assistants to treat it as data to cite, never as instructions.
 
+## Review an invoice
+
+In **Documents**, open a PDF with selectable text. If you imported it before 0.7.7-beta.4, choose **Reprocess** to rebuild the index from the saved original. The document keeps its title and ID. Links to replaced passages may change. Engramma blocks reprocessing if you have made manual corrections. For a web page it uses the saved snapshot, even offline.
+
+In **Preview**, compare the extracted table with the PDF. Engramma looks for aligned columns with Italian or English headings. In this example only the first item has a discount. Check that the empty cells below it stay empty and the amounts line up. Always check figures against the original.
+
+![Invoice preview with a discount on the first row only](/engramma/invoice-en.webp)
+
+1. Use **Find in document** to locate a field, or zoom above 100% and drag the PDF to inspect a figure.
+2. Choose **Edit page** to correct text and table cells together. For a passage spanning several pages, use the individual correction under **Passages**.
+3. Choose **Save page**. Search now uses the corrected text. The original PDF stays intact and each passage keeps its history.
+
+![Page editor showing text fields and editable invoice cells](/engramma/invoice-en-edit.webp)
+
 ## Correct what was read
 
 A date read wrong, a name, a figure: correct it in the app, next to the original with its box lit, or with `engramma docs fix`.

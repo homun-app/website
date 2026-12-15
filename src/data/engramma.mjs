@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.7-beta.1";
+const VERSION = "0.7.7-beta.4";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -283,7 +283,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Your documents, cited page by page", body: "PDF, Office files and web pages become passages you search next to your memory, each with its page and section. The app opens the original with the passage lit, and you correct what was read without touching the file.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Review invoices page by page", body: "Search PDFs, Office files and web pages alongside your notes. Compare invoice rows with the original PDF and save corrections to text and table cells together.", href: ENGRAMMA_RELEASE.releaseUrl },
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
