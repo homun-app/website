@@ -1,15 +1,17 @@
-### connect
-Find the MCP clients on this computer and connect them, each with its own identity of tool (v0.7.0.1)
+Configure MCP clients. With --yes, name both --client and --cells to authorize a new tool in the free preset. Otherwise review requests in Permissions
 
 Usage: engramma connect [OPTIONS]
 
 Options:
       --client <CLIENT>  Only these clients, by id (comma-separated)
       --root <ROOT>      Data root (default: ~/.engramma)
-      --cell <CELL>      Cell to operate on (default: "default") [default: default]
+      --cell <CELL>      Cell to operate on (default: "default", or "docs" for `engramma docs`)
       --cells <CELLS>    The memory the assistants read (comma-separated; the `default` cell)
       --json             Stable JSON output
       --no-propose       The assistants only read: no proposals
+      --propose          Allow proposals on memory cells, subject to their existing policy
+      --hooks            Install the Claude Code hooks (inject note index on session start)
+      --no-hooks         Only the entries: no hooks in the assistants that have them (Claude Code)
       --yes              Skip the questions (for scripts)
       --dry-run          Show what would be written, change nothing
       --status           Say what is connected, change nothing

@@ -3,6 +3,8 @@ title: Install
 slug: docs/engramma/install
 ---
 
+> **Already have a memory?** [Read the upgrade steps](#upgrading-a-v1-archive) before installing. The short installer stops when it detects an existing installation. Custom roots may go undetected.
+
 Engramma ships as a single `engramma` binary. The shell installer downloads the right archive for your platform, checks its sha256, and puts the binary in cargo's bin directory (`$HOME/.cargo/bin`, created if missing).
 
 ```sh
@@ -20,6 +22,56 @@ curl -LsSf https://homun.app/engramma/install.sh | sh
 
 The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a terminal (CI, a container) the script installs, prints the command to run, and exits; `sh -s -- --no-setup` (or `ENGRAMMA_NO_SETUP=1`) installs without the setup. Installed with the long form, run `engramma setup` yourself — it can be run again whenever you like, and says what is already in place.
 
+## Upgrading a v1 archive
+
+If you already use Engramma, stop clients, services, automatic restarts and replication before replacing the binary. Keep a separate protected backup. Install 0.8.0-beta.1 without setup using the versioned installer below. For a trusted local v1 permissions registry on one computer, rehearse on synthetic data first. Replace ./vecchia with your existing root and choose unused paths for the new root and backup.
+
+**The backup includes plaintext keys and configuration.** Keep it private. To restore an existing backup use `recover-archive`.
+
+### Before you begin
+1. Close assistants, hooks, apps and services. Suspend automatic restarts and replication.
+2. Run the commands from a directory outside the memory.
+3. Choose two new, distinct paths, in existing private directories, outside the source.
+
+### 1 · Preview
+Lists source cells and size. Does not modify the archive.
+
+```sh
+engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza
+```
+
+### 2 · Apply and retire
+**This permanently retires the source.** Verify the paths and keep all processes stopped. The command checks both copies before retirement.
+
+```sh
+engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza --apply-and-retire
+```
+
+### What the procedure does
+- Checks space, open files (via system `lsof`) and the absence of transaction files. Rejects links, special files and non-UTF-8 internal paths.
+- Estimated space: one full copy per destination plus 64 MiB per volume. **Space is not reserved.**
+- Requires local filesystems with reliable SQLite locking.
+- The process check is a point-in-time snapshot: you must still prevent restarts during the pass.
+
+### When done
+- Use the new root explicitly. Review permissions and configure new keys.
+- Client entries and default paths remain unchanged. No redirection or restart is automatic.
+
+### If interrupted
+1. Keep services stopped. A folder with `.migration-pending` is locked: **do not manually remove** that file, SQLite files or temporary directories.
+2. Check the state:
+
+```sh
+engramma --root ./vecchia grants list
+```
+
+Next steps
+- **Registry still v1** → repeat the migration from the source using two new paths.
+- **Retired and destination locked** → use `recover-archive` on the verified copy, targeting another new path.
+- **Unclear state** → keep all copies and stop.
+
+No automatic restore of old authorisations. Never replace the files of an open memory.
+
 ## Updates
 
 On a terminal, Engramma says when a newer version is out — `engramma <new> is out (you have <old>) — engramma self update` — and, when the new version changes the sync rules, that every device must update. `engramma self update` installs it with the installer of the release, in the same place; `engramma self update --check` only says whether there is one. A binary that the installer did not put there (`cargo install`, a build of the source) has no receipt: `self update` says so and names the command to use instead. What the check sends, and how to turn it off: [privacy](/docs/engramma/privacy/).
@@ -28,11 +80,11 @@ On a terminal, Engramma says when a newer version is out — `engramma <new> is 
 
 | Platform | Status |
 |---|---|
-| macOS arm64 (Apple Silicon) | **shipped** — the test suite runs on it in CI; the release binary was exercised by hand (`init`, `add`, `search`, `verify`, MCP handshake) |
+| macOS arm64 (Apple Silicon) | **shipped** — verified locally on Apple Silicon; the release binary was exercised by hand (`init`, `add`, `search`, `verify`, MCP handshake) |
 | Linux arm64 (glibc) | **shipped** — built on a native arm runner; test suite in CI; the binary exercised by hand in Docker |
 | Linux x86_64 (glibc) | **shipped** — test suite in CI; the binary exercised by hand in Docker |
 | Windows (WSL2) | **runs the Linux binary inside WSL2** — a weekly CI job runs the release-built binary inside WSL; the app and the assistants tried by hand ([below](#windows-inside-wsl2)) |
-| macOS Intel | not shipped — its CI job is exploratory (non-blocking); it enters when it turns green and blocking |
+| macOS Intel | not shipped — outside the release matrix |
 | Windows (native) | not shipped — the engine does not compile there yet (Unix-only APIs in the sync and MCP layers) |
 
 The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu 22.04+, Debian 12+, Fedora 36+). RHEL 9 and its rebuilds ship 2.34 and are not covered: build from source there.

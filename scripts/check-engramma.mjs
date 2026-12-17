@@ -257,3 +257,23 @@ assert.ok(rule[1].includes('Cache-Control "no-cache"'), "install.sh must not sta
 assert.ok(brand.ENGRAMMA_LETTERS?.[0]);
 assert.ok(readFileSync("src/assets/brand/engramma-wordmark-light.svg", "utf8").includes(brand.ENGRAMMA_LETTERS[0]));
 console.log("Engramma product page contract passed");
+
+// An upgrade must stop before downloading anything if setup would run.
+// Mock curl in the shell so the check can never contact GitHub.
+for (const existing of ["archive", "binary", "fresh"]) {
+	const probe = spawnSync("sh", ["-c", `
+		set -eu
+		HOME=$(mktemp -d)
+		export HOME
+		trap 'rm -rf "$HOME"' 0
+		curl() { exit 77; }
+		case "$1" in
+			archive) mkdir "$HOME/.engramma" ;;
+			binary) mkdir -p "$HOME/.cargo/bin" && touch "$HOME/.cargo/bin/engramma" ;;
+		esac
+		set --
+		( . ./dist/engramma/install.sh )
+	`, "probe", existing], { env: { PATH: "/usr/bin:/bin" }, encoding: "utf8" });
+	assert.equal(probe.status, existing === "fresh" ? 77 : 1, probe.stderr);
+	if (existing !== "fresh") assert.match(probe.stderr, /upgrading-a-v1-archive/);
+}

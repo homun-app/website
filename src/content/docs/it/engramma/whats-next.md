@@ -3,7 +3,7 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.7-beta.4** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.1** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
 
 **Disponibile**
 - Dentro Homun: note leggibili con fonti, date e quarantena, sul tuo computer.
@@ -19,7 +19,7 @@ Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.7.7-beta.4** �
 - In background per tutti: `engramma app` e `engramma self update` propongono il servizio anche a chi ha aggiornato, e si ricordano un no. Le note accettate nell'app si trovano anche per significato, una correzione che aggiunge solo un `[[collegamento]]` viene accettata, e su macOS il servizio restituisce la memoria del modello un minuto dopo l'ultima scrittura.
 
 **Dopo**
-- Anche le scansioni (il prossimo): le pagine scansionate e le foto di pagine lette sul tuo computer (OCR), con le parole incerte da correggere; poi i fatti tratti dai documenti, ognuno con la sua citazione.
+- Estrarre dai documenti fatti con citazioni.
 - Altre piattaforme: Windows nativo e i Mac Intel, quando le loro build passano tutti i test.
 - Le firme di ogni strumento e del telefono: ogni richiesta all'API locale porta la chiave dello strumento che la manda, e le passkey firmano i permessi; per restringerli serve la tua presenza, per allargarli la passkey dell'amministratore.
 - Organizzazioni: una memoria condivisa per il team, con regole firmate su chi può leggere, proporre e scrivere; la memoria personale resta solo tua.

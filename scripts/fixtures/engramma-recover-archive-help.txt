@@ -1,0 +1,13 @@
+Preview or restore a stopped offline backup into a NEW --root
+
+Usage: engramma recover-archive [OPTIONS] <BACKUP>
+
+Arguments:
+  <BACKUP>
+
+Options:
+      --apply        Create the isolated copy after reviewing the plan
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help

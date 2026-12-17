@@ -3,7 +3,17 @@ title: I tuoi documenti
 slug: it/docs/engramma/documents
 ---
 
-Apri **Documenti** e trascina un PDF, un file Word, PowerPoint o Excel. Per salvare una pagina web incolla il suo indirizzo. Engramma conserva l’originale e divide il testo in passaggi ricercabili. Le scansioni e le foto senza testo selezionabile restano in attesa dell’OCR.
+Apri **Documenti** e trascina un PDF, un file Word, PowerPoint o Excel. Per salvare una pagina web incolla il suo indirizzo. Engramma conserva l’originale e divide il testo in passaggi ricercabili.
+
+## Riconoscere una scansione
+
+In Impostazioni controlla le risorse e i componenti locali. Fast nel browser include italiano e inglese. Latin richiede modelli separati e `pdftoppm` di Poppler. Il visualizzatore segnala anche le pagine con il solo piè di pagina digitale. Controlla ogni proposta accanto al PDF.
+
+Con i componenti OCR locali installati, seleziona una tabella nella scansione e avvia il riconoscimento. Confronta la bozza con il PDF, controlla importi mancanti e righe unite e conferma il testo da indicizzare.
+
+## Accesso degli assistenti
+
+Un nuovo collegamento legge solo la cella predefinita. Via stdio puoi cercare insieme nelle celle autorizzate di note e documenti. Il profilo locale di prova per i PDF richiede una cartella approvata e il permesso separato `importpdf`. Lo stesso documento può avere più origini. Revocare la cartella lascia la copia salvata soggetta ai permessi della memoria.
 
 ## Ritrovare un documento
 

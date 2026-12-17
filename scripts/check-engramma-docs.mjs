@@ -86,6 +86,13 @@ for (const path of ["scripts/fixtures/engramma-session.txt", "scripts/fixtures/e
 const connectHelp = readFileSync("scripts/fixtures/engramma-connect-help.txt", "utf8");
 assert.match(connectHelp, /^Usage: engramma connect\b/m);
 for (const [, flag] of connectHelp.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
+const betaCommands = new Set(["agent-key", "migrate-archive", "recover-archive", "mcp"]);
+for (const command of betaCommands) {
+ const capture = readFileSync("scripts/fixtures/engramma-" + command + "-help.txt", "utf8");
+ assert.ok(capture.includes("Usage: engramma " + command + " "));
+ assert.doesNotMatch(capture, /\/(Users|home)\//);
+ for (const [, flag] of capture.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
+}
 assert.ok(commands.size > 30, "the fixture must carry the whole command surface");
 assert.ok(options.size > 30, "the fixture must carry the options");
 
@@ -188,7 +195,7 @@ for (const file of pages) {
 	for (const [, invocation] of markdown.matchAll(/`engramma ([a-z][\w-]*(?: [a-z][\w-]*)?)/g)) {
 		const words = invocation.split(" ");
 		const chain = words.join(" ");
-		const known = commands.has(chain) || commands.has(words[0]) || words[0] === "connect";
+		const known = commands.has(chain) || commands.has(words[0]) || words[0] === "connect" || betaCommands.has(words[0]);
 		assert.ok(known, `${file}: cites \`engramma ${chain}\`, which the binary does not have`);
 		citations++;
 	}
