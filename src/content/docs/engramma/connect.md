@@ -8,6 +8,8 @@ The short installer ends in `engramma setup`, which runs this step for you ([ins
 
 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Homun connect over **stdio**; ChatGPT and claude.ai — which only reach remote HTTPS servers — connect over **HTTP**, through a tunnel you choose, with OAuth 2.1.
 
+**Upgrading?** [Migrate a v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive) before reconnecting. A label alone no longer starts a local server.
+
 ## One command
 
 ```sh
@@ -18,11 +20,11 @@ engramma connect
 
 - It writes through the client's own command when the client has one (`claude mcp add`, `codex mcp add`, `code --add-mcp`, `opencode mcp add`), and into the client's file otherwise: only the `engramma` entry changes, the other servers stay as they are, a copy `.bak` sits beside the file, and a file that is not plain JSON is never rewritten.
 - The entry points at the absolute path of the binary that ran `connect` — the one thing a web page cannot know.
-- Each client is a tool with an identity of its own, `--actor <client>`: it may **read** the cells you chose and **propose** notes, which wait for your decision. Never write: that is yours to give, with `engramma grants concede`. `--no-propose` connects it read-only; `--cells` picks the cells.
+- Managed connections start with read access to the default cell. Choose cells with `--cells`. Proposals require `--propose` and a compatible cell policy. Use `--hooks` to opt into Claude Code hooks. Changing the archive, binary, cells or credential removes incompatible managed hooks. Check custom settings and restart the client.
 - Inside WSL (0.7.2-beta.1 and newer) it also reaches the apps installed on Windows — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — shown as `Cursor (Windows)` and so on. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`: [Windows, inside WSL2](/docs/engramma/install/#windows-inside-wsl2).
 - Run again, it changes nothing and says so. An `engramma` entry that points at another binary is shown, and replaced only when you confirm.
 
-Without a terminal it shows its plan and stops (exit 2): `--yes` connects them all, `--client a,b` only those, `--dry-run` prints the diff of every file it would write and writes nothing. If the data root is not there yet, `connect` creates it as `engramma init` does.
+Preview with `engramma connect --dry-run`. Automatic discovery with `--yes` leaves requests in Permissions. In the free preset, authorizing a new tool unattended requires explicit `--client` and `--cells`. Managed installations require approval.
 
 ```sh
 engramma connect --client claude-code     # one client
@@ -36,22 +38,20 @@ A new cell refuses proposals until you open it (`write: off` is the default poli
 
 ## By hand
 
-Local clients use the `default` cell, the one `engramma init` creates: a cell that does not exist is an error. Read-only first:
+Each local process needs an actor and a private key file. For example, register a tool with `engramma grants tool add reader`, assign its profile in Permissions and obtain the path with `engramma agent-key reader`. Substitute the path for FILE. Protect the file and backups. Give each assistant its own identity and key.
 
 ```sh
-engramma mcp --cells default
+engramma mcp --cells default --actor reader --agent-key FILE
 ```
 
-Five tools, none of them writes: `memory_search`, `memory_get`, `memory_neighbors`, `memory_tags`, `memory_timeline`. Every result carries its explanation and its source; quarantined notes never appear. With `--write default --actor <name>` a sixth tool appears, `memory_propose`: the assistant may *propose* a fact — it lands in the queue, the search does not see it, until you or a reviewer you configured decide ([policies and reviewers](/docs/engramma/policies-and-reviewers/)). No tool ever confirms, deletes or changes a policy.
-
-The actor comes from the configuration, never from what the client says it is: `--actor claude-code` signs `mcp:claude-code`.
+Search without a cell covers currently readable cells in the launch scope, including documents. Grants for adding, editing and importing are separate. Check Permissions for active sessions and remaining actions. Older processes can escape detection.
 
 ## The eight local clients, by hand
 
 **Claude Code** — terminal:
 
 ```sh
-claude mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default
+claude mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor claude-code --agent-key FILE
 ```
 
 The default scope is the current project; `--scope user` makes the server available in every project.
@@ -63,7 +63,7 @@ The default scope is the current project; `--scope user` makes the server availa
   "mcpServers": {
     "engramma": {
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default"]
+      "args": ["mcp", "--cells", "default", "--actor", "claude-desktop", "--agent-key", "FILE"]
     }
   }
 }
@@ -79,7 +79,7 @@ The configuration takes absolute paths only. Quit and restart the app after savi
     "engramma": {
       "type": "stdio",
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default"]
+      "args": ["mcp", "--cells", "default", "--actor", "cursor", "--agent-key", "FILE"]
     }
   }
 }
@@ -93,7 +93,7 @@ The configuration takes absolute paths only. Quit and restart the app after savi
     "engramma": {
       "type": "stdio",
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default"]
+      "args": ["mcp", "--cells", "default", "--actor", "vscode", "--agent-key", "FILE"]
     }
   }
 }
@@ -104,7 +104,7 @@ The older `.vscode/mcp.json` uses a format that retires in February 2027.
 **Codex** — terminal:
 
 ```sh
-codex mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default
+codex mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor codex --agent-key FILE
 ```
 
 It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma --url https://memory.example.net/mcp`, then `codex mcp login engramma`.
@@ -116,7 +116,7 @@ It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma
   "mcpServers": {
     "engramma": {
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default"]
+      "args": ["mcp", "--cells", "default", "--actor", "gemini", "--agent-key", "FILE"]
     }
   }
 }
@@ -131,14 +131,14 @@ It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma
     "servers": {
       "engramma": {
         "type": "local",
-        "command": ["/Users/you/.cargo/bin/engramma", "mcp", "--cells", "default"]
+        "command": ["/Users/you/.cargo/bin/engramma", "mcp", "--cells", "default", "--actor", "opencode", "--agent-key", "FILE"]
       }
     }
   }
 }
 ```
 
-Or from the terminal: `opencode mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default`.
+Or from the terminal: `opencode mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor opencode --agent-key FILE`.
 
 **Homun** needs no configuration: Engramma is its memory, in process.
 

@@ -211,12 +211,13 @@ export function EngrammaInstallSection() {
   return (
     <section className="border-t border-border bg-background py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <SectionIntro eyebrow="Install" title="Start a memory in a minute." description={`Single Rust binary for ${ENGRAMMA_PLATFORMS_LINE}. Memory written by this beta opens in every later release.`} />
+        <SectionIntro eyebrow="Install" title="Start a memory in a minute." description={`Single Rust binary for ${ENGRAMMA_PLATFORMS_LINE}. Already using Engramma? Stop your clients and review the offline migration before upgrading.`} />
         <div className="panel-surface overflow-hidden rounded-2xl">
+          <p className="px-5 pt-4 text-sm"><a className="text-brand-engramma underline" href="/docs/engramma/install/#upgrading-a-v1-archive">Read the v1 migration guide before replacing your binary</a></p>
           <div className="flex items-center justify-between border-b border-border px-5 py-3"><span className="font-mono text-xs text-muted-foreground">Terminal · macOS &amp; Linux</span><Button onClick={copyInstall} size="sm" type="button" variant="ghost">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}{copied ? "Copied" : "Copy"}</Button></div>
           <code className="block overflow-x-auto bg-foreground p-5 font-mono text-sm leading-relaxed text-background">{ENGRAMMA_INSTALL_COMMAND}</code>
           <p className="p-5 text-xs leading-relaxed text-muted-foreground">
-            A beta: {ENGRAMMA_RELEASE.version}. The macOS binary is not signed yet; the terminal installer above is not blocked by Gatekeeper.{" "}
+            A beta: {ENGRAMMA_RELEASE.version}. The Mac release uses a maintainer signature. Gatekeeper may warn because Apple has not notarized it.{" "}
             <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.installerUrl} rel="noreferrer" target="_blank">The installer</a> ·{" "}
             <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.releaseUrl} rel="noreferrer" target="_blank">Release notes</a>
           </p>

@@ -1,0 +1,14 @@
+Migrate a stopped v1 archive to a NEW --root, saving a separate private backup
+
+Usage: engramma migrate-archive [OPTIONS] --backup <BACKUP> <SOURCE>
+
+Arguments:
+  <SOURCE>
+
+Options:
+      --backup <BACKUP>
+      --root <ROOT>       Data root (default: ~/.engramma)
+      --apply-and-retire  Confirm clients and automatic restarts are stopped. Verify both copies then retire SOURCE
+      --cell <CELL>       Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json              Stable JSON output
+  -h, --help              Print help

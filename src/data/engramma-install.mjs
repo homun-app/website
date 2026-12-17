@@ -29,6 +29,16 @@ for arg in "$@"; do
 done
 shift "$n"
 
+# A previous installation can own an active v1 registry. Do not start setup
+# automatically on it. Custom roots still need an explicit operator check.
+if [ -e "$HOME/.engramma" ] || [ -e "\${CARGO_HOME:-$HOME/.cargo}/bin/engramma" ] || command -v engramma >/dev/null 2>&1; then
+  echo "Existing installation detected. Stop clients and review https://homun.app/docs/engramma/install/#upgrading-a-v1-archive before upgrading." >&2
+  if [ "$setup" = 1 ]; then
+    echo "After review, use --no-setup to install only the binary." >&2
+    exit 1
+  fi
+fi
+
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 curl --proto '=https' --tlsv1.2 -LsSf "$installer" -o "$tmp"
@@ -46,6 +56,10 @@ if [ "$setup" = 1 ] && ( : </dev/tty >/dev/tty ) 2>/dev/null; then
 	echo
 	exec "$bin" setup </dev/tty >/dev/tty 2>&1
 fi
-echo "Installed. Run: $bin setup"
+if [ "$setup" = 1 ]; then
+  echo "Installed. Run: $bin setup"
+else
+  echo "Installed $bin without setup. Check archive compatibility before starting."
+fi
 `;
 }

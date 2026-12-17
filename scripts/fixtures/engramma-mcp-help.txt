@@ -1,0 +1,19 @@
+Start the MCP server (stdio, or HTTP with --http)
+
+Usage: engramma mcp [OPTIONS]
+
+Options:
+      --agent-key <AGENT_KEY>          Private launch file from connect or agent-key (stdio only)
+      --root <ROOT>                    Data root (default: ~/.engramma)
+      --cell <CELL>                    Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --import-source <IMPORT_SOURCE>  Opt into PDF import from an owner-approved source (stdio only)
+      --direct                         Enable versioned note writes on a dedicated local stdio connection
+      --json                           Stable JSON output
+      --cells <CELLS>                  Exposed cells (comma-separated; without this flag no cell is exposed)
+      --write <WRITE>                  Cells that also accept PROPOSALS through `memory_propose` (comma-separated; a subset of --cells)
+      --actor <ACTOR>                  The label of this server's tool, `mcp:<actor>`: who signs the proposals (required with --write) and whose concessions `memory_grants` shows (v0.7.0: an identity for the reads too). stdio only: over HTTP the actor is the grant's label
+      --http <HTTP>                    Serve over HTTP on this loopback address instead of stdio (v0.5.2): `--http 127.0.0.1:8787`
+      --public-url <PUBLIC_URL>        The https URL the tunnel publishes for this server (required with --http)
+      --allow-dcr                      Accept RFC 7591 dynamic client registration (off by default)
+      --compat <COMPAT>                Client compatibility shims: `chatgpt` adds the fixed-schema `search`/`fetch` tools its connectors want
+  -h, --help                           Print help

@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.7.7-beta.4";
+const VERSION = "0.8.0-beta.1";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -283,7 +283,7 @@ export const ENGRAMMA_ROADMAP = {
 	now: {
 		label: "Now",
 		releases: [
-			{ version: `${VERSION.split("-")[0]} · beta`, title: "Review invoices page by page", body: "Search PDFs, Office files and web pages alongside your notes. Compare invoice rows with the original PDF and save corrections to text and table cells together.", href: ENGRAMMA_RELEASE.releaseUrl },
+			{ version: `${VERSION.split("-")[0]} · beta`, title: "Search notes and documents together", body: "Review OCR tables before saving and choose which cells each assistant can read. Upgrading from a v1 permissions registry requires an offline migration.", href: ENGRAMMA_RELEASE.releaseUrl },
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
@@ -293,11 +293,11 @@ export const ENGRAMMA_ROADMAP = {
 	next: {
 		label: "Next",
 		releases: [
-			{ version: "next", title: "Scans too", body: "Scanned pages and photos of pages read on your computer (OCR), with the uncertain words shown for you to correct; then facts drawn from your documents, each with its citation." },
+			{ version: "next", title: "Facts from documents", body: "Review facts drawn from your documents, each with a citation." },
 			{ version: "planned", title: "Signed by each tool and your phone", body: "Every request to the local API carries the key of the tool that sent it, and passkeys sign the permissions: narrowing needs you present, widening needs the admin’s passkey.", href: DESIGN },
 			{ version: "planned", title: "Organizations", body: "Shared memory with signed rules: who reads, proposes, writes. Personal memory stays yours.", href: DESIGN },
 			{ version: "planned", title: "Protection at rest", body: "Encrypted company memory, keys on lease, device revocation.", href: DESIGN },
-			{ version: "0.8", title: "Engramma server", body: "Many spaces in one service, SSO, optional control panel, read audit.", href: DESIGN },
+			{ version: "planned", title: "Engramma server", body: "Many spaces in one service, SSO, optional control panel, read audit.", href: DESIGN },
 			{ version: "0.9", title: "Cluster", body: "Replicas, placement, backups to object storage.", href: DESIGN },
 		],
 	},

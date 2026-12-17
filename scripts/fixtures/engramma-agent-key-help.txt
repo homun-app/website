@@ -1,0 +1,13 @@
+Get a private launch file for an existing local agent (no grants)
+
+Usage: engramma agent-key [OPTIONS] <LABEL>
+
+Arguments:
+  <LABEL>
+
+Options:
+      --root <ROOT>  Data root (default: ~/.engramma)
+      --rotate       Invalidate the previous key, including running sessions
+      --cell <CELL>  Cell to operate on (default: "default", or "docs" for `engramma docs`)
+      --json         Stable JSON output
+  -h, --help         Print help

@@ -3,6 +3,8 @@ title: Compatibility
 slug: docs/engramma/compatibility
 ---
 
+The cell format and the permissions registry have separate versions. In 0.8.0-beta.1, [migrate an active v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive). Local launchers need an identity and its credential. Avoid mixed versions.
+
 The promise Engramma makes to whoever trusts it with a memory. Every line below says only what the code already guarantees, and beside it the test that proves it: a promise without a test is not there. If a future change must break one of these lines, it is announced in the `CHANGELOG.md` with the version that does it.
 
 ## The cells
@@ -35,7 +37,7 @@ Two devices with different protocol versions **refuse each other** before a sing
 
 ## The MCP contract
 
-The tool names and arguments are stable across the beta series: `memory_search`, `memory_get`, `memory_neighbors`, `memory_tags`, `memory_timeline` (read), `memory_propose` (write, only with `--write`) and, since 0.7.0, `memory_grants` and `memory_request_grant` (a tool reads its own permissions and asks for more; no tool grants). A breaking change is announced in the `CHANGELOG.md` before it ships. The proof: `crates/engramma-cli/tests/mcp.rs` pins the `tools/list` — every tool, with its schema — and the cell isolation.
+Local MCP tools depend on the granted actions and launch options. See [Connect](/docs/engramma/connect/) before reusing a configuration.
 
 ## What is *not* promised
 
