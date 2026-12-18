@@ -3,7 +3,7 @@ title: Compatibility
 slug: docs/engramma/compatibility
 ---
 
-The cell format and the permissions registry have separate versions. In 0.8.0-beta.2, [migrate an active v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive). Local launchers need an identity and its credential. Avoid mixed versions.
+The cell format and the permissions registry have separate versions. In 0.8.0-beta.3, [migrate an active v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive). Local launchers need an identity and its credential. Avoid mixed versions.
 
 The promise Engramma makes to whoever trusts it with a memory. Every line below says only what the code already guarantees, and beside it the test that proves it: a promise without a test is not there. If a future change must break one of these lines, it is announced in the `CHANGELOG.md` with the version that does it.
 

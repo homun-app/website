@@ -9,7 +9,7 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.7.7-beta.4/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.3/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
@@ -24,11 +24,19 @@ The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a 
 
 ## Upgrading a v1 archive
 
-If `engramma app` reports `legacy or invalid registry`, the permissions registry may still be v1 or may be invalid. Engramma 0.8 requires v2. Updating the executable leaves the archive unchanged. Keep `grants.db` intact. If the preview below fails, stop and check the reported problem before proceeding.
+If an older version reports `legacy or invalid registry`, leave `grants.db` intact. The guided upgrade requires a valid v1 registry on a trusted local computer. Rehearse on synthetic data first.
 
-If you already use Engramma, stop clients, services, automatic restarts and replication before replacing the binary. Keep a separate protected backup. Install 0.8.0-beta.2 without setup using the versioned installer below. For a trusted local v1 permissions registry on one computer, rehearse on synthetic data first. Replace ./vecchia with your existing root and choose unused paths for the new root and backup.
+1. Stop assistants, hooks, services, automatic restarts and replication. Keep a separate protected backup.
+2. Install 0.8.0-beta.3 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
+3. Check the path, size and cell count. Press Enter to cancel. **Typing `y` authorizes permanent retirement of v1** after the backup is verified. The new memory opens at the same path.
 
-**The backup includes plaintext keys and configuration.** Keep it private. To restore an existing backup use `recover-archive`.
+The adjacent `.engramma-upgrade-…` folder holds the verified `backup` and, on success, the retired `previous` archive. **Keep both private. They contain plaintext keys and settings.** Only cells, referenced originals and the permissions registry move into active use. Access is suspended. Review permissions and configure connections, settings and sync again. The service stays stopped.
+
+The beta.3 `engramma self update` command also offers migration before checking for updates. Check-only requests skip migration. If activation is interrupted after retirement, keep services stopped and use `recover-archive` with the verified backup and a fresh destination. Never remove a lock file to force the archive open.
+
+## Manual migration to a different path
+
+For a separate destination, replace ./vecchia with your existing root and choose unused paths for the new root and backup.
 
 ### Before you begin
 1. Close assistants, hooks, apps and services. Suspend automatic restarts and replication.
@@ -50,7 +58,7 @@ engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza --apply-a
 ```
 
 ### What the procedure does
-- Checks space, open files (via system `lsof`) and the absence of transaction files. Rejects links, special files and non-UTF-8 internal paths.
+- Checks space, open files (via system `lsof`) and the absence of pending writes. Rejects links, special files and non-UTF-8 internal paths.
 - Estimated space: one full copy per destination plus 64 MiB per volume. **Space is not reserved.**
 - Requires local filesystems with reliable SQLite locking.
 - The process check is a point-in-time snapshot: you must still prevent restarts during the pass.
@@ -107,9 +115,9 @@ The whole guide, with what to do when the browser does not open or `connect` can
 
 ## Apple Silicon and Gatekeeper
 
-Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.2/docs/macos-release.md).
+Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.3/docs/macos-release.md).
 
-If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.2) again. Keep Gatekeeper enabled.
+If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.3) again. Keep Gatekeeper enabled.
 
 ## Build from source
 

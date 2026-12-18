@@ -18,7 +18,7 @@ Engramma is the memory inside [Homun](/), and it is the same engine you can use 
 
 [Search your documents and review an invoice](/docs/engramma/documents/)
 
-**0.8.0-beta.2** is a developer preview. [Check v1 migration requirements before upgrading](/docs/engramma/install/#upgrading-a-v1-archive).
+**0.8.0-beta.3** is a developer preview. [Check v1 migration requirements before upgrading](/docs/engramma/install/#upgrading-a-v1-archive).
 
 ## Where to go next
 

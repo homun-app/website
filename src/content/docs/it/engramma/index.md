@@ -17,11 +17,19 @@ Su Mac Apple Silicon, dalla versione 0.8.0-beta.2, l’eseguibile è firmato con
 
 ## Aggiornare un archivio v1
 
-Se `engramma app` mostra `legacy or invalid registry`, il registro dei permessi potrebbe essere ancora in formato v1 oppure non essere valido. Engramma 0.8 richiede il formato v2. Aggiornare il programma lascia invariato l’archivio. Conserva intatto `grants.db`. Se l’anteprima qui sotto fallisce, fermati e verifica la causa prima di procedere.
+Se una versione precedente mostra `legacy or invalid registry`, lascia intatto `grants.db`. La migrazione guidata richiede un registro v1 integro su un solo computer fidato. Provala prima con dati sintetici.
 
-Prima di sostituire il programma ferma assistenti, servizi, riavvii automatici e replica. Conserva una copia protetta separata. Installa la 0.8.0-beta.2 senza setup con [l’installer della versione](/docs/engramma/install/). Per un registro dei permessi v1 integro su un solo computer, prova prima su dati sintetici. Sostituisci ./vecchia con la memoria attiva e scegli percorsi liberi per nuova memoria e copia.
+1. Ferma assistenti, hook, servizi, riavvii automatici e replica. Conserva una copia protetta separata.
+2. Installa la 0.8.0-beta.3 senza setup con [l’installer della versione](/docs/engramma/install/). Da una cartella esterna alla memoria esegui `engramma app` nel terminale.
+3. Controlla percorso, dimensione e numero di celle. Invio annulla. **Con `y` autorizzi il ritiro permanente della v1** dopo la verifica della copia di sicurezza. La nuova memoria si apre allo stesso percorso.
 
-**La copia contiene chiavi e configurazioni in chiaro.** Proteggila. Per recuperare un backup esistente usa `recover-archive`.
+Nella cartella adiacente `.engramma-upgrade-…` trovi la copia verificata `backup` e, a operazione conclusa, la memoria ritirata `previous`. **Proteggile entrambe. Contengono chiavi e impostazioni in chiaro.** Nella memoria attiva passano solo le celle, gli originali referenziati e il registro dei permessi con gli accessi sospesi. Rivedi i permessi e riconfigura connessioni, impostazioni e replica. Il servizio rimane fermo.
+
+Anche `engramma self update` della beta.3 propone la migrazione prima di cercare aggiornamenti. Il solo controllo la salta. Se l’attivazione si interrompe dopo il ritiro, tieni fermi i servizi e usa `recover-archive` con il backup verificato e un percorso nuovo. Non rimuovere i file di blocco.
+
+## Migrazione manuale verso un altro percorso
+
+Sostituisci ./vecchia con la memoria attiva e scegli percorsi liberi per nuova memoria e copia.
 
 ### Prima di iniziare
 1. Chiudi assistenti, hook, app e servizi. Sospendi riavvii automatici e replica.
@@ -43,7 +51,7 @@ engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza --apply-a
 ```
 
 ### Cosa fa la procedura
-- Verifica spazio, file aperti (tramite `lsof` di sistema) e assenza di file di transazione. Rifiuta link, file speciali e percorsi interni non UTF-8.
+- Verifica spazio, file aperti (tramite `lsof` di sistema) e assenza di scritture pendenti. Rifiuta link, file speciali e percorsi interni non UTF-8.
 - Spazio stimato: una copia completa per destinazione più 64 MiB per volume. **Non è riservato.**
 - Richiede filesystem locali con blocchi SQLite affidabili.
 - La verifica dei processi è puntuale: resta necessario impedire i riavvii durante il passaggio.
