@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-18T12:00:28.114Z",
+  "contentUpdatedAt": "2026-12-18T16:50:57.904Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.4",
+      "date": "2026-12-18",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Embedded memory\n\n- Check stopped archives before backup or opening. The Node host can\n  distinguish a required offline upgrade from a blocked archive.\n- Give trusted hosts an actor-bound reader for active notes. Apply grants\n  before pagination and ranking and check again at result delivery.\n  Existing administrative APIs remain privileged.\n- Order Node permission cuts after acknowledged writes in the same\n  millisecond on open cells. Keep support for stopped pre-grant cells\n  without an existing device identity.\n- Keep sync transport active while applying permission changes. Updated\n  peers can continue comparing large archives when a second exchange\n  still leaves differences. Older peers keep their two-round limit.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-18T16:48:47Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.4"
+    },
     {
       "version": "v0.8.0-beta.3",
       "date": "2026-12-18",
