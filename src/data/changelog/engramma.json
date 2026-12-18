@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-18T05:39:47.666Z",
+  "contentUpdatedAt": "2026-12-18T12:00:28.114Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.3",
+      "date": "2026-12-18",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Guided memory upgrade\n\n- After installing this version, run `engramma app` in a terminal.\n  A stopped local v1 archive can be upgraded at its existing path with\n  one confirmation. Engramma verifies a private backup before permanently\n  retiring v1. Review permissions and configure connections and sync again.\n- The same prompt applies to `engramma update` when run by this version.\n  Scripts and check-only requests never approve a migration.\n  See [offline requirements and recovery](docs/mcp.md).\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-18T11:58:32Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.3"
+    },
     {
       "version": "v0.8.0-beta.2",
       "date": "2026-12-18",
