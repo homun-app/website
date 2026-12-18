@@ -13,9 +13,13 @@ Gli sviluppatori possono provarlo oggi con Claude e gli altri client MCP: [l'ant
 
 La documentazione completa di Engramma è in inglese: [Engramma docs](/docs/engramma/).
 
+Su Mac Apple Silicon, dalla versione 0.8.0-beta.2, l’eseguibile è firmato con Developer ID e notarizzato da Apple. Al primo avvio Gatekeeper può richiedere una connessione a internet per verificare la notarizzazione.
+
 ## Aggiornare un archivio v1
 
-Prima di sostituire il programma ferma assistenti, servizi, riavvii automatici e replica. Conserva una copia protetta separata. Installa la 0.8.0-beta.1 senza setup con [l’installer della versione](/docs/engramma/install/). Per un registro dei permessi v1 integro su un solo computer, prova prima su dati sintetici. Sostituisci ./vecchia con la memoria attiva e scegli percorsi liberi per nuova memoria e copia.
+Se `engramma app` mostra `legacy or invalid registry`, il registro dei permessi potrebbe essere ancora in formato v1 oppure non essere valido. Engramma 0.8 richiede il formato v2. Aggiornare il programma lascia invariato l’archivio. Conserva intatto `grants.db`. Se l’anteprima qui sotto fallisce, fermati e verifica la causa prima di procedere.
+
+Prima di sostituire il programma ferma assistenti, servizi, riavvii automatici e replica. Conserva una copia protetta separata. Installa la 0.8.0-beta.2 senza setup con [l’installer della versione](/docs/engramma/install/). Per un registro dei permessi v1 integro su un solo computer, prova prima su dati sintetici. Sostituisci ./vecchia con la memoria attiva e scegli percorsi liberi per nuova memoria e copia.
 
 **La copia contiene chiavi e configurazioni in chiaro.** Proteggila. Per recuperare un backup esistente usa `recover-archive`.
 

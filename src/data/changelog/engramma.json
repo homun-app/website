@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-17T18:40:10.215Z",
+  "contentUpdatedAt": "2026-12-18T05:39:47.666Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.2",
+      "date": "2026-12-18",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Apple Silicon distribution\n\n- Sign the Mac executable with Developer ID and the hardened runtime.\n  Require Apple notarization before packaging the signed binary for download.\n  The first launch may need internet access to retrieve the notarization ticket.\n- Keep the existing archive format, installer and independent maintainer signature.\n  The [offline migration requirements](docs/mcp.md) for v1 registries still apply.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-18T05:37:57Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.2"
+    },
     {
       "version": "v0.8.0-beta.1",
       "date": "2026-12-17",

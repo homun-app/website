@@ -217,7 +217,7 @@ export function EngrammaInstallSection() {
           <div className="flex items-center justify-between border-b border-border px-5 py-3"><span className="font-mono text-xs text-muted-foreground">Terminal · macOS &amp; Linux</span><Button onClick={copyInstall} size="sm" type="button" variant="ghost">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}{copied ? "Copied" : "Copy"}</Button></div>
           <code className="block overflow-x-auto bg-foreground p-5 font-mono text-sm leading-relaxed text-background">{ENGRAMMA_INSTALL_COMMAND}</code>
           <p className="p-5 text-xs leading-relaxed text-muted-foreground">
-            A beta: {ENGRAMMA_RELEASE.version}. The Mac release uses a maintainer signature. Gatekeeper may warn because Apple has not notarized it.{" "}
+            A beta: {ENGRAMMA_RELEASE.version}. The Apple Silicon executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch.{" "}
             <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.installerUrl} rel="noreferrer" target="_blank">The installer</a> ·{" "}
             <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.releaseUrl} rel="noreferrer" target="_blank">Release notes</a>
           </p>
