@@ -3,7 +3,9 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.3** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.4** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+
+Con la beta.4, due dispositivi aggiornati possono continuare il confronto se dopo due scambi restano differenze tra gli archivi. Con un dispositivo precedente resta il limite di due scambi. Per archivi grandi possono servire più sincronizzazioni.
 
 **Disponibile**
 - Dentro Homun: note leggibili con fonti, date e quarantena, sul tuo computer.
@@ -11,7 +13,7 @@ Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.3** �
 - Sincronizzazione cifrata: la stessa memoria sui tuoi dispositivi, cifrata da un capo all'altro; un relay può inoltrarla ma non leggerla, e puoi usarne uno tuo o nessuno.
 - Chi può fare che cosa: ogni strumento collegato ha una sua chiave e può solo ciò che gli concedi — quale memoria, leggere, proporre o scrivere, fino a quando. Una revoca scritta su un dispositivo arriva anche agli altri, pure a quelli rimasti offline.
 - Windows, dentro WSL2: il binario Linux gira nel Linux che Windows include; `engramma app` si apre nel browser di Windows e `engramma connect` collega anche gli assistenti installati su Windows (Claude Desktop, Cursor, VS Code, ChatGPT, Gemini CLI).
-- Claude Code ricorda in Engramma: `engramma connect` aggiunge due hook a Claude Code, così un fatto da tenere arriva alla tua memoria come proposta invece che nella memoria a file di Claude, e ogni sessione parte con un indice delle tue note.
+- Claude Code ricorda in Engramma: `engramma connect` può aggiungere due hook se li abiliti con `--hooks` a Claude Code, così un fatto da tenere arriva alla tua memoria come proposta invece che nella memoria a file di Claude, e ogni sessione parte con un indice delle tue note.
 - L'app e l'API locale: `engramma app` apre nel browser la mappa della memoria, la ricerca, le decisioni da prendere e i permessi; tutto passa da un server sul tuo computer, in HTTP, raggiungibile solo da lì.
 - Il primo avvio guidato: una riga installa Engramma e finisce in `engramma setup`, che crea la memoria, collega gli assistenti e scarica il modello di ricerca; `engramma self uninstall` toglie tutto.
 - Decidi in chat, e l'app è sempre lì: un assistente che può chiedere ti domanda «Lo salvo?» direttamente in chat, uno che non può lascia la proposta nella Coda. `engramma service` tiene l'app accesa in background, avviata al login, senza un terminale aperto.

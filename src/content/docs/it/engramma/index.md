@@ -20,12 +20,12 @@ Su Mac Apple Silicon, dalla versione 0.8.0-beta.2, l’eseguibile è firmato con
 Se una versione precedente mostra `legacy or invalid registry`, lascia intatto `grants.db`. La migrazione guidata richiede un registro v1 integro su un solo computer fidato. Provala prima con dati sintetici.
 
 1. Ferma assistenti, hook, servizi, riavvii automatici e replica. Conserva una copia protetta separata.
-2. Installa la 0.8.0-beta.3 senza setup con [l’installer della versione](/docs/engramma/install/). Da una cartella esterna alla memoria esegui `engramma app` nel terminale.
+2. Installa la 0.8.0-beta.4 senza setup con [l’installer della versione](/docs/engramma/install/). Da una cartella esterna alla memoria esegui `engramma app` nel terminale.
 3. Controlla percorso, dimensione e numero di celle. Invio annulla. **Con `y` autorizzi il ritiro permanente della v1** dopo la verifica della copia di sicurezza. La nuova memoria si apre allo stesso percorso.
 
 Nella cartella adiacente `.engramma-upgrade-…` trovi la copia verificata `backup` e, a operazione conclusa, la memoria ritirata `previous`. **Proteggile entrambe. Contengono chiavi e impostazioni in chiaro.** Nella memoria attiva passano solo le celle, gli originali referenziati e il registro dei permessi con gli accessi sospesi. Rivedi i permessi e riconfigura connessioni, impostazioni e replica. Il servizio rimane fermo.
 
-Anche `engramma self update` della beta.3 propone la migrazione prima di cercare aggiornamenti. Il solo controllo la salta. Se l’attivazione si interrompe dopo il ritiro, tieni fermi i servizi e usa `recover-archive` con il backup verificato e un percorso nuovo. Non rimuovere i file di blocco.
+Anche `engramma self update` della beta.4 propone la migrazione prima di cercare aggiornamenti. Il solo controllo la salta. Se l’attivazione si interrompe dopo il ritiro, tieni fermi i servizi e usa `recover-archive` con il backup verificato e un percorso nuovo. Non rimuovere i file di blocco.
 
 ## Migrazione manuale verso un altro percorso
 
