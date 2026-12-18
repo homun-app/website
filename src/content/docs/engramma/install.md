@@ -24,7 +24,9 @@ The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a 
 
 ## Upgrading a v1 archive
 
-If you already use Engramma, stop clients, services, automatic restarts and replication before replacing the binary. Keep a separate protected backup. Install 0.8.0-beta.1 without setup using the versioned installer below. For a trusted local v1 permissions registry on one computer, rehearse on synthetic data first. Replace ./vecchia with your existing root and choose unused paths for the new root and backup.
+If `engramma app` reports `legacy or invalid registry`, the permissions registry may still be v1 or may be invalid. Engramma 0.8 requires v2. Updating the executable leaves the archive unchanged. Keep `grants.db` intact. If the preview below fails, stop and check the reported problem before proceeding.
+
+If you already use Engramma, stop clients, services, automatic restarts and replication before replacing the binary. Keep a separate protected backup. Install 0.8.0-beta.2 without setup using the versioned installer below. For a trusted local v1 permissions registry on one computer, rehearse on synthetic data first. Replace ./vecchia with your existing root and choose unused paths for the new root and backup.
 
 **The backup includes plaintext keys and configuration.** Keep it private. To restore an existing backup use `recover-archive`.
 
@@ -103,15 +105,11 @@ curl -LsSf https://homun.app/engramma/install.sh | sh
 
 The whole guide, with what to do when the browser does not open or `connect` cannot see the Windows side: [docs/windows.md](https://github.com/homun-app/engramma/blob/main/docs/windows.md) in the repository. A native Windows build is not planned for the next releases.
 
-## macOS, said honestly
+## Apple Silicon and Gatekeeper
 
-The binaries are not signed. A binary installed with the `curl` command above does **not** get the quarantine attribute, so Gatekeeper does not block it — the terminal installer is the recommended road. A tarball downloaded **from the browser** does get it; if you go that way, clear it once:
+Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.2/docs/macos-release.md).
 
-```sh
-xattr -d com.apple.quarantine /path/to/engramma
-```
-
-Signing and notarization need an Apple Developer certificate as a repository secret — a decision still open.
+If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.2) again. Keep Gatekeeper enabled.
 
 ## Build from source
 
