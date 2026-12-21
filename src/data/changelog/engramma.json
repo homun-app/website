@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-18T16:50:57.904Z",
+  "contentUpdatedAt": "2026-12-21T15:20:23.559Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.5",
+      "date": "2026-12-21",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Documents and project sources\n\n- Import UTF-8 TXT, Markdown and CSV with line or record references.\n  Choose PDF only or all supported formats (including DOCX, XLSX, PPTX\n  and HTML) for each new folder. Existing approvals stay PDF-only.\n- Give paired tools the explicit `importdocs` profile for mixed sources.\n  Reading saved documents and permission to import remain separate.\n- Attach folders to project notes, browse and search across them, and\n  reopen a matching passage. MCP can list documents without a keyword,\n  distinguish folders by ID and optional alias, and search one folder\n  or a project without exposing private paths.\n\n- Preview and import direct files into an existing documents cell, once\n  or on demand until unlinked. Preserve saved copies, provenance and\n  version history when two folders diverge or a previous file returns.\n- Mark locally observed versions in MCP passage results. Keep cell\n  permissions separate from source approval.\n- Distinguish locally tracked copies by stable document ID in MCP\n  citations. Report linked folder counts separately from saved versions in\n  search and get, without returning folder names or paths.\n- Refuse a proposal to replace an external source before queuing it.\n  Older pending proposals can still be rejected.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-21T15:19:43Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.5"
+    },
     {
       "version": "v0.8.0-beta.4",
       "date": "2026-12-18",

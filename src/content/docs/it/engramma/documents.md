@@ -3,7 +3,7 @@ title: I tuoi documenti
 slug: it/docs/engramma/documents
 ---
 
-Apri **Documenti** e trascina un PDF, un file Word, PowerPoint o Excel. Per salvare una pagina web incolla il suo indirizzo. Engramma conserva l’originale e divide il testo in passaggi ricercabili.
+In **Documenti** puoi cercare tra PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, testo, Markdown e CSV. Per TXT, Markdown e CSV usa UTF-8. Le citazioni indicano la riga iniziale per testo e Markdown e il numero di record per i CSV. Per aggiungere un file trascinalo in Documenti. Per salvare una pagina web incolla il suo indirizzo.
 
 ## Riconoscere una scansione
 
@@ -13,7 +13,17 @@ Con i componenti OCR locali installati, seleziona una tabella nella scansione e 
 
 ## Accesso degli assistenti
 
-Un nuovo collegamento legge solo la cella predefinita. Via stdio puoi cercare insieme nelle celle autorizzate di note e documenti. Il profilo locale di prova per i PDF richiede una cartella approvata e il permesso separato `importpdf`. Lo stesso documento può avere più origini. Revocare la cartella lascia la copia salvata soggetta ai permessi della memoria.
+Un nuovo collegamento legge solo la cella predefinita. Con MCP locale puoi cercare nelle celle autorizzate di note e documenti, elencare i documenti senza parole chiave e scegliere una cartella tramite il suo identificativo. Assegna nomi distinti alle cartelle omonime per riconoscerle senza mostrare percorsi privati.
+
+Per consentire a un assistente abbinato di importare tutti i formati, apri **Permessi → Configura profilo → Personalizza per cella**. Sulla cella documentale scegli **Leggi e aggiungi tutti i formati supportati da una sorgente autorizzata** (`importdocs`). Autorizza anche la cartella per l’identificativo MCP dell’assistente. Avvia la sessione stdio con `--import-source` e il codice della sorgente. Il profilo `importpdf` resta limitato ai PDF.
+
+## Cartelle di progetto
+
+1. In **Documenti → Aggiungi cartella** scegli **Solo PDF** o **Tutti i formati supportati**. Verifica i file direttamente nella cartella. Puoi importarli una volta sola o mantenere il collegamento e scegliere **Aggiorna** quando serve.
+2. Sulla riga della cartella scegli **Progetti** e seleziona la nota. Dalla nota apri **Fonti del progetto**, cerca in tutte le cartelle e apri il passaggio trovato. Il collegamento lascia invariati i permessi.
+3. Se due cartelle contengono lo stesso PDF e ne scolleghi una, resta un’origine collegata. Se scolleghi entrambe, gli aggiornamenti si fermano. La copia conservata resta accessibile a chi può leggere la cella. Usa celle diverse per separare i lettori.
+
+Le autorizzazioni precedenti restano limitate ai PDF. Per estenderle, scollega la cartella, verifica di nuovo i file selezionando tutti i formati e ricollegala al progetto.
 
 ## Ritrovare un documento
 

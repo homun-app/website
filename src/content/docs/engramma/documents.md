@@ -3,7 +3,7 @@ title: Your documents
 slug: docs/engramma/documents
 ---
 
-Since 0.7.7-beta.1, PDF, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`) and web pages become passages you search next to your memory. Every passage knows where it came from — the document, the page, the section and the box on the page — so an answer can cite it and you can check it against the original.
+PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, plain text, Markdown and CSV become searchable passages. Use UTF-8 for TXT, Markdown and CSV. Citations point to a starting line in text or Markdown and to a record in CSV.
 
 ## Add them
 
@@ -27,7 +27,17 @@ A scan can be flagged even when the page has a digital footer. With the local OC
 
 ## Give an assistant access
 
-Local stdio search can include authorized document and note cells together. The local PDF test profile needs a named approved folder and a separate `importpdf` grant. A duplicate can have multiple origins. Revoking source access leaves the saved document under its own permissions.
+Local MCP assistants can search the note and document cells they can read, list documents without keywords and search a folder by ID. Give folders distinct names to tell them apart without revealing private paths.
+
+To let a paired assistant import mixed files, open **Grants → Configure profile → Customize by cell**. Choose **Read and add all supported formats from an approved source** (`importdocs`) for the document cell. Approve the folder for that assistant’s MCP identifier too. Start the stdio session with `--import-source` and the source code. The `importpdf` profile stays limited to PDFs.
+
+## Project folders
+
+1. In **Documents → Add folder**, choose **PDF only** or **All supported formats**. Review the files directly inside the folder. Import once or keep the folder linked for manual refreshes.
+2. On the folder row, select **Projects** and choose a note. Open **Project sources** from that note, search across folders and open a matching passage. Linking a folder grants no additional access.
+3. If two folders contain the same PDF, unlinking one leaves one linked origin. Unlinking both stops updates. The saved copy stays available to readers of its cell. Use separate cells for different audiences.
+
+Existing folder approvals stay PDF-only. To expand one, unlink the folder, review it again with all formats selected and reconnect it to the project.
 
 ## Search them, with the source
 
