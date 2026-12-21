@@ -24,7 +24,7 @@ The release artifacts on GitHub carry the CLI binaries; the module is not on npm
 
 Run `preflight` on a stopped archive before backup or opening. If it returns `MIGRATION_REQUIRED`, keep the service stopped and [upgrade offline](/docs/engramma/install/#upgrading-a-v1-archive). Opening checks the registry again and can still fail.
 
-The example below runs with owner privileges. For agent reads, the trusted host must authenticate the session, select the actor and use `engine.reader(actor)`. Keep separate archives for different people. Check permissions again before passing results to another process. See the [Node integration guide](https://github.com/homun-app/engramma/blob/v0.8.0-beta.4/docs/node.md).
+The example below runs with owner privileges. For agent reads, the trusted host must authenticate the session, select the actor and use `engine.reader(actor)`. Keep separate archives for different people. Check permissions again before passing results to another process. See the [Node integration guide](https://github.com/homun-app/engramma/blob/v0.8.0-beta.5/docs/node.md).
 
 ```ts
 const root = "/path/to/root";
@@ -43,7 +43,7 @@ await engine.close();
 Two rules that stand above the API:
 
 1. **`decide()` only from a human gesture.** The queue exists because the agent proposes and the person decides: no host code may accept a proposal on the user's behalf — not even with the best intentions.
-2. **A confirmed `external` note is read-only.** In beta.4 a replacement proposal can enter the queue, but accepting it returns `CONFLICT` and leaves the original intact.
+2. **A confirmed `external` note is read-only.** Engramma refuses proposals to replace it before they enter the queue. You can still reject pending proposals from earlier versions.
 
 The sync cycle is in the module too (`Engine.sync()`), with its events — the CLI is a shell over the same service.
 

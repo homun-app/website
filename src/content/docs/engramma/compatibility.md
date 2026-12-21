@@ -3,9 +3,9 @@ title: Compatibility
 slug: docs/engramma/compatibility
 ---
 
-The cell format and the permissions registry have separate versions. In 0.8.0-beta.4, [migrate an active v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive). Local launchers need an identity and its credential. Avoid mixed versions.
+The cell format and the permissions registry have separate versions. In 0.8.0-beta.5, [migrate an active v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive). Local launchers need an identity and its credential. Avoid mixed versions.
 
-If you embed Engramma in Node, call [preflight](https://github.com/homun-app/engramma/blob/v0.8.0-beta.4/docs/node.md) before backing up or opening a stopped archive. Continue only on `READY`. A migrated archive can open while access remains suspended. Use `engine.reader(actor)` for agent reads and bind the actor to the authenticated session.
+If you embed Engramma in Node, call [preflight](https://github.com/homun-app/engramma/blob/v0.8.0-beta.5/docs/node.md) before backing up or opening a stopped archive. Continue only on `READY`. A migrated archive can open while access remains suspended. Use `engine.reader(actor)` for agent reads and bind the actor to the authenticated session.
 
 The promise Engramma makes to whoever trusts it with a memory. Every line below says only what the code already guarantees, and beside it the test that proves it: a promise without a test is not there. If a future change must break one of these lines, it is announced in the `CHANGELOG.md` with the version that does it.
 

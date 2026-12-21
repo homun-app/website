@@ -3,9 +3,11 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.4** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.5** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
 
-Con la beta.4, due dispositivi aggiornati possono continuare il confronto se dopo due scambi restano differenze tra gli archivi. Con un dispositivo precedente resta il limite di due scambi. Per archivi grandi possono servire più sincronizzazioni.
+Puoi collegare [cartelle di documenti](/it/docs/engramma/documents/#cartelle-di-progetto) a una nota di progetto, cercare in tutte le fonti e aprire il passaggio citato.
+
+Dalla beta.4, due dispositivi aggiornati possono continuare il confronto se dopo due scambi restano differenze tra gli archivi. Con un dispositivo precedente resta il limite di due scambi. Per archivi grandi possono servire più sincronizzazioni.
 
 **Disponibile**
 - Dentro Homun: note leggibili con fonti, date e quarantena, sul tuo computer.

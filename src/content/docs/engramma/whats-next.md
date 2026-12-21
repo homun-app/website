@@ -5,9 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.8.0-beta.4.** Review OCR tables, search readable notes and documents together and inspect local permissions. [Read the migration guide](/docs/engramma/install/#upgrading-a-v1-archive).
+**Now — 0.8.0-beta.5.** Link [document folders](/docs/engramma/documents/#project-folders) to a project note, search all its sources and open the cited passage. [Read the migration guide](/docs/engramma/install/#upgrading-a-v1-archive).
 
-When both devices run beta.4, they can keep comparing their archives if differences remain after two exchanges. Older peers keep the two-exchange limit. Large archives may take several sync sessions to catch up.
+When both devices run beta.4 or later, they can keep comparing their archives if differences remain after two exchanges. Older peers keep the two-exchange limit. Large archives may take several sync sessions to catch up.
 
 **Since 0.7.6-beta.1, running in the background for everyone.** `engramma app` and `engramma self update` now offer the background service to people who upgraded, and remember a no ([`service`](/docs/engramma/cli-reference/#service)). Notes you accept in the app are found by meaning too, a correction that only adds a `[[link]]` is accepted, and on macOS the service gives the model's memory back a minute after its last write.
 

@@ -9,7 +9,7 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.4/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.5/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
@@ -27,12 +27,12 @@ The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a 
 If an older version reports `legacy or invalid registry`, leave `grants.db` intact. The guided upgrade requires a valid v1 registry on a trusted local computer. Rehearse on synthetic data first.
 
 1. Stop assistants, hooks, services, automatic restarts and replication. Keep a separate protected backup.
-2. Install 0.8.0-beta.4 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
+2. Install 0.8.0-beta.5 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
 3. Check the path, size and cell count. Press Enter to cancel. **Typing `y` authorizes permanent retirement of v1** after the backup is verified. The new memory opens at the same path.
 
 The adjacent `.engramma-upgrade-…` folder holds the verified `backup` and, on success, the retired `previous` archive. **Keep both private. They contain plaintext keys and settings.** Only cells, referenced originals and the permissions registry move into active use. Access is suspended. Review permissions and configure connections, settings and sync again. The service stays stopped.
 
-The beta.4 `engramma self update` command also offers migration before checking for updates. Check-only requests skip migration. If activation is interrupted after retirement, keep services stopped and use `recover-archive` with the verified backup and a fresh destination. Never remove a lock file to force the archive open.
+The beta.5 `engramma self update` command also offers migration before checking for updates. Check-only requests skip migration. If activation is interrupted after retirement, keep services stopped and use `recover-archive` with the verified backup and a fresh destination. Never remove a lock file to force the archive open.
 
 ## Manual migration to a different path
 
@@ -115,9 +115,9 @@ The whole guide, with what to do when the browser does not open or `connect` can
 
 ## Apple Silicon and Gatekeeper
 
-Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.4/docs/macos-release.md).
+Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.5/docs/macos-release.md).
 
-If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.4) again. Keep Gatekeeper enabled.
+If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.5) again. Keep Gatekeeper enabled.
 
 ## Build from source
 
