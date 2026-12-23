@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.8.0-beta.5.** Link [document folders](/docs/engramma/documents/#project-folders) to a project note, search all its sources and open the cited passage. [Read the migration guide](/docs/engramma/install/#upgrading-a-v1-archive).
+**Now — 0.8.0-beta.6.** [Set permissions for several assistants](/docs/engramma/connect/#check-assistant-access), correct launch settings and check what each session can do.
+
+Link [document folders](/docs/engramma/documents/#project-folders) to a project note, search all its sources and open the cited passage. [Read the migration guide](/docs/engramma/install/#upgrading-a-v1-archive).
 
 When both devices run beta.4 or later, they can keep comparing their archives if differences remain after two exchanges. Older peers keep the two-exchange limit. Large archives may take several sync sessions to catch up.
 
