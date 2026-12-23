@@ -10,6 +10,19 @@ Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Ho
 
 **Upgrading?** [Migrate a v1 registry offline](/docs/engramma/install/#upgrading-a-v1-archive) before reconnecting. A label alone no longer starts a local server.
 
+## Check assistant access
+
+A client can show “Connected” while Engramma reports `holds nothing`.
+The connection identifies the assistant. Each action still needs permission.
+
+1. Open **Assistants** in `engramma app`. **Needs permission** means the local assistant is linked but cannot read or write.
+2. Select the clients you want, for example Claude Code and Claude Desktop. **Configure together** selects the assistants awaiting permission. Choose **Consultation · Read** for read-only access and select the cells to share. Text an assistant reads may reach its remote model.
+3. Choose **Review permissions**. Check each assistant before confirming. The profile replaces existing permissions in the selected cells. Other cells keep their grants. Document cells get at most read access. Import needs separate approval.
+4. If you see **Update launch settings**, choose **Fix launch** for that assistant. Compare the exposed cells and write mode. A launch can support proposals or direct edits. Direct edits can change notes without a proposal. Proposals follow the cell policy, which can include automatic approval.
+5. Close the client before choosing **Save launch**. Reopen it, start a new session and choose **Refresh inspection** to see what the running session can do.
+
+The correction only updates the arguments of a verified local Engramma entry using the same binary and archive. It preserves permissions and saves a private backup beside the file. To undo, close the client, check for later changes and restore the indicated backup. A changed file requires a new review. Shared identities and dedicated import launches need separate inspection.
+
 ## One command
 
 ```sh
@@ -20,7 +33,7 @@ engramma connect
 
 - It writes through the client's own command when the client has one (`claude mcp add`, `codex mcp add`, `code --add-mcp`, `opencode mcp add`), and into the client's file otherwise: only the `engramma` entry changes, the other servers stay as they are, a copy `.bak` sits beside the file, and a file that is not plain JSON is never rewritten.
 - The entry points at the absolute path of the binary that ran `connect` — the one thing a web page cannot know.
-- Managed connections start with read access to the default cell. Choose cells with `--cells`. Proposals require `--propose` and a compatible cell policy. Use `--hooks` to opt into Claude Code hooks. Changing the archive, binary, cells or credential removes incompatible managed hooks. Check custom settings and restart the client.
+- Check the effective permissions in **Assistants**. A connected client can still have no access. Choose cells with `--cells`. Proposals require `--propose` and a compatible cell policy. Use `--hooks` to opt into Claude Code hooks. Changing the archive, binary, cells or credential removes incompatible managed hooks. Check custom settings and restart the client.
 - Inside WSL (0.7.2-beta.1 and newer) it also reaches the apps installed on Windows — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — shown as `Cursor (Windows)` and so on. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`: [Windows, inside WSL2](/docs/engramma/install/#windows-inside-wsl2).
 - Run again, it changes nothing and says so. An `engramma` entry that points at another binary is shown, and replaced only when you confirm.
 
