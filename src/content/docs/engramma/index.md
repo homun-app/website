@@ -20,7 +20,7 @@ Engramma is the memory inside [Homun](/), and it is the same engine you can use 
 
 [Configure several assistants and check their access](/docs/engramma/connect/#check-assistant-access)
 
-**0.8.0-beta.6** is a developer preview. [Check v1 migration requirements before upgrading](/docs/engramma/install/#upgrading-a-v1-archive).
+**0.8.0-beta.7** is a developer preview. [Check v1 migration requirements before upgrading](/docs/engramma/install/#upgrading-a-v1-archive).
 
 ## Where to go next
 

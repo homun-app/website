@@ -24,7 +24,7 @@ The release artifacts on GitHub carry the CLI binaries; the module is not on npm
 
 Run `preflight` on a stopped archive before backup or opening. If it returns `MIGRATION_REQUIRED`, keep the service stopped and [upgrade offline](/docs/engramma/install/#upgrading-a-v1-archive). Opening checks the registry again and can still fail.
 
-The example below runs with owner privileges. For agent reads, the trusted host must authenticate the session, select the actor and use `engine.reader(actor)`. Keep separate archives for different people. Check permissions again before passing results to another process. See the [Node integration guide](https://github.com/homun-app/engramma/blob/v0.8.0-beta.6/docs/node.md).
+The example below runs with owner privileges. For agent reads, the trusted host must authenticate the session, select the actor and use `engine.reader(actor)`. Keep separate archives for different people. Check permissions again before passing results to another process. See the [Node integration guide](https://github.com/homun-app/engramma/blob/v0.8.0-beta.7/docs/node.md).
 
 ```ts
 const root = "/path/to/root";

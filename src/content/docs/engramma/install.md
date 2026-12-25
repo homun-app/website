@@ -9,7 +9,7 @@ Engramma ships as a single `engramma` binary. The shell installer downloads the 
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.6/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.7/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
@@ -27,7 +27,7 @@ The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a 
 If an older version reports `legacy or invalid registry`, leave `grants.db` intact. The guided upgrade requires a valid v1 registry on a trusted local computer. Rehearse on synthetic data first.
 
 1. Stop assistants, hooks, services, automatic restarts and replication. Keep a separate protected backup.
-2. Install 0.8.0-beta.6 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
+2. Install 0.8.0-beta.7 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
 3. Check the path, size and cell count. Press Enter to cancel. **Typing `y` authorizes permanent retirement of v1** after the backup is verified. The new memory opens at the same path.
 
 The adjacent `.engramma-upgrade-…` folder holds the verified `backup` and, on success, the retired `previous` archive. **Keep both private. They contain plaintext keys and settings.** Only cells, referenced originals and the permissions registry move into active use. Access is suspended. Review permissions and configure connections, settings and sync again. The service stays stopped.
@@ -95,7 +95,7 @@ On a terminal, Engramma says when a newer version is out — `engramma <new> is 
 | Linux x86_64 (glibc) | **shipped** — test suite in CI; the binary exercised by hand in Docker |
 | Windows (WSL2) | **runs the Linux binary inside WSL2** — a weekly CI job runs the release-built binary inside WSL; the app and the assistants tried by hand ([below](#windows-inside-wsl2)) |
 | macOS Intel | not shipped — outside the release matrix |
-| Windows (native) | not shipped — the engine does not compile there yet (Unix-only APIs in the sync and MCP layers) |
+| Windows (native) | not shipped — the command-line program does not compile there yet |
 
 The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu 22.04+, Debian 12+, Fedora 36+). RHEL 9 and its rebuilds ship 2.34 and are not covered: build from source there.
 
@@ -115,9 +115,9 @@ The whole guide, with what to do when the browser does not open or `connect` can
 
 ## Apple Silicon and Gatekeeper
 
-Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.6/docs/macos-release.md).
+Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.7/docs/macos-release.md).
 
-If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.6) again. Keep Gatekeeper enabled.
+If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.7) again. Keep Gatekeeper enabled.
 
 ## Build from source
 
