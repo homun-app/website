@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-23T08:46:25.774Z",
+  "contentUpdatedAt": "2026-12-25T10:44:11.500Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.7",
+      "date": "2026-12-25",
+      "prerelease": true,
+      "summary": "",
+      "body": "### Local app\n\n- Show the results closest to the best match first when search uses the\n  built-in Granite 97M model. A result also found by its text may be\n  further away. The test only compares scores, so it treats every language\n  the same and can show related content that does not hold the answer.\n  Other candidates stay available under \"Show other results\".\n- Keep search at hand, open numbered results from the graph and follow a\n  citation to the saved passage or the full document. The complete graph\n  and the activity summary remain available.\n- Save a personal note or drop files and choose their documents cell.\n  Creating a note requires the person session and uses the active memory.\n- Group pending work, assistant access, cell and model status, and\n  preferences under Management. Existing grant and review rules still apply.\n- Download a pinned built-in model from Health after confirmation. Its\n  files are verified before use. Select it to index the archive in the\n  running app, new cells included.\n- Show how much of each cell is indexed. With a local model selected, the\n  app only returns notes that are up to date and documents whose passages\n  are all ready, and says when a search is partial.\n- Check a cell's integrity and vector coverage from Health, without repair.\n- Limit an assistant's permissions to 24 hours or 7 days. The previous\n  permissions do not resume at expiry.\n- Connect an assistant to a cell separately from its permissions.\n  Disconnecting revokes its permissions and removes the local connection.\n- Say why a result was found and flag weak evidence. Reduce the graph's\n  motion in Preferences.\n\n### Assistants and command line\n\n- Rank results from several cells by closeness in meaning when a local\n  model is ready. Each cell's first result used to count as a perfect\n  match, so unrelated cells could push the right note out of the list.\n  The order within a single cell and text-only searches are unchanged.\n- Tell assistants to look in memory before answering a question that may\n  concern something the user saved, to search with the whole question\n  instead of keywords, and to say when memory has no answer.\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-25T10:43:02Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.7"
+    },
     {
       "version": "v0.8.0-beta.6",
       "date": "2026-12-22",

@@ -23,6 +23,10 @@ The connection identifies the assistant. Each action still needs permission.
 
 The correction only updates the arguments of a verified local Engramma entry using the same binary and archive. It preserves permissions and saves a private backup beside the file. To undo, close the client, check for later changes and restore the indicated backup. A changed file requires a new review. Shared identities and dedicated import launches need separate inspection.
 
+## Ask your memory in a chat
+
+Open a new chat in a connected assistant and ask a normal question, such as “where is the spare key?”. Since 0.8.0-beta.7 Engramma tells assistants to look in memory before answering about something you may have saved, to search with the whole question, and to say when memory has no answer. The assistant's model still decides whether to search: if it does not, ask it to check your Engramma memory.
+
 ## One command
 
 ```sh

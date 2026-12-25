@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.8.0-beta.6.** [Set permissions for several assistants](/docs/engramma/connect/#check-assistant-access), correct launch settings and check what each session can do.
+**Now — 0.8.0-beta.7.** The app is built around search and a linked graph. Search shows the closest results first and keeps the others under **Show other results**: it finds notes and documents, it does not write answers. Assistants get clearer instructions on [when to look in your memory](/docs/engramma/connect/#ask-your-memory-in-a-chat), and results from several cells are ordered by meaning when a local model is ready.
+
+[Set permissions for several assistants](/docs/engramma/connect/#check-assistant-access), for 24 hours or 7 days if you prefer, correct launch settings and check what each session can do.
 
 Link [document folders](/docs/engramma/documents/#project-folders) to a project note, search all its sources and open the cited passage. [Read the migration guide](/docs/engramma/install/#upgrading-a-v1-archive).
 
