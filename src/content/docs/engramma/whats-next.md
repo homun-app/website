@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.8.0-beta.8.** Engramma runs on [Windows itself](/docs/engramma/install/#windows): it installs from PowerShell, stays on in the background, updates and uninstalls. The programs are not signed yet, and scanned documents are not read there. An assistant that reads several cells now finds by meaning over all of them, on every platform.
+**Now — 0.8.0-beta.9.** A memory you give an assistant that is already connected is there at its next call, with no restart, as a revocation already was. After the update, run `engramma connect` again for the assistants already connected and restart them one last time. The two Windows programs are signed.
+
+**Since 0.8.0-beta.8**, Engramma runs on [Windows itself](/docs/engramma/install/#windows): it installs from PowerShell, stays on in the background, updates and uninstalls. Scanned documents are not read there yet. An assistant that reads several cells finds by meaning over all of them, on every platform.
 
 **Since 0.8.0-beta.7**, the app is built around search and a linked graph. Search shows the closest results first and keeps the others under **Show other results**: it finds notes and documents, it does not write answers. Assistants get clearer instructions on [when to look in your memory](/docs/engramma/connect/#ask-your-memory-in-a-chat), and results from several cells are ordered by meaning when a local model is ready.
 
