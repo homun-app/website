@@ -116,6 +116,14 @@ const hostile = await renderNotes([
 assert.ok(!/<script|<img|<iframe|onerror|javascript:/i.test(hostile), `unsafe HTML in rendered notes: ${hostile}`);
 assert.ok(hostile.includes("<strong>bold</strong>") && hostile.includes("<code>&#x3C;cell></code>"), "Markdown still renders");
 
+// A file of the product's repository opens there, at the version of the notes.
+const linked = await renderNotes(
+	"[guide](docs/windows.md) [site](https://homun.app/) [bad](javascript:alert(1))",
+	"https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.8",
+);
+assert.ok(linked.includes('href="https://github.com/homun-app/engramma/blob/v0.8.0-beta.8/docs/windows.md"'), linked);
+assert.ok(linked.includes('href="https://homun.app/"') && !linked.includes("javascript:"), linked);
+
 // --- Append-only ------------------------------------------------------------
 const release = (version, extra = {}) => ({
 	version,

@@ -10,13 +10,31 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
+// A file named in a CHANGELOG (docs/windows.md) is in its repository, not on
+// this site: it opens there, at the version the notes speak of.
+function repositoryLinks() {
+	return (tree, file) => {
+		const base = file.data.releaseUrl?.replace("/releases/tag/", "/blob/");
+		if (!base) return;
+		const visit = (node) => {
+			const url = node.url;
+			if ((node.type === "link" || node.type === "definition") && url && !/^(?:[a-z][a-z0-9+.-]*:|[/#])/i.test(url)) {
+				node.url = new URL(url, `${base}/`).href;
+			}
+			node.children?.forEach(visit);
+		};
+		visit(tree);
+	};
+}
+
 const processor = unified()
 	.use(remarkParse)
 	.use(remarkGfm)
+	.use(repositoryLinks)
 	.use(remarkRehype)
 	.use(rehypeSanitize)
 	.use(rehypeStringify);
 
-export async function renderNotes(markdown = "") {
-	return String(await processor.process(markdown));
+export async function renderNotes(markdown = "", releaseUrl = undefined) {
+	return String(await processor.process({ value: markdown, data: { releaseUrl } }));
 }

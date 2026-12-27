@@ -7,7 +7,7 @@
 // Nothing is typed by hand or translated: the CLI prints in English since
 // 0.6.19, and the page shows its lines as they are.
 const REPOSITORY = "https://github.com/homun-app/engramma";
-const VERSION = "0.8.0-beta.7";
+const VERSION = "0.8.0-beta.8";
 const TAG = `v${VERSION}`;
 const DOCS = `${REPOSITORY}/blob/main/docs`;
 const DESIGN = `${DOCS}/DESIGN.md`;
@@ -31,15 +31,15 @@ export const ENGRAMMA_RELEASE = {
 		{ label: "macOS · Apple Silicon", shipped: true },
 		{ label: "Linux · x86_64", shipped: true },
 		{ label: "Linux · arm64", shipped: true },
+		{ label: "Windows · x86_64", shipped: true },
 		{ label: "Windows · WSL2", shipped: true },
 		{ label: "macOS · Intel", shipped: false },
-		{ label: "Windows · native", shipped: false },
 	],
 };
 
 // The platforms line of the hero, from the table of the README: what shipped,
 // then what did not yet.
-export const ENGRAMMA_PLATFORMS_LINE = "macOS (Apple Silicon), Linux (x86_64, arm64) and Windows inside WSL2 · Intel Macs and native Windows not yet";
+export const ENGRAMMA_PLATFORMS_LINE = "macOS (Apple Silicon), Linux (x86_64, arm64) and Windows (x86_64, or inside WSL2) · Intel Macs not yet";
 
 // Clients named in the hero's "works with" row; each has its card in #connect.
 export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode", "Homun"];
@@ -287,7 +287,7 @@ export const ENGRAMMA_ROADMAP = {
 			// The versions before the current one are not listed here by hand: the
 			// changelog page has every one, from Engramma's CHANGELOG.md.
 			{ version: "every version", title: "The changelog", body: "What each version added, changed and fixed, newest first, from Engramma’s CHANGELOG.", href: ENGRAMMA_CHANGELOG },
-			{ version: "planned", title: "More platforms", body: "Native Windows and Intel Macs, once their builds pass every test.", href: ENGRAMMA_RELEASE.readmeUrl },
+			{ version: "planned", title: "More platforms", body: "Intel Macs, once their build passes every test.", href: ENGRAMMA_RELEASE.readmeUrl },
 		],
 	},
 	next: {
