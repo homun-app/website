@@ -53,7 +53,7 @@ function historyLoader(name: string, snapshot: { items: unknown[] }, overlay = {
 			for (const entry of historyEntries(snapshot, overlay)) {
 				const data = await parseData({ id: entry.version, data: entry });
 				// Not Astro's renderMarkdown: that one keeps raw HTML (changelog-markdown.mjs).
-				store.set({ id: entry.version, data, body: entry.body, rendered: { html: await renderNotes(entry.body) } });
+				store.set({ id: entry.version, data, body: entry.body, rendered: { html: await renderNotes(entry.body, entry.githubUrl) } });
 			}
 		},
 	};
