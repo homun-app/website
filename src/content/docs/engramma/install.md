@@ -5,11 +5,11 @@ slug: docs/engramma/install
 
 > **Already have a memory?** [Read the upgrade steps](#upgrading-a-v1-archive) before installing. The short installer stops when it detects an existing installation. Custom roots may go undetected.
 
-Engramma ships as a single `engramma` binary. The shell installer downloads the right archive for your platform, checks its sha256, and puts the binary in cargo's bin directory (`$HOME/.cargo/bin`, created if missing).
+On Windows, see [Windows](#windows) below. On macOS and Linux, Engramma ships as a single `engramma` binary. The shell installer downloads the right archive for your platform, checks its sha256, and puts the binary in cargo's bin directory (`$HOME/.cargo/bin`, created if missing).
 
 ```sh
 curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.7/engramma-cli-installer.sh | sh
+  https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.8/engramma-cli-installer.sh | sh
 ```
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
@@ -27,7 +27,7 @@ The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a 
 If an older version reports `legacy or invalid registry`, leave `grants.db` intact. The guided upgrade requires a valid v1 registry on a trusted local computer. Rehearse on synthetic data first.
 
 1. Stop assistants, hooks, services, automatic restarts and replication. Keep a separate protected backup.
-2. Install 0.8.0-beta.7 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
+2. Install 0.8.0-beta.8 with the versioned installer above, without setup. From outside the archive, run `engramma app` in a terminal.
 3. Check the path, size and cell count. Press Enter to cancel. **Typing `y` authorizes permanent retirement of v1** after the backup is verified. The new memory opens at the same path.
 
 The adjacent `.engramma-upgrade-…` folder holds the verified `backup` and, on success, the retired `previous` archive. **Keep both private. They contain plaintext keys and settings.** Only cells, referenced originals and the permissions registry move into active use. Access is suspended. Review permissions and configure connections, settings and sync again. The service stays stopped.
@@ -93,11 +93,32 @@ On a terminal, Engramma says when a newer version is out — `engramma <new> is 
 | macOS arm64 (Apple Silicon) | **shipped** — verified locally on Apple Silicon; the release binary was exercised by hand (`init`, `add`, `search`, `verify`, MCP handshake) |
 | Linux arm64 (glibc) | **shipped** — built on a native arm runner; test suite in CI; the binary exercised by hand in Docker |
 | Linux x86_64 (glibc) | **shipped** — test suite in CI; the binary exercised by hand in Docker |
+| Windows (x86_64) | **shipped from 0.8.0-beta.8** — new, and not signed yet; test suite and installer in CI on Windows ([below](#windows)) |
 | Windows (WSL2) | **runs the Linux binary inside WSL2** — a weekly CI job runs the release-built binary inside WSL; the app and the assistants tried by hand ([below](#windows-inside-wsl2)) |
 | macOS Intel | not shipped — outside the release matrix |
-| Windows (native) | not shipped — the command-line program does not compile there yet |
 
 The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu 22.04+, Debian 12+, Fedora 36+). RHEL 9 and its rebuilds ship 2.34 and are not covered: build from source there.
+
+## Windows
+
+From 0.8.0-beta.8 Engramma runs on Windows itself, x86_64. It is new there: tell us what does not work. In PowerShell, not as administrator:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.8/engramma-cli-installer.ps1 | iex"
+```
+
+Then open a **new** terminal and run the guided setup:
+
+```powershell
+engramma setup
+```
+
+- **The programs are not signed yet.** Windows does not know who made them: SmartScreen may warn if you download the archive with the browser, and where Smart App Control is on Windows may refuse them. Use WSL2 there.
+- **It can stay on in the background** without a black window: `engramma service install` starts it when you sign in, with no administrator.
+- **`engramma self update`** compares the sha256 and puts the old programs back if one cannot be changed. The PowerShell installer does not compare the sha256.
+- **Not there yet:** text recognition in scanned PDFs and pictures. A memory on a FAT or exFAT drive is refused.
+
+The memory is in `%USERPROFILE%\.engramma`, apart from the one inside WSL2: use one of the two. The whole guide: [docs/windows.md](https://github.com/homun-app/engramma/blob/main/docs/windows.md).
 
 ## Windows, inside WSL2
 
@@ -111,13 +132,13 @@ curl -LsSf https://homun.app/engramma/install.sh | sh
 - **The app opens in the Windows browser**: `engramma app` uses `wslview` when it is installed, else `explorer.exe`. WSL2 forwards `127.0.0.1` to Windows, so the browser reaches the server inside WSL.
 - **`connect` reaches the apps installed on Windows** — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — beside the ones inside WSL. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`. Restart Claude Desktop and ChatGPT after connecting.
 
-The whole guide, with what to do when the browser does not open or `connect` cannot see the Windows side: [docs/windows.md](https://github.com/homun-app/engramma/blob/main/docs/windows.md) in the repository. A native Windows build is not planned for the next releases.
+The whole guide, with what to do when the browser does not open or `connect` cannot see the Windows side: [docs/windows.md](https://github.com/homun-app/engramma/blob/main/docs/windows.md) in the repository.
 
 ## Apple Silicon and Gatekeeper
 
-Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.7/docs/macos-release.md).
+Starting with 0.8.0-beta.2, the Mac executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch to check the ticket. The archive also has an independent [maintainer signature](https://github.com/homun-app/engramma/blob/v0.8.0-beta.8/docs/macos-release.md).
 
-If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.7) again. Keep Gatekeeper enabled.
+If macOS blocks the executable, check your connection and [download the current release](https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.8) again. Keep Gatekeeper enabled.
 
 ## Build from source
 

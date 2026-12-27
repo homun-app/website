@@ -229,7 +229,7 @@ for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
 // The platforms the release does not ship yet are named as such, not left out.
 assert.ok(plain(html).includes(ENGRAMMA_PLATFORMS_LINE), "The page must say which platforms the release ships");
 const notShipped = ENGRAMMA_RELEASE.platforms.filter(({ shipped }) => !shipped);
-assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Intel", "native"]);
+assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Intel"]);
 for (const { label, shipped } of notShipped) {
 	assert.ok(!shipped && ENGRAMMA_PLATFORMS_LINE.includes(label.split(" · ").pop()), `${label} is listed as not shipped`);
 }

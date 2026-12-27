@@ -663,7 +663,7 @@ Options:
   -h, --help         Print help
 ```
 
-Keeps `serve` running in the background (0.7.5-beta.1), so the app is one click away with no terminal open: a LaunchAgent on macOS (`~/Library/LaunchAgents/app.homun.engramma.plist`, its log in `~/Library/Logs/Engramma/serve.log`), a systemd user unit on Linux. It starts at login and starts again if it stops by mistake. A data root other than the default gets a service of its own, its name ending in a short hash of the root. On Linux and in WSL without systemd it says so and changes nothing. `engramma setup` offers it; `engramma app` starts it when it is installed and stopped, and restarts it when its version is not the binary's; `engramma self update` restarts it; `engramma self uninstall` removes it.
+Keeps `serve` running in the background (0.7.5-beta.1), so the app is one click away with no terminal open: a LaunchAgent on macOS (`~/Library/LaunchAgents/app.homun.engramma.plist`, its log in `~/Library/Logs/Engramma/serve.log`), a systemd user unit on Linux, a startup entry on Windows (0.8.0-beta.8). It starts at login and starts again if it stops by mistake. A data root other than the default gets a service of its own, its name ending in a short hash of the root. On Linux and in WSL without systemd it says so and changes nothing. `engramma setup` offers it; `engramma app` starts it when it is installed and stopped, and restarts it when its version is not the binary's; `engramma self update` restarts it; `engramma self uninstall` removes it.
 
 ### `service install`
 

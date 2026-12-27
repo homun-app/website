@@ -5,7 +5,9 @@ slug: docs/engramma/whats-next
 
 Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
 
-**Now — 0.8.0-beta.7.** The app is built around search and a linked graph. Search shows the closest results first and keeps the others under **Show other results**: it finds notes and documents, it does not write answers. Assistants get clearer instructions on [when to look in your memory](/docs/engramma/connect/#ask-your-memory-in-a-chat), and results from several cells are ordered by meaning when a local model is ready.
+**Now — 0.8.0-beta.8.** Engramma runs on [Windows itself](/docs/engramma/install/#windows): it installs from PowerShell, stays on in the background, updates and uninstalls. The programs are not signed yet, and scanned documents are not read there. An assistant that reads several cells now finds by meaning over all of them, on every platform.
+
+**Since 0.8.0-beta.7**, the app is built around search and a linked graph. Search shows the closest results first and keeps the others under **Show other results**: it finds notes and documents, it does not write answers. Assistants get clearer instructions on [when to look in your memory](/docs/engramma/connect/#ask-your-memory-in-a-chat), and results from several cells are ordered by meaning when a local model is ready.
 
 [Set permissions for several assistants](/docs/engramma/connect/#check-assistant-access), for 24 hours or 7 days if you prefer, correct launch settings and check what each session can do.
 
@@ -34,6 +36,6 @@ When both devices run beta.4 or later, they can keep comparing their archives if
 - **Engramma server**: many spaces in one service, single sign-on, an optional control panel, read audit.
 - **0.9 — Cluster**: replicas, placement, backups to object storage.
 
-**More platforms**: native Windows and Intel Macs, when their builds pass every test.
+**More platforms**: Intel Macs, when their build passes every test.
 
 The vision, in three lines: one person's memory on their own devices; spaces shared by role, with rules everyone can verify and no central server required; an optional server, single sign-on and audit, scaling to a cluster.
