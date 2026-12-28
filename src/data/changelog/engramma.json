@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "engramma",
   "source": "https://github.com/homun-app/engramma/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-27T11:31:01.187Z",
+  "contentUpdatedAt": "2026-12-28T10:12:44.053Z",
   "items": [
+    {
+      "version": "v0.8.0-beta.9",
+      "date": "2026-12-28",
+      "prerelease": true,
+      "summary": "After the update, once: run engramma connect again for the assistants already connected, and restart each of them one last time. Until then they work as before, within the memories of their old entry. From then on a permission given or taken back holds from the next call. In the app, \"Fix launch\" does the same for one assistant: it appears when you give it a memory its old entry does not reach.",
+      "body": "**After the update, once:** run `engramma connect` again for the assistants\nalready connected, and restart each of them one last time. Until then they\nwork as before, within the memories of their old entry. From then on a\npermission given or taken back holds from the next call. In the app, \"Fix\nlaunch\" does the same for one assistant: it appears when you give it a\nmemory its old entry does not reach.\n\n### Added\n\n- A memory you give an assistant that is already connected is there at its\n  next call, to read or to propose to, with no restart, as a revocation\n  already was. `connect` writes the new `--follow-grants` in the entry. An\n  entry of before, or one written by hand without it, stays within its\n  `--cells`.\n- The two Windows programs are signed, by the maintainer's Certum\n  certificate for open source developers.\n\n### Fixed\n\n- A permission taken back while a confirmation form is open refuses its\n  answer: the proposal waits in the queue for you.\n- A change of the grants that cannot be read refuses every call until it\n  can, not only the first one.\n- On Windows, `self update` and `self uninstall` wait a moment for a program\n  that another one, such as an antivirus, has open, instead of stopping.\n\n### Known limits\n\n- Taking a permission back stops the next readings. What the assistant has\n  already read stays in that conversation.\n- On Windows the text of scanned PDFs and pictures is not recognised yet:\n  see [docs/windows.md](docs/windows.md).\n\nsync-rules: 14",
+      "source": "changelog",
+      "publishedAt": "2026-12-28T10:10:48Z",
+      "githubUrl": "https://github.com/homun-app/engramma/releases/tag/v0.8.0-beta.9"
+    },
     {
       "version": "v0.8.0-beta.8",
       "date": "2026-12-27",
