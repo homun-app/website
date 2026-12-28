@@ -2,7 +2,7 @@
  * The /engramma page, 1:1 with the Lovable route, split at its islands (see
  * src/pages/engramma.astro for which parts hydrate).
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, FileCheck2, GitBranch, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { docsHref } from "@/lib/docs-links";
 import { ENGRAMMA_STAGES, ENGRAMMA_TRUTH_RULES } from "@/data/engramma-content";
 import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
 import { EngrammaEngineVisual } from "@/components/homun/EngrammaEngineStory";
-import { ENGRAMMA_INSTALL_COMMAND } from "@/components/homun/EngrammaInstallButton";
+import { ENGRAMMA_INSTALLS, engrammaSystem, EngrammaSystemSwitch, EngrammaWindowsNext, type EngrammaSystem } from "@/components/homun/EngrammaInstallButton";
 import { copyText } from "../../scripts/clipboard.mjs";
 import {
   ENGRAMMA_CONTROL,
@@ -57,8 +57,8 @@ const CAPABILITIES = [
   {
     icon: ShieldCheck,
     eyebrow: "Control",
-    title: "Nothing enters unchecked.",
-    text: "Web content is born in quarantine. Assistant writes are signed proposals. Accept, reject, roll back, purge for real, or replay the full log with engramma verify.",
+    title: "You decide what enters.",
+    text: "Web content is born in quarantine. Assistant writes are signed proposals, unless you give one permission to write directly. Accept, reject, roll back, purge for real, or replay the full log with engramma verify.",
     bullets: ["Quarantine by default", "Proposals + bulk rollback", "Purge & replay verification"],
     exampleLabel: "Verification",
     example: `$ ${ENGRAMMA_CONTROL.verify.command} → ${ENGRAMMA_CONTROL.verify.result}`,
@@ -70,7 +70,7 @@ const CAPABILITIES = [
 const LAYERS = [
   { place: "Where you talk", body: "A chat, an editor, your voice. You pick it, and you will pick another.", fate: "changes" },
   { place: "Who does the work", body: "Claude, Cursor, ChatGPT, Codex, or the one that comes out next month.", fate: "changes" },
-  { place: "What you know", body: "Engramma, on your computer: one memory every assistant reads, and nothing enters it unless you say yes.", fate: "stays" },
+  { place: "What you know", body: "Engramma, on your computer: one memory your assistants share, and you decide who reads it and what enters it.", fate: "stays" },
 ] as const;
 
 /** Static: why the memory lives outside the assistants. */
@@ -197,30 +197,38 @@ export function EngrammaBody() {
 /** Hydrated: the Copy button of the terminal. */
 export function EngrammaInstallSection() {
   const [copied, setCopied] = useState(false);
+  const [system, setSystem] = useState<EngrammaSystem>("unix");
+  useEffect(() => setSystem(engrammaSystem()), []);
+  const { command } = ENGRAMMA_INSTALLS[system];
   const copyInstall = async () => {
-    if (await copyText(ENGRAMMA_INSTALL_COMMAND)) {
+    if (await copyText(command)) {
       setCopied(true);
       toast.success("Install command copied");
       window.umami?.track("install_copy", { product: "engramma", where: "install_section" });
       window.setTimeout(() => setCopied(false), 1800);
     } else {
-      toast.info(`Clipboard unavailable. Select the command and copy it: ${ENGRAMMA_INSTALL_COMMAND}`);
+      toast.info(`Clipboard unavailable. Select the command and copy it: ${command}`);
     }
   };
 
   return (
     <section className="border-t border-border bg-background py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <SectionIntro eyebrow="Install" title="Start a memory in a minute." description={`Single Rust binary for ${ENGRAMMA_PLATFORMS_LINE}. Already using Engramma? Stop your clients and review the offline migration before upgrading.`} />
+        <SectionIntro eyebrow="Install" title="Start a memory in a minute." description={`Single Rust binary for ${ENGRAMMA_PLATFORMS_LINE}. `} />
         <div className="panel-surface overflow-hidden rounded-2xl">
-          <p className="px-5 pt-4 text-sm"><a className="text-brand-engramma underline" href="/docs/engramma/install/#upgrading-a-v1-archive">Read the v1 migration guide before replacing your binary</a></p>
-          <div className="flex items-center justify-between border-b border-border px-5 py-3"><span className="font-mono text-xs text-muted-foreground">Terminal · macOS &amp; Linux</span><Button onClick={copyInstall} size="sm" type="button" variant="ghost">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}{copied ? "Copied" : "Copy"}</Button></div>
-          <code className="block overflow-x-auto bg-foreground p-5 font-mono text-sm leading-relaxed text-background">{ENGRAMMA_INSTALL_COMMAND}</code>
+          <div className="flex items-center justify-between border-b border-border px-5 py-3"><EngrammaSystemSwitch onChange={(next) => { setSystem(next); setCopied(false); }} system={system} /><Button onClick={copyInstall} size="sm" type="button" variant="ghost">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}{copied ? "Copied" : "Copy"}</Button></div>
+          <code className="block overflow-x-auto bg-foreground p-5 font-mono text-sm leading-relaxed text-background">{command}</code>
+          {system === "windows" && <p className="px-5 pt-5 text-sm text-foreground">In PowerShell, not as administrator. <EngrammaWindowsNext /></p>}
           <p className="p-5 text-xs leading-relaxed text-muted-foreground">
-            A beta: {ENGRAMMA_RELEASE.version}. The Apple Silicon executable is signed with Developer ID and notarized by Apple. Gatekeeper may need internet access on first launch.{" "}
-            <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.installerUrl} rel="noreferrer" target="_blank">The installer</a> ·{" "}
+            A beta: {ENGRAMMA_RELEASE.version}. The Apple Silicon program is signed with Developer ID and notarized by Apple: Gatekeeper may need internet access on first launch. The Windows programs are signed too: SmartScreen may still warn about a new version.{" "}
+            <a className="text-brand-engramma hover:underline" href={system === "windows" ? ENGRAMMA_RELEASE.windowsInstallerUrl : ENGRAMMA_RELEASE.installerUrl} rel="noreferrer" target="_blank">The installer</a> ·{" "}
             <a className="text-brand-engramma hover:underline" href={ENGRAMMA_RELEASE.releaseUrl} rel="noreferrer" target="_blank">Release notes</a>
           </p>
+          <div className="space-y-2 border-t border-border p-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="font-semibold text-foreground">Already using Engramma?</p>
+            <p>From 0.8: run <code className="font-mono text-foreground">engramma self update</code>. The first time you reach 0.8.0-beta.9, also run <code className="font-mono text-foreground">engramma connect</code> once and restart your assistants. After that, permission changes need no restart.</p>
+            <p>From 0.7 or earlier: <a className="text-brand-engramma underline" href="/docs/engramma/install/#upgrading-a-v1-archive">read the upgrade guide</a> first.</p>
+          </div>
         </div>
       </div>
     </section>

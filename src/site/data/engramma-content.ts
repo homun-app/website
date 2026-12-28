@@ -1,12 +1,13 @@
 /**
  * The Engramma page's content, derived from src/data/engramma.mjs: the single source the
  * contract test checks against the released binary and its capture. A new Engramma release
- * changes VERSION there only. The FAQ is the Lovable copy.
+ * changes VERSION there only.
  */
 import {
   ENGRAMMA_CLIENTS as CLIENTS,
   ENGRAMMA_CONNECT as CONNECT,
   ENGRAMMA_DIFFERENT,
+  ENGRAMMA_FAQ as FAQ,
   ENGRAMMA_NUMBERS,
   ENGRAMMA_PIPELINE,
   ENGRAMMA_ROADMAP,
@@ -96,11 +97,5 @@ export const ENGRAMMA_ROADMAP_GROUPS: EngrammaRoadmapGroup[] = [
 
 export const ENGRAMMA_HORIZONS = roadmap.vision.map(({ title, body }) => ({ title, text: body }));
 
-export const ENGRAMMA_FAQ = [
-  { id: "rag", question: "Does it replace a RAG stack?", answer: "For your notes and conversations, yes: it embeds and searches them by words, meaning and graph in one file, with no vector database and no embedding API, and explains why each result matched. Point it at a Markdown folder or Obsidian vault with engramma import. PDF, Office files and web pages are on the roadmap." },
-  { id: "multi-tool", question: "Can several tools use the same memory at once?", answer: "Yes. Each connects with its own name; reads are shared, writes are proposals signed by that tool and handled by the memory space’s policy. Reads are not written to the log: only changes are signed." },
-  { id: "gpu", question: "Does it need an API key or a GPU?", answer: "No. The IBM Granite Embedding Multilingual R2 model runs on the CPU inside the engine in pure Rust. A remote embedding endpoint is optional." },
-  { id: "data", question: "Where is my data?", answer: "In one plain SQLite file per memory space on your disk. Sync between your devices is end-to-end encrypted; a relay can forward it but never read it." },
-  { id: "homun", question: "How does it relate to Homun?", answer: "Engramma is Homun’s memory engine. The same engine ships standalone as a command line and an MCP server for any assistant." },
-  { id: "updates", question: "Will my memory survive updates?", answer: "Yes: every later version opens memory written by this one. The compatibility promise and its verification tests live in the repository." },
-] as const;
+// The answers carry HTML of our own (<code>, links): they are written in engramma.mjs only.
+export const ENGRAMMA_FAQ = (FAQ as { question: string; answer: string }[]).map((item, index) => ({ id: `faq-${index + 1}`, ...item }));

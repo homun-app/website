@@ -22,6 +22,7 @@ export const ENGRAMMA_RELEASE = {
 	releaseUrl: `${REPOSITORY}/releases/tag/${TAG}`,
 	// GitHub's releases/latest skips prereleases: the installer URL names the version.
 	installerUrl: `${REPOSITORY}/releases/download/${TAG}/engramma-cli-installer.sh`,
+	windowsInstallerUrl: `${REPOSITORY}/releases/download/${TAG}/engramma-cli-installer.ps1`,
 	readmeUrl: `${REPOSITORY}#readme`,
 	compatibilityUrl: `${DOCS}/compatibilita.md`,
 	mcpDocsUrl: `${DOCS}/mcp.md`,
@@ -49,6 +50,9 @@ export const ENGRAMMA_WORKS_WITH = ["Claude", "ChatGPT", "Cursor", "VS Code", "C
 // then `engramma setup`, which walks through memory, assistants and model on
 // the terminal. The long form names the installer and works without the site.
 export const ENGRAMMA_SHORT_INSTALL = "curl -LsSf https://homun.app/engramma/install.sh | sh";
+// Windows: the PowerShell installer of the release. It installs the programs only, so the
+// guided setup is a second command, in a new terminal.
+export const ENGRAMMA_WINDOWS_INSTALL = `powershell -ExecutionPolicy ByPass -c "irm ${ENGRAMMA_RELEASE.windowsInstallerUrl} | iex"`;
 export const ENGRAMMA_INSTALL_COMMAND = `curl --proto '=https' --tlsv1.2 -LsSf \\
   ${ENGRAMMA_RELEASE.installerUrl} | sh`;
 
@@ -230,7 +234,7 @@ export const ENGRAMMA_RULES = [
 	{
 		title: "Mistakes undo in one move",
 		body: "Revert in bulk what a reviewer decided since Tuesday, what you decided, or what an assistant proposed — with a preview first. Any single decision goes back the same way, and the proposal returns to the queue. Purge forgets for real.",
-		source: { label: "cli.md · revert", url: `${CLI}#engramma-revert-decision---by-actor---proposed-by-actor---since-date` },
+		source: { label: "cli.md · revert", url: `${CLI}#engramma-revert-decision---by-actor---proposed-by-actor---since-date---until-date---dry-run---yes` },
 	},
 ];
 
@@ -254,7 +258,7 @@ export const ENGRAMMA_DIFFERENT = [
 	{ topic: "What it stores", usual: "Embeddings only the system can read", engramma: "Markdown notes you can read, edit and export" },
 	{ topic: "When a fact changes", usual: "The old value is overwritten", engramma: "The old version stays, with its dates" },
 	{ topic: "Why this answer", usual: "A similarity score", engramma: "Source, confidence, graph path and validity" },
-	{ topic: "What the assistant adds", usual: "Anything it reads goes into memory", engramma: "Proposals and third-party content wait for you" },
+	{ topic: "What the assistant adds", usual: "Anything it reads goes into memory", engramma: "Third-party content waits for you, and so do proposals unless you allow more" },
 	{ topic: "Proof", usual: "Trust the database", engramma: "A hash-chained log anyone can replay" },
 ];
 
@@ -315,11 +319,11 @@ export const ENGRAMMA_FAQ = [
 	},
 	{
 		question: "Can several tools use the same memory at once?",
-		answer: "Yes. Each connects with its own name; reads are shared, writes are proposals signed by that tool and handled by the memory space’s policy. Reads are not written to the log: only changes are signed.",
+		answer: "Yes. Each connects with its own name; reads are shared, writes are proposals signed by that tool and handled by the memory space’s policy, unless you let that tool write directly. You choose what each one may do, for 24 hours, 7 days or until you revoke it. Reads are not written to the log: only changes are signed.",
 	},
 	{
 		question: "Do I have to keep a terminal open?",
-		answer: "No. <code>engramma setup</code> offers to keep Engramma running in the background — a login item on macOS, a user service on Linux — so the app is one click away. <code>engramma service status</code> says how it is doing; <code>engramma service uninstall</code> takes it away.",
+		answer: "No. <code>engramma setup</code> offers to keep Engramma running in the background — a login item on macOS, a user service on Linux, a startup entry on Windows — so the app is one click away. <code>engramma service status</code> says how it is doing; <code>engramma service uninstall</code> takes it away.",
 	},
 	{
 		question: "Does it need an API key or a GPU?",
@@ -335,7 +339,7 @@ export const ENGRAMMA_FAQ = [
 	},
 	{
 		question: "Will my memory survive updates?",
-		answer: "Yes: every later version opens memory written by this one. The promise and its tests are in the repository.",
+		answer: "Yes: every later version opens the notes written by this one, and the promise and its tests are in the repository. Permissions from 0.7 or earlier need a <a href='/docs/engramma/install/#upgrading-a-v1-archive'>guided offline upgrade</a>, and you grant them again afterwards.",
 	},
 ];
 
@@ -359,8 +363,8 @@ export const ENGRAMMA_NUMBERS = [
 		source: { label: "README · Embedded", url: ENGRAMMA_RELEASE.readmeUrl },
 	},
 	{
-		value: "700+",
-		label: "tests in the repository, 676 in Rust and 67 in JavaScript, run on every push: 29 property tests and the golden files with them",
+		value: "1,600+",
+		label: "Rust tests in the repository, property tests and golden files included, run in CI on every code change",
 		source: { label: "ci.yml", url: `${REPOSITORY}/blob/${TAG}/.github/workflows/ci.yml` },
 	},
 	{
@@ -397,23 +401,22 @@ const TESTED_ON_THIS_BETA = "Exercised on this beta: story 1 of the capture behi
 // capture of 0.6.19 it is not installed: a driver carried its configuration.
 const TESTED_ON_THIS_BETA_CODEX = "Exercised on 0.6.17-beta.1: story 1 of the capture of that release, run again with Codex as the reader — the Codex CLI 0.171.0-alpha.13.2 searched through its own MCP client and found the note Claude Code had proposed. Not re-run on this beta: Codex is not installed on the machine of the 0.6.19 capture, where a driver carried its configuration.";
 
-// Connect, all at once: scene S0b of the capture, on a computer of its own (a
-// HOME inside the capture's folder with Claude Desktop's, Cursor's and Gemini
-// CLI's folders, and the real `claude`). The window shows the lines of the
-// `--yes` run from "Found" to "Connected", word for word; the line on the
-// cell's policy and the one on the data root it created are in the capture.
+// Connect, all at once: scripts/fixtures/engramma-connect.txt, run on a computer of its own
+// (a HOME with Claude Desktop's, Cursor's and Gemini CLI's folders, and the real `claude`).
+// The window shows the lines of the `--yes` run from "Found" to "Connected", word for word.
 export const ENGRAMMA_CONNECT = {
+	capturedWith: "engramma 0.8.0-beta.9",
 	command: "engramma connect",
 	shown: "engramma connect --yes",
 	lines: [
 		"Found 4 assistants on this computer:",
-		"✓ Claude Code     via `claude mcp add`, user scope",
-		"✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json · restart Claude Desktop",
-		"✓ Cursor          ~/.cursor/mcp.json",
-		"✓ Gemini CLI      ~/.gemini/settings.json",
+		"✓ Claude Code     via `claude mcp add`, user scope · asked to read on default: answer it with `engramma grants queue`",
+		"✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json · restart Claude Desktop · asked to read on default: answer it with `engramma grants queue`",
+		"✓ Cursor          ~/.cursor/mcp.json · asked to read on default: answer it with `engramma grants queue`",
+		"✓ Gemini CLI      ~/.gemini/settings.json · asked to read on default: answer it with `engramma grants queue`",
 		"Connected 4 · 0 already up to date",
 	],
-	note: "On a terminal it lists the assistants it found and asks which to connect; --yes connects them all, --client claude-code just one. Run again, it changes nothing. Captured on this beta, on a computer of its own with the real Claude Code (scene S0b of scripts/fixtures/engramma-session.txt).",
+	note: "On a terminal, engramma connect lists the assistants it found and asks which to connect. With --yes, as here, it connects them all and each one waits for you to approve its reading, in the app under Management or with engramma grants queue. Captured on 0.8.0-beta.9 with the real Claude Code.",
 	clients: ["Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Gemini CLI", "OpenCode"],
 };
 

@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import * as brand from "../src/data/brand.mjs";
 import {
-	ENGRAMMA_RELEASE, ENGRAMMA_SHORT_INSTALL, ENGRAMMA_HERO_TERMINAL, ENGRAMMA_HUB,
+	ENGRAMMA_RELEASE, ENGRAMMA_SHORT_INSTALL, ENGRAMMA_WINDOWS_INSTALL, ENGRAMMA_CONNECT, ENGRAMMA_FAQ, ENGRAMMA_HERO_TERMINAL, ENGRAMMA_HUB,
 	ENGRAMMA_RULES, ENGRAMMA_CONFLICT, ENGRAMMA_MEANING, ENGRAMMA_GRAPH, ENGRAMMA_TIME, ENGRAMMA_CONTROL,
 	ENGRAMMA_NUMBERS, ENGRAMMA_CLIENTS, ENGRAMMA_ROADMAP, ENGRAMMA_PLATFORMS_LINE, ENGRAMMA_CAPTURE_LINE
 } from "../src/data/engramma.mjs";
@@ -182,6 +182,11 @@ assert.ok(connect.includes("One command for every assistant."));
 assert.ok(connect.includes('href="/docs/engramma/connect/"'));
 assert.ok(connect.includes("engramma connect --yes"));
 assert.doesNotMatch(connect, /One assistant at a time|role="tablist"/);
+// The window of connect is a run of the binary, kept whole in its own fixture.
+const connectRun = readFileSync("scripts/fixtures/engramma-connect.txt", "utf8").split("\n");
+assert.ok(connectRun[0].startsWith(`${ENGRAMMA_CONNECT.capturedWith} `), "The connect fixture names the release it was taken on");
+assert.ok(connectRun.join("\n").includes([...ENGRAMMA_CONNECT.lines].join("\n")), "The lines of connect are a run of the binary");
+assert.doesNotMatch(connectRun.join("\n"), /\/Users\/|\/home\//, "The connect fixture carries no personal path");
 const embedding = section("engramma-embedding", "engramma-terminal");
 assert.match(embedding, /role="tablist"/);
 assert.doesNotMatch(embedding, /(?:Pause|Play) model walkthrough/);
@@ -233,6 +238,15 @@ assert.deepEqual(notShipped.map(({ label }) => label.split(" · ").pop()), ["Int
 for (const { label, shipped } of notShipped) {
 	assert.ok(!shipped && ENGRAMMA_PLATFORMS_LINE.includes(label.split(" · ").pop()), `${label} is listed as not shipped`);
 }
+
+// Windows has its own command, of the same release, a switch away from the other.
+assert.ok(ENGRAMMA_WINDOWS_INSTALL.includes(`/${ENGRAMMA_RELEASE.tag}/engramma-cli-installer.ps1`), "The Windows command names the current release");
+assert.match(plain(html), /macOS & Linux\s+Windows/, "The install offers both systems");
+
+// The FAQ has one source, and what ships is not called a plan.
+const faq = section("engramma-faq");
+for (const { question } of ENGRAMMA_FAQ) assert.ok(plain(faq).includes(question), `The FAQ needs: ${question}`);
+assert.ok(!ENGRAMMA_FAQ.some(({ answer }) => /on the roadmap/.test(answer)), "The FAQ calls no shipped feature a plan");
 
 // The short install is a script of this site, written at build time from the
 // release data: it runs the installer of the current release, then

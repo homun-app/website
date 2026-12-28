@@ -90,7 +90,7 @@ export function EngrammaConnectSection() {
     <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="engramma-connect">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionIntro
-          description="The install ends in engramma setup: it creates your memory, finds the assistants on your computer and asks which to connect. engramma connect does the same later, for a new one. Each assistant gets its own identity and reads the memory you expose. Enable proposals in your memory policy to let assistants suggest notes for approval."
+          description="The install ends in engramma setup: it creates your memory, finds the assistants on your computer and asks which to connect. engramma connect does the same later, for a new one. Each assistant gets its own identity and only the permissions you give it: read, propose, or write directly. You change or revoke them at any time, with no restart."
           eyebrow="Connect"
           title="One command for every assistant."
         />
@@ -152,8 +152,8 @@ export function EngrammaRoadmapAndFaq() {
                   <AccordionTrigger className="py-5 text-left text-base font-semibold text-foreground hover:text-brand-engramma hover:no-underline sm:text-lg">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {item.answer}
+                  <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base [&_a]:text-brand-engramma [&_a]:underline [&_code]:font-mono [&_code]:text-foreground">
+                    <div dangerouslySetInnerHTML={{ __html: item.answer }} />
                   </AccordionContent>
                 </AccordionItem>
               ))}
