@@ -19,6 +19,7 @@ export function EngrammaTour() {
   const [still, setStill] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const video = useRef<HTMLVideoElement>(null);
+  const retries = useRef(0);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,11 +34,20 @@ export function EngrammaTour() {
   useEffect(() => {
     const clip = video.current;
     if (!clip) return;
+    retries.current = 0;
     clip.currentTime = 0;
     if (still) clip.pause();
     else void clip.play().catch(() => {});
   }, [active, still]);
 
+  // A busy hardware decoder can fail on a sound file: load it again, a few times.
+  const retry = () => {
+    const clip = video.current;
+    if (!clip || retries.current >= 5) return;
+    retries.current += 1;
+    clip.load();
+    if (!still) void clip.play().catch(() => {});
+  };
   const choose = (index: number, focus = false) => {
     const next = (index + ENGRAMMA_TOUR.length) % ENGRAMMA_TOUR.length;
     setActive(next);
@@ -95,6 +105,7 @@ export function EngrammaTour() {
               height={1000}
               key={scene.id}
               muted
+              onError={retry}
               onEnded={() => { if (!still) choose(active + 1); }}
               playsInline
               poster={clip(`tour/${scene.id}.jpg`)}
