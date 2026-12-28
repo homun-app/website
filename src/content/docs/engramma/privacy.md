@@ -13,9 +13,13 @@ What leaves your computer, and what never does. Each statement below was verifie
 
 ## What goes out
 
-**One thing, once: the model download.** `engramma model pull` downloads the embedding model — about 420 MB — from its own pinned revision, verifies each file's sha256 before renaming it into place (a failed check leaves no partial file), and never again. If you never pull a model, nothing is ever downloaded: search runs on words and graph.
+**The models you ask for, once each.** `engramma setup`, `engramma model pull` and the app under **Manage → Memory health** download a search model from Hugging Face: about 420 MB for the default one. It comes from a pinned revision, and each file's sha256 is verified before it is put in place. Without a model, search runs on words and graph.
 
-**One request a day: the update check.** On a terminal, at most once every 24 hours, an interactive command leaves behind a single `GET` to the releases API of GitHub — no data of yours, nothing about your notes, devices or clients — and the next command says if a newer version is out. Never in `engramma mcp` (stdio or HTTP), never with `--json`, never in `sync serve`. `ENGRAMMA_NO_UPDATE_CHECK=1`, or `"update_check": false` in `<root>/config.json`, turns it off. `engramma self update --check` asks once, when you run it.
+**The parts that read scans, if you install them.** Recognition runs on your computer. Its components are downloaded once, at fixed versions and with their sha256 checked, from jsDelivr and GitHub. The optional ones come from ModelScope and Hugging Face.
+
+**The web pages you add.** `engramma docs add https://…`, or an address pasted in the app, fetches that page from its site and keeps the copy.
+
+**One request a day: the update check.** On a terminal, at most once every 24 hours, an interactive command leaves behind a single `GET` to the releases API of GitHub — no data of yours, nothing about your notes, devices or clients — and the next command says if a newer version is out. Never in `engramma mcp` (stdio or HTTP), never with `--json`, never in `sync serve`. `ENGRAMMA_NO_UPDATE_CHECK=1`, or `"update_check": false` in `<root>/config.json`, turns it off. `engramma self update --check` asks once, when you run it, and `engramma self update` downloads the new release from GitHub.
 
 Nothing else, in this version, on any code path: no telemetry, no analytics, no crash reports.
 
@@ -23,7 +27,7 @@ If you configure them — and only then:
 
 - **A remote embedder** (Ollama, or any OpenAI-compatible endpoint), if you write it into `<root>/config.json`. The engine never calls one unless you did.
 - **The sync's relay**, if you share cells between devices: it forwards sealed envelopes through QUIC and cannot read them. The public relay of n0 by default, your own with `--relay`, none with `--no-relay`. The blind mailbox holds sealed envelopes and no keys.
-- **The HTTP server's tunnel**, if you serve MCP to remote clients: it terminates TLS. With Tailscale Funnel the TLS ends on your computer; with Cloudflare Tunnel or ngrok the tunnel provider sees the tool responses — the text of the notes that were searched. The server itself listens on loopback only, and no token exists until you approve the connection on that computer.
+- **The HTTP server's tunnel**, if you serve MCP to remote clients: it terminates TLS. With Tailscale Funnel the TLS ends on your computer; with Cloudflare Tunnel or ngrok the tunnel provider sees the tool responses — the text of the notes that were searched. The server itself listens on loopback only, and no token exists until you approve the connection on that computer. When a client identifies itself with a web address, the server reads that public page to check it.
 
 ## Who reads, over MCP
 

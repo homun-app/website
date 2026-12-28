@@ -45,54 +45,6 @@ for (const [name, body] of sections) {
 	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
 }
 
-// `setup` and `self uninstall` (0.7.4-beta.1), `service` (0.7.5-beta.1) and `docs` (0.7.7-beta.1) came after the reference capture:
-// their help is a fixture of its own, quoted by the reference as verbatim as
-// the rest, under a `### ` heading of its own.
-const laterHelp = readFileSync("scripts/fixtures/engramma-setup-help.txt", "utf8");
-const laterSections = new Map();
-current = null;
-for (const line of laterHelp.split("\n")) {
-	const match = /^### (.+)$/.exec(line);
-	if (match) {
-		current = match[1];
-		laterSections.set(current, []);
-	} else if (current) laterSections.get(current).push(line);
-}
-assert.deepEqual([...laterSections.keys()], ["setup", "self uninstall", "service", "service install", "service uninstall", "service status", "docs", "docs add", "docs list", "docs show", "docs fix", "docs rename", "docs forget"], "the later fixture carries setup, self uninstall, service and docs");
-for (const [name, body] of laterSections) {
-	assert.match(body.join("\n"), new RegExp(`^Usage: engramma ${name}\\b`, "m"), `the later fixture must be the help of ${name}`);
-	commands.add(name);
-	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
-}
-
-// The fixture carries the help of the top-level commands. The options of a
-// subcommand (`proposals accept --no-embed`, `devices invite --name`) are
-// proven by the two captured sessions, where the released binary really ran
-// them: those flags validate citations but do not widen the reference's duty:
-// the reference follows the help, and the help alone.
-const helpOptions = new Set(options);
-// Only the lines where the binary itself was run count: the other clients the
-// sessions drove (Claude Code, the inspector) have flags of their own.
-for (const path of ["scripts/fixtures/engramma-session.txt", "scripts/fixtures/engramma-docs-session.txt"]) {
-	let running = false;
-	for (const line of readFileSync(path, "utf8").split("\n")) {
-		if (line.startsWith("$ ")) running = line.startsWith("$ engramma");
-		else if (!/^\s/.test(line)) running = false;
-		if (!running) continue;
-		for (const [, flag] of line.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
-	}
-}
-// Connect was introduced after the CLI reference capture.
-const connectHelp = readFileSync("scripts/fixtures/engramma-connect-help.txt", "utf8");
-assert.match(connectHelp, /^Usage: engramma connect\b/m);
-for (const [, flag] of connectHelp.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
-const betaCommands = new Set(["agent-key", "migrate-archive", "recover-archive", "mcp"]);
-for (const command of betaCommands) {
- const capture = readFileSync("scripts/fixtures/engramma-" + command + "-help.txt", "utf8");
- assert.ok(capture.includes("Usage: engramma " + command + " "));
- assert.doesNotMatch(capture, /\/(Users|home)\//);
- for (const [, flag] of capture.matchAll(/(--[\w][\w.-]*)/g)) options.add(flag);
-}
 assert.ok(commands.size > 30, "the fixture must carry the whole command surface");
 assert.ok(options.size > 30, "the fixture must carry the options");
 
@@ -101,7 +53,6 @@ assert.ok(options.size > 30, "the fixture must carry the options");
 // before 0.6.19 survives.
 const italianLabels = ["registro verificato", "punteggio", "in coda", "decisa da", "rettifica"];
 const versionLine = ENGRAMMA_CAPTURE_LINE;
-const capturedVersion = ENGRAMMA_CAPTURE_LINE.split(" ")[1];
 const ulid = /\b([0-9A-HJKMNP-TV-Z]{26})\b/g;
 const capturedIds = new Set();
 for (const path of ["scripts/fixtures/engramma-session.txt", "scripts/fixtures/engramma-docs-session.txt"]) {
@@ -114,7 +65,11 @@ for (const path of ["scripts/fixtures/engramma-session.txt", "scripts/fixtures/e
 // The docs say a revert is refused while a later correction stands on it:
 // the docs capture has to show it.
 assert.ok(readFileSync("scripts/fixtures/engramma-docs-session.txt", "utf8").includes("corrects this note: revert that correction first"), "the docs capture must show a revert refused under a later correction");
-assert.ok(help.startsWith(`Engramma ${capturedVersion} — the --help of every command`), "the fixture must be the help of the captured binary");
+assert.ok(help.startsWith(`Engramma ${ENGRAMMA_RELEASE.version} — the --help of every command`), `the CLI reference must be the help of ${ENGRAMMA_RELEASE.version}: run node scripts/capture/reference.mjs with that release`);
+// The quickstart has a capture of its own, on the binary its header names.
+const quickstart = readFileSync("scripts/fixtures/engramma-quickstart.txt", "utf8");
+for (const [, id] of quickstart.matchAll(ulid)) capturedIds.add(id);
+assert.ok(!quickstart.includes("/Users/") && !quickstart.includes("/home/"), "the quickstart capture is public: no personal path in it");
 
 // ── What the docs cite ──────────────────────────────────────────────────────
 // Flags that belong to the other tools quoted in the client snippets, not to
@@ -195,7 +150,7 @@ for (const file of pages) {
 	for (const [, invocation] of markdown.matchAll(/`engramma ([a-z][\w-]*(?: [a-z][\w-]*)?)/g)) {
 		const words = invocation.split(" ");
 		const chain = words.join(" ");
-		const known = commands.has(chain) || commands.has(words[0]) || words[0] === "connect" || betaCommands.has(words[0]);
+		const known = commands.has(chain) || commands.has(words[0]);
 		assert.ok(known, `${file}: cites \`engramma ${chain}\`, which the binary does not have`);
 		citations++;
 	}
@@ -239,28 +194,14 @@ for (const file of italianPages) {
 }
 assert.ok(citations > 100, "the docs must cite the command surface, not paraphrase it");
 
-// ── The CLI reference covers every command and option of the fixture ────────
+// ── The CLI reference quotes the help of the fixture ────────────────────────
+// "The command list" is the main help; every top-level command has a `## `
+// block of its own, and a subcommand a `### ` one where the page explains it.
 const reference = readFileSync(join(docsDir, "cli-reference.md"), "utf8");
-const referenceCommands = [...reference.matchAll(/^##+ `([^`]+)`/gm)].map(([, name]) => name);
-const referenceText = reference;
-for (const command of commands) {
-	// A single command is covered by its own section; a subcommand by its
-	// parent's section, whose verbatim list names it.
-	const [parent, sub] = command.split(" ");
-	const covered = referenceCommands.includes(command) || (referenceCommands.includes(parent)
-		&& (sub === undefined || new RegExp(`^\\s{2}${sub}\\s{2,}`, "m").test(referenceText)));
-	assert.ok(covered, `the CLI reference must cover the command: ${command}`);
-}
-for (const option of helpOptions) {
-	assert.ok(referenceText.includes(option), `the CLI reference must cover the option: ${option}`);
-}
-
-// The code blocks of the reference are the help of the fixture, block for
-// block: "The command list" is the main help, every `## `command`` its own.
 const blocks = new Map();
 const referenceLines = reference.split("\n");
 for (let i = 0; i < referenceLines.length; i++) {
-	const heading = /^## (.+)$/.exec(referenceLines[i]);
+	const heading = /^###? (.+)$/.exec(referenceLines[i]);
 	if (!heading) continue;
 	const name = heading[1] === "The command list" ? "engramma --help" : heading[1].replace(/^`|`$/g, "");
 	assert.equal(referenceLines[i + 2], "```text", `the CLI reference must quote \`${name}\` in a text block`);
@@ -269,26 +210,12 @@ for (let i = 0; i < referenceLines.length; i++) {
 	blocks.set(name, referenceLines.slice(i + 3, end).join("\n"));
 	i = end;
 }
-assert.equal(blocks.size, sections.size, "the CLI reference must have one block for each command of the help");
+for (const name of blocks.keys()) assert.ok(sections.has(name), `the CLI reference quotes \`${name}\`, which the binary does not have`);
 for (const [name, body] of sections) {
-	assert.ok(blocks.has(name), `the CLI reference must quote \`${name}\``);
-	assert.equal(blocks.get(name), body.join("\n").replace(/\n+$/, ""), `the CLI reference must quote \`${name}\` as the help prints it`);
+	const top = name === "engramma --help" || !name.includes(" ");
+	if (top) assert.ok(blocks.has(name), `the CLI reference must quote \`${name}\``);
+	if (blocks.has(name)) assert.equal(blocks.get(name), body.join("\n").replace(/\n+$/, ""), `the CLI reference must quote \`${name}\` as the help prints it`);
 }
-
-// The commands that came after the capture: a `### ` heading each, its help
-// in a text block, as the later fixture has it.
-for (const [name, body] of laterSections) {
-	const at = referenceLines.indexOf(`### \`${name}\``);
-	assert.ok(at >= 0, `the CLI reference must have a section for \`${name}\``);
-	assert.equal(referenceLines[at + 2], "```text", `the CLI reference must quote \`${name}\` in a text block`);
-	let end = at + 3;
-	while (end < referenceLines.length && referenceLines[end] !== "```") end++;
-	assert.equal(referenceLines.slice(at + 3, end).join("\n"), body.join("\n").replace(/\n+$/, ""), `the CLI reference must quote \`${name}\` as the help prints it`);
-	for (const [, flag] of body.join("\n").matchAll(/(--[\w][\w.-]*)/g)) {
-		assert.ok(referenceText.includes(flag), `the CLI reference must cover the option: ${flag}`);
-	}
-}
-assert.ok(!laterHelp.includes("/Users/") && !laterHelp.includes("/home/"), "the later fixture is public: no personal path in it");
 
 // The fixture is a capture of the released binary, and carries no paths of
 // whoever captured it.

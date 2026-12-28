@@ -3,7 +3,7 @@ title: Policies and reviewers
 slug: docs/engramma/policies-and-reviewers
 ---
 
-Who may propose, and how far the machine may go. The policy is per cell, it is an operation in the log (so history says who allowed what, and when), and it changes **only from the CLI** — never from the web, never from MCP.
+Who may propose, and how far the machine may go. The policy is per cell, it is an operation in the log (so history says who allowed what, and when), and **only you change it**: with `engramma policy set`, or in the app under **Manage → Preferences**. No MCP tool changes it.
 
 ```console
 $ engramma policy show
@@ -18,7 +18,7 @@ max_auto_per_hour: 20
 
 - `off` — a cell nobody has opened stays closed, on every surface: proposals are refused even if the server was started with `--write`.
 - `propose` — everything lands in the queue.
-- `confirm` — what `engramma setup` and `engramma connect` open a cell with, since 0.7.5. An assistant that supports MCP forms (elicitation) asks you “Save this?” in the chat — Claude Code and Cursor do; one that doesn't, such as Claude Desktop, leaves the proposal in the Queue, as `propose` would. Closing the form without an answer leaves it waiting there too.
+- `confirm` — what `engramma setup --propose` and `engramma connect --propose` open a new memory with. A memory that already exists keeps its policy. An assistant that supports MCP forms (elicitation) asks you “Save this?” in the chat — Claude Code and Cursor do; one that doesn't, such as Claude Desktop, leaves the proposal in the app, under **Manage → To do**, as `propose` would. Closing the form without an answer leaves it waiting there too.
 - `auto` — a reviewer you configured decides.
 
 ```console
@@ -79,7 +79,9 @@ would revert 1 decisions:
 reverted 1, conflicts 0, purged 0
 ```
 
-The bulk form takes `--by` (an exact actor or a prefix, e.g. `reviewer:`) narrowed by `--since`/`--until`, with the preview first — `--dry-run` shows what would happen, and writes nothing. Decisions are signed by who decides, never by who proposed: `--by mcp:…` is a usage error, and `--proposed-by mcp:claude-code` selects the decisions taken on what that assistant proposed. A single decision goes back the same way, by id, and the proposal returns to the queue. Purged content does not come back.
+The bulk form takes `--by` (an exact actor or a prefix, e.g. `reviewer:`) narrowed by `--since`/`--until`, with the preview first — `--dry-run` shows what would happen, and writes nothing. In the app, **Decided** under **Manage → To do** shows the same registry and cancels one decision or many.
+
+Decisions are signed by who decides, never by who proposed: `--by mcp:…` is a usage error, and `--proposed-by mcp:claude-code` selects the decisions taken on what that assistant proposed. A single decision goes back the same way, by id, and the proposal returns to the queue. Purged content does not come back.
 
 A revert is refused while a later correction stands on it. Two corrections in a row — one closes the note, the next closes the note the first made current — and the first cannot go back before the second: the revert names the correction to revert first.
 

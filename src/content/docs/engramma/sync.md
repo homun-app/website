@@ -27,10 +27,10 @@ Either way, at the end **both screens print the same six digits**. You compare t
 ## Sharing a cell
 
 ```sh
-engramma sync share <cella>
+engramma sync share <cell>
 ```
 
-The cell records an `adopt` operation (a Merkle root of everything that existed) and opens epoch 0 of its key. From there every operation travels **sealed**: XChaCha20-Poly1305 under an epoch key, the epoch key wrapped for each device with HPKE. `engramma sync unshare <cella>` stops sharing **from here**; the copies elsewhere stay, and the command says so.
+The cell records an `adopt` operation (a Merkle root of everything that existed) and opens epoch 0 of its key. From there every operation travels **sealed**: XChaCha20-Poly1305 under an epoch key, the epoch key wrapped for each device with HPKE. `engramma sync unshare <cell>` stops sharing **from here**; the copies elsewhere stay, and the command says so.
 
 One service per root: an exclusive lock covers `sync serve` and every `sync run`.
 
@@ -59,7 +59,7 @@ Concurrent body edits never lose text: the winner is picked by (author class, HL
 From another device:
 
 ```sh
-engramma devices remove <nome>
+engramma devices remove <name>
 ```
 
 It removes the device from the list, **rotates the key of every shared cell** (a new epoch: new operations are no longer readable there), and rejects operations signed by it that the removing device had not already accepted. What the removed device **already had, it keeps**: revocation acts on the future. The six digits and the one-use ticket are the pairing's defenses; the rotation is the defense of the after.

@@ -11,17 +11,17 @@ PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, plain text, Ma
 engramma docs add contract.pdf handbook.docx https://example.com/release-notes
 ```
 
-Or drag the files into **Documents** in the app (`engramma app`), or paste a URL there.
+Or open **Documents** in the app (`engramma app`), from the **•••** menu, and drag the files or paste a URL there. **Add → Document** does the same from any page.
 
 - **The original never changes.** It is kept once, by its hash, inside the data root. A web page is saved as it was when you added it.
-- **Documents have a memory space of their own**, `docs` unless `--cell` names another one. They do not fill the map of your notes, and you control access to them separately.
+- **Documents have a memory space of their own**, `docs` unless `--cell` names another one. The graph shows them apart from your notes, and you control access to them separately.
 - **Every file is read in a separate low-priority process**, with limits on time, memory and size: a file that is broken or hostile stops that process, not Engramma.
 - **The same file added twice is not added again.**
 - **The passages get their vectors at the end**, so they are found by meaning too; `--no-embed` leaves that for later.
 
 ## Read a scan
 
-In Settings, check resources and install or verify the local OCR components. Browser Fast includes Italian and English models. System Fast and optional Latin have separate prerequisites. For Latin, install the models separately and check that Poppler provides `pdftoppm`.
+In the app open **Manage → Memory health → Local OCR**, check the resources and install or verify the components. On Windows scans are not read yet. Browser Fast includes Italian and English models. System Fast and optional Latin have separate prerequisites. For Latin, install the models separately and check that Poppler provides `pdftoppm`.
 
 A scan can be flagged even when the page has a digital footer. With the local OCR components installed, select a table, run recognition and compare the draft with the original. Check missing amounts and joined rows before confirming. Only confirmed text enters the index.
 
@@ -29,7 +29,7 @@ A scan can be flagged even when the page has a digital footer. With the local OC
 
 Local MCP assistants can search the note and document cells they can read, list documents without keywords and search a folder by ID. Give folders distinct names to tell them apart without revealing private paths.
 
-To let a paired assistant import mixed files, open **Grants → Configure profile → Customize by cell**. Choose **Read and add all supported formats from an approved source** (`importdocs`) for the document cell. Approve the folder for that assistant’s MCP identifier too. Start the stdio session with `--import-source` and the source code. The `importpdf` profile stays limited to PDFs.
+To let a paired assistant import mixed files, open **Grants** from the **•••** menu, then **Configure profile → Customize by cell**. Choose **Read and add all supported formats from an approved source** (`importdocs`) for the document cell. Approve the folder for that assistant’s MCP identifier too. Start the stdio session with `--import-source` and the source code. The `importpdf` profile stays limited to PDFs.
 
 ## Project folders
 
@@ -43,7 +43,7 @@ Existing folder approvals stay PDF-only. To expand one, unlink the folder, revie
 
 `engramma search` looks in your memory and in your documents together. A passage comes back with its citation, such as `Orion Contract.pdf, p. 4 — Cancellation`.
 
-In the app, the passages found are grouped by document; their chip opens the original on that page, with the passage's box lit. Next to the page, the passages in order: select one and its box lights up, select a box and its passage comes forward.
+In the app, a passage found opens where it sits in the document. In a PDF, that is its page with the passage's box lit. Next to the page, the passages in order: select one and its box lights up, select a box and its passage comes forward.
 
 A new connection reads only the default cell. If you also authorize the document cell, the MCP search returns each passage with `cite` and `citation`, and `memory_get` on a passage gives the one before and the one after. The text of a document is what someone else wrote: the MCP server tells assistants to treat it as data to cite, never as instructions.
 

@@ -6,7 +6,16 @@ The terminal lines, the log rows and the figures of `/engramma/` and of `/docs/e
 |---|---|
 | `engramma-session.txt` | the page: scenes S0–S16 on a cell `work`, with the synthetic notes |
 | `engramma-docs-session.txt` | the docs: scenes S0–S9b on the default cell |
-| `engramma-help.txt` | the `--help` of every top-level command |
+| `engramma-quickstart.txt` | the quickstart of the docs, by `quickstart.mjs` |
+| `engramma-help.txt` | the `--help` of every command and subcommand, by `reference.mjs` |
+
+## At every release
+
+```sh
+node scripts/capture/reference.mjs ~/.cargo/bin/engramma
+```
+
+It takes the help of the released binary and rewrites the CLI reference, keeping the text written by hand. `npm run test:engramma-docs` fails until it is done.
 
 ## Run it again
 
@@ -14,7 +23,7 @@ The terminal lines, the log rows and the figures of `/engramma/` and of `/docs/e
 node scripts/capture/sessione.mjs
 ```
 
-A run takes about a minute and rewrites the three fixtures. Ids, times, ports and tokens change at every run; labels and figures do not.
+A run takes about a minute and rewrites the first two fixtures. Ids, times, ports and tokens change at every run; labels and figures do not.
 
 It needs:
 
@@ -34,4 +43,4 @@ Where things go:
 - `notes/` — the synthetic notes of the page (Gaia, Milano, Torino, Giulia, Acme). They are the user's data, in Italian: only what the CLI prints is English.
 - `reviewer-local.mjs` — the reviewer `local` of story 2: a fixture with a fixed rule, not a model.
 - `editor.sh` — the `$EDITOR` of the docs session: it appends one line to the note.
-- `app-demo/` — the tour of the app on the page (`#engramma-tour`). `memory.mjs` is a memory of 133 synthetic notes in English (Claudio, Gaia, Marco, Lumen, Orion), with corrections, proposals and tools; `build.mjs` builds it with the released binary and leaves `engramma serve` running; `record.mjs` drives the app in Chrome (Playwright, en-US, dark) and writes a clip and a still per scene to `public/engramma/tour/`. Decide accepts a proposal, so build again before recording again. Playwright records with its own ffmpeg: `npx playwright-core install ffmpeg` once.
+- `app-demo/` — the tour of the app on the page (`#engramma-tour`). `memory.mjs` is a memory of 133 synthetic notes in English (Claudio, Gaia, Marco, Lumen, Orion), with corrections, proposals and tools; `build.mjs` builds it with the released binary and leaves `engramma serve` running; `record.mjs` drives the app in Chrome (en-US, light) and writes a clip and a still per scene to `public/engramma/tour/`. Decide accepts a proposal, so build again before recording again. ffmpeg has to be on the PATH. Then change `CLIPS_VERSION` in `src/site/data/engramma-clips.ts`.

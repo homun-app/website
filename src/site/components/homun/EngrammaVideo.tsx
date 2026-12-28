@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { clip } from "../../data/engramma-clips";
 
 // The video right after the hero, and nothing else: the cut carries its own
 // words (the intro, "1 · Claude proposes", "2 · You decide", "3 · ChatGPT
@@ -7,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 // It plays muted while half of it is on screen and stops when it leaves; a
 // small button pauses it. With reduced motion it waits, with its own controls.
 export const ENGRAMMA_VIDEO = {
-  src: "/engramma/promo/across-assistants.mp4",
-  poster: "/engramma/promo/across-assistants.jpg",
+  src: clip("promo/across-assistants.mp4"),
+  poster: clip("promo/across-assistants.jpg"),
 } as const;
 
 // The browser draws the video's background a shade off the page's: the edges

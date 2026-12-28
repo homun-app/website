@@ -28,7 +28,7 @@ assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "e
 // to this anchor, so the anchor and the files stay.
 const video = section("engramma-video", "engramma-tour");
 for (const file of ["across-assistants.mp4", "across-assistants.jpg"]) assert.ok(existsSync(`public/engramma/promo/${file}`), `The video ${file} must be in public/engramma/promo`);
-assert.ok(video.includes('src="/engramma/promo/across-assistants.mp4"') && video.includes('poster="/engramma/promo/across-assistants.jpg"'), "The video section plays the promo, with its still");
+for (const file of ["mp4", "jpg"]) assert.match(video, new RegExp(`"/engramma/promo/across-assistants\\.${file}\\?v=[\\w.-]+"`), `The promo's ${file} carries its version, so the CDN does not serve the old one`);
 assert.ok(!/\sautoplay\b/.test(video), "No autoplay in the markup: the page starts the promo when it scrolls into view, unless reduced motion is asked");
 
 // The tour of the app, after the video: a clip and its still for each
@@ -47,7 +47,7 @@ assert.ok(documents.includes('href="/docs/engramma/documents/"'));
 for (const scene of ["map", "search", "documents", "time", "decide", "grants"]) {
 	for (const file of [`${scene}.webm`, `${scene}.jpg`]) assert.ok(existsSync(`public/engramma/tour/${file}`), `The tour clip ${file} must be in public/engramma/tour`);
 }
-assert.ok(tour.includes("/engramma/tour/map.webm") && tour.includes("/engramma/tour/map.jpg"), "The tour opens on the map clip, with its still");
+assert.ok(tour.includes("/engramma/tour/map.webm?v=") && tour.includes("/engramma/tour/map.jpg?v="), "The tour opens on the map clip, with its still");
 assert.match(plain(tour), /engramma app/, "The tour names the command");
 for (const tab of ["Memory", "Search", "Documents", "Time", "Decide", "Permissions"]) assert.match(tour, new RegExp(`role="tab"[^>]*>${tab}<`), `The tour has the tab ${tab}`);
 
