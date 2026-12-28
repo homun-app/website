@@ -158,18 +158,48 @@ const things = [
 
 export const MEMORY = [...work, ...home, ...taste, ...travel, ...things];
 
+// Documents, in the cell `docs`: a search finds them with the notes and cites the passage.
+export const DOCUMENTS = [
+	["Acme Corp service agreement.md", `# Acme Corp service agreement
+
+## Term and renewal
+
+The agreement runs for twelve months from 1 March 2026 and renews each year unless one party gives notice.
+
+## Cancellation
+
+Either party may end the agreement with 60 days' written notice before the renewal date. Fees already paid are not refunded.
+
+## Support
+
+Lumen answers critical incidents within one hour, every day of the week.`],
+	["Orion launch checklist.md", `# Orion launch checklist
+
+## Before the launch
+
+Freeze the sync protocol, publish the status page and rehearse the rollback with the on-call team.
+
+## On the day
+
+Marco watches the sync log, Priya answers design questions and Tom calls the first customers.`],
+	["Team dinner venues.md", `# Team dinner venues
+
+## Trattoria Navigli
+
+A private room for 14 people. The kitchen prepares a menu without nuts on request, with two days' notice.
+
+## Osteria Isola
+
+Tables outside until October. Vegetarian dishes every day.`],
+];
+
 // What the assistants propose: it waits for Claudio in To decide.
 export const PROPOSALS = [
 	{ actor: "claude-code", args: { title: "Orion beta feedback", text: "Brightline nurses want the sync status visible on every screen, not only on the home tab.", tags: ["orion", "feedback"], confidence: "stated", reason: "Read in the meeting notes of 9 December." } },
 	{ actor: "cursor", args: { title: "API rate limit", text: "The Orion public API allows 1,200 requests per minute per key since release 3.5.", tags: ["orion", "api"], confidence: "stated", reason: "Changed in the release notes of 3.5.", supersedesTitle: "API rate limit" } },
-	{ actor: "chatgpt", args: { title: "Sofia's birthday dinner", text: "For Sofia's birthday, book the Japanese restaurant Iyo in Milan.", tags: ["family", "food"], confidence: "inferred", reason: "She loves Japanese food." } },
+	{ actor: "codex", args: { title: "Sofia's birthday dinner", text: "For Sofia's birthday, book the Japanese restaurant Iyo in Milan.", tags: ["family", "food"], confidence: "inferred", reason: "She loves Japanese food." } },
 	{ actor: "claude-code", args: { title: "Acme contracts", text: "Acme Corp now signs quarterly contracts, from the March renewal.", tags: ["customers", "contracts"], confidence: "stated", reason: "Tom said so in the sales call.", supersedesTitle: "Acme contracts" } },
 ];
 
-// The tools Claudio connected, and what each may do.
-export const TOOLS = [
-	{ label: "claude-code", actions: "read,propose", note: "Coding assistant on the work laptop" },
-	{ label: "cursor", actions: "read,propose", note: "Editor for the Orion repo" },
-	{ label: "chatgpt", actions: "read,propose", until: "+30d", note: "Trial for a month" },
-	{ label: "homun", actions: "read,propose,write", note: "Personal assistant" },
-];
+// The assistants Claudio connected, by the name `engramma connect` gives them.
+export const TOOLS = ["claude-code", "claude-desktop", "codex", "cursor"];

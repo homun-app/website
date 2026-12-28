@@ -47,7 +47,7 @@ Record each with Cmd+Shift+5 → «Record Selected Portion», around the window.
    Claude searches the memory, finds «Orion public launch» (20 January),
    and proposes the correction. It says the proposal waits for review.
 
-2. **The app** — Decisions shows 1. Open the proposal: from
+2. **The app** — Manage shows 1. Open the proposal: from
    `mcp:claude-code`, a correction, Before «20 January 2027». Click
    **Accept**.
 
@@ -76,3 +76,14 @@ The page plays a branded cut of the three shots (`public/engramma/promo/across-a
 1280×720, 42 s): an intro, the three clips in window frames with a note card that travels between
 them, an outro. It was laid out as a timed web page and recorded with Playwright's `recordVideo`;
 `across-assistants.jpg` is its first frame after the intro fades in.
+
+When only the app changes, its shot alone is made again, with the memory of `build.mjs` running, no
+proposals but the correction of «Orion public launch», and the shots of the two assistants untouched:
+
+```sh
+node scripts/capture/app-demo/video-decide.mjs shot
+cp public/engramma/promo/across-assistants.mp4 before.mp4
+node scripts/capture/app-demo/video-cut.mjs shot before.mp4 public/engramma/promo/across-assistants.mp4
+```
+
+The app of the current cut is 0.8.0-beta.9.
