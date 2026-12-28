@@ -6,61 +6,68 @@ description: Installa Homun, segui la guida iniziale e conosci il tuo primo bot.
 ## Installazione
 
 1. Scarica Homun dalla [homepage](/#download), che sceglie l'installer per il tuo
-   sistema. La pagina [Download](/it/guides/download/) dice cosa è offerto oggi.
-2. Su macOS apri il `.dmg` e trascina **Homun** in `Applicazioni`. L'app è firmata e
-   notarizzata.
+   sistema. La pagina [Download](/it/guides/download/) dice cosa ti serve.
+2. Apri il `.dmg` e trascina **Homun** in `Applicazioni`. L'app è firmata e notarizzata.
 3. Apri Homun da `Applicazioni`.
 
-Se apri Homun da un'altra posizione, come l'immagine disco o `Download`, ti propone di
-spostarsi in `Applicazioni`. Accetta: da lì fuori gli aggiornamenti non si possono
-installare.
+Tieni Homun in `Applicazioni`: da un'altra posizione, come l'immagine disco o `Download`,
+gli aggiornamenti non si possono installare. Se è nel posto sbagliato, Homun ti propone di
+spostarsi.
 
 ## La guida iniziale
 
-La prima volta che apri Homun, una breve guida ti porta da zero a un bot pronto.
+La prima volta che apri Homun, una breve guida ti porta da zero a un bot pronto. Puoi
+saltare un passo con **Salta per ora** e riprenderlo più tardi.
 
-1. **Tu.** Dai al primo bot un nome e un aspetto: una famiglia di mascotte e un colore.
-   Questo bot è il tuo punto di contatto: ti risponde, lavora per te e coordina gli
-   altri. Puoi cambiarlo quando vuoi.
-2. **Modello.** Scegli il cervello dei bot. Collega un provider cloud con una chiave API
-   — la guida la prova subito —, scegli Ollama se gira già sul tuo Mac, oppure installa
-   il modello integrato in Homun. Vedi [Modelli](/it/guides/models/).
-3. **Computer.** Su macOS 26 o successivo con chip Apple, Homun prepara il computer dei
-   bot: scarica lo strumento container di Apple e il kernel Linux che raccomanda, e
-   macOS chiede la password una volta. Sugli altri sistemi puoi saltare il passo e
-   preparare il computer più avanti con Docker. Vedi
+1. **Tu.** Dai al primo bot un nome e un aspetto: una forma (Arco, Capsula, Onda, Cerchio o
+   Gemma) e un colore. Questo bot è il tuo contatto principale: ti risponde, lavora per te e
+   coordina gli altri.
+2. **Modello.** Scegli il cervello dei bot. Collega un servizio online con una chiave API,
+   che la guida prova subito, scegli Ollama se è già sul tuo Mac, oppure scarica il modello
+   integrato in Homun. Alcuni modelli elencati da Ollama girano nel suo cloud: la guida ti
+   dice quali. Vedi [Modelli](/it/guides/models/).
+3. **Computer.** Homun prepara il computer dei bot. Scarica da GitHub lo strumento di Apple
+   (170 MB, firmato da Apple) e il sistema Linux consigliato da Apple. Si apre
+   l'installazione di Apple, che ti chiede la password del Mac. Vedi
    [Il computer dei bot](/it/guides/local-computer/).
 4. **Permessi.** Scegli quanto il bot può fare da solo:
-   - **Chiedimi prima**: legge e cerca da solo, e chiede prima di cambiare qualcosa;
+   - **Chiedimi prima**: legge, cerca e lavora nel suo computer da solo. Prima di agire
+     fuori, ti chiede.
    - **Fai quello che ti chiedo**: fa da solo ciò che serve alla tua richiesta, e chiede
-     comunque per soldi, messaggi a persone nuove, cancellazioni e tutto ciò che va oltre
-     la richiesta.
+     comunque per soldi, messaggi a persone nuove, cancellazioni e cose fuori richiesta.
+     Questa scelta ha bisogno di un modello che controlli le azioni.
 
    Puoi cambiarlo quando vuoi in **Impostazioni › Approvazioni**. Vedi
    [Approvazioni e sicurezza](/it/guides/security/).
+5. **Pronto.** **Tutto pronto** vuol dire che puoi iniziare. Se l'ultima pagina dice **Manca
+   solo il modello**, il bot non può ancora risponderti: scegline uno lì, o più tardi dalla
+   chat.
+
+Per riprendere i passi saltati apri **Impostazioni › Generali › Guida iniziale**.
 
 ## La prima conversazione
 
-Scrivi al bot come a una persona. Un bot nuovo si presenta: ti chiede a cosa serve, si
-scrive la descrizione e parte. Qualche idea:
+Il bot ti chiede da cosa vuoi partire e ti propone qualche primo lavoro che non richiede
+collegamenti, come un sollecito gentile per una fattura o una lista di controllo per la
+settimana. Scegline uno, o scrivi la tua richiesta come a una persona:
 
-- *«Ogni mattina smista la posta e prepara le bozze per ciò che non può aspettare.»*
 - *«Confronta le tre sale di questo elenco e dimmi quale va bene per 40 persone.»*
-- *«Prepara un breve dossier per ogni riunione di domani.»*
+- *«Scrivi un messaggio gentile per spostare la riunione di giovedì.»*
+- *«Ogni giorno feriale alle 8 smista la posta e prepara le bozze per ciò che non può
+  aspettare.»* Per questa serve la posta collegata nei [Plugin](/it/guides/connectors/).
 
-Per creare altri bot premi **+** nella barra laterale, oppure **Parti da un modello**:
-Gestore della posta in arrivo, Redattore di briefing quotidiani, Assistente per la
-preparazione delle riunioni, Capo dello staff, Assistente di direzione, Monitor delle
-menzioni.
+Per aggiungere un altro bot premi **Nuovo** nella barra laterale. Vedi
+[Bot e chat](/it/guides/chat/).
 
 ## Aggiornamenti
 
-Installato in `Applicazioni`, Homun controlla da solo se ci sono versioni nuove. Quando
-c'è te lo dice e mostra cosa cambia; nulla si scarica finché non decidi tu, e puoi
-riavviare subito o installare alla chiusura. In **Impostazioni › Generali › Versione e
-aggiornamenti** trovi **Controlla aggiornamenti** e **Ricevi le versioni di prova**.
+Installato in `Applicazioni`, Homun controlla da solo se ci sono versioni nuove. Quando c'è
+te lo dice e mostra cosa cambia. Nulla si scarica finché non decidi tu, e puoi riavviare
+subito o installare alla chiusura. In **Impostazioni › Generali › Versione e aggiornamenti**
+trovi **Controlla aggiornamenti**, e lì accanto puoi accendere **Ricevi le versioni di
+prova**.
 
 ## Poi
 
-- [Concetti base](/it/concepts/): come stanno insieme bot, squadre, app e approvazioni.
+- [Concetti base](/it/concepts/): come stanno insieme bot, squadre, plugin e approvazioni.
 - [Plugin](/it/guides/connectors/): collega le app che useranno i tuoi bot.

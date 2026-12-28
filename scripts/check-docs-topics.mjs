@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 const homun = [
 	"docs", "concepts", "guides/getting-started", "guides/settings", "guides/chat", "guides/teams",
 	"guides/memory", "guides/models", "guides/automations", "guides/skills", "guides/connectors",
-	"guides/local-computer", "guides/security", "guides/download", "reference/architecture", "license",
+	"guides/local-computer", "guides/your-copy", "guides/security", "guides/download", "reference/architecture", "license",
 ];
 // Homun 2 pages without a 0.3 counterpart redirect to their closest page.
 const redirected = {

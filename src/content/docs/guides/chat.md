@@ -1,56 +1,86 @@
 ---
 title: Bots & chat
-description: Creating bots, talking to them, drafts, the bot panel, and the Library.
+description: Creating bots, talking to them, drafts, jobs, and the Library.
 ---
 
 ## Creating a bot
 
-Press **+** in the sidebar and give the bot a name and a look. As soon as it exists, the
-bot introduces itself: it asks what it is for, writes its own description and starts.
-If you prefer, **Start from a template**:
+Press **New** in the sidebar. Three short steps:
 
-| Template | What it does |
-| --- | --- |
-| Inbox manager | Sorts the morning mail, highlights what can't wait, drafts replies to approve. |
-| Daily briefing editor | Prepares a short morning briefing: agenda, open items, news that matters to you. |
-| Meeting preparation assistant | Looks at tomorrow's calendar and prepares a short brief per meeting. |
-| Chief of staff | Closes the day by reducing mail and calendar to what needs your decision. |
-| Executive assistant | Opens the day with the priorities and keeps a list of what you must not forget. |
-| Mention monitor | Watches for public mentions of your name, projects or brand. |
+1. **Name.** It is all you need to get started. You can also say what the bot is for, for
+   example *"Compare supplier price lists and flag price increases."*
+2. **Look.** Choose shape and colour, or press **Surprise me**.
+3. **How much it can do on its own.** The same three levels of
+   [Approvals](/guides/security/#how-much-they-do-on-their-own), for this bot only.
+
+You can also ask a bot to create another one. Every bot has a page in **Settings** with its
+model, permanent instructions, memory, skills, folders and notifications.
+
+Bots can be pinned, archived and grouped in sections. A deleted bot stays recoverable for
+30 days. Its documents stay in the Library.
 
 ## Talking to a bot
 
-Write as you would to a colleague. You can attach images to a message; files reach the
-bots through the Files view of the [bots' computer](/guides/local-computer/). While the
-bot works, the chat shows what it is doing; if you write while it is busy, your message
-joins the work in progress instead of waiting in a queue.
+Write as you would to a colleague. You can drop files on the message box or paste them.
+While the bot works, the chat shows what it is doing. If you write in the meantime, the
+bot reads your message **at the next step**.
 
-Messages that Homun sends on its own, such as a routine starting or the look-around when
-you come back, appear as small system lines, never as if you had written them.
+- **Stop** interrupts the work, and what you stopped stays closed until you ask for it
+  again.
+- If the model or the connection fails, the bot says what it had already done. **Retry**
+  continues from there, without repeating it.
+- The model is under the message box, and you can change it there. The ring next to it
+  shows how full the conversation is.
+- When a job ends, its **cost** appears next to the result. It says *at least* when some
+  of the prices are unknown, and shows the tokens when there is no price at all.
+
+Messages that Homun sends on its own, such as a routine starting, appear as small system
+lines, never as if you had written them.
+
+## Finding things
+
+- **Search** in the sidebar looks through bots, teams and messages.
+- **⌘F** searches in the open conversation.
+- **⌘K** opens a quick question that stays out of the conversation.
+- **⌘\\** shows and hides the sidebar, **⌘,** opens Settings.
 
 ## Drafts
 
 When a bot prepares a message for someone, it shows a **draft card**: recipient, subject,
 text, and the account it will leave from. The draft waits for you: press **Send**, or
-**Edit** it first, or **Discard** it. In **Automatic** a reviewer can let a draft go
-because your request or one of your rules covers it — the card says «Sent automatically».
+**Edit** it first, or **Discard** it. If the text contains characters that do not show,
+the card says so.
 
-## The bot panel
+With **Approve for me**, a reviewer can let a draft go because your request or one of your
+rules covers it. The card then says **Sent automatically** and why.
 
-Click the bot's name at the top of the chat to open its panel. There you find:
+If the service does not confirm the sending, the card says **Sending not confirmed**:
+check in the app before trying again.
 
-- the bot's **model**, which you can change right there;
-- its latest jobs and its **routines**, which you can pause, resume or add;
-- its notifications and its instructions;
-- the bot's settings: **memory**, **skills** and **Change appearance**.
+## The bot's panel
 
-The **Computer** card in the panel says what the [bots' computer](/guides/local-computer/)
-is doing: **On** while the bot works, with what it is doing (never the text of the
-commands), **Idle** when it is ready, **Starting** while it boots, **Off** when it is
-stopped, **Preparing** while it is being set up.
+The panel on the right shows the work of the bot you are talking to:
+
+- **Jobs**: what is in progress, what is waiting for you, what is done;
+- **Artifacts**: the pages, charts and files of this bot;
+- **Routines**: pause them, resume them or add one;
+- **Computer**: the [screen, files, commands and terminal](/guides/local-computer/).
+
+**Activity** in the sidebar shows the jobs of all bots together, and **To approve** the
+requests waiting for you.
 
 ## The Library
 
 Pages, charts and files that bots prepare are saved in the **Library**. You can filter by
-bot and type, search by title, pin, rename, delete, and export to `~/Downloads/Homun`.
-Items made from external data, such as a web page, carry a mark that says so.
+bot and type, search by title, pin, rename, archive and delete.
+
+- Every change makes a new **version**. You can open the earlier ones and restore one,
+  which becomes the newest.
+- To change a document, open it and write to the bot from there: **Ask {bot} to change
+  it**.
+- PDFs, Word documents, spreadsheets, images and code have a preview.
+- **Export** saves to `~/Downloads/Homun`.
+
+Items made from external data, such as a web page, carry a mark that says so. After
+writing a document, the bot reads the saved copy again and tells you what is missing.
+Check the numbers yourself before you use them.

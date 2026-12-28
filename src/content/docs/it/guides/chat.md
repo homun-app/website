@@ -1,59 +1,85 @@
 ---
 title: Bot e chat
-description: Creare i bot, parlarci, le bozze, il pannello del bot e la Libreria.
+description: Creare i bot, parlarci, le bozze, i lavori e la Libreria.
 ---
 
 ## Creare un bot
 
-Premi **+** nella barra laterale e dai al bot un nome e un aspetto. Appena creato, il bot
-si presenta: ti chiede a cosa serve, si scrive la descrizione e parte. Se preferisci,
-**Parti da un modello**:
+Premi **Nuovo** nella barra laterale. Sono tre passi brevi:
 
-| Modello | Cosa fa |
-| --- | --- |
-| Gestore della posta in arrivo | Smista la posta del mattino, mette in luce ciò che non può aspettare, prepara le bozze da approvare. |
-| Redattore di briefing quotidiani | Prepara ogni mattina un briefing essenziale: agenda, sospesi, notizie che ti riguardano. |
-| Assistente per la preparazione delle riunioni | Guarda il calendario di domani e prepara un breve dossier per ogni riunione. |
-| Capo dello staff | Chiude la giornata riducendo posta e calendario a ciò che richiede una tua decisione. |
-| Assistente di direzione | Apre la giornata con le priorità e tiene l'elenco di ciò che non devi dimenticare. |
-| Monitor delle menzioni | Tiene d'occhio se il tuo nome, i tuoi progetti o il tuo brand vengono citati in pubblico. |
+1. **Nome.** Per iniziare basta quello. Puoi anche dire a cosa serve il bot, per esempio
+   *«Confronta i listini dei fornitori e segnalami gli aumenti di prezzo.»*
+2. **Aspetto.** Scegli forma e colore, o premi **Sorprendimi**.
+3. **Quanto può fare da solo.** Gli stessi tre livelli delle
+   [Approvazioni](/it/guides/security/#quanto-fanno-da-soli), solo per questo bot.
+
+Puoi anche chiedere a un bot di crearne un altro. Ogni bot ha una pagina nelle
+**Impostazioni** con modello, istruzioni permanenti, memoria, skill, cartelle e notifiche.
+
+I bot si possono fissare in alto, archiviare e raggruppare in sezioni. Un bot eliminato si
+recupera per 30 giorni. I suoi documenti restano nella Libreria.
 
 ## Parlare con un bot
 
-Scrivi come a un collega. A un messaggio puoi allegare immagini; i file arrivano ai bot
-dalla vista File del [loro computer](/it/guides/local-computer/). Mentre il bot lavora, la
-chat mostra cosa sta facendo; se scrivi mentre è occupato, il messaggio entra nel lavoro
-in corso invece di aspettare in coda.
+Scrivi come a un collega. Puoi trascinare i file sulla casella dei messaggi o incollarli.
+Mentre il bot lavora, la chat mostra cosa sta facendo. Se intanto scrivi ancora, il bot
+legge il messaggio **al prossimo passaggio**.
 
-I messaggi che Homun manda da solo, come l'avvio di una routine o il giro al tuo rientro,
-compaiono come piccole righe di sistema, mai come se li avessi scritti tu.
+- **Ferma** interrompe il lavoro, e ciò che hai fermato resta chiuso finché non lo chiedi di
+  nuovo.
+- Se il modello o la connessione non rispondono, il bot dice che cosa aveva già fatto.
+  **Riprova** continua da lì, senza ripeterlo.
+- Il modello è sotto la casella dei messaggi e lo cambi da lì. L'anello accanto mostra quanto
+  è piena la conversazione.
+- Quando un lavoro finisce, il **costo** compare accanto al risultato. Dice *almeno* quando
+  qualche prezzo non è noto, e mostra i token quando non c'è alcun prezzo.
+
+I messaggi che Homun manda da solo, come l'avvio di una routine, compaiono come piccole righe
+di sistema, mai come se li avessi scritti tu.
+
+## Ritrovare le cose
+
+- **Cerca** nella barra laterale guarda tra bot, squadre e messaggi.
+- **⌘F** cerca nella conversazione aperta.
+- **⌘K** apre una domanda veloce che resta fuori dalla conversazione.
+- **⌘\\** mostra e nasconde la barra laterale, **⌘,** apre le Impostazioni.
 
 ## Le bozze
 
 Quando un bot prepara un messaggio per qualcuno, ti mostra una **card di bozza**:
 destinatario, oggetto, testo e l'account da cui partirà. La bozza aspetta te: premi
-**Invia**, prima **Modificarla**, o **Scartarla**. In **Automatico** un revisore può
-lasciar partire una bozza perché la tua richiesta o una tua regola la copre — la card lo
-dice («Inviata automaticamente»).
+**Invia**, oppure prima **Modifica**, o **Scarta**. Se il testo contiene caratteri che non si
+vedono, la card te lo dice.
+
+Con **Approva per me** un revisore può lasciar partire una bozza perché la tua richiesta o una
+tua regola la copre. In quel caso la card dice **Inviata automaticamente** e perché.
+
+Se il servizio non conferma l'invio, la card dice **Invio non confermato**: controlla
+nell'app prima di riprovare.
 
 ## Il pannello del bot
 
-Fai clic sul nome del bot in cima alla chat per aprire il suo pannello. Lì trovi:
+Il pannello a destra mostra il lavoro del bot con cui stai parlando:
 
-- il **modello** del bot, che puoi cambiare lì stesso;
-- gli ultimi lavori e le sue **routine**, che puoi mettere in pausa, riprendere o
-  aggiungere;
-- le notifiche e le istruzioni;
-- le impostazioni del bot: **memoria**, **skill** e **Cambia aspetto**.
+- **Lavori**: cosa è in corso, cosa aspetta te, cosa è finito;
+- **Artefatti**: le pagine, i grafici e i file di questo bot;
+- **Routine**: le metti in pausa, le riprendi o ne aggiungi una;
+- **Computer**: [schermo, file, comandi e terminale](/it/guides/local-computer/).
 
-La card **Computer** nel pannello dice cosa sta facendo il [computer dei
-bot](/it/guides/local-computer/): **Acceso** mentre il bot lavora, con cosa sta facendo
-(mai il testo dei comandi), **In attesa** quando è pronto, **In avvio** mentre parte,
-**Spento** quando è fermo, **In preparazione** mentre viene configurato.
+**Attività** nella barra laterale mostra insieme i lavori di tutti i bot, e **Da approvare** le
+richieste che aspettano te.
 
 ## La Libreria
 
-Pagine, grafici e file che i bot preparano finiscono nella **Libreria**. Puoi filtrarli
-per bot e per tipo, cercarli per titolo, fissarli, rinominarli, cancellarli ed esportarli
-in `~/Downloads/Homun`. Le voci nate da dati esterni, come una pagina web, portano un
-segno che lo dice.
+Pagine, grafici e file che i bot preparano finiscono nella **Libreria**. Puoi filtrarli per bot
+e per tipo, cercarli per titolo, fissarli, rinominarli, archiviarli ed eliminarli.
+
+- Ogni modifica crea una nuova **versione**. Puoi aprire quelle precedenti e ripristinarne
+  una, che diventa la più recente.
+- Per cambiare un documento, aprilo e scrivi al bot da lì: **Chiedi a {bot} di cambiarlo**.
+- PDF, documenti Word, fogli di calcolo, immagini e codice hanno un'anteprima.
+- **Esporta** salva in `~/Downloads/Homun`.
+
+Le voci nate da dati esterni, come una pagina web, portano un segno che lo dice. Dopo aver
+scritto un documento, il bot rilegge la copia salvata e ti dice che cosa manca. I numeri
+controllali tu prima di usarli.

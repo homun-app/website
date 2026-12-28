@@ -1,45 +1,54 @@
 ---
 title: Plugin
-description: Collega Gmail, Trello, Slack e altre mille app, o qualsiasi server MCP, una volta per tutti i bot.
+description: Collega Gmail, Trello, Slack e altre mille app, o qualsiasi server MCP, e decidi cosa possono farci i bot.
 ---
 
-Apri **Plugin** dalla barra laterale: connettori, server MCP e skill stanno tutti lì.
-Colleghi un'app una volta e **tutti i bot possono usarla** (un'app può anche essere
-limitata ad alcuni bot).
+Apri **Plugin** dalla barra laterale: connettori e skill stanno lì. Colleghi un servizio una
+volta, poi scegli quali bot lo usano.
 
-## Collegare un'app
+## Collegare un servizio
 
-Trova l'app nell'elenco dei connettori e premi collega. La scheda di ogni app dice da
-dove passano i suoi dati:
+Trovalo nell'elenco e premi **Connetti**. Per ogni servizio Homun preferisce la strada più
+diretta, in questo ordine:
 
-- **MCP diretto**: Homun parla con il server del servizio dal tuo computer, senza
-  intermediari — Notion, Linear, Cloudflare, Sentry e Stripe oggi funzionano così;
-- **tramite Composio**: login e azioni passano dai server di Composio — Gmail, Trello,
-  Slack, HubSpot e altre mille. L'accesso avviene nel browser, senza chiavi da creare, e
-  la scheda dice che l'app passa da Composio.
+1. **Il server del fornitore** (MCP diretto): Homun parla con il servizio dal tuo computer, senza
+   intermediari. Notion, Linear, Cloudflare, Sentry e Stripe funzionano così.
+2. **Nel computer isolato**: un server verificato che gira nel
+   [computer dei bot](/it/guides/local-computer/).
+3. **Tramite Composio**, solo per i servizi che non hanno nessuna delle due. Login e azioni
+   passano dai server di Composio, non restano solo sul tuo Mac. Entri con un account Composio,
+   che ha un piano gratuito, senza chiavi da creare.
+
+La scheda di ogni plugin dice dove vanno i suoi dati. Se un collegamento smette di funzionare, la
+scheda dice perché e come si risolve.
 
 ## Più account
 
-Puoi collegare più account della stessa app, per esempio la Gmail del lavoro e quella
-personale. Ogni account ha un nome, che puoi cambiare, e i bot sanno quale stanno usando.
-Le card di bozza mostrano l'account da cui partirà il messaggio.
+Puoi collegare più account della stessa app, per esempio la Gmail del lavoro e quella personale.
+Ognuno ha il suo nome, e i bot sanno quale stanno usando. Le card di bozza mostrano l'account da
+cui partirà il messaggio.
 
-## Cosa possono fare i bot con un'app
+## Cosa possono fare i bot con un plugin
 
-Le app seguono le stesse regole di tutto il resto, quelle di **Quando chiedere** in
-[Approvazioni e sicurezza](/it/guides/security/):
+Nella scheda del plugin, sotto **Autorizzazioni**, ci sono tre gruppi: **Sola lettura**,
+**Scrittura** e **Altro**. Per ognuno scegli **Sempre**, **Chiedi** o **Blocca**. La scelta vale
+per tutti i bot che usano il plugin.
 
-- **leggere** è libero;
-- **inviare** diventa una [bozza](/it/guides/chat/#le-bozze) che parte solo se confermi;
-- **scrivere** (creare, modificare, cancellare) mostra una card di approvazione.
+Due protezioni restano qualunque cosa tu scelga. I messaggi ad altre persone diventano
+[bozze](/it/guides/chat/#le-bozze). E dopo che un bot ha letto contenuti da fuori, come una pagina
+web o un'e-mail, le azioni di scrittura tornano a chiedere anche se le avevi consentite.
 
 ## Server MCP
 
-Dal menu **Aggiungi** scegli **Server MCP personalizzato**: un comando locale (stdio) o
-un indirizzo (HTTP). I token bearer vengono salvati cifrati, e la connessione viene
-provata appena salvi — la riga dice quanti strumenti offre il server.
+Da **Aggiungi** puoi inserire un server tuo: un comando locale o un indirizzo. Le chiavi si
+salvano cifrate, e puoi provare la connessione. Puoi anche cercare nel registro MCP pubblico, o
+usare **Importa da altre app** per portare dentro i server che usi già in Claude Code, Claude
+Desktop, Codex, Cursor, Gemini CLI, VS Code, Windsurf o ZCode.
+
+**API di lettura** ti fa caricare un file OpenAPI o GraphQL locale e attivare singole operazioni
+di lettura. L'anteprima non contatta il servizio, e ogni richiesta chiede la tua approvazione.
 
 ## Nessun collegamento? Il browser
 
-Quando un sito non ha un'app, il bot può aprire il browser sul [computer dei
-bot](/it/guides/local-computer/) e fare il lavoro lì.
+Quando un sito non ha un plugin, il bot può aprire il browser sul
+[computer dei bot](/it/guides/local-computer/) e fare il lavoro lì.

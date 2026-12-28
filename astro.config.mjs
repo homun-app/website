@@ -113,6 +113,7 @@ export default defineConfig({
 								{ label: 'Routines', translations: { it: 'Routine' }, slug: 'guides/automations' },
 								{ label: 'Memory', translations: { it: 'Memoria' }, slug: 'guides/memory' },
 								{ label: 'Models', translations: { it: 'Modelli' }, slug: 'guides/models' },
+								{ label: 'Your copy', translations: { it: 'La tua copia' }, slug: 'guides/your-copy' },
 							],
 						},
 						{

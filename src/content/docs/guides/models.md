@@ -1,44 +1,57 @@
 ---
 title: Models
-description: Use a cloud provider, a model on your Mac or your network, or the model built into Homun that runs entirely on your computer.
+description: Use an online provider, a model on your Mac or your network, or the model built into Homun that runs entirely on your computer.
 ---
 
-Each bot uses a model you choose. You can mix them: a cloud model for the bot that writes
+Each bot uses a model you choose. You can mix them: an online model for the bot that writes
 reports, a local one for the bot that reads your mail.
 
-## Three kinds of model
+## Where models come from
 
-- **Built-in**: a model that runs inside Homun on your computer. No costs, and your data
-  stays on your machine. It is slower and makes more mistakes than cloud models.
-- **On your Mac**: [Ollama](https://ollama.com) and [LM Studio](https://lmstudio.ai)
-  running on your computer are found automatically. From **Another server** you can also
-  add an OpenAI-compatible server elsewhere on your network, by its address.
-- **Cloud**: OpenAI, Anthropic, Mistral, OpenRouter, Z.ai, xAI, DeepSeek, Groq, or any
-  OpenAI-compatible service, with your API key. You pay the provider per use.
+- **On your Mac**: [Ollama](https://ollama.com) and [LM Studio](https://lmstudio.ai) are
+  found automatically. They are free, and your data stays on your Mac.
+- **On your network**: an OpenAI-compatible server at an address of yours.
+- **Online, pay as you go**: OpenAI, Anthropic, Mistral, OpenRouter, Z.ai, xAI, DeepSeek,
+  Groq, or any OpenAI-compatible service, with your API key.
+- **Built-in**: a model that runs inside Homun.
 
-## Adding a provider
+:::caution[Ollama also has online models]
+Some models listed by Ollama run in Ollama's cloud and are billed there. Homun shows how
+many you have and treats them as online models: what you write to them leaves your Mac.
+:::
 
-Open **Settings › Models** and press **Add provider**. Enter the API key, or the address
-for a server on your network; Homun tests it and shows how many models are available.
-The key stays sealed in your Mac's Keychain.
+## Adding a source
+
+Open **Settings › Models** and press **Add a source**. Enter the key or the address. Homun
+tests it and shows how many models are available. The key stays in the Mac's Keychain.
+
+## Which model for which job
+
+Local models are good for simple questions and short texts. For long jobs with many steps,
+such as research on several sites or documents with precise numbers, use a strong online
+model: small local models often stop halfway or make mistakes.
 
 ## The built-in model
 
-The built-in model is **Qwen3.5 4B** (about 2.5 GB, Apache-2.0 license). Install it from
-**Settings › Models** — it needs Apple Silicon. Homun checks your computer first: with
-less than 16 GB of memory it warns you the model will be slow and may freeze your Mac,
-and it needs enough free disk space. During the download you can cancel and resume it;
-once installed, you can remove it.
+The built-in model is **Qwen3.5 4B** (2.7 GB on disk, about 4.5 GB of memory, Apache-2.0
+license). With less than 16 GB of memory it will be slow and may freeze your Mac: Homun
+warns you before installing it. You can pause the download, resume it, and remove the model
+later.
 
-## Choosing the model of each bot
+## Choosing the model
 
-- **Bot model** in **Settings › Models** is the default for every bot. Add **backups**:
-  if the model does not answer, bots move to the next one.
-- To give one bot a different model, open its panel and change the model under its name.
-- **Approvals model** is the model that reviews actions when approvals are set to
-  **Automatic**. Without one, Automatic always asks.
+- **Main model** in **Settings › Models** applies to every bot. Add a **backup**: if the
+  model does not answer, bots switch to it.
+- To give one bot a different model, change it under the message box or on the bot's page.
+- **For approvals**: the model that checks actions with **Approve for me**. Without it,
+  doubtful actions ask you.
+- **For special tasks**, you can choose a separate model for looking at the screen.
+- **Per-model limits** set how much text a model receives and writes.
+
+For work between bots, see [Models for team work](/guides/teams/#models-for-team-work).
 
 ## Costs
 
-**Settings › Usage & costs** shows calls, tokens and cost by model, by bot or by source —
-today, the last 7 or 30 days, or this month.
+The cost of each job appears in the chat, next to its result. **Settings › Usage & costs**
+shows requests, tokens and cost by model, by bot or by origin. If a model has no known
+price, the total is the minimum, and you can add the price yourself.

@@ -1,46 +1,59 @@
 ---
 title: Modelli
-description: Usa un provider cloud, un modello sul tuo Mac o sulla tua rete, oppure il modello integrato in Homun che gira tutto sul tuo computer.
+description: Usa un servizio online, un modello sul tuo Mac o sulla tua rete, oppure il modello integrato in Homun che gira tutto sul tuo computer.
 ---
 
-Ogni bot usa un modello che scegli tu. Puoi mescolarli: un modello cloud per il bot che
-scrive i report, uno locale per il bot che legge la tua posta.
+Ogni bot usa un modello che scegli tu. Puoi mescolarli: un modello online per il bot che scrive i
+report, uno locale per il bot che legge la tua posta.
 
-## Tre tipi di modello
+## Da dove vengono i modelli
 
-- **Integrato**: un modello che gira dentro Homun sul tuo computer. Niente costi, e i dati
-  restano sulla tua macchina. È più lento e sbaglia più spesso dei modelli cloud.
-- **Sul tuo Mac**: [Ollama](https://ollama.com) e [LM Studio](https://lmstudio.ai) che
-  girano sul tuo computer vengono trovati da soli. Da **Altro server** puoi anche
-  aggiungere un server compatibile OpenAI altrove sulla tua rete, con il suo indirizzo.
-- **Cloud**: OpenAI, Anthropic, Mistral, OpenRouter, Z.ai, xAI, DeepSeek, Groq, o
-  qualsiasi servizio compatibile con OpenAI, con la tua chiave API. Paghi il provider a
-  consumo.
+- **Sul tuo Mac**: [Ollama](https://ollama.com) e [LM Studio](https://lmstudio.ai) vengono trovati
+  da soli. Sono gratis, e i dati non escono dal Mac.
+- **Sulla tua rete**: un server compatibile OpenAI a un indirizzo tuo.
+- **Online, a consumo**: OpenAI, Anthropic, Mistral, OpenRouter, Z.ai, xAI, DeepSeek, Groq, o
+  qualsiasi servizio compatibile OpenAI, con la tua chiave API.
+- **Integrato**: un modello che gira dentro Homun.
 
-## Aggiungere un provider
+:::caution[Ollama ha anche modelli online]
+Alcuni modelli elencati da Ollama girano nel cloud di Ollama e si pagano lì. Homun ti dice quanti
+ne hai e li tratta come modelli online: ciò che scrivi a loro esce dal Mac.
+:::
 
-Apri **Impostazioni › Modelli** e premi **Aggiungi provider**. Inserisci la chiave API, o
-l'indirizzo per un server sulla tua rete; Homun lo prova e ti dice quanti modelli sono
-disponibili. La chiave resta sigillata nel portachiavi del tuo Mac.
+## Aggiungere una fonte
+
+Apri **Impostazioni › Modelli** e premi **Aggiungi una fonte**. Inserisci la chiave o l'indirizzo.
+Homun la prova e ti dice quanti modelli sono disponibili. La chiave resta nel Portachiavi del Mac.
+
+## Quale modello per quale lavoro
+
+I modelli locali vanno bene per domande semplici e testi brevi. Per i lavori lunghi con molti
+passaggi, come una ricerca su più siti o un documento con numeri precisi, usa un modello online
+forte: i modelli locali piccoli spesso si fermano a metà o sbagliano.
 
 ## Il modello integrato
 
-Il modello integrato è **Qwen3.5 4B** (circa 2,5 GB, licenza Apache-2.0). Lo installi da
-**Impostazioni › Modelli** — richiede Apple Silicon. Homun controlla prima il tuo
-computer: con meno di 16 GB di memoria ti avverte che sarà lento e può bloccare il Mac, e
-serve abbastanza spazio libero su disco. Durante il download puoi annullarlo e riprenderlo;
-una volta installato, puoi toglierlo.
+Il modello integrato è **Qwen3.5 4B** (2,7 GB su disco, circa 4,5 GB di memoria, licenza
+Apache-2.0). Con meno di 16 GB di memoria sarà lento e potrebbe bloccare il Mac: Homun ti avverte
+prima di installarlo. Puoi mettere in pausa il download, riprenderlo, e rimuovere il modello più
+avanti.
 
-## Scegliere il modello di ogni bot
+## Scegliere il modello
 
-- **Modello dei bot** in **Impostazioni › Modelli** vale per tutti i bot. Aggiungi delle
-  **riserve**: se il modello non risponde, i bot passano alla successiva.
-- Per dare a un bot un modello diverso, apri il suo pannello e cambia il modello sotto il
-  nome.
-- **Modello delle approvazioni** è il modello che controlla le azioni quando le
-  approvazioni sono su **Automatico**. Senza, Automatico chiede sempre.
+- **Modello principale** in **Impostazioni › Modelli** vale per tutti i bot. Aggiungi una
+  **riserva**: se il modello non risponde, i bot passano a quella.
+- Per dare a un bot un modello diverso, cambialo sotto la casella dei messaggi o nella pagina del
+  bot.
+- **Per le approvazioni**: il modello che controlla le azioni con **Approva per me**. Senza, le
+  azioni dubbie chiedono a te.
+- **Per compiti speciali** puoi scegliere un modello a parte per guardare lo schermo.
+- **Limiti per modello** decide quanto testo un modello riceve e scrive.
+
+Per il lavoro tra bot, vedi
+[Modelli per i lavori di squadra](/it/guides/teams/#modelli-per-i-lavori-di-squadra).
 
 ## Costi
 
-**Impostazioni › Uso e costi** mostra chiamate, token e costo per modello, per bot o per
-origine — oggi, ultimi 7 o 30 giorni, o questo mese.
+Il costo di ogni lavoro compare in chat, accanto al risultato. **Impostazioni › Uso e costi** mostra
+richieste, token e costo per modello, per bot o per origine. Se un modello non ha un prezzo noto il
+totale è il minimo, e puoi aggiungere tu il prezzo.

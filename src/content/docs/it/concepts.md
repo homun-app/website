@@ -5,33 +5,33 @@ description: I pezzi di Homun (bot, squadre, il computer dei bot, app, skill, ap
 
 ## Bot
 
-Un **bot** è un assistente con un compito. Ha un nome, una mascotte, una descrizione, un modello e la sua chat. I bot continuano a lavorare anche quando chiudi la finestra: Homun resta in esecuzione in background e finisce ciò che ha iniziato.
+Un **bot** è un assistente con un compito. Ha un nome, un aspetto, una descrizione, un modello e la sua chat. I bot continuano a lavorare anche quando chiudi la finestra: Homun resta in esecuzione in background e finisce ciò che ha iniziato.
 
-Un bot per compito funziona meglio di un bot per tutto: ognuno ha una memoria mirata e le sue skill, e lavorano tutti nello stesso computer contenuto.
+Un bot per compito funziona meglio di un bot per tutto: ognuno ha una memoria mirata e le sue skill, e lavorano tutti nello stesso computer contenuto. Uno di loro è il tuo **contatto principale**: ti risponde e coordina gli altri.
 
 ## Squadre
 
-Una **squadra** riunisce più bot con un **coordinatore**. Scrivi alla squadra, i membri fanno la loro parte e il coordinatore chiude il lavoro con un **riepilogo per te**. Vedi [Squadre](/it/guides/teams/).
+Una **squadra** riunisce più bot con un **coordinatore**. Scrivi alla squadra, il coordinatore risponde e coinvolge gli altri, e tu ricevi un solo risultato. Per un lavoro che deve rispettare condizioni precise puoi affidare una **missione**. Vedi [Squadre](/it/guides/teams/).
 
 ## Il computer dei bot
 
 I bot condividono **un solo computer contenuto**: un box separato dal tuo sistema, con browser, terminale e file. Ogni bot ha dentro la sua cartella home. Quando un sito non ha un'app collegata, il bot può aprire il browser e fare il lavoro lì. Puoi guardare lo schermo e prendere il controllo, per esempio per accedere a un sito. Vedi [Il computer dei bot](/it/guides/local-computer/).
 
-## App
+## Plugin
 
-Le **app** sono i collegamenti ai servizi che usi: Gmail, Calendar, Trello, Slack e altre mille tramite Composio, più qualsiasi server MCP. Colleghi un'app una volta e tutti i bot possono usarla. Vedi [App](/it/guides/connectors/).
+Un **plugin** collega i bot a un servizio che usi: Gmail, Calendar, Trello, Slack e altri mille, più qualsiasi server MCP. Lo colleghi una volta e decidi quali bot lo usano e cosa possono farci. Vedi [Plugin](/it/guides/connectors/).
 
 ## Skill
 
-Una **skill** è una ricetta: come fare un lavoro nel modo che piace a te. Puoi scriverne una, sceglierne una dal catalogo integrato, o chiedere a un bot di salvare come skill ciò che ha appena fatto. Vedi [Skill](/it/guides/skills/).
+Una **skill** è una ricetta: come fare un lavoro nel modo che piace a te. Puoi scriverne una, importarla, o chiedere a un bot di salvare come skill ciò che ha appena fatto. Vedi [Skill](/it/guides/skills/).
 
 ## Approvazioni
 
-Decidi tu quanto un bot può fare da solo: **Chiedi**, **Automatico** o **Non chiedere**. I messaggi ad altre persone diventano **bozze** che aspettano te. Vedi [Approvazioni e sicurezza](/it/guides/security/).
+Decidi tu quanto un bot può fare da solo: **Chiedi approvazione**, **Approva per me** o **Accesso completo**. I messaggi ad altre persone diventano **bozze** che aspettano te. Vedi [Approvazioni e sicurezza](/it/guides/security/).
 
 ## Routine
 
-Una **routine** esegue una richiesta a orario, per esempio ogni giorno feriale alle 8:00. Homun nota ciò che chiedi più volte e ti suggerisce una routine, che attivi con un clic. Vedi [Routine](/it/guides/automations/).
+Una **routine** è una richiesta che parte da sola: a un orario, per esempio ogni giorno feriale alle 8:00, o quando succede qualcosa, come un'e-mail che arriva o un prezzo che cambia. Vedi [Routine](/it/guides/automations/).
 
 ## Memoria
 
@@ -39,8 +39,8 @@ I bot ricordano fatti e regole tra una conversazione e l'altra, ciascuno con la 
 
 ## Modelli
 
-Ogni bot usa un modello che scegli tu: un provider cloud, un modello sulla tua rete, oppure il modello integrato in Homun, che gira tutto sul tuo computer. Vedi [Modelli](/it/guides/models/).
+Ogni bot usa un modello che scegli tu: un servizio online, un modello sul tuo Mac o sulla tua rete, oppure il modello integrato in Homun, che gira tutto sul tuo computer. Vedi [Modelli](/it/guides/models/).
 
 ## La Libreria
 
-Documenti, grafici e file che i bot preparano finiscono nella **Libreria**, dove puoi cercarli, fissarli, rinominarli ed esportarli.
+Documenti, grafici e file che i bot preparano finiscono nella **Libreria**, dove puoi cercarli, confrontarne le versioni ed esportarli. Vedi [Bot e chat](/it/guides/chat/#la-libreria).

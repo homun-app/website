@@ -3,85 +3,101 @@ title: Approvazioni e sicurezza
 description: Quando un bot chiede prima di agire, come ti proteggono le bozze e la Cassaforte, e dove stanno i tuoi dati.
 ---
 
-Homun fa fare ai bot lavoro vero, quindi le impostazioni di partenza tendono a chiedere.
-Sei tu a decidere quanto un bot può fare da solo.
+Homun fa fare ai bot lavoro vero, quindi le impostazioni di partenza tendono a chiedere. Sei tu a
+decidere quanto un bot può fare da solo.
 
-## Le card di approvazione
+## Quanto fanno da soli
 
-Prima di un'azione che cambia qualcosa, il bot ti mostra una **card di approvazione** con
-cosa vuole fare e perché. Puoi:
+**Impostazioni › Approvazioni** ha tre livelli. Valgono per tutti i bot, e ogni bot può avere il
+suo:
 
-- **Consentire** una volta;
-- consentire **Per questo turno**, per lo stesso strumento finché il bot non finisce la
-  richiesta in corso;
-- consentire **Sempre** — per quel bot, per un'app, per dieci minuti: la scelta salva un
-  consenso revocabile;
-- **Rifiutare**.
+- **Chiedi approvazione**: il bot chiede prima delle azioni con effetti fuori dal suo computer,
+  come inviare, scrivere in un servizio o agire sul tuo Mac, salvo dove hai già dato il consenso.
+  Leggere non chiede.
+- **Approva per me**: un modello controlla ogni azione rispetto alla tua richiesta. Procede quando
+  può verificarla, e se ha dubbi chiede a te. Serve un modello
+  [per le approvazioni](/it/guides/models/#scegliere-il-modello).
+- **Accesso completo**: il bot agisce senza conferma, anche modificando dati. Homun ti fa
+  confermare questa scelta. Restano i blocchi e le protezioni obbligatorie, e le bozze in uscita
+  aspettano comunque te.
 
-I messaggi ad altre persone non partono mai da una card di approvazione: diventano
-[bozze](/it/guides/chat/#le-bozze) che aspettano te. In **Automatico** un revisore può
-lasciar partire una bozza quando la tua richiesta o una tua regola la copre — la card lo
-dice («Inviata automaticamente»).
+Dentro il [computer dei bot](/it/guides/local-computer/) comandi e file non chiedono, con qualunque
+livello, perché è isolato dal Mac.
 
-## Quando chiedere
+## Le richieste
 
-**Impostazioni › Approvazioni** ha tre modalità:
+Prima di un'azione che ha bisogno di te, il bot mostra cosa vuole fare e perché. Trovi la richiesta
+sopra la casella dei messaggi, in **Da approvare** nella barra laterale e nelle notifiche. Puoi
+scegliere **Consenti una volta**, **Rifiuta**, o aprire **Altre scelte**. A seconda dell'azione ci
+sono:
 
-- **Chiedi**: il bot chiede prima di ogni azione che cambia qualcosa: inviare, scrivere,
-  eseguire comandi. Leggere non chiede, e dentro il [computer dei
-  bot](/it/guides/local-computer/) comandi e file non chiedono: il box è isolato dal tuo
-  Mac.
-- **Automatico**: un modello controlla, contro la tua richiesta, le azioni che altrimenti
-  chiederebbero. Fa passare quello che la richiesta serve, anche i passi che non hai
-  detto, e ti chiede quando il bot va chiaramente oltre e l'azione non si annulla
-  facilmente: scrivere a qualcuno che non hai nominato, pagare, cancellare, pubblicare.
-  Alcune azioni arrivano sempre a te, i login per primi.
-- **Non chiedere**: ogni azione parte senza aspettare. Le protezioni fisse restano: le
-  azioni bloccate restano bloccate, e le bozze in uscita aspettano comunque te.
+- per questo turno, finché il bot non finisce la richiesta in corso;
+- per 10 minuti, su un sito o un'app;
+- per questa missione, a tutta la squadra, per 8 ore;
+- sempre, per questo bot o per tutti, su un sito, o per le letture di un server.
 
-In **Automatico** le tue regole vengono prima. **Continua da solo quando…** allarga ciò
-che passa da solo; **Fermati e chiedimi sempre quando…** vince sempre e trasforma
-l'azione in una card. I bot possono proporti una regola: la aggiungi o la ignori.
+Una richiesta vale **30 minuti**. Dopo conta come un no e non viene fatto niente: **Riprendi** la fa
+chiedere di nuovo. **Rimanda** nasconde una richiesta per un'ora.
 
-**Consensi salvati** elenca tutto ciò che hai consentito con **Sempre**, ognuno con
-**Revoca**.
+Se prima di chiedere il bot ha letto contenuti da fuori, la richiesta lo dice: controlla che sia
+davvero ciò che vuoi. **Guarda il registro** mostra le decisioni passate e chi o che cosa ha deciso.
+
+I messaggi ad altre persone diventano [bozze](/it/guides/chat/#le-bozze).
+
+## Le tue regole
+
+- **Continua da solo quando…** allarga ciò che passa da solo.
+- **Fermati e chiedimi sempre quando…** vince sempre sulle altre.
+- **Regole per strumento** mette uno strumento su **Sempre consentito**, **Chiede prima** o
+  **Blocca**, anche per un solo comando. Il blocco di un comando vale anche con il percorso davanti,
+  ma non ferma una copia con un altro nome o uno script che fa la stessa cosa.
+
+I bot possono proporti una regola. Decidi tu.
+
+**Consensi salvati** elenca ciò che hai consentito con **Consenti sempre**, ognuno con **Revoca**.
+Il consenso per un comando sul Mac vale nelle [routine](/it/guides/automations/) solo se l'hai
+scelto.
 
 ## La Cassaforte
 
-La **Cassaforte** conserva i login dei siti, i segreti come le chiavi API e i contatti. I
-valori sono cifrati sul tuo computer, con una chiave sigillata nel portachiavi di sistema.
+La **Cassaforte** conserva i login dei siti, anche con la chiave dei codici temporanei, i segreti
+come le chiavi API, e i contatti. I valori sono cifrati sul tuo Mac, con una chiave protetta dal
+Portachiavi. Non si possono rileggere, solo sostituire.
 
-I bot vedono solo i **nomi** di segreti e login, mai i valori — i contatti, per loro
-natura, sono visibili ai bot. Quando un bot usa un segreto, Homun inserisce il valore
-all'ultimo momento e lo toglie da ogni risultato, quindi non finisce mai in chat né in ciò
-che legge il modello. La card di approvazione ti dice quali credenziali usa un'azione.
+I bot vedono i **nomi** di login e segreti, mai i valori, e chiedono il tuo consenso per usarli.
+Homun inserisce il valore all'ultimo momento e lo toglie da ogni risultato. I contatti sono visibili
+ai bot, perché servono a scrivere le bozze. Quando un bot ti iscrive a un sito, la password viene
+generata e salvata nella Cassaforte. Se cambi un login o un contatto, i bot tornano a chiedere anche
+dove avevi scelto sempre.
+
+**Protezione delle chat**, nella stessa sezione, cifra i messaggi delle tue chat e delle squadre. È
+facoltativa. Conserva la chiave di recupero in un posto separato: se perdi sia la chiave sia
+l'accesso al dispositivo, perdi le chat. Allegati, documenti, memoria, registri e copie precedenti
+possono restare in chiaro.
 
 ## I tuoi dati
 
-Bot, chat, memoria, routine e Libreria stanno sul tuo computer. Cosa arriva a un servizio
-cloud dipende dalle tue scelte:
+Bot, chat, memoria, routine e Libreria stanno sul tuo computer. Cosa arriva a un servizio online
+dipende dalle tue scelte:
 
-- il [modello](/it/guides/models/) che scegli: con il modello integrato o con uno sulla tua
-  rete, le conversazioni restano sulla tua macchina;
-- le [app](/it/guides/connectors/) che colleghi: la scheda di ogni app dice se parla
-  direttamente con il servizio o passa dai server di Composio;
-- le ricerche web: le ricerche di un bot arrivano a servizi di ricerca gratuiti, accesi di
-  default — puoi spegnerle in **Impostazioni › Generali › Avanzate**.
+- il [modello](/it/guides/models/) che scegli: con un modello sul tuo Mac o sulla tua rete, le
+  conversazioni restano lì;
+- i [plugin](/it/guides/connectors/) che colleghi: ogni scheda dice se parla direttamente con il
+  servizio o passa dai server di Composio;
+- le ricerche web: i bot usano servizi di ricerca gratuiti quando non ce n'è uno con chiave. Puoi
+  spegnerli in **Impostazioni › Generali › Ricerca web**;
+- i siti che un bot apre, che vedono la sua visita.
 
-Homun 0.3 è open source con [licenza Apache-2.0](/it/license/), quindi puoi leggere come
-funziona tutto questo.
+Puoi portare tutto con te: vedi [La tua copia](/it/guides/your-copy/).
 
-## Il computer dei bot
-
-I bot eseguono comandi e navigano dentro un [box contenuto](/it/guides/local-computer/),
-separato dal tuo sistema. Quando un passo richiede te, come un accesso, il bot ti passa lo
-schermo e la password non passa da lui.
+Homun 0.3 è open source con [licenza Apache-2.0](/it/license/), quindi puoi leggere come funziona
+tutto questo.
 
 ## Analisi del sito
 
-Questo sito usa Umami Cloud per misurare visualizzazioni di pagina aggregate e alcune
-interazioni selezionate, come i tentativi di download, i link in uscita verso GitHub e
-la partecipazione alla roadmap. Le analisi del sito non ricevono dati dall'app Homun —
-conversazioni, prompt o file — e Homun non le usa per identificare i singoli visitatori.
+Questo sito usa Umami Cloud per misurare visualizzazioni di pagina aggregate e alcune interazioni
+selezionate, come i tentativi di download, i link in uscita verso GitHub e la partecipazione alla
+roadmap. Le analisi del sito non ricevono dati dall'app Homun (conversazioni, prompt o file) e Homun
+non le usa per identificare i singoli visitatori.
 
 Per informazioni su titolare, fornitore, conservazione e diritti, leggi l'[informativa privacy del sito](/it/privacy/).

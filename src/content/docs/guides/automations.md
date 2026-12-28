@@ -1,35 +1,69 @@
 ---
 title: Routines
-description: Recurring work on a schedule, suggested by Homun or created by you.
+description: Work that starts by itself, at a time or when something happens, created by you or suggested by Homun.
 ---
 
-A **routine** runs a request on a schedule: every weekday at 8:00, every Monday morning,
-the first day of the month. The bot does the work as if you had just asked, and the chat
-shows a small line such as *Routine "Morning inbox"*.
+A **routine** is a request that starts by itself: every weekday at 8:00, on the first of
+the month, or when an email arrives. The bot does the work as if you had just asked, and
+the chat shows a small line with the name of the routine.
 
 ## Creating a routine
 
 - **Ask for it**: *"Every weekday at 8, sort my inbox."* The bot shows one card with the
-  name, the schedule and the request. Allow it and the routine is born active; when it is
-  born paused instead, the chat shows a line with **Activate**.
-- **From the bot panel**: press **New routine**.
-- **From a suggestion**: Homun notices what you ask again and again and suggests
-  **Create a routine**: the message is ready to send, and the routine is born paused.
+  name, the schedule and the request. Allow it and the routine is active.
+- **From the bot's panel** or from **Settings › Routines**: press **New routine**.
+- **From your chats**: in **Settings › Routines**, **Suggest from chats** makes the bot read
+  its chat again with its model and propose routines. You check each one before it starts.
+
+A routine can use its own model, different from the bot's.
+
+## When it starts
+
+| Start | What it does |
+| --- | --- |
+| **At a time** | Every hour, day, weekday, week or month, exact or within about 15 minutes, or a cron expression. |
+| **An email arrives** | For every new email, or only for those you describe, if the mail connection allows it. |
+| **Calendar** | A set time before an event. |
+| **A file changes** | One file, or all the files with an extension, in a folder linked to the bot. |
+| **A price changes**, **An item is back in stock** | From a list read through a connector. |
+| **A connector has news** | When a read-only tool of a connector returns something new. |
+| **A web call** | A local address with a token, also with filters for GitHub events. |
+| **When I return to the computer** | After a long absence. |
+
+For files, prices and news, the first check only records the starting point and does not
+start the work.
 
 ## Managing routines
 
-The bot panel lists that bot's routines with the next run, and lets you pause and resume
-them. **Settings › Routines** lists the main bot's routines: schedule, next and last run,
-on and off.
+**Settings › Routines** shows the routines of all bots, as a **List** or in a **Calendar**,
+with the next start, the last success, and pause and resume. The panel of each bot shows
+its own.
+
+If your Mac was off or the bot was busy at the set time, the routine runs once as soon as
+it can and says it is late. If the next time is close, it skips to that one. For a routine
+that checks sources through a connector, Homun can pause it after 5 failed calls in a row
+and tell you why.
+
+## What a routine may do
+
+A routine follows the same [approvals](/guides/security/) as a chat, with one difference:
+a consent given with **Always allow** in chat does not automatically apply to commands on
+your Mac started by a routine. The card has a separate choice, **including in routines**,
+and **Settings › Approvals › Mac commands in routines** shows what you allowed.
+
+On websites a routine can use a search box. Other forms ask you.
 
 ## When results arrive
 
-Non-urgent messages from routines wait for your **delivery window**, which you set in
-**Settings › General › Delivery** together with your time zone.
+Results that are ready arrive right away, with a notification. **Settings › General ›
+When to deliver** lets non-urgent messages wait: **Right away**, **Morning** or **Working
+hours**. The time zone is in the same place.
 
 ## When you are away
 
-After some hours away, the bot takes a look at what changed and tells you, in a line
-marked *When you came back*. After some days away, routines pause by themselves, and the
-bot offers to resume them when you return. Both timers live in **Settings › General ›
-Advanced**.
+Under **Settings › Data and computer › Advanced**:
+
+- **A look when you are back**: after some hours away, the bot checks what changed and
+  tells you;
+- **Routine pause**: after some days away, routines pause, and the bot offers to resume
+  them when you return.
