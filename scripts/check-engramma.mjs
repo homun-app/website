@@ -44,12 +44,12 @@ for (const [prefix, lang] of [["", "en"], ["it/", "it"]]) {
 const documents = section("engramma-documents", "engramma-method");
 assert.ok(documents.includes('src="/engramma/invoice-en.webp"'));
 assert.ok(documents.includes('href="/docs/engramma/documents/"'));
-for (const scene of ["map", "search", "time", "decide", "grants"]) {
+for (const scene of ["map", "search", "documents", "time", "decide", "grants"]) {
 	for (const file of [`${scene}.webm`, `${scene}.jpg`]) assert.ok(existsSync(`public/engramma/tour/${file}`), `The tour clip ${file} must be in public/engramma/tour`);
 }
 assert.ok(tour.includes("/engramma/tour/map.webm") && tour.includes("/engramma/tour/map.jpg"), "The tour opens on the map clip, with its still");
 assert.match(plain(tour), /engramma app/, "The tour names the command");
-for (const tab of ["Map", "Search", "Time", "Decide", "Grants"]) assert.match(tour, new RegExp(`role="tab"[^>]*>${tab}<`), `The tour has the tab ${tab}`);
+for (const tab of ["Memory", "Search", "Documents", "Time", "Decide", "Permissions"]) assert.match(tour, new RegExp(`role="tab"[^>]*>${tab}<`), `The tour has the tab ${tab}`);
 
 // The install: the short command, the installer of this version and its release.
 assert.ok(plain(html).includes(ENGRAMMA_SHORT_INSTALL), "The page must carry the short install");

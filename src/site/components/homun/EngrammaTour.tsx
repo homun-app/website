@@ -4,11 +4,12 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 // recorded by scripts/capture/app-demo/record.mjs. One clip plays at a time;
 // at its end the next tab starts, so the tour runs through on its own.
 export const ENGRAMMA_TOUR = [
-  { id: "map", tab: "Map", title: "Your memory, as a map", text: "133 notes from work, home and travel, linked by the people, places and projects they mention. Zoom in; every point is a note you can open." },
-  { id: "search", tab: "Search", title: "The right note, out of all of them", text: "Ask in your own words. “Anything Marco can’t have at dinner?” finds his allergy, though the note never says “can’t have”, and lights it on the map." },
-  { id: "time", tab: "Time", title: "What was true, and when", text: "Move back to May and Claudio lives in Turin; come back to today and it is Milan. Old facts are closed, not lost." },
+  { id: "map", tab: "Memory", title: "Your memory, from the first look", text: "Start from a search or from a topic. The graph shows your notes and documents, and how a topic links to the others." },
+  { id: "search", tab: "Search", title: "The right note, out of all of them", text: "Ask in your own words. “Anything Marco can’t have at dinner?” finds his allergy, though the note never says “can’t have”, and tells you why it matched." },
+  { id: "documents", tab: "Documents", title: "The clause, not just the file", text: "The same search reads your PDFs, Office files, web pages and text. Open a citation and you are on the passage it comes from." },
+  { id: "time", tab: "Time", title: "What was true, and when", text: "Today Claudio lives in Milan. Move the date back to May and the answers are the ones of May, when it was Turin. Old facts are closed, not lost." },
   { id: "decide", tab: "Decide", title: "Assistants propose, you decide", text: "What Claude, Cursor or ChatGPT want to remember waits for you, with the reason and, for a correction, what it replaces." },
-  { id: "grants", tab: "Grants", title: "Each tool holds only what you grant", text: "Read, propose or write, on which memory, until when. A month for a trial, for ever for your own assistant, revoked in one click." },
+  { id: "grants", tab: "Permissions", title: "Each assistant does only what you allow", text: "Read, propose or write, memory by memory: for 24 hours, 7 days or until you revoke it. A connected assistant follows the change from its next call, with no restart." },
 ] as const;
 
 /** Hydrated: the tabs and the clips. */
@@ -53,10 +54,10 @@ export function EngrammaTour() {
     <section className="border-t border-border bg-surface-1/60 py-20 sm:py-24" id="engramma-tour">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">The app · new in 0.7.1</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">The app</p>
           <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">See what it remembers, and why.</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Run <code className="font-mono text-foreground">engramma app</code> and your memory opens in the browser, on this computer only. The clips below are the released app, on a memory of 133 notes.
+            Run <code className="font-mono text-foreground">engramma app</code> and your memory opens in the browser, on this computer only. The clips below are 0.8.0-beta.9, on a made-up memory of 133 notes and 3 documents.
           </p>
         </div>
 
@@ -85,12 +86,12 @@ export function EngrammaTour() {
             <h3 className="text-2xl font-semibold text-foreground">{scene.title}</h3>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">{scene.text}</p>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-border bg-[#0f1013] lg:col-span-8">
+          <figure className="overflow-hidden rounded-2xl border border-border bg-card lg:col-span-8">
             <video
               aria-label={`${scene.title}: a clip of the Engramma app`}
               className="block h-auto w-full"
               controls={still}
-              height={800}
+              height={1000}
               key={scene.id}
               muted
               onEnded={() => { if (!still) choose(active + 1); }}
@@ -99,7 +100,7 @@ export function EngrammaTour() {
               preload="metadata"
               ref={video}
               src={`/engramma/tour/${scene.id}.webm`}
-              width={1280}
+              width={1600}
             />
           </figure>
         </div>
