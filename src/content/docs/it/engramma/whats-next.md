@@ -3,9 +3,11 @@ title: Prossimi passi
 slug: it/docs/engramma/whats-next
 ---
 
-Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.8** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
+Engramma è già dentro Homun. Per gli sviluppatori, **Engramma 0.8.0-beta.9** è un'anteprima pubblica: la riga di comando `engramma`, un server MCP che porta la tua memoria in Claude e negli altri client MCP, e un'app che la mostra nel browser. Vedi [l'anteprima per sviluppatori](/engramma/#install).
 
-Con la beta.8 Engramma funziona [direttamente su Windows](/it/docs/engramma/#installare-su-windows): si installa da PowerShell, resta acceso, si aggiorna e si disinstalla. I programmi non sono ancora firmati. Un assistente che legge più celle ora cerca per significato in tutte.
+Con la beta.9 una memoria che dai a un assistente già collegato vale dalla sua richiesta successiva, senza riavvio, come già succedeva quando la toglievi. Dopo l'aggiornamento esegui di nuovo `engramma connect` per gli assistenti già collegati e riavviali un'ultima volta. I due programmi Windows sono firmati.
+
+Dalla beta.8 Engramma funziona [direttamente su Windows](/it/docs/engramma/#installare-su-windows): si installa da PowerShell, resta acceso, si aggiorna e si disinstalla. Un assistente che legge più celle cerca per significato in tutte.
 
 Dalla beta.7 l'app parte dalla ricerca e dal grafo collegato. La ricerca mostra prima i risultati più vicini e tiene gli altri in **Mostra altri risultati**. Gli assistenti ricevono indicazioni più chiare su [quando guardare nella tua memoria](/it/docs/engramma/#chiedere-alla-memoria-in-chat).
 

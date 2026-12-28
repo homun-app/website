@@ -20,10 +20,10 @@ Su Mac Apple Silicon, dalla versione 0.8.0-beta.2, l’eseguibile è firmato con
 Dalla 0.8.0-beta.8 Engramma funziona direttamente su Windows x86_64. In PowerShell, non da amministratore:
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.8/engramma-cli-installer.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.9/engramma-cli-installer.ps1 | iex"
 ```
 
-Poi apri un terminale **nuovo** ed esegui `engramma setup`. I programmi non sono ancora firmati, quindi Windows può mostrare un avviso o rifiutarli se Smart App Control è attivo. Il testo dei documenti scansionati non viene ancora letto su Windows. [Guida completa, in inglese](/docs/engramma/install/#windows).
+Poi apri un terminale **nuovo** ed esegui `engramma setup`. Dalla 0.8.0-beta.9 i programmi sono firmati con il certificato Certum del manutentore. SmartScreen può ancora mostrare un avviso su una versione nuova, finché non l’hanno usata abbastanza persone. Il testo dei documenti scansionati non viene ancora letto su Windows. [Guida completa, in inglese](/docs/engramma/install/#windows).
 
 ## Verificare gli assistenti
 
@@ -48,7 +48,7 @@ La ricerca nell'app serve a trovare e correggere note e documenti: mostra i risu
 Se una versione precedente mostra `legacy or invalid registry`, lascia intatto `grants.db`. La migrazione guidata richiede un registro v1 integro su un solo computer fidato. Provala prima con dati sintetici.
 
 1. Ferma assistenti, hook, servizi, riavvii automatici e replica. Conserva una copia protetta separata.
-2. Installa la 0.8.0-beta.8 senza setup con [l’installer della versione](/docs/engramma/install/). Da una cartella esterna alla memoria esegui `engramma app` nel terminale.
+2. Installa la 0.8.0-beta.9 senza setup con [l’installer della versione](/docs/engramma/install/). Da una cartella esterna alla memoria esegui `engramma app` nel terminale.
 3. Controlla percorso, dimensione e numero di celle. Invio annulla. **Con `y` autorizzi il ritiro permanente della v1** dopo la verifica della copia di sicurezza. La nuova memoria si apre allo stesso percorso.
 
 Nella cartella adiacente `.engramma-upgrade-…` trovi la copia verificata `backup` e, a operazione conclusa, la memoria ritirata `previous`. **Proteggile entrambe. Contengono chiavi e impostazioni in chiaro.** Nella memoria attiva passano solo le celle, gli originali referenziati e il registro dei permessi con gli accessi sospesi. Rivedi i permessi e riconfigura connessioni, impostazioni e replica. Il servizio rimane fermo.
