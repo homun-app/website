@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { CLIPS_VERSION, clip } from "../../data/engramma-clips";
 
 // The tour of the app: clips of the released app on a memory of 133 notes,
 // recorded by scripts/capture/app-demo/record.mjs. One clip plays at a time;
@@ -18,6 +19,7 @@ export function EngrammaTour() {
   const [still, setStill] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const video = useRef<HTMLVideoElement>(null);
+  const retries = useRef(0);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,11 +34,20 @@ export function EngrammaTour() {
   useEffect(() => {
     const clip = video.current;
     if (!clip) return;
+    retries.current = 0;
     clip.currentTime = 0;
     if (still) clip.pause();
     else void clip.play().catch(() => {});
   }, [active, still]);
 
+  // A busy hardware decoder can fail on a sound file: load it again, a few times.
+  const retry = () => {
+    const clip = video.current;
+    if (!clip || retries.current >= 5) return;
+    retries.current += 1;
+    clip.load();
+    if (!still) void clip.play().catch(() => {});
+  };
   const choose = (index: number, focus = false) => {
     const next = (index + ENGRAMMA_TOUR.length) % ENGRAMMA_TOUR.length;
     setActive(next);
@@ -57,7 +68,7 @@ export function EngrammaTour() {
           <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">The app</p>
           <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-5xl">See what it remembers, and why.</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Run <code className="font-mono text-foreground">engramma app</code> and your memory opens in the browser, on this computer only. The clips below are 0.8.0-beta.9, on a made-up memory of 133 notes and 3 documents.
+            Run <code className="font-mono text-foreground">engramma app</code> and your memory opens in the browser, on this computer only. The clips below are {CLIPS_VERSION}, on a made-up memory of 133 notes and 3 documents.
           </p>
         </div>
 
@@ -94,12 +105,13 @@ export function EngrammaTour() {
               height={1000}
               key={scene.id}
               muted
+              onError={retry}
               onEnded={() => { if (!still) choose(active + 1); }}
               playsInline
-              poster={`/engramma/tour/${scene.id}.jpg`}
+              poster={clip(`tour/${scene.id}.jpg`)}
               preload="metadata"
               ref={video}
-              src={`/engramma/tour/${scene.id}.webm`}
+              src={clip(`tour/${scene.id}.webm`)}
               width={1600}
             />
           </figure>

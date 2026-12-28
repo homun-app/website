@@ -29,13 +29,15 @@ Poi apri un terminale **nuovo** ed esegui `engramma setup`. Dalla 0.8.0-beta.9 i
 
 Un assistente può risultare collegato e mostrare `holds nothing`. Engramma lo riconosce, ma non gli hai ancora concesso accesso.
 
-1. Apri **Assistenti** in `engramma app`. **Da autorizzare** indica chi è collegato senza permessi di lettura o scrittura.
+1. In `engramma app` apri **Gestione → Chi può fare cosa**. **Da autorizzare** indica chi è collegato senza permessi di lettura o scrittura.
 2. Seleziona gli assistenti, per esempio Claude Code e Claude Desktop. **Configura insieme** raggruppa quelli in attesa di autorizzazione. Per la sola lettura scegli **Consultazione · Leggi** e indica le celle da condividere. I testi letti possono raggiungere il modello remoto dell’assistente.
 3. Scegli **Rivedi i permessi**. Controlla ogni assistente prima di confermare. Il profilo sostituisce i permessi nelle celle selezionate e lascia invariate le altre. Per le celle documentali puoi concedere al massimo la lettura. L’importazione richiede un’autorizzazione separata.
 4. Se vedi **Avvio da aggiornare**, scegli **Correggi avvio** per quel singolo assistente. Confronta le celle esposte e la modalità di scrittura. Ogni avvio consente le proposte oppure le modifiche dirette. Queste ultime possono cambiare le note senza passare dalle proposte. Le proposte seguono le regole della cella, compresa l’eventuale approvazione automatica.
 5. Chiudi il client prima di scegliere **Salva avvio**. Riaprilo, avvia una nuova sessione e scegli **Aggiorna verifica** per vedere quali operazioni sono disponibili.
 
 La correzione aggiorna solo gli argomenti della voce locale di Engramma verificata per lo stesso eseguibile e archivio. I permessi restano invariati. Accanto al file trovi una copia privata dell’originale. Per ripristinarla chiudi il client e controlla prima eventuali modifiche successive. Se il file cambia durante la verifica, rivedi il confronto. Le identità condivise e gli avvii dedicati all’importazione richiedono un controllo separato.
+
+**I permessi valgono dalla richiesta successiva.** Dalla 0.8.0-beta.9 una memoria che dai a un assistente già collegato è disponibile subito, senza riavvio. Se la togli, smette di leggerla con la stessa rapidità. Quello che ha già letto resta in quella conversazione. Se avevi collegato l’assistente prima della beta.9, esegui di nuovo `engramma connect` e riavvialo un’ultima volta.
 
 ## Chiedere alla memoria in chat
 

@@ -27,7 +27,7 @@ Exit code 6, and the file stays byte for byte what it was.
 
 ## The sync
 
-Two devices with different protocol versions **refuse each other** before a single operation moves: the ALPN of the connection is `engramma/sync/13` — the number is the version of the materialization rules — and the handshake dies there. Different rules derive different states from the same operations: refusing is the only safe answer. Update both devices and sync resumes from where it was, because the cells were not touched.
+Two devices with different protocol versions **refuse each other** before a single operation moves: the ALPN of the connection is `engramma/sync/14` — the number is the version of the materialization rules — and the handshake dies there. Different rules derive different states from the same operations: refusing is the only safe answer. Update both devices and sync resumes from where it was, because the cells were not touched.
 
 ## The export
 

@@ -1,0 +1,54 @@
+The capture behind /docs/engramma/quickstart/, by scripts/capture/quickstart.mjs.
+Verbatim, but the paths (<tmp>) and the token of the app.
+
+$ engramma --version
+engramma 0.8.0-beta.9 (commit 9b94f73, schema 24)
+
+$ engramma init
+initialized: <tmp>/root
+Next: engramma connect
+
+$ engramma add gaia.md --source user --confidence stated --title "Gaia abita a Milano" --tag casa/milano --valid-from 2026-09-01
+added: 01MAY6YYB7X7A17GPSWGRRTVBS
+
+$ engramma search "trasloco di Gaia"
+1. [active] Gaia abita a Milano (WGRRTVBS)
+   score 1.0000 (raw 0.6500)
+   lists: text
+   terms: trasloc, gai
+   BM25 rank: 1
+   support: strong
+   graph weight: 0.35 (gap 0.00)
+   validity: 2026-09-01 → now
+   source: user
+
+$ engramma model pull granite-embedding-97m-multilingual-r2
+downloaded: granite-embedding-97m-multilingual-r2@835ad140 in <tmp>/models
+
+$ engramma model use granite-embedding-97m-multilingual-r2
+model granite-embedding-97m-multilingual-r2@835ad140 is building (config in <tmp>/root/config.json): `engramma embed` fills it, the search goes on with the current model
+
+$ engramma embed
+embedded: 1 notes
+model ready: granite-embedding-97m-multilingual-r2@835ad140
+
+$ engramma search "where does Gaia live now?"
+1. [active] Gaia abita a Milano (WGRRTVBS)
+   score 1.0000 (raw 0.6500)
+   lists: text, vector
+   terms: gai
+   BM25 rank: 1
+   semantic rank: 1
+   cosine: 0.8857
+   support: strong
+   winning chunk: 0
+   graph weight: 0.35 (gap 0.00, lists agreeing)
+   validity: 2026-09-01 → now
+   source: user
+
+$ engramma verify
+log verified: 2 operations, hash chain, reconstruction and FTS index in place
+vector coverage: granite-embedding-97m-multilingual-r2@835ad140 [ready] 1/1 notes
+
+$ engramma app --no-open
+app: http://127.0.0.1:64067/enter?token=...

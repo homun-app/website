@@ -3,8 +3,7 @@ title: Connect your assistants
 slug: docs/engramma/connect
 ---
 
-The short installer ends in `engramma setup`, which runs this step for you ([install](/docs/engramma/install/)). To do it again, or on Engramma 0.7.0-beta.3 and newer, run `engramma connect` to discover supported local assistants and select which ones to configure. Run `engramma connect --client claude-code` to configure only Claude Code, or `engramma connect --status` to check existing connections. The manual setup below covers local and remote clients.
-
+The short installer ends in `engramma setup`, which runs this step for you ([install](/docs/engramma/install/)). To do it again, run `engramma connect` to discover supported local assistants and select which ones to configure. Run `engramma connect --client claude-code` to configure only Claude Code, or `engramma connect --status` to check existing connections. The manual setup below covers local and remote clients.
 
 Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Homun connect over **stdio**; ChatGPT and claude.ai — which only reach remote HTTPS servers — connect over **HTTP**, through a tunnel you choose, with OAuth 2.1.
 
@@ -15,13 +14,15 @@ Claude Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, OpenCode and Ho
 A client can show “Connected” while Engramma reports `holds nothing`.
 The connection identifies the assistant. Each action still needs permission.
 
-1. Open **Assistants** in `engramma app`. **Needs permission** means the local assistant is linked but cannot read or write.
+1. In `engramma app` open **Manage → Who can do what**. **Needs permission** means the local assistant is linked but cannot read or write.
 2. Select the clients you want, for example Claude Code and Claude Desktop. **Configure together** selects the assistants awaiting permission. Choose **Consultation · Read** for read-only access and select the cells to share. Text an assistant reads may reach its remote model.
-3. Choose **Review permissions**. Check each assistant before confirming. The profile replaces existing permissions in the selected cells. Other cells keep their grants. Document cells get at most read access. Import needs separate approval.
+3. Choose **Review permissions**. Check each assistant before confirming. The profile replaces existing permissions in the selected cells. Other cells keep their grants. Document cells get at most read access. Import needs separate approval. **Edit** on one assistant can also limit its permissions to 24 hours or 7 days: when they expire, the previous ones do not come back.
 4. If you see **Update launch settings**, choose **Fix launch** for that assistant. Compare the exposed cells and write mode. A launch can support proposals or direct edits. Direct edits can change notes without a proposal. Proposals follow the cell policy, which can include automatic approval.
 5. Close the client before choosing **Save launch**. Reopen it, start a new session and choose **Refresh inspection** to see what the running session can do.
 
 The correction only updates the arguments of a verified local Engramma entry using the same binary and archive. It preserves permissions and saves a private backup beside the file. To undo, close the client, check for later changes and restore the indicated backup. A changed file requires a new review. Shared identities and dedicated import launches need separate inspection.
+
+**Permissions hold from the next call.** Since 0.8.0-beta.9 a memory you give an assistant that is already connected is there at its next call, with no restart, and one you take back is gone just as soon. What it has already read stays in that conversation. This needs `--follow-grants` in the assistant's entry, which `engramma connect` writes. An entry made before beta.9 stays within its `--cells`: run `engramma connect` again and restart the assistant one last time, or use **Fix launch**.
 
 ## Ask your memory in a chat
 
@@ -37,11 +38,11 @@ engramma connect
 
 - It writes through the client's own command when the client has one (`claude mcp add`, `codex mcp add`, `code --add-mcp`, `opencode mcp add`), and into the client's file otherwise: only the `engramma` entry changes, the other servers stay as they are, a copy `.bak` sits beside the file, and a file that is not plain JSON is never rewritten.
 - The entry points at the absolute path of the binary that ran `connect` — the one thing a web page cannot know.
-- Check the effective permissions in **Assistants**. A connected client can still have no access. Choose cells with `--cells`. Proposals require `--propose` and a compatible cell policy. Use `--hooks` to opt into Claude Code hooks. Changing the archive, binary, cells or credential removes incompatible managed hooks. Check custom settings and restart the client.
-- Inside WSL (0.7.2-beta.1 and newer) it also reaches the apps installed on Windows — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — shown as `Cursor (Windows)` and so on. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`: [Windows, inside WSL2](/docs/engramma/install/#windows-inside-wsl2).
+- Check the effective permissions in the app, under **Manage → Who can do what**. A connected client can still have no access. Choose cells with `--cells`. Proposals require `--propose` and a compatible cell policy. Use `--hooks` to opt into Claude Code hooks. Changing the archive, binary, cells or credential removes incompatible managed hooks. Check custom settings and restart the client.
+- On Windows it finds the assistants installed there. Inside WSL it also reaches the apps installed on Windows — Claude Desktop, Cursor, VS Code, Codex and the ChatGPT app, Gemini CLI — shown as `Cursor (Windows)` and so on. Their entry starts Engramma inside WSL through `wsl.exe`, with an identity of its own, such as `cursor-windows`: [Windows, inside WSL2](/docs/engramma/install/#windows-inside-wsl2).
 - Run again, it changes nothing and says so. An `engramma` entry that points at another binary is shown, and replaced only when you confirm.
 
-Preview with `engramma connect --dry-run`. Automatic discovery with `--yes` leaves requests in Permissions. In the free preset, authorizing a new tool unattended requires explicit `--client` and `--cells`. Managed installations require approval.
+Preview with `engramma connect --dry-run`. Automatic discovery with `--yes` leaves requests in the app, in the permissions register. In the free preset, authorizing a new tool unattended requires explicit `--client` and `--cells`. Managed installations require approval.
 
 ```sh
 engramma connect --client claude-code     # one client
@@ -51,36 +52,38 @@ engramma disconnect cursor                # the entry goes, and so do its conces
 
 `engramma connect --status` also says whether the entry still points at a binary that exists, and whether your version is the latest. ChatGPT and claude.ai reach remote servers only: `connect` does not configure them — see [the remote server](#the-remote-server-for-chatgpt-and-claudeai) below.
 
-A new cell refuses proposals until you open it (`write: off` is the default policy): `connect` says so, with the command that opens it — `engramma policy set default write=propose`, and every proposal then waits for you ([policies and reviewers](/docs/engramma/policies-and-reviewers/)).
+A cell refuses proposals until you open it (`write: off` is the default policy). When `engramma connect --propose` creates the memory, it opens it with `write: confirm`. On a memory that already exists it changes nothing, and says which command opens it: `engramma policy set write=propose`, or `write=confirm` to be asked in the chat ([policies and reviewers](/docs/engramma/policies-and-reviewers/)).
 
 ## By hand
 
-Each local process needs an actor and a private key file. For example, register a tool with `engramma grants tool add reader`, assign its profile in Permissions and obtain the path with `engramma agent-key reader`. Substitute the path for FILE. Protect the file and backups. Give each assistant its own identity and key.
+Each local process needs an actor and a private key file. For example, register a tool with `engramma grants tool add reader`, assign its profile in the permissions register (**Manage → Who can do what → Open permissions register**) and obtain the path with `engramma agent-key reader`. Substitute the path for FILE. Protect the file and backups. Give each assistant its own identity and key.
 
 ```sh
-engramma mcp --cells default --actor reader --agent-key FILE
+engramma mcp --cells default --follow-grants --actor reader --agent-key FILE
 ```
 
-Search without a cell covers currently readable cells in the launch scope, including documents. Grants for adding, editing and importing are separate. Check Permissions for active sessions and remaining actions. Older processes can escape detection.
+`--follow-grants` lets the assistant see at once the cells you give it later. Without it, `--cells` is the limit. To let it propose notes, add `--write default` and give it that permission.
+
+Search without a cell covers currently readable cells in the launch scope, including documents. Grants for adding, editing and importing are separate. Check the permissions register for active sessions and remaining actions. Older processes can escape detection.
 
 ## The eight local clients, by hand
 
 **Claude Code** — terminal:
 
 ```sh
-claude mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor claude-code --agent-key FILE
+claude mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --follow-grants --actor claude-code --agent-key FILE
 ```
 
-The default scope is the current project; `--scope user` makes the server available in every project.
+On Windows the program is `%USERPROFILE%\.cargo\bin\engramma.exe`. The default scope is the current project; `--scope user` makes the server available in every project.
 
-**Claude Desktop** — `~/Library/Application Support/Claude/claude_desktop_config.json`:
+**Claude Desktop** — `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%\Claude\claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "engramma": {
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default", "--actor", "claude-desktop", "--agent-key", "FILE"]
+      "args": ["mcp", "--cells", "default", "--follow-grants", "--actor", "claude-desktop", "--agent-key", "FILE"]
     }
   }
 }
@@ -96,7 +99,7 @@ The configuration takes absolute paths only. Quit and restart the app after savi
     "engramma": {
       "type": "stdio",
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default", "--actor", "cursor", "--agent-key", "FILE"]
+      "args": ["mcp", "--cells", "default", "--follow-grants", "--actor", "cursor", "--agent-key", "FILE"]
     }
   }
 }
@@ -110,7 +113,7 @@ The configuration takes absolute paths only. Quit and restart the app after savi
     "engramma": {
       "type": "stdio",
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default", "--actor", "vscode", "--agent-key", "FILE"]
+      "args": ["mcp", "--cells", "default", "--follow-grants", "--actor", "vscode", "--agent-key", "FILE"]
     }
   }
 }
@@ -121,7 +124,7 @@ The older `.vscode/mcp.json` uses a format that retires in February 2027.
 **Codex** — terminal:
 
 ```sh
-codex mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor codex --agent-key FILE
+codex mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --follow-grants --actor codex --agent-key FILE
 ```
 
 It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma --url https://memory.example.net/mcp`, then `codex mcp login engramma`.
@@ -133,7 +136,7 @@ It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma
   "mcpServers": {
     "engramma": {
       "command": "/Users/you/.cargo/bin/engramma",
-      "args": ["mcp", "--cells", "default", "--actor", "gemini", "--agent-key", "FILE"]
+      "args": ["mcp", "--cells", "default", "--follow-grants", "--actor", "gemini", "--agent-key", "FILE"]
     }
   }
 }
@@ -148,14 +151,14 @@ It writes `~/.codex/config.toml`. For the remote server: `codex mcp add engramma
     "servers": {
       "engramma": {
         "type": "local",
-        "command": ["/Users/you/.cargo/bin/engramma", "mcp", "--cells", "default", "--actor", "opencode", "--agent-key", "FILE"]
+        "command": ["/Users/you/.cargo/bin/engramma", "mcp", "--cells", "default", "--follow-grants", "--actor", "opencode", "--agent-key", "FILE"]
       }
     }
   }
 }
 ```
 
-Or from the terminal: `opencode mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --actor opencode --agent-key FILE`.
+Or from the terminal: `opencode mcp add engramma -- ~/.cargo/bin/engramma mcp --cells default --follow-grants --actor opencode --agent-key FILE`.
 
 **Homun** needs no configuration: Engramma is its memory, in process.
 

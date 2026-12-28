@@ -3,11 +3,11 @@ title: I tuoi documenti
 slug: it/docs/engramma/documents
 ---
 
-In **Documenti** puoi cercare tra PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, testo, Markdown e CSV. Per TXT, Markdown e CSV usa UTF-8. Le citazioni indicano la riga iniziale per testo e Markdown e il numero di record per i CSV. Per aggiungere un file trascinalo in Documenti. Per salvare una pagina web incolla il suo indirizzo.
+Engramma cerca tra PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, testo, Markdown e CSV. Per TXT, Markdown e CSV usa UTF-8. Le citazioni indicano la riga iniziale per testo e Markdown e il numero di record per i CSV. Nell’app apri **Documenti** dal menu **•••**. Per aggiungere un file trascinalo lì. Per salvare una pagina web incolla il suo indirizzo.
 
 ## Riconoscere una scansione
 
-In Impostazioni controlla le risorse e i componenti locali. Fast nel browser include italiano e inglese. Latin richiede modelli separati e `pdftoppm` di Poppler. Il visualizzatore segnala anche le pagine con il solo piè di pagina digitale. Controlla ogni proposta accanto al PDF.
+Nell’app apri **Gestione → Come sta la memoria → OCR locale** e controlla risorse e componenti. Su Windows le scansioni non vengono ancora lette. Fast nel browser include italiano e inglese. Latin richiede modelli separati e `pdftoppm` di Poppler. Il visualizzatore segnala anche le pagine con il solo piè di pagina digitale. Controlla ogni proposta accanto al PDF.
 
 Con i componenti OCR locali installati, seleziona una tabella nella scansione e avvia il riconoscimento. Confronta la bozza con il PDF, controlla importi mancanti e righe unite e conferma il testo da indicizzare.
 
@@ -15,7 +15,7 @@ Con i componenti OCR locali installati, seleziona una tabella nella scansione e 
 
 Un nuovo collegamento legge solo la cella predefinita. Con MCP locale puoi cercare nelle celle autorizzate di note e documenti, elencare i documenti senza parole chiave e scegliere una cartella tramite il suo identificativo. Assegna nomi distinti alle cartelle omonime per riconoscerle senza mostrare percorsi privati.
 
-Per consentire a un assistente abbinato di importare tutti i formati, apri **Permessi → Configura profilo → Personalizza per cella**. Sulla cella documentale scegli **Leggi e aggiungi tutti i formati supportati da una sorgente autorizzata** (`importdocs`). Autorizza anche la cartella per l’identificativo MCP dell’assistente. Avvia la sessione stdio con `--import-source` e il codice della sorgente. Il profilo `importpdf` resta limitato ai PDF.
+Per consentire a un assistente abbinato di importare tutti i formati, apri **Permessi** dal menu **•••**, poi **Configura profilo → Personalizza per cella**. Sulla cella documentale scegli **Leggi e aggiungi tutti i formati supportati da una sorgente autorizzata** (`importdocs`). Autorizza anche la cartella per l’identificativo MCP dell’assistente. Avvia la sessione stdio con `--import-source` e il codice della sorgente. Il profilo `importpdf` resta limitato ai PDF.
 
 ## Cartelle di progetto
 
@@ -27,7 +27,7 @@ Le autorizzazioni precedenti restano limitate ai PDF. Per estenderle, scollega l
 
 ## Ritrovare un documento
 
-Prova a cercare nella memoria una frase della fattura, per esempio “Analisi iniziale”. I risultati dei documenti sono raggruppati per file. Apri la citazione per vedere il passaggio sulla pagina originale. I documenti hanno uno spazio dedicato, di norma `docs`, e non compaiono nella mappa delle note.
+Prova a cercare nella memoria una frase della fattura, per esempio “Analisi iniziale”. Apri la citazione per vedere il passaggio sulla pagina originale. I documenti hanno uno spazio dedicato, di norma `docs`. Nel grafo compaiono separati dalle note.
 
 ## Rielaborare un PDF già importato
 

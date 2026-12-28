@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// The capture behind the Engramma page and docs: three sessions on the released
-// binary, written verbatim into three fixtures of this repository.
+// The capture behind the Engramma page and docs: two sessions on the released
+// binary, written verbatim into two fixtures of this repository.
 //
 //   engramma-session.txt       the page (/engramma/): S0–S16
 //   engramma-docs-session.txt  the docs (/docs/engramma/**)
-//   engramma-help.txt          the --help of every top-level command
+//
+// The --help of every command has a script of its own: reference.mjs.
 //
 //   node scripts/capture/sessione.mjs        the capture
 //   node scripts/capture/sessione.mjs driver …   the stdio MCP driver (the
@@ -863,43 +864,6 @@ async function capture() {
 		"",
 	);
 	write("engramma-docs-session.txt");
-
-	// ── the help ──────────────────────────────────────────────────────────────
-	progress("the help of --help");
-	await prepare();
-	newDoc("engramma-help.txt");
-	const main = await sh("engramma --help");
-	const names = [...main.out.matchAll(/^ {2}([a-z][\w-]*) {2,}\S/gm)].map(([, name]) => name);
-	// The subcommands: does `engramma <parent> <sub> --help` answer its own?
-	const subs = [];
-	const parents = [];
-	for (const name of names) {
-		const help = await sh(`engramma ${name} --help`);
-		const block = help.out.split("\nCommands:\n")[1]?.split(/\n\n/)[0] ?? "";
-		const before = subs.length;
-		for (const [, sub] of block.matchAll(/^ {2}([a-z][\w-]*) {2,}\S/gm)) subs.push({ name: `${name} ${sub}`, answer: await sh(`engramma ${name} ${sub} --help`) });
-		if (subs.length > before) parents.push(name);
-	}
-	// Its own help, not the parent's: the output names the subcommand in its use.
-	const own = subs.filter((sub) => sub.answer.code === 0 && sub.answer.out.includes(`Usage: engramma ${sub.name} `)).length;
-	const refused = subs.filter((sub) => sub.answer.code !== 0).map((sub) => sub.name);
-	progress(`subcommands: ${subs.length}, with their own help: ${own}, refused: ${refused.length ? refused.join(", ") : "none"}`);
-	const subSentence = own === subs.length
-		? `and every one of their ${subs.length} subcommands answers \`engramma <parent> <sub> --help\` with its own help.`
-		: `and ${own} of their ${subs.length} subcommands answer \`engramma <parent> <sub> --help\` with their own help${refused.length ? ` (${refused.length} refuse it: ${refused.join(", ")})` : ""}.`;
-	raw(
-		`Engramma ${VERSION} — the --help of every command`,
-		...prose(`Captured verbatim from the released binary (commit ${COMMIT}). The help and the run-time output are both in English since 0.6.19. This file carries the help of the top-level commands, in the order of the main help. Commands that take a subcommand (${parents.join(", ")}) document their subcommands in their own list, ${subSentence}`),
-		"",
-		"### engramma --help",
-		main.out,
-	);
-	for (const name of names) {
-		const r = await sh(`engramma ${name} --help`);
-		if (r.code !== 0) throw new Error(`--help of ${name}: exit ${r.code}`);
-		raw(`### ${name}`, r.out);
-	}
-	write("engramma-help.txt");
 
 	// The page's models served their turn; the log tells what ran (and which
 	// Claude Code sessions were started, for whoever wants to tidy up).

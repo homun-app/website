@@ -14,13 +14,15 @@ curl --proto '=https' --tlsv1.2 -LsSf \
 
 The URL names the version on purpose: GitHub's `releases/latest` link skips prereleases, so while only `-beta` versions exist it points at nothing. Newer versions are on the [releases page](https://github.com/homun-app/engramma/releases).
 
-Or the short form: the same installer through the site's address, which then hands the terminal to `engramma setup` — the guided first run. It creates your memory in `~/.engramma`, connects the assistants it finds ([connect your assistants](/docs/engramma/connect/)), offers the hooks of Claude Code, asks where you decide what is kept (in the chat, by default), downloads the search model (once, about 420 MB), and offers to keep Engramma running in the background, so the app is one click away with no terminal open:
+Or the short form: the same installer through the site's address, which then hands the terminal to `engramma setup` — the guided first run. It creates your memory in `~/.engramma`, connects the assistants it finds, to read only ([connect your assistants](/docs/engramma/connect/)), offers the hooks of Claude Code, downloads the search model (once, about 420 MB), and offers to keep Engramma running in the background, so the app is one click away with no terminal open:
 
 ```sh
 curl -LsSf https://homun.app/engramma/install.sh | sh
 ```
 
 The setup reads the terminal, not the pipe: the pipe feeds `sh` only. Without a terminal (CI, a container) the script installs, prints the command to run, and exits; `sh -s -- --no-setup` (or `ENGRAMMA_NO_SETUP=1`) installs without the setup. Installed with the long form, run `engramma setup` yourself — it can be run again whenever you like, and says what is already in place.
+
+To let the assistants also propose notes, install with `--no-setup` and run `engramma setup --propose`: on a new memory it asks where you decide what is kept, in the chat or in the app. On a memory that is already there, use `engramma connect --propose` and [open the memory to proposals](/docs/engramma/policies-and-reviewers/).
 
 ## Upgrading a v1 archive
 
@@ -32,11 +34,11 @@ If an older version reports `legacy or invalid registry`, leave `grants.db` inta
 
 The adjacent `.engramma-upgrade-…` folder holds the verified `backup` and, on success, the retired `previous` archive. **Keep both private. They contain plaintext keys and settings.** Only cells, referenced originals and the permissions registry move into active use. Access is suspended. Review permissions and configure connections, settings and sync again. The service stays stopped.
 
-The beta.6 `engramma self update` command also offers migration before checking for updates. Check-only requests skip migration. If activation is interrupted after retirement, keep services stopped and use `recover-archive` with the verified backup and a fresh destination. Never remove a lock file to force the archive open.
+`engramma self update` also offers the migration before it checks for updates. With `--check` it skips it. If activation is interrupted after retirement, keep services stopped and use `recover-archive` with the verified backup and a fresh destination. Never remove a lock file to force the archive open.
 
 ## Manual migration to a different path
 
-For a separate destination, replace ./vecchia with your existing root and choose unused paths for the new root and backup.
+For a separate destination, replace ./old with your existing root and choose unused paths for the new root and backup.
 
 ### Before you begin
 1. Close assistants, hooks, apps and services. Suspend automatic restarts and replication.
@@ -47,14 +49,14 @@ For a separate destination, replace ./vecchia with your existing root and choose
 Lists source cells and size. Does not modify the archive.
 
 ```sh
-engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza
+engramma --root ./new migrate-archive ./old --backup ./backup
 ```
 
 ### 2 · Apply and retire
 **This permanently retires the source.** Verify the paths and keep all processes stopped. The command checks both copies before retirement.
 
 ```sh
-engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza --apply-and-retire
+engramma --root ./new migrate-archive ./old --backup ./backup --apply-and-retire
 ```
 
 ### What the procedure does
@@ -72,7 +74,7 @@ engramma --root ./nuova migrate-archive ./vecchia --backup ./sicurezza --apply-a
 2. Check the state:
 
 ```sh
-engramma --root ./vecchia grants list
+engramma --root ./old grants list
 ```
 
 Next steps
@@ -85,6 +87,8 @@ No automatic restore of old authorisations. Never replace the files of an open m
 ## Updates
 
 On a terminal, Engramma says when a newer version is out — `engramma <new> is out (you have <old>) — engramma self update` — and, when the new version changes the sync rules, that every device must update. `engramma self update` installs it with the installer of the release, in the same place; `engramma self update --check` only says whether there is one. A binary that the installer did not put there (`cargo install`, a build of the source) has no receipt: `self update` says so and names the command to use instead. What the check sends, and how to turn it off: [privacy](/docs/engramma/privacy/).
+
+**Coming to 0.8.0-beta.9 from an earlier version**, run `engramma connect` again for the assistants already connected, and restart each of them one last time. From then on a permission you give or take back holds from their next call, with no restart. Until then they work as before, within the memories of their old entry.
 
 ## Platforms
 
@@ -101,7 +105,7 @@ The Linux binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35** (Ubuntu
 
 ## Windows
 
-From 0.8.0-beta.8 Engramma runs on Windows itself, x86_64. It is new there: tell us what does not work. In PowerShell, not as administrator:
+From 0.8.0-beta.8 Engramma runs on Windows itself, x86_64. Windows 11 on ARM runs the same program. It is new there: tell us what does not work. In PowerShell, not as administrator:
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://github.com/homun-app/engramma/releases/download/v0.8.0-beta.9/engramma-cli-installer.ps1 | iex"
@@ -161,9 +165,10 @@ Everything Engramma writes stays under one data root, `~/.engramma` by default. 
 $ export ENGRAMMA_ROOT=~/engramma-demo
 $ engramma init
 initialized: /home/you/engramma-demo
+Next: engramma connect
 ```
 
-Inside the root: `cells/<name>.sqlite` (one file per memory space), `config.json` (the embedder), `models` (the embedding model, unless `ENGRAMMA_MODEL_DIR` says otherwise), `oauth.db` (the grants of the HTTP server), `device.key` and `devices.db` (sync).
+Inside the root: `cells/<name>.sqlite` (one file per memory space), `blobs` (the originals of your documents), `grants.db` (who may do what), `.agent-keys` (the private key files of your assistants), `config.json` (the embedder), `oauth.db` (the grants of the HTTP server), `device.key` and `devices.db` (this device and its sync). The search model stays outside, in `~/.cache/engramma/models`, unless `ENGRAMMA_MODEL_DIR` says otherwise. The folder holds private keys: keep it, and its backups, to yourself.
 
 ## Uninstall
 

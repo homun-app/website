@@ -1,59 +1,77 @@
 #!/usr/bin/env node
 // The CLI reference (src/content/docs/engramma/cli-reference.md) from the
-// captured help (scripts/fixtures/engramma-help.txt): the prose at the top
-// stays as written, the version line names the captured release, and every
-// block below "## The command list" is the help of the fixture, block for
-// block — the contract scripts/check-engramma-docs.mjs holds it to.
+// binary itself: the --help of every command and subcommand goes to
+// scripts/fixtures/engramma-help.txt, and every text block of the page is
+// that help, block for block — the contract scripts/check-engramma-docs.mjs
+// holds it to. The prose of the page stays as written.
 //
-//   node scripts/capture/reference.mjs     after a capture, before the check
+//   node scripts/capture/reference.mjs [engramma]     at every release
+//
+// The binary is the one of the release the site names (src/data/engramma.mjs):
+// `engramma` on the PATH, unless another path is given. A command that is new
+// gets a section of its own; its subcommands are quoted where the page already
+// has a `### ` heading for them.
 
+import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ENGRAMMA_RELEASE } from "../../src/data/engramma.mjs";
 
+const BIN = process.argv[2] ?? "engramma";
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const HELP = join(REPO, "scripts", "fixtures", "engramma-help.txt");
 const PAGE = join(REPO, "src", "content", "docs", "engramma", "cli-reference.md");
 
-const help = readFileSync(HELP, "utf8");
-const version = /^Engramma (\S+) — the --help of every command/.exec(help)?.[1];
-if (!version) throw new Error("the fixture does not name its release");
+const run = (...args) => {
+	const { status, stdout, stderr } = spawnSync(BIN, args, { encoding: "utf8", env: { ...process.env, ENGRAMMA_NO_UPDATE_CHECK: "1" } });
+	if (status !== 0) throw new Error(`engramma ${args.join(" ")}: ${stderr || `exit ${status}`}`);
+	return stdout.replace(/[ \t]+$/gm, "").replace(/\n+$/, "");
+};
+const [, version, commit] = /^engramma (\S+) \(commit (\w+)/.exec(run("--version")) ?? [];
+if (version !== ENGRAMMA_RELEASE.version) throw new Error(`the site speaks of ${ENGRAMMA_RELEASE.version}, this binary is ${version}`);
 
-const sections = [];
-for (const line of help.split("\n")) {
-	const heading = /^### (.+)$/.exec(line);
-	if (heading) sections.push({ name: heading[1], body: [] });
-	else if (sections.length) sections.at(-1).body.push(line);
-}
-// The subcommands: their count and their parents, from the Commands: blocks.
+const listed = (help) => [...(help.split("\nCommands:\n")[1]?.split("\n\n")[0] ?? "").matchAll(/^ {2}([a-z][\w-]*) {2,}\S/gm)].map(([, name]) => name).filter((name) => name !== "help");
+const main = run("--help");
+const sections = new Map([["engramma --help", main]]);
 const parents = [];
 let subs = 0;
-for (const { name, body } of sections) {
-	if (name === "engramma --help") continue;
-	const joined = body.join("\n");
-	const at = joined.indexOf("\nCommands:");
-	if (at < 0) continue;
-	const block = joined.slice(at).split(/\n\n/)[0];
-	const found = [...block.matchAll(/^\s{2}(\S+)\s{2,}\S/gm)].length;
-	if (found) {
-		parents.push(name);
-		subs += found;
-	}
+for (const name of listed(main)) {
+	const help = run(name, "--help");
+	sections.set(name, help);
+	const own = listed(help);
+	if (own.length) parents.push(name);
+	subs += own.length;
+	for (const sub of own) sections.set(`${name} ${sub}`, run(name, sub, "--help"));
 }
+writeFileSync(HELP, `Engramma ${version} — the --help of every command
+Captured verbatim from the released binary (commit ${commit}) by
+scripts/capture/reference.mjs: the top-level commands in the order of the
+main help, each followed by its subcommands.
 
+${[...sections].map(([name, help]) => `### ${name}\n${help}\n`).join("\n")}`);
+
+// The page: what is written by hand is the top, and what follows each block.
 const page = readFileSync(PAGE, "utf8");
 const listAt = page.indexOf("\n## The command list\n");
 if (listAt < 0) throw new Error("the reference has no '## The command list'");
-let head = page.slice(0, listAt);
-head = head.replace(/version `[^`]+`/, `version \`${version}\``);
-head = head.replace(
-	/Commands that take a subcommand — .*? — document their subcommands in their own list below\. Each of those \d+ subcommands/,
-	`Commands that take a subcommand — ${parents.map((name) => `\`${name}\``).join(", ")} — document their subcommands in their own list below. Each of those ${subs} subcommands`,
-);
-
-const blocks = sections.map(({ name, body }) => {
+const head = page.slice(0, listAt)
+	.replace(/version `[^`]+`/, `version \`${version}\``)
+	.replace(/Commands that take a subcommand — .*? — document/, `Commands that take a subcommand — ${parents.map((name) => `\`${name}\``).join(", ")} — document`)
+	.replace(/Each of those \d+ subcommands/, `Each of those ${subs} subcommands`);
+const prose = new Map();
+for (const [, name, after] of page.slice(listAt).matchAll(/^##+ `?([^`\n]+)`?\n\n```text\n[\s\S]*?\n```\n([\s\S]*?)(?=^##+ |(?![\s\S]))/gm)) {
+	const key = name === "The command list" ? "engramma --help" : name;
+	if (!sections.has(key)) throw new Error(`the page has a section for \`${key}\`, which the binary no longer has`);
+	prose.set(key, after.trim());
+}
+const blocks = [];
+for (const [name, help] of sections) {
+	const isSub = name !== "engramma --help" && name.includes(" ");
+	if (isSub && !prose.has(name)) continue;
 	const title = name === "engramma --help" ? "The command list" : `\`${name}\``;
-	return `## ${title}\n\n\`\`\`text\n${body.join("\n").replace(/\n+$/, "")}\n\`\`\``;
-});
+	const text = prose.get(name);
+	blocks.push(`${isSub ? "###" : "##"} ${title}\n\n\`\`\`text\n${help}\n\`\`\`${text ? `\n\n${text}` : ""}`);
+}
 writeFileSync(PAGE, `${head}\n${blocks.join("\n\n")}\n`);
-console.log(`cli-reference.md: ${sections.length} blocks from ${version}; ${parents.length} parents, ${subs} subcommands`);
+console.log(`cli-reference.md: ${blocks.length} blocks from ${version}; ${parents.length} parents, ${subs} subcommands`);

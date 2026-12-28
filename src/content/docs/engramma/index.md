@@ -9,6 +9,7 @@ Engramma is an open-source memory engine for assistants, written in Rust. It kee
 - **A change log, not a folder**: every write is one operation, ordered by a hybrid logical clock and chained by hashes. Replaying the log rebuilds exactly the same state; `engramma verify` proves it.
 - **Time-aware**: notes carry `valid_from`/`valid_to`. Facts that changed are superseded, not overwritten: "where did they live in August?" and "where do they live now?" are different questions with different answers.
 - **Quarantine by default**: content scraped or inferred from third parties is born `quarantined` and never appears in results until a person confirms it.
+- **Documents**: PDF, Office files, web pages and text become passages you can search and cite, with the original kept as it was.
 - **MCP**: access for Claude and other MCP clients, over stdio or HTTP with OAuth 2.1, scoped to the cells you choose; each action needs permission. Local profiles can allow direct edits.
 - **Sync**: end-to-end encrypted synchronization between your devices.
 

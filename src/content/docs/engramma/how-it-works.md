@@ -63,4 +63,12 @@ Every hit says:
 - `support` — `strong` when more than one signal confirms the hit, `weak` for vector-only results with a thin margin (`--strict` drops them).
 - `validity` and `source` — when it is true, and where it came from.
 
+## Several memories at once
+
+An assistant can search all the cells it may read in one question. With a local model ready, their results are ordered by how close they are in meaning, so a memory that has nothing to do with the question does not push the right note down. If the model does not answer, the search goes on by words, and says so.
+
+In the app, the results closest to the best match come first and the others wait under **Show other results**. The app finds notes and documents. It does not write answers.
+
+## The same, for programs
+
 With `--json` the same fields come machine-readable, per hit, under `explain`.
