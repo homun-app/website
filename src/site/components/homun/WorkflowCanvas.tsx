@@ -106,7 +106,7 @@ export function WorkflowCanvas() {
               <ProductMascot product="totum" size={30} />
             </span>
             <span className="mt-2.5 whitespace-nowrap text-xs font-medium text-foreground">Approve from</span>
-            <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">Totum app</span>
+            <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">Totum app · soon</span>
           </button>
 
           {/* Plus node */}

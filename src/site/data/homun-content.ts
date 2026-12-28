@@ -25,7 +25,7 @@ export const WORKFLOW_NODES: Record<string, WorkflowNodeDetail> = {
     label: "Gmail / Slack",
     sublabel: "trigger",
     category: "Event Trigger",
-    detail: "Inbound client thread or Slack mention starts the run locally with zero cloud relay.",
+    detail: "A new email, or news in an app you connected, starts a routine on your computer.",
   },
   coordinator: {
     id: "coordinator",
@@ -39,28 +39,28 @@ export const WORKFLOW_NODES: Record<string, WorkflowNodeDetail> = {
     label: "Account Bot",
     sublabel: "in sandbox computer",
     category: "Isolated Sandbox",
-    detail: "Runs inside an isolated container with scoped tools, local or cloud models, and shared memory.",
+    detail: "Works in the computer the bots share, isolated from yours, with the tools, model and memory you gave it.",
   },
   gate: {
     id: "gate",
     label: "Approval gate",
     sublabel: "Allow · Deny",
     category: "Safety Policy",
-    detail: "Pauses before external actions—allow once, for this turn, always for that bot, or deny.",
+    detail: "Pauses before external actions. Allow once, for this turn, always for that bot, or deny. No answer in 30 minutes counts as a no.",
   },
   totum: {
     id: "totum",
     label: "Approve from",
-    sublabel: "Totum app",
+    sublabel: "Totum app · soon",
     category: "Unified Control",
-    detail: "Review the diff or draft and approve from desktop, phone, or foldable in one tap.",
+    detail: "On the roadmap: review drafts and approve from your phone. Today you approve in the Homun app.",
   },
   model: {
     id: "model",
     label: "Any model",
     sublabel: "Claude · Ollama",
     category: "Model Routing",
-    detail: "Choose a cloud provider key, network Ollama/LM Studio, or Homun's built-in local model.",
+    detail: "Choose a cloud provider key, Ollama or LM Studio on your Mac or network, or Homun's built-in local model.",
   },
   engramma: {
     id: "engramma",
@@ -154,7 +154,7 @@ export const AGENT_ROLES: AgentRole[] = [
     events: [
       { time: "09:01", actor: "Account Mgr", message: "Took note: Acme only signs annual contracts", status: "Engramma" },
       { time: "09:02", actor: "Account Mgr", message: "Drafted 12-month renewal with 8% off", status: "Done" },
-      { time: "09:03", actor: "Account Mgr", message: "Allowed for this turn · pushed to Totum", status: "Needs OK" },
+      { time: "09:03", actor: "Account Mgr", message: "Renewal draft ready for your review", status: "Needs OK" },
     ],
   },
 ];
@@ -218,7 +218,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "approvals",
     question: "Can a bot act without asking?",
     answer:
-      "Not by default. Before an action that changes something, a bot shows an approval card with what it wants to do and why: allow it once, for this turn, always for that bot, or deny it. Messages to other people become drafts that leave only when you press Send. You can switch to Automatic, where a model reviews each action and asks only when it clearly goes beyond your request, or to Never ask.",
+      "Not by default. Before an action that changes something, a bot shows an approval card with what it wants to do and why: allow it once, for this turn, always for that bot, or deny it. If you do not answer in 30 minutes, it counts as a no. Messages to other people become drafts that leave when you press Send. You can switch to Approve for me, where a model checks each action against your request and asks you when in doubt, or to Full access.",
     linkLabel: "Approvals and safety",
     linkHref: docsHref("security"),
   },
@@ -226,7 +226,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "api-key",
     question: "Does it need an API key?",
     answer:
-      "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your network (Ollama and LM Studio are found automatically), or the built-in model, which runs inside Homun on your computer at no cost.",
+      "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your Mac or network (Ollama and LM Studio on your Mac are found automatically), or the built-in model, which runs inside Homun at no cost. Local models suit simple questions. For long jobs with many steps, a strong cloud model works better.",
     linkLabel: "Models",
     linkHref: docsHref("models"),
   },
@@ -234,7 +234,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "data",
     question: "Where does my data stay?",
     answer:
-      "Bots, chats, memory, routines and the Library live on your computer, and the app has no servers of its own. With the built-in model or one on your network, conversations stay on your machine. Web searches, the pages a bot opens and the apps it uses do go out to their services.",
+      "Bots, chats, memory, routines and the Library live on your computer, and the app has no servers of its own. With the built-in model or one on your network, conversations stay on your machine. Web searches, the pages a bot opens and the apps it uses do go out to their services. You can save everything to a folder and open it on another Mac.",
     linkLabel: "Your data and architecture",
     linkHref: docsHref("architecture"),
   },

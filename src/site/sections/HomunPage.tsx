@@ -23,12 +23,12 @@ function HomunDownload({ offer, source }: { offer: DownloadOffer; source: "hero"
 }
 
 const FEATURES = [
-  { icon: Mail, title: "It does the work. You press Send.", text: "Replies wait in the chat as drafts: edit them, send them, or discard them. Nothing leaves without your confirmation.", tag: "Drafts · two accounts, named" },
-  { icon: Plug, title: "Connect your apps once.", text: "Gmail, Calendar, Slack, Notion, GitHub and more than a thousand others through Composio, or any MCP server you add.", tag: "Composio · direct MCP" },
-  { icon: Sparkles, title: "Teach it once. It keeps the recipe.", text: "Save how you like something done as a skill, add Claude Code plugins, or import skills from Cursor and Codex.", tag: "Catalog · plugins · imports" },
+  { icon: Mail, title: "It does the work. You press Send.", text: "Replies wait in the chat as drafts: edit them, send them, or discard them. By default nothing leaves without your confirmation.", tag: "Drafts · two accounts, named" },
+  { icon: Plug, title: "Connect your apps once.", text: "Notion, Linear or Stripe directly, Gmail, Slack and more than a thousand others through Composio, or any MCP server you add.", tag: "Composio · direct MCP" },
+  { icon: Sparkles, title: "Teach it once. It keeps the recipe.", text: "Save how you like something done as a skill, add Claude Code plugins, or import the skills you use in Claude Code, Cursor and Codex.", tag: "Catalog · plugins · imports" },
   { icon: Globe2, title: "No connector? It opens the browser.", text: "The bots’ computer has a browser, files and a terminal. Watch it work, or take control when you want.", tag: "Screen · terminal · files" },
-  { icon: LockKeyhole, title: "It asks before it goes too far.", text: "Sending, writing, paying, deleting and running commands show an approval card first. Reading does not ask.", tag: "Allow · deny · scoped rules" },
-  { icon: FileText, title: "It notices what you repeat.", text: "Homun can suggest a routine, but nothing runs until you press Activate. Use schedules, email, calendar or webhooks.", tag: "Routines · your chosen model" },
+  { icon: LockKeyhole, title: "It asks before it goes too far.", text: "Sending, writing to a service, paying, deleting and acting on your Mac show an approval card first. Reading does not ask, and neither does work inside the bots’ computer.", tag: "Allow · deny · your rules" },
+  { icon: FileText, title: "It notices what you repeat.", text: "Homun can suggest a routine, but nothing runs until you say yes. It can start at a set time, or when an email arrives, a file changes or a price moves.", tag: "Routines · your chosen model" },
 ] as const;
 
 /** Hydrated: its primary action is the Homun download. */
@@ -94,7 +94,7 @@ export function HomunMiddle() {
       <section className="border-t border-border bg-background py-24 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div>
-            <SectionIntro eyebrow="Memory by Engramma" title="It remembers. And says where from." description="What you tell one bot, every bot knows. Every memory is a note on your computer, with its source and its dates. What a bot writes after reading the web waits for your confirmation." />
+            <SectionIntro eyebrow="Memory by Engramma" title="It remembers. And says where from." description="Each bot keeps its own notes, and some can be shared with all of them. Every memory is a note on your computer, with its source and its dates. What a bot writes after reading the web waits for your confirmation." />
             <Button asChild className="mt-6" variant="surface"><a href="/engramma/">Meet Engramma <ArrowRight className="size-4" /></a></Button>
           </div>
           <div className="panel-surface rounded-2xl p-6">
@@ -138,7 +138,7 @@ export function HomunCta({ offer }: { offer: DownloadOffer }) {
   return (
     <PageCta
       primaryAction={<HomunDownload offer={offer} source="download_section" />}
-      description="Download Homun for macOS on Apple Silicon, signed and notarized. Your bots, chats, routines, Library and memory stay on your computer."
+      description="Download Homun for macOS on Apple Silicon, signed and notarized. Your bots, chats, routines, Library and memory stay on your computer, and you can save them all to a folder whenever you want."
       primaryHref={LINKS.releases}
       primaryLabel="Get Homun for your computer"
       secondaryHref={docsHref("getting-started")}

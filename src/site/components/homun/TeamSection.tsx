@@ -26,7 +26,7 @@ export function TeamSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Switch between agents to see how each role works with your apps, the isolated sandbox,
-            and Engramma&apos;s shared memory—while every external action waits for your OK.
+            and Engramma&apos;s shared memory—while external actions wait for your OK by default.
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export function TeamSection() {
             </div>
 
             <div className="mt-8 rounded-xl border border-border bg-background/70 px-4 py-3 font-mono text-xs text-muted-foreground">
-              Every outbound message &amp; state change pauses at the approval gate until you click
+              By default, outbound messages &amp; changes in your apps pause at the approval gate until you click
               Allow.
             </div>
           </div>
