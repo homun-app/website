@@ -3,7 +3,7 @@ title: What's next
 slug: docs/engramma/whats-next
 ---
 
-Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [product page's roadmap](/engramma/#roadmap) keeps the same list current.
+Where Engramma goes from here. The full plan, phase by phase, is § 12 of the design document in the repository; the [Vision page](/vision/) shows where all our products are going.
 
 **Now — 0.8.0-beta.9.** A memory you give an assistant that is already connected is there at its next call, with no restart, as a revocation already was. After the update, run `engramma connect` again for the assistants already connected and restart them one last time. The two Windows programs are signed.
 
