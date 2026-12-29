@@ -4,7 +4,10 @@ description: Get Homun for macOS on Apple Silicon, and what your Mac needs to ru
 ---
 
 The [homepage](/#download) offers the current release for your system and picks the
-right installer. Today that is the **stable 0.3 for macOS**, on Apple Silicon.
+right installer. Today that is a **beta for macOS**, on Apple Silicon: it is the most
+up to date, and it can still have defects. The previous stable 0.3 stays on the
+[releases page](https://github.com/homun-app/homun-releases/releases). If you install a
+beta, Homun also offers you the next ones.
 
 ## macOS (Apple Silicon)
 

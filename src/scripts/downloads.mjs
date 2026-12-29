@@ -1,4 +1,4 @@
-import { baseVersion, compareVersions, MIN_PUBLIC_VERSION } from "../lib/versions.mjs";
+import { baseVersion, compareVersions, MIN_PUBLIC_VERSION, PUBLIC_BETA } from "../lib/versions.mjs";
 
 export const RELEASES_REPOSITORY_URL = "https://github.com/homun-app/homun-releases";
 export const RELEASES_PAGE_URL = `${RELEASES_REPOSITORY_URL}/releases`;
@@ -74,19 +74,23 @@ function supersedes(release, current) {
 
 // The release the site offers: the latest stable ≥ MIN_PUBLIC_VERSION when one
 // exists; while it does not, the latest pre-release ≥ MIN_PUBLIC_VERSION,
-// which the site marks «beta». A 0.2 is never offered. When a 0.3 stable
+// which the site marks «beta». The public beta named in versions.mjs goes before
+// an older stable. A 0.2 is never offered. When a newer 0.3 stable
 // ships, the offer moves to it on its own, without touching this code.
-export function pickCurrentRelease(releases = [], min = MIN_PUBLIC_VERSION) {
+export function pickCurrentRelease(releases = [], min = MIN_PUBLIC_VERSION, publicBeta = PUBLIC_BETA) {
 	if (!Array.isArray(releases)) return null;
 	let stable = null;
 	let beta = null;
+	let named = null;
 	for (const release of releases) {
 		if (!isOfferable(release, min)) continue;
 		if (release.prerelease) {
+			if (publicBeta && release.tag_name === publicBeta) named = release;
 			if (!beta || supersedes(release, beta)) beta = release;
 		} else if (!stable || supersedes(release, stable)) stable = release;
 	}
-	return stable ?? beta ?? null;
+	const newer = named && (!stable || compareVersions(baseVersion(named.tag_name), baseVersion(stable.tag_name)) > 0);
+	return newer ? named : (stable ?? beta ?? null);
 }
 
 // The Macs a macOS installer fits, read from its file name: the 0.3 beta

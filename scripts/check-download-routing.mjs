@@ -40,6 +40,15 @@ const stable = pickCurrentRelease([rel("v0.3.1000"), rel("v0.3.1002-beta.1", { p
 assert.equal(stable.tag_name, "v0.3.1000");
 assert.equal(releaseChannel(stable), "stable");
 
+// The named public beta goes before an older stable; the other pre-releases never do.
+const named = "v0.3.1003-beta.7";
+const line = [rel("v0.3.1002"), rel(named, { prerelease: true }), rel("v0.3.1003-beta.8", { prerelease: true, published_at: "2026-12-01T00:00:00Z" })];
+assert.equal(pickCurrentRelease(line, undefined, named).tag_name, named);
+assert.equal(pickCurrentRelease(line, undefined, null).tag_name, "v0.3.1002");
+assert.equal(pickCurrentRelease([line[0]], undefined, named).tag_name, "v0.3.1002", "a beta that is not out leaves the stable");
+assert.equal(pickCurrentRelease([...line, rel("v0.3.1003")], undefined, named).tag_name, "v0.3.1003", "its own stable follows it");
+assert.equal(pickCurrentRelease([line[0], { ...line[1], draft: true }], undefined, named).tag_name, "v0.3.1002");
+
 // A 0.2 is never offered, stable or pre-release.
 assert.equal(pickCurrentRelease([rel("v0.2.1004"), rel("v0.1.1078")]), null);
 assert.equal(pickCurrentRelease([rel("v0.2.1005-beta.1", { prerelease: true })]), null);
@@ -382,8 +391,8 @@ assert.ok(!/Windows\s+beta|Linux\s+beta/.test(homepage), "no platform is called 
 
 const englishDownload = await readFile(new URL("../dist/guides/download/index.html", import.meta.url), "utf8");
 const italianDownload = await readFile(new URL("../dist/it/guides/download/index.html", import.meta.url), "utf8");
-// The guide names the channel the site offers: 0.3 is stable since 0.3.1002.
-for (const [page, channel] of [[englishDownload, "stable 0.3"], [italianDownload, "0.3 stabile"]]) {
+// The guide names the channel the site offers, and says where the stable is.
+for (const [page, channel] of [[englishDownload, "beta for macOS"], [italianDownload, "beta per macOS"]]) {
 	for (const expected of ["homun-releases/releases", ".dmg", "Apple Silicon", channel]) {
 		assert.ok(page.includes(expected), `Download guide is missing ${expected}`);
 	}
