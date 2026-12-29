@@ -12,7 +12,7 @@ un bot. Il resto dipende dalle tue scelte.
 | Pezzo | Cosa fa |
 | --- | --- |
 | **L'app** | La finestra che usi: chat, squadre, pagina Plugin, impostazioni. |
-| **Il processo in background** | Un secondo processo dello stesso eseguibile, il daemon, tiene in vita bot, routine e squadre quando la finestra è chiusa. Mentre l'app è aperta, Homun sta nella barra dei menu. |
+| **Il processo in background** | Un secondo processo dello stesso eseguibile, il daemon, tiene in vita bot, routine e squadre quando la finestra è chiusa. Uscire da Homun lo ferma. Mentre l'app è aperta, Homun sta nella barra dei menu. |
 | **Il ciclo dell'agente** | Per ogni richiesta: il modello risponde, chiede strumenti, ogni chiamata passa dalle approvazioni, i risultati tornano al modello, fino a lavoro finito. |
 | **La trascrizione** | Ogni chat è una sequenza di eventi (messaggi, chiamate agli strumenti, risultati, approvazioni) salvata in un database SQLite locale. |
 | **Il computer dei bot** | Un solo box contenuto condiviso da tutti i bot, fatto girare da Apple container o Docker, con browser, terminale e file. Ogni bot ha dentro la sua cartella home. |

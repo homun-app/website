@@ -12,7 +12,7 @@ web search a bot uses. The rest depends on your choices.
 | Part | What it does |
 | --- | --- |
 | **The app** | The window you use: chats, teams, the Plugin page, settings. |
-| **The background process** | A second process of the same executable, the daemon, keeps bots, routines and teams running when the window is closed. While the app is open, Homun sits in the menu bar. |
+| **The background process** | A second process of the same executable, the daemon, keeps bots, routines and teams running when the window is closed. Quitting Homun stops it. While the app is open, Homun sits in the menu bar. |
 | **The agent loop** | For each request: the model answers, asks for tools, each tool call goes through approvals, results go back to the model, until the work is done. |
 | **The transcript** | Every chat is a sequence of events (messages, tool calls, results, approvals) saved in a local SQLite database. |
 | **The bots' computer** | One contained box shared by every bot, run by Apple container or Docker, with a browser, a terminal and files. Each bot has its own home inside. |

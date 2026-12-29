@@ -40,7 +40,7 @@ lavoro.
 con il prossimo avvio, l'ultima riuscita, la pausa e la ripresa. Il pannello di ogni bot mostra
 le sue.
 
-Se all'ora prevista il Mac era spento o il bot era occupato, la routine gira una volta sola
+Se all'ora prevista il Mac era spento, Homun era chiuso o il bot era occupato, la routine gira una volta sola
 appena può e dice che è in ritardo. Se il prossimo orario è vicino, passa a quello. Per una
 routine che controlla delle fonti con un connettore, Homun può metterla in pausa dopo 5
 chiamate fallite di fila e dirti perché.

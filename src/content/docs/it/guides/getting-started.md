@@ -59,6 +59,21 @@ settimana. Scegline uno, o scrivi la tua richiesta come a una persona:
 Per aggiungere un altro bot premi **Nuovo** nella barra laterale. Vedi
 [Bot e chat](/it/guides/chat/).
 
+## Chiudere e uscire
+
+**Chiudere la finestra** non ferma niente: bot e routine continuano, e Homun resta nella barra dei
+menu.
+
+**Uscire** da Homun spegne bot, routine e computer dei bot. Se un bot sta lavorando, Homun ti dice
+quale e ti chiede:
+
+- **Continua in secondo piano**: la finestra si chiude e il bot va avanti;
+- **Esci e riprendi dopo**: il lavoro si ferma e riprende quando riapri Homun;
+- **Annulla**.
+
+La stessa domanda arriva quando spegni il Mac. Se non rispondi entro 30 secondi, Homun salva e si
+chiude. Finché Homun è chiuso, nessuna routine parte.
+
 ## Aggiornamenti
 
 Installato in `Applicazioni`, Homun controlla da solo se ci sono versioni nuove. Quando c'è

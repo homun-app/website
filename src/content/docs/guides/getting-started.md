@@ -56,6 +56,21 @@ write your own request as you would to a person:
 
 To add another bot, press **New** in the sidebar. See [Bots & chat](/guides/chat/).
 
+## Closing and quitting
+
+**Closing the window** does not stop anything: bots and routines keep working, and Homun stays in
+the menu bar.
+
+**Quitting** Homun turns off bots, routines and the bots' computer. If a bot is working, Homun
+tells you which one and asks:
+
+- **Continue in the background**: the window closes and the bot goes on;
+- **Quit and resume later**: the work stops and resumes when you open Homun again;
+- **Cancel**.
+
+You get the same question when you shut down the Mac. If you don't answer within 30 seconds,
+Homun saves and quits. While Homun is closed, no routine runs.
+
 ## Updates
 
 Installed in `Applications`, Homun checks for new versions by itself. When one is

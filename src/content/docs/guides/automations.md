@@ -39,7 +39,7 @@ start the work.
 with the next start, the last success, and pause and resume. The panel of each bot shows
 its own.
 
-If your Mac was off or the bot was busy at the set time, the routine runs once as soon as
+If your Mac was off, Homun was closed or the bot was busy at the set time, the routine runs once as soon as
 it can and says it is late. If the next time is close, it skips to that one. For a routine
 that checks sources through a connector, Homun can pause it after 5 failed calls in a row
 and tell you why.
