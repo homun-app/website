@@ -36,6 +36,8 @@ lavoro.
 
 ## Gestire le routine
 
+![L'elenco delle routine, ciascuna con il suo bot, l'orario e un interruttore](../../../../assets/guide/routines-it.webp)
+
 **Impostazioni › Routine** mostra le routine di tutti i bot, in **Elenco** o in **Calendario**,
 con il prossimo avvio, l'ultima riuscita, la pausa e la ripresa. Il pannello di ogni bot mostra
 le sue.

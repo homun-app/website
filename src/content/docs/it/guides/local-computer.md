@@ -14,9 +14,10 @@ isolato dal Mac.
 Apri **Computer** nel pannello del bot. Il pallino in alto è verde quando il computer è acceso,
 ambra mentre si prepara e grigio quando è spento.
 
+![La scheda Computer: la pagina che il bot sta leggendo, dal vivo, e le sue ultime azioni con l'ora](../../../../assets/guide/computer-it.webp)
+
 - **Schermo**: il browser, dal vivo. Puoi ingrandirlo o **staccarlo in una finestra** che resta
-  sopra le altre app. Sotto, **Ultime azioni** elenca ciò che il bot ha appena fatto, con
-  l'ora;
+  sopra le altre app. Sotto trovi le ultime cose che il bot ha fatto, con l'ora;
 - **File**: ciò che il bot ha salvato. Puoi vederne l'anteprima, scaricarli sul Mac o caricare i
   tuoi, fino a 100 MB l'uno;
 - **Comandi**: cosa ha eseguito. **Errori** sopra l'elenco mostra solo quelli non riusciti;

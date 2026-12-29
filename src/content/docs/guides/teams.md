@@ -16,6 +16,8 @@ and colour, who coordinates and who is in it from the team's settings.
 
 ## Talking to a team
 
+![A team at work: the comparison of three suppliers in the chat, and on the right what each bot is doing](../../../assets/guide/team-en.webp)
+
 - If you name nobody, the **coordinator** answers and brings in the others when needed.
 - To speak to one bot, write **@** followed by its name, or choose it under the message
   box. A message can reach up to six bots, coordinator included.

@@ -46,6 +46,8 @@ lines, never as if you had written them.
 
 ## Drafts
 
+![An email draft in the chat, with the buttons Send, Discard and Edit](../../../assets/guide/draft-en.webp)
+
 When a bot prepares a message for someone, it shows a **draft card**: recipient, subject,
 text, and the account it will leave from. The draft waits for you: press **Send**, or
 **Edit** it first, or **Discard** it. If the text contains characters that do not show,

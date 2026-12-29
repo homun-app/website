@@ -16,6 +16,8 @@ coordina e chi c'è si cambiano dalle impostazioni della squadra.
 
 ## Parlare con una squadra
 
+![Una squadra al lavoro: il confronto fra tre fornitori nella chat e, a destra, che cosa fa ogni bot](../../../../assets/guide/team-it.webp)
+
 - Se non nomini nessuno, risponde il **coordinatore**, che coinvolge gli altri quando serve.
 - Per parlare con un bot preciso scrivi **@** seguito dal suo nome, o sceglilo sotto la
   casella dei messaggi. Un messaggio può arrivare al massimo a sei bot, coordinatore compreso.

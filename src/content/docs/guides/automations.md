@@ -35,6 +35,8 @@ start the work.
 
 ## Managing routines
 
+![The list of routines, each with its bot, its time and a switch](../../../assets/guide/routines-en.webp)
+
 **Settings › Routines** shows the routines of all bots, as a **List** or in a **Calendar**,
 with the next start, the last success, and pause and resume. The panel of each bot shows
 its own.

@@ -46,6 +46,8 @@ di sistema, mai come se li avessi scritti tu.
 
 ## Le bozze
 
+![Una bozza di email nella chat, con i pulsanti Invia, Scarta e Modifica](../../../../assets/guide/draft-it.webp)
+
 Quando un bot prepara un messaggio per qualcuno, ti mostra una **card di bozza**:
 destinatario, oggetto, testo e l'account da cui partirà. La bozza aspetta te: premi
 **Invia**, oppure prima **Modifica**, o **Scarta**. Se il testo contiene caratteri che non si
