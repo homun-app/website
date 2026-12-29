@@ -11,7 +11,7 @@ interface Props {
 const { source, template, closing = false } = Astro.props;
 // The chips and the badges come from the release on offer, not from a
 // hand-written list: while the beta ships an arm64 macOS .dmg only, macOS
-// says «beta · Apple Silicon» and the others say «soon».
+// says «beta · Apple Silicon» and the others say «not yet».
 const offer = buildTimeOffer();
 const platformTargets = [
 	{ platform: "macos", label: "macOS" },

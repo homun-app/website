@@ -7,7 +7,7 @@ export const HOMUN_METHOD_STEPS = [
 ] as const;
 
 export const HOMUN_MODEL_ASSIGNMENTS = [
-  { bot: "Daily briefing", engine: "Built-in (Qwen3.5 4B · on your Mac)", locality: "local" },
+  { bot: "Quick questions", engine: "Built-in (Qwen3.5 4B · on your Mac)", locality: "local" },
   { bot: "Account manager", engine: "Ollama · on this Mac", locality: "local" },
   { bot: "Scout", engine: "Anthropic · your key", locality: "cloud" },
 ] as const;

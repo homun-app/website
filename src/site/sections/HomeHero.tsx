@@ -97,7 +97,7 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
                       </DropdownMenuItem>
                     ) : (
                       <DropdownMenuItem className="rounded-lg" disabled key={chip.platform}>
-                        <span className="flex w-full items-center justify-between"><span>{chip.label}</span><span className="font-mono text-[11px] text-muted-foreground">soon</span></span>
+                        <span className="flex w-full items-center justify-between"><span>{chip.label}</span><span className="font-mono text-[11px] text-muted-foreground">not yet</span></span>
                       </DropdownMenuItem>
                     ),
                   )}
@@ -131,7 +131,7 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
                 <span className="whitespace-nowrap">
                   {chip.label}
                   {chip.badge === "beta" && <> <span className="text-brand-homun">beta</span></>}
-                  {chip.badge === "soon" && " soon"}
+                  {chip.badge === "not yet" && " not yet"}
                   {chip.requirement && ` (${chip.requirement})`}
                 </span>
               </span>

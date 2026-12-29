@@ -11,7 +11,7 @@ isolato dal Mac.
 
 ## Cosa puoi vedere
 
-Apri **Computer** nel pannello del bot. Il pallino sulla scheda è verde quando il computer è acceso,
+Apri **Computer** nel pannello del bot: si parte da **Schermo**. Il pallino sulla scheda è verde quando il computer è acceso,
 ambra mentre si prepara e grigio quando è spento.
 
 ![La scheda Computer: la pagina che il bot sta leggendo, dal vivo, e sotto il lavoro in corso](../../../../assets/guide/computer-it.webp)

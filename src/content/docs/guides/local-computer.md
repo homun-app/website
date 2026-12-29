@@ -11,7 +11,7 @@ because it is isolated from your Mac.
 
 ## What you can see
 
-Open **Computer** in the bot's panel. The dot on the tab is green when the computer is on, amber
+Open **Computer** in the bot's panel: it starts on **Screen**. The dot on the tab is green when the computer is on, amber
 while it is getting ready and grey when it is off.
 
 ![The Computer tab: the page the bot is reading, live, and the job in progress below](../../../assets/guide/computer-en.webp)

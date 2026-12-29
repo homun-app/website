@@ -134,7 +134,7 @@ export function RoadmapAndFaq({
                   </a>
                 ) : (
                   <div className="flex items-center justify-between rounded-xl border border-border bg-background/50 px-4 py-2.5 text-left" key={chip.platform}>
-                    <div><div className="text-sm font-semibold text-foreground">{chip.label}</div><div className="font-mono text-[11px] text-muted-foreground">soon</div></div>
+                    <div><div className="text-sm font-semibold text-foreground">{chip.label}</div><div className="font-mono text-[11px] text-muted-foreground">not yet</div></div>
                   </div>
                 );
               })}

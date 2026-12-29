@@ -24,10 +24,12 @@ saltare un passo con **Salta per ora** e riprenderlo più tardi.
    coordina gli altri.
 2. **Modello.** Scegli il cervello dei bot. Collega un servizio online con una chiave API,
    che la guida prova subito, scegli Ollama se è già sul tuo Mac, oppure scarica il modello
-   integrato in Homun. Alcuni modelli elencati da Ollama girano nel suo cloud: la guida ti
+   integrato in Homun. Quello integrato va bene per i compiti semplici: per i lavori veri usane
+   uno online. Alcuni modelli elencati da Ollama girano nel suo cloud: la guida ti
    dice quali. Vedi [Modelli](/it/guides/models/).
 3. **Computer.** Homun prepara il computer dei bot. Scarica da GitHub lo strumento di Apple
-   (170 MB, firmato da Apple) e il sistema Linux consigliato da Apple. Si apre
+   (170 MB, firmato da Apple) e il sistema Linux consigliato da Apple. Tieni liberi circa 19 GB:
+   quasi tutti tornano disponibili alla fine. Si apre
    l'installazione di Apple, che ti chiede la password del Mac. Vedi
    [Il computer dei bot](/it/guides/local-computer/).
 4. **Permessi.** Scegli quanto il bot può fare da solo:

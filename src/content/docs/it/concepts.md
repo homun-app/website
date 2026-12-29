@@ -39,7 +39,7 @@ I bot ricordano fatti e regole tra una conversazione e l'altra, ciascuno con la 
 
 ## Modelli
 
-Ogni bot usa un modello che scegli tu: un servizio online, un modello sul tuo Mac o sulla tua rete, oppure il modello integrato in Homun, che gira tutto sul tuo computer. Vedi [Modelli](/it/guides/models/).
+Ogni bot usa un modello che scegli tu: un servizio online, un modello sul tuo Mac o sulla tua rete, oppure il modello integrato in Homun, che gira tutto sul tuo computer. Quello integrato va bene per i compiti semplici: per i lavori veri usa un modello online. Vedi [Modelli](/it/guides/models/).
 
 ## La Libreria
 

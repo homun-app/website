@@ -61,8 +61,8 @@ assert.equal(macInstallerArch(groupInstallers([{ name: "Homun-1.2.3-universal.dm
 assert.equal(macInstallerArch(groupInstallers([{ name: "Homun-1.2.3-x64.dmg", browser_download_url: "x" }])), "x64");
 
 assert.equal(platformBadge("macos", betaOffer), "beta");
-assert.equal(platformBadge("windows", betaOffer), "soon");
-assert.equal(platformBadge("linux", betaOffer), "soon");
+assert.equal(platformBadge("windows", betaOffer), "not yet");
+assert.equal(platformBadge("linux", betaOffer), "not yet");
 assert.equal(platformBadge("unknown", betaOffer), null);
 assert.equal(platformBadge("macos", null), null);
 assert.equal(platformRequirement("macos", betaOffer), "Apple Silicon");
@@ -370,12 +370,13 @@ for (const marker of [
 	assert.ok(homepage.includes(marker), `Homepage is missing download integration: ${marker}`);
 }
 // The hero chips follow the build-time offer: macOS is offered (called «beta» only
-// while the offer is a prerelease; a stable offer carries no badge), the others say «soon».
+// while the offer is a prerelease; a stable offer carries no badge), the others say «not yet», with no promise.
 const heroPlatforms = homepage.match(/<(div|p)\b[^>]*\bdata-hero-platforms(?=[\s>=])[^>]*>([\s\S]*?)<\/\1>/)?.[2] ?? "";
 const heroPlatformText = heroPlatforms.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 assert.ok((heroPlatformText.match(/\bbeta\b/gi) ?? []).length <= 1, "at most the offered platform is the beta");
 assert.ok(!/\bbeta\b/i.test(heroPlatformText) || /macOS\s+beta/.test(heroPlatformText), "only the offered platform can be the beta");
-assert.equal((heroPlatformText.match(/\bsoon\b/gi) ?? []).length, 2, "the platforms the offer does not cover say «soon»");
+assert.equal((heroPlatformText.match(/\bnot yet\b/gi) ?? []).length, 2, "the platforms the offer does not cover say «not yet»");
+assert.ok(!/\b(Windows|Linux)\s+soon\b/i.test(homepage.replace(/<[^>]+>/g, " ")), "no platform is promised for soon");
 assert.match(heroPlatformText, /Apple Silicon/);
 assert.ok(!/Windows\s+beta|Linux\s+beta/.test(homepage), "no platform is called beta unless the offer ships it");
 

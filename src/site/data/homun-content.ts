@@ -176,7 +176,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     name: "Homun",
     suggestUrl: LINKS.homunIssue,
     milestones: [
-      { stage: "Shipped", title: "Desktop Beta 0.3 & 0.2.1004", description: "Isolated bots’ computer, apps, local/cloud models, approvals, and Linux AppImage auto-update." },
+      { stage: "Shipped", title: "Desktop Beta 0.3 & 0.2.1004", description: "Isolated bots’ computer, apps, local/cloud models, and approvals. On macOS with an Apple chip." },
       { stage: "Next", title: "Team Spaces, Mobile & Channels", description: "Team Spaces & Roles, Homun Mobile, and more channels to reach Homun." },
       { stage: "Vision", title: "Company Intelligence & Workflows", description: "Adaptive Company Intelligence, Voice & Meeting Capture, and a Developer Platform." },
     ],
@@ -226,7 +226,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "api-key",
     question: "Does it need an API key?",
     answer:
-      "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your Mac or network (Ollama and LM Studio on your Mac are found automatically), or the built-in model, which runs inside Homun at no cost. Local models suit simple questions. For long jobs with many steps, a strong cloud model works better.",
+      "Only for a cloud model. Each bot uses the model you choose: a cloud provider with your API key, a model on your Mac or network (Ollama and LM Studio on your Mac are found automatically), or the built-in model, which runs inside Homun at no cost. The built-in model suits simple tasks. For real work, with several steps or precise numbers, use a cloud model.",
     linkLabel: "Models",
     linkHref: docsHref("models"),
   },
@@ -242,7 +242,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "systems",
     question: "Which systems does it run on?",
     answer:
-      "macOS first, on Apple Silicon: the download offers the stable 0.3, signed and notarized. Intel Macs, Windows and Linux are on the way.",
+      "Only macOS, on Macs with an Apple chip. The app is signed and notarized. There is no version for Intel Macs, Windows or Linux yet.",
     linkLabel: "Download",
     linkHref: docsHref("download"),
   },

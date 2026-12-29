@@ -21,17 +21,20 @@ Per il [computer dei bot](/it/guides/local-computer/):
 
 ## Windows e Linux
 
-Non ancora. La linea 0.3 nasce su macOS. Ogni file pubblicato, installatori della 0.2
+Non ancora. Homun funziona solo sui Mac con chip Apple. Ogni file pubblicato, installatori della 0.2
 compresi, sta nella [pagina delle release](https://github.com/homun-app/homun-releases/releases).
 
 ## Requisiti
 
+- Per i lavori veri, un **modello online**. Il modello integrato va bene solo per i compiti
+  semplici. Vedi [Quale modello per quale lavoro](/it/guides/models/#quale-modello-per-quale-lavoro).
 - Un [modello](/it/guides/models/): una chiave API di un servizio online, un modello sul tuo
   Mac o sulla tua rete, o spazio per quello integrato. Il modello integrato occupa 2,7 GB su
   disco e usa circa 4,5 GB di memoria. Con meno di 16 GB di memoria l'app ti avverte che sarà
   lento e potrebbe bloccare il Mac.
-- Spazio su disco per il computer dei bot. Prima di scaricare, Homun lascia sempre 5 GB
-  liberi sul Mac. **Impostazioni › Dati e computer › Spazio su disco** mostra quanto è
+- Circa **19 GB liberi** sul Mac la prima volta che Homun prepara il computer dei bot con Apple
+  container. Quasi tutto serve solo durante la preparazione: ne restano occupati circa 6 GB, e
+  Homun lascia sempre 5 GB liberi. **Impostazioni › Dati e computer › Spazio su disco** mostra quanto è
   occupato e ti permette di liberarlo.
 
 ## Aggiornamenti

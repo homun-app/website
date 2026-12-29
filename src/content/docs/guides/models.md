@@ -27,9 +27,10 @@ tests it and shows how many models are available. The key stays in the Mac's Key
 
 ## Which model for which job
 
-Local models are good for simple questions and short texts. For long jobs with many steps,
-such as research on several sites or documents with precise numbers, use a strong online
-model: small local models often stop halfway or make mistakes.
+- **Simple tasks**, such as a quick question or a short text: the built-in model and other
+  small local models are fine.
+- **Real work**, such as research on several sites, documents with precise numbers or jobs with
+  many steps: use a strong online model. Small local models often stop halfway or make mistakes.
 
 ## The built-in model
 

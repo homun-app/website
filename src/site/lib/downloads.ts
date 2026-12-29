@@ -39,13 +39,13 @@ export const PLATFORMS: { platform: Platform; label: string }[] = [
   { platform: "linux", label: "Linux" },
 ];
 
-/** What a platform chip says: its badge ("beta", "soon") and which machines it fits. */
+/** What a platform chip says: its badge ("beta", "not yet") and which machines it fits. */
 export function platformChips(offer: DownloadOffer) {
   return PLATFORMS.map(({ platform, label }) => ({
     platform,
     label,
     available: offer.available[platform],
-    badge: platformBadge(platform, offer) as "beta" | "soon" | null,
+    badge: platformBadge(platform, offer) as "beta" | "not yet" | null,
     requirement: platformRequirement(platform, offer) as string | null,
   }));
 }

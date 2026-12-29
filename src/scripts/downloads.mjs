@@ -120,10 +120,10 @@ export function offerFromRelease(release) {
 }
 
 // A platform chip's badge: «beta» while the offered release is a pre-release,
-// «soon» while the offered release has no installer for it.
+// «not yet» while the offered release has no installer for it: no promise of a date.
 export function platformBadge(platform, offer) {
 	if (!(platform in platformNames) || !offer?.release) return null;
-	if (!offer.available[platform]) return "soon";
+	if (!offer.available[platform]) return "not yet";
 	return offer.channel === "beta" ? "beta" : null;
 }
 

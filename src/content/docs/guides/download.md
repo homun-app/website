@@ -21,17 +21,20 @@ For the [bots' computer](/guides/local-computer/):
 
 ## Windows and Linux
 
-Not yet. The 0.3 line ships on macOS first. Every published file, the 0.2 installers
+Not yet. Homun runs only on Macs with an Apple chip. Every published file, the 0.2 installers
 included, is on the [releases page](https://github.com/homun-app/homun-releases/releases).
 
 ## Requirements
 
+- For real work, an **online model**. The built-in model suits simple tasks only. See
+  [Which model for which job](/guides/models/#which-model-for-which-job).
 - A [model](/guides/models/): an API key for an online provider, a model on your Mac or
   your network, or room for the built-in one. The built-in model takes 2.7 GB on disk and
   about 4.5 GB of memory. With less than 16 GB of memory the app warns you that it will be
   slow and may freeze your Mac.
-- Disk space for the bots' computer. Before a download, Homun always leaves 5 GB free on
-  your Mac. **Settings › Data and computer › Disk space** shows what is in use and lets
+- About **19 GB free** on your Mac the first time Homun prepares the bots' computer with Apple
+  container. Most of it is needed only during the preparation: about 6 GB stay in use, and
+  Homun always leaves 5 GB free. **Settings › Data and computer › Disk space** shows what is in use and lets
   you free it.
 
 ## Updates

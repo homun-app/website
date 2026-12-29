@@ -24,10 +24,12 @@ can skip a step with **Skip for now** and come back to it later.
    coordinates the others.
 2. **Model.** Choose the brain of your bots. Connect an online provider with an API key,
    which the guide tests right there, pick Ollama if it is on your Mac, or download
-   the model built into Homun. Some models listed by Ollama run in Ollama's
+   the model built into Homun. The built-in model suits simple tasks: for real work, use an
+   online one. Some models listed by Ollama run in Ollama's
    cloud: the guide tells you which. See [Models](/guides/models/).
 3. **Computer.** Homun prepares the bots' computer. It downloads Apple's tool from GitHub
-   (170 MB, signed by Apple) and the Linux system Apple recommends. Apple's installer
+   (170 MB, signed by Apple) and the Linux system Apple recommends. Keep about 19 GB
+   free: most of it comes back at the end. Apple's installer
    opens and asks for your Mac password. See [The bots' computer](/guides/local-computer/).
 4. **Permissions.** Choose how much your bot may do on its own:
    - **Ask me first**: it reads, searches and works in its own computer by itself. Before

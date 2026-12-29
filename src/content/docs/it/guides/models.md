@@ -27,9 +27,11 @@ Homun la prova e ti dice quanti modelli sono disponibili. La chiave resta nel Po
 
 ## Quale modello per quale lavoro
 
-I modelli locali vanno bene per domande semplici e testi brevi. Per i lavori lunghi con molti
-passaggi, come una ricerca su più siti o un documento con numeri precisi, usa un modello online
-forte: i modelli locali piccoli spesso si fermano a metà o sbagliano.
+- **Compiti semplici**, come una domanda veloce o un testo breve: vanno bene il modello integrato
+  e gli altri modelli locali piccoli.
+- **Lavori veri**, come una ricerca su più siti, un documento con numeri precisi o un lavoro con
+  molti passaggi: usa un modello online forte. I modelli locali piccoli spesso si fermano a metà
+  o sbagliano.
 
 ## Il modello integrato
 

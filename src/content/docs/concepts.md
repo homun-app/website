@@ -39,7 +39,7 @@ Bots remember facts and rules between conversations, with the source and the dat
 
 ## Models
 
-Each bot uses a model you choose: an online provider, a model on your Mac or your network, or the model built into Homun that runs entirely on your machine. See [Models](/guides/models/).
+Each bot uses a model you choose: an online provider, a model on your Mac or your network, or the model built into Homun that runs entirely on your machine. The built-in one suits simple tasks: for real work, use an online model. See [Models](/guides/models/).
 
 ## The Library
 
