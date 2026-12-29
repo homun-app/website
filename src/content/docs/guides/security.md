@@ -37,10 +37,15 @@ include:
 - always, for this bot or for all of them, on a site, or for the reads of a server.
 
 A request is valid for **30 minutes**. After that it counts as a no and nothing is done:
-**Resume** makes the bot ask again. **Later** hides a request for an hour.
+**Resume** makes the bot ask again. **Snooze for an hour** hides a request
+for an hour.
 
 If the bot read content from outside before asking, the request says so: check that this is
-really what you want. **See the log** shows past decisions, with who or what decided.
+really what you want.
+
+**To approve** has three tabs: **Waiting for you**, **Already decided** with past decisions and
+who or what decided, and **Permissions** with what bots do without asking because you allowed it.
+**Remove** takes a permission away, and the bot asks again the next time.
 
 Messages to other people become [drafts](/guides/chat/#drafts).
 
@@ -54,7 +59,7 @@ Messages to other people become [drafts](/guides/chat/#drafts).
 
 Bots can propose a rule. You decide.
 
-**Saved consents** lists what you allowed with **Always allow**, each with **Revoke**. A
+**Saved consents** lists the same permissions as **To approve**, each with **Revoke**. A
 consent for a command on your Mac applies in [routines](/guides/automations/) only if you
 chose so.
 

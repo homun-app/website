@@ -43,4 +43,4 @@ Each bot uses a model you choose: an online provider, a model on your Mac or you
 
 ## The Library
 
-Documents, charts and files that bots prepare are saved in the **Library**, where you can search them, compare their versions and export them. See [Bots & chat](/guides/chat/#the-library).
+The **Library** gathers what your bots do: their jobs, their routines, and the documents, charts and files they prepare, which you can search, compare by version and export. See [Bots & chat](/guides/chat/#the-library).

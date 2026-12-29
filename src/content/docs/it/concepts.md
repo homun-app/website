@@ -43,4 +43,4 @@ Ogni bot usa un modello che scegli tu: un servizio online, un modello sul tuo Ma
 
 ## La Libreria
 
-Documenti, grafici e file che i bot preparano finiscono nella **Libreria**, dove puoi cercarli, confrontarne le versioni ed esportarli. Vedi [Bot e chat](/it/guides/chat/#la-libreria).
+La **Libreria** raccoglie ciò che fanno i tuoi bot: i lavori, le routine e i documenti, grafici e file che preparano, da cercare, confrontare per versione ed esportare. Vedi [Bot e chat](/it/guides/chat/#la-libreria).

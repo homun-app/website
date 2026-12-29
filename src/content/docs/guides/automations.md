@@ -11,7 +11,7 @@ the chat shows a small line with the name of the routine.
 
 - **Ask for it**: *"Every weekday at 8, sort my inbox."* The bot shows one card with the
   name, the schedule and the request. Allow it and the routine is active.
-- **From the bot's panel** or from **Settings › Routines**: press **New routine**.
+- **From the bot's panel**, from the **Library** or from **Settings › Routines**: press **New routine**.
 - **From your chats**: in **Settings › Routines**, **Suggest from chats** makes the bot read
   its chat again with its model and propose routines. You check each one before it starts.
 
@@ -37,7 +37,7 @@ start the work.
 
 ![The list of routines, each with its bot, its time and a switch](../../../assets/guide/routines-en.webp)
 
-**Settings › Routines** shows the routines of all bots, as a **List** or in a **Calendar**,
+The **Library** and **Settings › Routines** show the routines of all bots, as a **List** or in a **Calendar**,
 with the next start, the last success, and pause and resume. The panel of each bot shows
 its own.
 

@@ -11,7 +11,7 @@ chat mostra una piccola riga con il nome della routine.
 
 - **Chiedila**: *«Ogni giorno feriale alle 8 smista la posta.»* Il bot ti mostra una sola card
   con nome, orario e richiesta. Consentila e la routine è attiva.
-- **Dal pannello del bot** o da **Impostazioni › Routine**: premi **Nuova routine**.
+- **Dal pannello del bot**, dalla **Libreria** o da **Impostazioni › Routine**: premi **Nuova routine**.
 - **Dalle tue chat**: in **Impostazioni › Routine**, **Suggerisci dalle chat** fa rileggere al
   bot la sua chat con il suo modello e propone le routine. Le controlli una per una prima che
   partano.
@@ -38,7 +38,7 @@ lavoro.
 
 ![L'elenco delle routine, ciascuna con il suo bot, l'orario e un interruttore](../../../../assets/guide/routines-it.webp)
 
-**Impostazioni › Routine** mostra le routine di tutti i bot, in **Elenco** o in **Calendario**,
+La **Libreria** e **Impostazioni › Routine** mostrano le routine di tutti i bot, in **Elenco** o in **Calendario**,
 con il prossimo avvio, l'ultima riuscita, la pausa e la ripresa. Il pannello di ogni bot mostra
 le sue.
 

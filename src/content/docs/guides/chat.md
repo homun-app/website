@@ -73,13 +73,21 @@ Press **+** to add the other tabs, and the cross on a tab to close it:
 - **Routines**: pause them, resume them or add one;
 - **Computer**: the [screen, files, commands and terminal](/guides/local-computer/).
 
-**Activity** in the sidebar shows the jobs of all bots together, and **To approve** the
-requests waiting for you.
+The jobs of all bots together are in the [Library](#the-library), and the requests waiting for
+you in [**To approve**](/guides/security/#requests).
 
 ## The Library
 
-Pages, charts and files that bots prepare are saved in the **Library**. You can filter by
-bot and type, search by title, pin, rename, archive and delete.
+The **Library** in the sidebar gathers what your bots do. It has four tabs:
+
+- **Recent**: what is going on now, then the latest jobs and documents, day by day;
+- **Artifacts**: the pages, charts and files that bots prepared. You can filter by bot and
+  type, pin, rename, archive and delete;
+- **Jobs**: the jobs of all bots and teams. You can keep only those waiting for you, in
+  progress, failed, asked by you or started by a routine;
+- **Routines**: the [routines](/guides/automations/) of all bots.
+
+The search at the top works in every tab. For documents:
 
 - Every change makes a new **version**. You can open the earlier ones and restore one,
   which becomes the newest.

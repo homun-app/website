@@ -37,10 +37,15 @@ sono:
 - sempre, per questo bot o per tutti, su un sito, o per le letture di un server.
 
 Una richiesta vale **30 minuti**. Dopo conta come un no e non viene fatto niente: **Riprendi** la fa
-chiedere di nuovo. **Rimanda** nasconde una richiesta per un'ora.
+chiedere di nuovo. **Rimanda di un'ora** nasconde una
+richiesta per un'ora.
 
 Se prima di chiedere il bot ha letto contenuti da fuori, la richiesta lo dice: controlla che sia
-davvero ciò che vuoi. **Guarda il registro** mostra le decisioni passate e chi o che cosa ha deciso.
+davvero ciò che vuoi.
+
+**Da approvare** ha tre schede: **Aspettano te**, **Già decise** con le decisioni passate e chi o
+che cosa ha deciso, e **Permessi** con ciò che i bot fanno senza chiedere perché l'hai consentito.
+**Togli** cancella un permesso, e la volta dopo il bot torna a chiedere.
 
 I messaggi ad altre persone diventano [bozze](/it/guides/chat/#le-bozze).
 
@@ -54,7 +59,7 @@ I messaggi ad altre persone diventano [bozze](/it/guides/chat/#le-bozze).
 
 I bot possono proporti una regola. Decidi tu.
 
-**Consensi salvati** elenca ciò che hai consentito con **Consenti sempre**, ognuno con **Revoca**.
+**Consensi salvati** elenca gli stessi permessi di **Da approvare**, ognuno con **Revoca**.
 Il consenso per un comando sul Mac vale nelle [routine](/it/guides/automations/) solo se l'hai
 scelto.
 

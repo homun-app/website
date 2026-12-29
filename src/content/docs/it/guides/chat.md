@@ -73,13 +73,21 @@ Il pannello a destra mostra il lavoro del bot con cui stai parlando. **Lavori** 
 - **Routine**: le metti in pausa, le riprendi o ne aggiungi una;
 - **Computer**: [schermo, file, comandi e terminale](/it/guides/local-computer/).
 
-**Attività** nella barra laterale mostra insieme i lavori di tutti i bot, e **Da approvare** le
-richieste che aspettano te.
+I lavori di tutti i bot insieme sono nella [Libreria](#la-libreria), e le richieste che aspettano
+te in [**Da approvare**](/it/guides/security/#le-richieste).
 
 ## La Libreria
 
-Pagine, grafici e file che i bot preparano finiscono nella **Libreria**. Puoi filtrarli per bot
-e per tipo, cercarli per titolo, fissarli, rinominarli, archiviarli ed eliminarli.
+La **Libreria**, nella barra laterale, raccoglie ciò che fanno i tuoi bot. Ha quattro schede:
+
+- **Recenti**: ciò che è in corso adesso, poi gli ultimi lavori e documenti, giorno per giorno;
+- **Artefatti**: le pagine, i grafici e i file che i bot hanno preparato. Puoi filtrarli per bot
+  e per tipo, fissarli, rinominarli, archiviarli ed eliminarli;
+- **Lavori**: i lavori di tutti i bot e delle squadre. Puoi vedere solo quelli che aspettano te,
+  in corso, non riusciti, chiesti da te o partiti da una routine;
+- **Routine**: le [routine](/it/guides/automations/) di tutti i bot.
+
+La ricerca in alto vale in ogni scheda. Per i documenti:
 
 - Ogni modifica crea una nuova **versione**. Puoi aprire quelle precedenti e ripristinarne
   una, che diventa la più recente.
