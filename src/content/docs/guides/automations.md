@@ -10,7 +10,8 @@ the chat shows a small line with the name of the routine.
 ## Creating a routine
 
 - **Ask for it**: *"Every weekday at 8, sort my inbox."* The bot shows one card with the
-  name, the schedule and the request. Allow it and the routine is active.
+  name, the schedule and the request. Allow it and the routine is active,
+  and shows in the bot's **Routines** tab.
 - **From the bot's panel**, from the **Library** or from **Settings › Routines**: press **New routine**.
 - **From your chats**: in **Settings › Routines**, **Suggest from chats** makes the bot read
   its chat again with its model and propose routines. You check each one before it starts.

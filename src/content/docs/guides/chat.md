@@ -80,6 +80,8 @@ you in [**To approve**](/guides/security/#requests).
 
 The **Library** in the sidebar gathers what your bots do. It has four tabs:
 
+![The Library on Recent: a job in progress, then today's and yesterday's documents and finished jobs](../../../assets/guide/library-en.webp)
+
 - **Recent**: what is going on now, then the latest jobs and documents, day by day;
 - **Artifacts**: the pages, charts and files that bots prepared. You can filter by bot and
   type, pin, rename, archive and delete;

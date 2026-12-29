@@ -14,7 +14,7 @@ because it is isolated from your Mac.
 Open **Computer** in the bot's panel. The dot on the tab is green when the computer is on, amber
 while it is getting ready and grey when it is off.
 
-![The Computer tab: the page the bot is reading, live, and its last actions with the time](../../../assets/guide/computer-en.webp)
+![The Computer tab: the page the bot is reading, live, and the job in progress below](../../../assets/guide/computer-en.webp)
 
 - **Screen**: the browser, live. You can enlarge it or **detach it into a window** that
   stays above the other apps. Below it you find the job in progress, or the last one;

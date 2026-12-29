@@ -14,7 +14,7 @@ isolato dal Mac.
 Apri **Computer** nel pannello del bot. Il pallino sulla scheda è verde quando il computer è acceso,
 ambra mentre si prepara e grigio quando è spento.
 
-![La scheda Computer: la pagina che il bot sta leggendo, dal vivo, e le sue ultime azioni con l'ora](../../../../assets/guide/computer-it.webp)
+![La scheda Computer: la pagina che il bot sta leggendo, dal vivo, e sotto il lavoro in corso](../../../../assets/guide/computer-it.webp)
 
 - **Schermo**: il browser, dal vivo. Puoi ingrandirlo o **staccarlo in una finestra** che resta
   sopra le altre app. Sotto trovi il lavoro in corso, o l'ultimo;

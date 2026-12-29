@@ -80,6 +80,8 @@ te in [**Da approvare**](/it/guides/security/#le-richieste).
 
 La **Libreria**, nella barra laterale, raccoglie ciò che fanno i tuoi bot. Ha quattro schede:
 
+![La Libreria su Recenti: un lavoro in corso, poi i documenti e i lavori finiti di oggi e di ieri](../../../../assets/guide/library-it.webp)
+
 - **Recenti**: ciò che è in corso adesso, poi gli ultimi lavori e documenti, giorno per giorno;
 - **Artefatti**: le pagine, i grafici e i file che i bot hanno preparato. Puoi filtrarli per bot
   e per tipo, fissarli, rinominarli, archiviarli ed eliminarli;

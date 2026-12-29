@@ -10,7 +10,8 @@ chat mostra una piccola riga con il nome della routine.
 ## Creare una routine
 
 - **Chiedila**: *«Ogni giorno feriale alle 8 smista la posta.»* Il bot ti mostra una sola card
-  con nome, orario e richiesta. Consentila e la routine è attiva.
+  con nome, orario e richiesta. Consentila: la routine è attiva
+  e compare nella scheda **Routine** del bot.
 - **Dal pannello del bot**, dalla **Libreria** o da **Impostazioni › Routine**: premi **Nuova routine**.
 - **Dalle tue chat**: in **Impostazioni › Routine**, **Suggerisci dalle chat** fa rileggere al
   bot la sua chat con il suo modello e propone le routine. Le controlli una per una prima che
