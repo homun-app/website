@@ -1,0 +1,100 @@
+---
+// Privacy notice of the Totum app, linked from the app and from the stores. The website
+// has its own (src/content/docs/privacy.md). When one language changes, change the other.
+import Site from "../../layouts/Site.astro";
+
+const notices = [
+	{
+		lang: "en",
+		title: "Privacy notice for the Totum app",
+		date: "Effective date: 29 December 2026",
+		intro:
+			"Totum connects your phone to your own computer, so you can follow the AI agents working there. The app has no account, no ads and no analytics, and we do not receive your data.",
+		controller: "Controller: Fabio Cantone, Italy. Contact:",
+		heads: ["Data", "What it is for", "Where it goes"],
+		rows: [
+			["Agents' conversations, requests and replies", "To show them to you and let you answer", "Between your computer and your phone"],
+			["Voice", "To turn what you dictate into text, only when you tap the microphone", "Your phone's speech recognition. Totum asks for it to run on the device when possible; otherwise the audio may be processed by the provider of that service, such as Google or Apple"],
+			["Camera", "To read the QR code shown by your computer", "Stays on the phone. We do not save images"],
+			["Fingerprint or face", "To unlock the app and confirm sensitive actions", "Checked by your phone. Totum only receives the outcome"],
+			["Device name", "To recognise the phone in the list on your computer", "Your computer"],
+		],
+		sections: [
+			["How it travels", ["At home the phone talks directly to your computer over an encrypted connection. Away from home, only if you choose so, it goes through a relay that you specify. The relay forwards data that is already encrypted: it cannot read it and does not keep it. Whoever runs the relay and its network can see IP addresses and connection times."]],
+			["The AI agents", ["Claude Code, Codex and the other agents run on your computer with your own accounts. What you write to an agent, also from Totum, may be sent to its provider under that provider's terms. Totum adds no other recipients."]],
+			["What stays on the phone", ["The keys that pair it with your computer and your settings, in storage protected by the system.", "Up to 20 messages waiting to be sent, encrypted, for 12 hours at most. They are deleted once sent.", "The pictures you choose for your agents stay on the phone.", "Conversations stay on your computer."]],
+			["Notifications", ["Phone notifications only say which agent is waiting for you, not what it asks."]],
+			["How to delete everything", ["Disconnect the phone from Totum's settings on your computer, then uninstall the app. We keep no copies, so there is nothing else to ask us to delete. You can withdraw the microphone, camera and notification permissions at any time in your phone's settings."]],
+			["Your rights", ["You can write to the address above about anything in this notice. You can also contact your data protection authority; in Italy it is the Garante per la protezione dei dati personali."]],
+			["Age and changes", ["Totum is meant for adults who use work tools and is not directed at children. If this page changes, we update the date at the top."]],
+		],
+	},
+	{
+		lang: "it",
+		title: "Informativa sulla privacy dell’app Totum",
+		date: "In vigore dal 29 dicembre 2026",
+		intro:
+			"Totum collega il tuo telefono al tuo computer, per seguire gli agenti AI che ci lavorano. L’app non ha un account, non contiene pubblicità né strumenti di statistica, e noi non riceviamo i tuoi dati.",
+		controller: "Titolare: Fabio Cantone, Italia. Contatto:",
+		heads: ["Dato", "A cosa serve", "Dove va"],
+		rows: [
+			["Conversazioni, richieste e risposte degli agenti", "Mostrartele e farti rispondere", "Fra il tuo computer e il tuo telefono"],
+			["Voce", "Trasformare in testo ciò che detti, solo quando tocchi il microfono", "Il riconoscimento vocale del telefono. Totum chiede di farlo sul dispositivo quando è possibile; altrimenti l’audio può essere elaborato da chi fornisce quel servizio, come Google o Apple"],
+			["Fotocamera", "Leggere il codice QR del tuo computer", "Resta sul telefono. Non salviamo immagini"],
+			["Impronta o volto", "Sbloccare l’app e confermare le azioni delicate", "Li controlla il telefono. Totum riceve solo l’esito"],
+			["Nome del dispositivo", "Riconoscerlo nell’elenco sul computer", "Il tuo computer"],
+		],
+		sections: [
+			["Come viaggiano", ["In casa il telefono parla direttamente con il tuo computer, con un collegamento cifrato. Fuori casa, solo se lo scegli, passa da un ponte che indichi tu. Il ponte inoltra dati già cifrati: non può leggerli e non li conserva. Chi gestisce il ponte e la sua rete può vedere indirizzi IP e orari di collegamento."]],
+			["Gli agenti AI", ["Claude Code, Codex e gli altri agenti girano sul tuo computer con i tuoi account. Ciò che scrivi a un agente, anche da Totum, può essere inviato al suo fornitore secondo le regole di quel fornitore. Totum non aggiunge altri destinatari."]],
+			["Cosa resta sul telefono", ["Le chiavi che lo associano al computer e le tue impostazioni, in uno spazio protetto dal sistema.", "Fino a 20 messaggi in attesa di partire, cifrati, per 12 ore al massimo. Si cancellano dopo l’invio.", "Le immagini che scegli per gli agenti restano sul telefono.", "Le conversazioni restano sul tuo computer."]],
+			["Avvisi", ["Gli avvisi del telefono dicono solo quale agente ti aspetta, non che cosa chiede."]],
+			["Come cancellare tutto", ["Scollega il telefono dalle impostazioni di Totum sul computer, poi disinstalla l’app. Non conserviamo copie, quindi non c’è altro da chiederci di cancellare. Puoi togliere i permessi di microfono, fotocamera e notifiche in ogni momento dalle impostazioni del telefono."]],
+			["I tuoi diritti", ["Puoi scrivere all’indirizzo qui sopra per qualsiasi domanda su questa pagina. Puoi anche rivolgerti al Garante per la protezione dei dati personali."]],
+			["Età e modifiche", ["Totum è pensato per persone adulte che usano strumenti di lavoro e non si rivolge ai bambini. Se questa pagina cambia, aggiorniamo la data in alto."]],
+		],
+	},
+] as const;
+---
+
+<Site
+	title="Totum app — Privacy"
+	description="What the Totum app does with your data: no account, no ads, no analytics. In English and Italian."
+>
+	<div class="mx-auto max-w-3xl px-6 py-16">
+		<nav class="flex gap-4 text-sm" aria-label="Language">
+			<a class="underline" href="#en" lang="en">English</a>
+			<a class="underline" href="#it" lang="it">Italiano</a>
+		</nav>
+		{
+			notices.map((notice) => (
+				<article id={notice.lang} lang={notice.lang} class="mt-12 scroll-mt-24 leading-relaxed">
+					<h1 class="font-display text-3xl font-semibold">{notice.title}</h1>
+					<p class="mt-2 text-sm text-muted-foreground">{notice.date}</p>
+					<p class="mt-6">{notice.intro}</p>
+					<p class="mt-4">
+						{notice.controller} <a class="underline" href="mailto:hello@homun.app">hello@homun.app</a>
+					</p>
+					<div class="mt-8 overflow-x-auto">
+						<table class="w-full text-left text-sm">
+							<thead>
+								<tr>{notice.heads.map((head) => <th class="border-b border-border py-2 pr-4 font-semibold">{head}</th>)}</tr>
+							</thead>
+							<tbody>
+								{notice.rows.map((row) => (
+									<tr>{row.map((cell) => <td class="border-b border-border py-3 pr-4 align-top">{cell}</td>)}</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					{notice.sections.map(([head, lines]) => (
+						<section class="mt-8">
+							<h2 class="font-display text-xl font-semibold">{head}</h2>
+							{lines.map((line) => <p class="mt-2">{line}</p>)}
+						</section>
+					))}
+				</article>
+			))
+		}
+	</div>
+</Site>
