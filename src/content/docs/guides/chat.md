@@ -62,9 +62,11 @@ check in the app before trying again.
 
 ## The bot's panel
 
-The panel on the right shows the work of the bot you are talking to:
+The panel on the right shows the work of the bot you are talking to. **Jobs** is always there.
+Press **+** to add the other tabs, and the cross on a tab to close it:
 
-- **Jobs**: what is in progress, what is waiting for you, what is done;
+- **Jobs**: what is in progress, what is waiting for you, what is done. What you asked in the
+  chat stays among the done jobs when the bot carried out at least one action for it;
 - **Artifacts**: the pages, charts and files of this bot;
 - **Routines**: pause them, resume them or add one;
 - **Computer**: the [screen, files, commands and terminal](/guides/local-computer/).

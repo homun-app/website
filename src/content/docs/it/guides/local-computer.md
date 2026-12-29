@@ -11,13 +11,15 @@ isolato dal Mac.
 
 ## Cosa puoi vedere
 
-Apri **Computer** nel pannello del bot:
+Apri **Computer** nel pannello del bot. Il pallino in alto è verde quando il computer è acceso,
+ambra mentre si prepara e grigio quando è spento.
 
 - **Schermo**: il browser, dal vivo. Puoi ingrandirlo o **staccarlo in una finestra** che resta
-  sopra le altre app;
+  sopra le altre app. Sotto, **Ultime azioni** elenca ciò che il bot ha appena fatto, con
+  l'ora;
 - **File**: ciò che il bot ha salvato. Puoi vederne l'anteprima, scaricarli sul Mac o caricare i
   tuoi, fino a 100 MB l'uno;
-- **Comandi**: cosa ha eseguito, con gli errori;
+- **Comandi**: cosa ha eseguito. **Errori** sopra l'elenco mostra solo quelli non riusciti;
 - **Terminale**: un terminale per te nello stesso computer.
 
 ## Prendere il controllo

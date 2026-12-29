@@ -11,13 +11,15 @@ because it is isolated from your Mac.
 
 ## What you can see
 
-Open **Computer** in the bot's panel:
+Open **Computer** in the bot's panel. The dot at the top is green when the computer is on, amber
+while it is getting ready and grey when it is off.
 
 - **Screen**: the browser, live. You can enlarge it or **detach it into a window** that
-  stays above the other apps;
+  stays above the other apps. Below it, **Latest actions** lists what the bot just did, with
+  the time;
 - **Files**: what the bot saved. You can preview files, download them to the Mac or upload
   yours, up to 100 MB each;
-- **Commands**: what it ran, with the errors;
+- **Commands**: what it ran. **Errors** above the list shows only those that failed;
 - **Terminal**: a terminal of your own in the same computer.
 
 ## Taking over

@@ -62,9 +62,11 @@ nell'app prima di riprovare.
 
 ## Il pannello del bot
 
-Il pannello a destra mostra il lavoro del bot con cui stai parlando:
+Il pannello a destra mostra il lavoro del bot con cui stai parlando. **Lavori** c'è sempre. Premi
+**+** per aggiungere le altre schede, e la croce su una scheda per chiuderla:
 
-- **Lavori**: cosa è in corso, cosa aspetta te, cosa è finito;
+- **Lavori**: cosa è in corso, cosa aspetta te, cosa è finito. Ciò che hai chiesto in chat resta
+  tra i finiti quando il bot ha compiuto almeno un'azione;
 - **Artefatti**: le pagine, i grafici e i file di questo bot;
 - **Routine**: le metti in pausa, le riprendi o ne aggiungi una;
 - **Computer**: [schermo, file, comandi e terminale](/it/guides/local-computer/).
