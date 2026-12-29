@@ -49,8 +49,8 @@ When a bot replaces a file on your Mac, the previous one goes to the Trash.
 ## If the network goes down
 
 If the bots' network goes down, Homun restores it by itself when no bot is working. If
-there is work in progress, it waits for it to end. You can also press **Stop them and
-restore**.
+there is work in progress, it waits for it to end. If other containers on your
+Mac must stop too, Homun names them and waits for you to press **Stop and repair**.
 
 ## The engine
 

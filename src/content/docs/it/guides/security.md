@@ -37,8 +37,8 @@ sono:
 - sempre, per questo bot o per tutti, su un sito, o per le letture di un server.
 
 Una richiesta vale **30 minuti**. Dopo conta come un no e non viene fatto niente: **Riprendi** la fa
-chiedere di nuovo. **Rimanda di un'ora** nasconde una
-richiesta per un'ora.
+chiedere di nuovo. Con **Rimanda di un'ora** la richiesta
+sparisce dalla pagina e torna più tardi.
 
 Se prima di chiedere il bot ha letto contenuti da fuori, la richiesta lo dice: controlla che sia
 davvero ciò che vuoi.

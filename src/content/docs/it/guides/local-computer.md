@@ -50,7 +50,8 @@ Cestino.
 ## Se cade la rete
 
 Se cade la rete dei bot, Homun la ripristina da solo quando nessun bot sta lavorando. Se c'è un
-lavoro in corso, aspetta che finisca. Puoi anche premere **Ferma e ripristina**.
+lavoro in corso, aspetta che finisca. Se vanno fermati anche altri container del Mac,
+Homun li nomina e aspetta che tu prema **Ferma e ripara**.
 
 ## Il motore
 

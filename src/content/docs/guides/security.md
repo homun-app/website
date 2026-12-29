@@ -37,8 +37,8 @@ include:
 - always, for this bot or for all of them, on a site, or for the reads of a server.
 
 A request is valid for **30 minutes**. After that it counts as a no and nothing is done:
-**Resume** makes the bot ask again. **Snooze for an hour** hides a request
-for an hour.
+**Resume** makes the bot ask again. With **Snooze for an hour**, the request leaves the page
+and comes back later.
 
 If the bot read content from outside before asking, the request says so: check that this is
 really what you want.
