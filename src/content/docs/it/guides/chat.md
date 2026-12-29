@@ -54,6 +54,9 @@ vedono, la card te lo dice.
 Con **Approva per me** un revisore può lasciar partire una bozza perché la tua richiesta o una
 tua regola la copre. In quel caso la card dice **Inviata automaticamente** e perché.
 
+Se nel frattempo il collegamento è cambiato, per esempio perché hai rifatto l'accesso, Homun ti
+chiede una seconda conferma prima di inviare.
+
 Se il servizio non conferma l'invio, la card dice **Invio non confermato**: controlla
 nell'app prima di riprovare.
 

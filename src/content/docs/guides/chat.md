@@ -54,6 +54,9 @@ the card says so.
 With **Approve for me**, a reviewer can let a draft go because your request or one of your
 rules covers it. The card then says **Sent automatically** and why.
 
+If the connection changed in the meantime, for example because you signed in again, Homun asks
+you to confirm once more before sending.
+
 If the service does not confirm the sending, the card says **Sending not confirmed**:
 check in the app before trying again.
 
