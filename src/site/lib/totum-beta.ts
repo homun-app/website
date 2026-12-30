@@ -1,19 +1,10 @@
 /**
- * The Totum beta list, without a server of our own.
+ * The Totum beta list, on our own PocketBase.
  *
- * This site is static (nginx), so the browser calls one function of the Lovable Cloud
- * (Supabase) project, `join_totum_beta`, with the project's *publishable* key. That key is
- * meant to be public: the function checks the answers, adds the row and says nothing back,
- * not even that an address was already there.
- *
- * The function comes from docs/operations/totum-beta.sql: run its part 1 before this code
- * goes online, or every sign-up fails.
+ * The browser only talks to this site: nginx/default.conf passes /api/totum/beta to
+ * PocketBase over the server's private network. What happens there is in
+ * server/pocketbase/totum-beta.pb.js, which answers the same to a new and to a known address.
  */
-const URL: string | undefined =
-  import.meta.env.PUBLIC_TOTUM_WAITLIST_URL ?? "https://c--b63ba440-e609-4a92-bee1-eddc1fd8caeb-prod.lovable.cloud";
-const KEY: string | undefined =
-  import.meta.env.PUBLIC_TOTUM_WAITLIST_KEY ?? "sb_publishable_ytGyVY4DOR3snrqTLKoQdg_rY53EQga";
-
 /** Only the real site writes to the real list: a preview says that nothing was saved. */
 const LIVE_HOSTS = ["homun.app", "www.homun.app"];
 
@@ -29,7 +20,7 @@ export interface BetaRequest {
   lang: "en" | "it";
 }
 
-/** Same normalization the table's policy demands: trimmed, lower case, ≤ 254 chars. */
+/** Same normalization as the server: trimmed, lower case, ≤ 254 chars. */
 export function normalizeEmail(raw: string): string | null {
   const email = raw.trim().toLowerCase();
   if (email.length < 3 || email.length > 254) return null;
@@ -40,17 +31,16 @@ export async function joinTotumBeta(request: BetaRequest, website: string): Prom
   // Honeypot: bots that fill the hidden field get a neutral success, nothing is stored.
   if (website) return "saved";
   if (!LIVE_HOSTS.includes(window.location.hostname)) return "preview";
-  if (!URL || !KEY) throw new Error("Beta storage is not configured");
 
-  const response = await fetch(`${URL}/rest/v1/rpc/join_totum_beta`, {
+  const response = await fetch("/api/totum/beta", {
     method: "POST",
-    headers: { apikey: KEY, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      p_email: request.email,
-      p_device: request.device,
-      p_has_mac: request.hasMac,
-      p_lang: request.lang,
-      p_consent_version: CONSENT_VERSION,
+      email: request.email,
+      device: request.device,
+      has_mac: request.hasMac,
+      lang: request.lang,
+      consent_version: CONSENT_VERSION,
     }),
   });
 

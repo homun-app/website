@@ -70,9 +70,8 @@ Conserviamo anche la data e quale versione del consenso hai accettato.
 - **Base giuridica:** il tuo **consenso**, che dai spuntando la casella. Puoi revocarlo in
   ogni momento scrivendo a [hello@homun.app](mailto:hello@homun.app): cancelliamo la tua
   riga. Resta valido ciò che è stato fatto prima.
-- **Dove:** nel nostro database in **Irlanda**, su **Lovable Cloud**, un servizio basato su
-  Supabase, che tratta i dati per nostro conto. Se il fornitore deve trattarli fuori dallo
-  Spazio Economico Europeo, dichiara di usare le Clausole Contrattuali Standard.
+- **Dove:** nel nostro database, su un server nell'**Unione Europea** che affittiamo da
+  **Contabo GmbH**, un'azienda tedesca. La lista la possiamo leggere solo noi.
 - **Per quanto:** finché resti nella lista, e comunque non oltre **12 mesi** dalla prima
   versione pubblica di Totum.
 
