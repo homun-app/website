@@ -52,6 +52,8 @@ what it is doing. Meanwhile you can write in the chat to:
 - **stop one**, such as *"stop the trip"*. If it is not clear which job you mean, the bot asks
   you, or says which one it stopped.
 
+![The chat stays free: a job goes on beside it, with its steps, its document and the box to write to it](../../../assets/guide/job-en.webp)
+
 Press the line to open the job on the right. You see the planned steps, the sites it reads and
 its document as it grows. From there you can write to that job alone, or press **Stop**. When it
 is done, you can ask for a change in the same place. The result also arrives in the chat.

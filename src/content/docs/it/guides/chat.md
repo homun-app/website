@@ -53,6 +53,8 @@ che cosa sta facendo. Intanto puoi scrivere in chat per:
 - **fermarne uno**, come *«ferma il viaggio»*. Se non è chiaro quale intendi, il bot te lo
   chiede, o ti dice quale ha fermato.
 
+![La chat resta libera: a destra il lavoro va avanti, con i passi, il documento e la casella per scrivergli](../../../../assets/guide/job-it.webp)
+
 Premi la riga per aprire il lavoro a destra. Vedi i passi previsti, i siti che legge e il suo
 documento mentre cresce. Da lì puoi scrivere solo a quel lavoro, o premere **Ferma**. Quando è
 finito, puoi chiedere una modifica nello stesso punto. Il risultato arriva anche in chat.
