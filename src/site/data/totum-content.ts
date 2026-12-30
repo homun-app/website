@@ -86,7 +86,7 @@ interface TotumCopy {
   hero: { eyebrow: string; title: string; accent: string; text: string; beta: string; docs: string; homeAlt: string; permissionAlt: string };
   countdown: { label: string; units: [string, string, string]; soon: string; out: string; note: string; download: string };
   video: { eyebrow: string; title: string; text: string; label: string; note: string };
-  uses: { eyebrow: string; title: string; items: { title: string; text: string; image: "permission" | "question" | "result" | "flip"; alt: string }[]; sample: string };
+  uses: { eyebrow: string; title: string; items: { title: string; text: string; image: "permission" | "question" | "result" | "flip"; alt: string }[]; sample: string; scene: { approved: string } };
   agents: { eyebrow: string; title: string; text: string; name: string; columns: [string, string, string, string, string]; can: Record<Can, string>; more: string };
   private: { eyebrow: string; title: string; items: { title: string; text: string }[]; link: string };
   news: { eyebrow: string; title: string; items: { title: string; text: string }[]; link: string };
@@ -134,6 +134,7 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
       eyebrow: "What you do from your phone",
       title: "The agent keeps going. You decide.",
       sample: "Real screens with example data.",
+      scene: { approved: "Approved" },
       items: [
         { image: "permission", title: "Read it, then approve or refuse", text: "You see the command, why the agent wants it and how risky it is. For risky steps the phone asks for your fingerprint.", alt: "A permission request with its command, reason and risk" },
         { image: "question", title: "Answer with a tap", text: "When the agent gives you choices, you tap one. You can also type or dictate something else.", alt: "Codex asks a question with two answers to choose from" },
@@ -230,6 +231,7 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
       eyebrow: "Che cosa fai dal telefono",
       title: "L’agente va avanti. Decidi tu.",
       sample: "Schermate vere con dati di esempio.",
+      scene: { approved: "Approvato" },
       items: [
         { image: "permission", title: "Leggi, poi approva o rifiuta", text: "Vedi il comando, perché l’agente lo vuole e quanto è rischioso. Per i passi rischiosi il telefono ti chiede l’impronta.", alt: "Una richiesta di permesso con comando, motivo e rischio" },
         { image: "question", title: "Rispondi con un tocco", text: "Quando l’agente ti propone delle scelte, ne tocchi una. Puoi anche scrivere o dettare altro.", alt: "Codex fa una domanda con due risposte da scegliere" },

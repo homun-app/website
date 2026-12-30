@@ -5,6 +5,8 @@
  * PocketBase over the server's private network. What happens there is in
  * server/pocketbase/totum-beta.pb.js, which answers the same to a new and to a known address.
  */
+import { trackEvent } from "../../scripts/analytics.mjs";
+
 /** Only the real site writes to the real list: a preview says that nothing was saved. */
 const LIVE_HOSTS = ["homun.app", "www.homun.app"];
 
@@ -44,6 +46,10 @@ export async function joinTotumBeta(request: BetaRequest, website: string): Prom
     }),
   });
 
-  if (response.ok) return "saved";
+  if (response.ok) {
+    // Only that it happened: the event carries none of the answers.
+    trackEvent("totum_beta_signup");
+    return "saved";
+  }
   throw new Error(`Beta insert failed (${response.status})`);
 }

@@ -30,8 +30,9 @@ Umami Cloud può trattare le seguenti informazioni per le analisi del sito:
 - Percorso e titolo della pagina, referrer, lingua del browser e dimensione dello schermo.
 - Browser, sistema operativo, tipo di dispositivo, hostname del sito, paese, regione e
   città approssimativi, timestamp, visualizzazioni, visite e durata della sessione.
-- Eventi selezionati: intenzione di download, link GitHub in uscita e apertura o
-  partecipazione a un progetto della roadmap.
+- Eventi selezionati: intenzione di download, link GitHub in uscita, apertura o
+  partecipazione a un progetto della roadmap e il fatto che qualcuno si è iscritto alla
+  lista della beta di Totum, senza nessuna delle risposte.
 
 L'**indirizzo IP** della richiesta è usato tecnicamente per ricavare paese, regione e
 città approssimativi e un hash anonimo della sessione. Umami dichiara che l'indirizzo IP
