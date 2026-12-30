@@ -176,7 +176,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     name: "Homun",
     suggestUrl: LINKS.homunIssue,
     milestones: [
-      { stage: "Shipped", title: "Desktop Beta 0.3 & 0.2.1004", description: "Isolated bots’ computer, apps, local/cloud models, and approvals. On macOS with an Apple chip." },
+      { stage: "Shipped", title: "Desktop 0.3", description: "Isolated bots’ computer, apps, local/cloud models, and approvals. On macOS with an Apple chip." },
       { stage: "Next", title: "Team Spaces, Mobile & Channels", description: "Team Spaces & Roles, Homun Mobile, and more channels to reach Homun." },
       { stage: "Vision", title: "Company Intelligence & Workflows", description: "Adaptive Company Intelligence, Voice & Meeting Capture, and a Developer Platform." },
     ],
