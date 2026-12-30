@@ -71,7 +71,9 @@ Conserviamo anche la data e quale versione del consenso hai accettato.
   ogni momento scrivendo a [hello@homun.app](mailto:hello@homun.app): cancelliamo la tua
   riga. Resta valido ciò che è stato fatto prima.
 - **Dove:** nel nostro database, su un server nell'**Unione Europea** che affittiamo da
-  **Contabo GmbH**, un'azienda tedesca. La lista la possiamo leggere solo noi.
+  **Contabo GmbH**, un'azienda tedesca. La lista la possiamo leggere solo noi. Ne facciamo
+  una copia ogni notte e la teniamo 7 giorni: una riga cancellata sparisce anche dalle copie
+  entro una settimana.
 - **Per quanto:** finché resti nella lista, e comunque non oltre **12 mesi** dalla prima
   versione pubblica di Totum.
 

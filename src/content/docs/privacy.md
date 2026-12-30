@@ -69,7 +69,8 @@ keep the date and which version of the consent you accepted.
   at any time by writing to [hello@homun.app](mailto:hello@homun.app): we then delete your
   row. This does not affect what was done before.
 - **Where:** in our own database, on a server in the **European Union** that we rent from
-  **Contabo GmbH**, a German company. Only we can read the list.
+  **Contabo GmbH**, a German company. Only we can read the list. We make a copy every night
+  and keep it for 7 days, so a deleted row leaves the copies within a week.
 - **For how long:** until you leave the list, and in any case no longer than
   **12 months** after the first public version of Totum.
 
