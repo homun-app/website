@@ -82,8 +82,8 @@ export function TotumHero() {
       primaryHref="#totum-waitlist"
       primaryLabel="Join the waitlist"
       product="totum"
-      secondaryHref="#totum-features"
-      secondaryLabel="See how it works"
+      secondaryHref="/totum/download/"
+      secondaryLabel="Download for Mac"
       title={<>Every AI tool,<span className="block text-brand-totum">one inbox.</span></>}
     >
       <TotumApprovalDemo />
