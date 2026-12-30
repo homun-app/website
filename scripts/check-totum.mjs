@@ -17,6 +17,15 @@ for (const [lang, root] of [["en", ""], ["it", "it/"]]) {
 	assert.ok(home.includes(totumReleaseDay(lang)), `${root}totum: the release date is written in the page`);
 	assert.ok(home.includes('id="totum-beta"') && home.includes('id="totum-waitlist"'), `${root}totum: the form and its old anchor`);
 
+	// The film opens the page: the cover is there without JavaScript, the film never starts with
+	// sound, and it can always be stopped.
+	const hero = home.slice(home.indexOf('class="tf-hero"'), home.indexOf('id="totum-what"'));
+	const film = hero.match(/<video[^>]*>/)?.[0] ?? "";
+	assert.ok(film.includes('preload="none"') && film.includes("aria-label=") && !/autoplay|\ssrc=/i.test(film), `${root}totum: the film is started by the page, not by the markup`);
+	assert.ok(hero.includes("<h1") && hero.includes('href="#totum-beta"') && hero.includes('id="totum-countdown"'), `${root}totum: title, beta and countdown are in the opening`);
+	assert.equal(hero.match(/<button/g)?.length, 2, `${root}totum: music and pause buttons`);
+	for (const file of ["film-wide.mp4", "film-tall.mp4", "film-wide.webp", "film-tall.webp"]) assert.ok(existsSync(new URL(`../dist/totum/app/${file}`, import.meta.url)), file);
+
 	// Without JavaScript the form must not put the answers in the address.
 	const form = home.slice(home.indexOf("<form"), home.indexOf("</form>"));
 	assert.match(form, /<form[^>]*method="post"/, `${root}totum: the form never uses GET`);

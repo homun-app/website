@@ -1,7 +1,7 @@
 ---
 // /totum/ and /it/totum/ are this page in two languages.
 import Site from "../../layouts/Site.astro";
-import { TotumAgents, TotumConcept, TotumFacts, TotumHero, TotumUses, TotumVideo } from "@/sections/TotumPage";
+import { TotumAgents, TotumConcept, TotumFacts, TotumHero, TotumUses, TotumVideo, TotumWhat } from "@/sections/TotumPage";
 import { TotumBeta } from "@/components/homun/TotumBeta";
 import { TOTUM_COPY, type Lang } from "@/data/totum-content";
 
@@ -11,6 +11,7 @@ const { meta } = TOTUM_COPY[lang];
 
 <Site title={meta.title} description={meta.description} lang={lang} translated>
 	<TotumHero client:load lang={lang} />
+	<TotumWhat lang={lang} />
 	<TotumVideo lang={lang} />
 	<TotumUses lang={lang} />
 	<TotumAgents lang={lang} />

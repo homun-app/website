@@ -85,6 +85,7 @@ interface TotumCopy {
   meta: { title: string; description: string };
   hero: { eyebrow: string; title: string; accent: string; text: string; beta: string; docs: string; homeAlt: string; permissionAlt: string };
   countdown: { label: string; units: [string, string, string]; soon: string; out: string; note: string; download: string };
+  film: { label: string; play: string; pause: string; unmute: string; mute: string };
   video: { eyebrow: string; title: string; text: string; label: string; note: string };
   uses: { eyebrow: string; title: string; items: { title: string; text: string; image: "permission" | "question" | "result" | "flip"; alt: string }[]; sample: string; scene: { approved: string } };
   agents: { eyebrow: string; title: string; text: string; name: string; columns: [string, string, string, string, string]; can: Record<Can, string>; more: string };
@@ -122,6 +123,13 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
       out: "It’s here",
       note: "We’ll say here where to get it. The beta list hears first.",
       download: "Go to the download",
+    },
+    film: {
+      label: "Film with music, thirty-one seconds. A person approves a step on a small screen on the desk, checks the phone, then goes out by bike. The watch says that one job is waiting. At a café they answer by voice on a round object in their hand, and the page is published",
+      play: "Play the film",
+      pause: "Pause the film",
+      unmute: "Turn on the music",
+      mute: "Turn off the music",
     },
     video: {
       eyebrow: "See it work",
@@ -219,6 +227,13 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
       out: "È arrivata",
       note: "Diremo qui dove trovarla. Chi è nella beta lo sa per primo.",
       download: "Vai al download",
+    },
+    film: {
+      label: "Filmato con musica, trentuno secondi. Una persona approva un passo su un piccolo schermo sulla scrivania, guarda il telefono, poi esce in bici. L’orologio dice che un lavoro la aspetta. Al bar risponde a voce su un oggetto rotondo che tiene in mano, e la pagina viene pubblicata",
+      play: "Avvia il filmato",
+      pause: "Metti in pausa il filmato",
+      unmute: "Accendi la musica",
+      mute: "Spegni la musica",
     },
     video: {
       eyebrow: "Guardalo al lavoro",

@@ -11,6 +11,7 @@
 @import "tw-animate-css";
 @import "./totum-object.css";
 @import "./totum-uses.css";
+@import "./totum-film.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -99,7 +100,7 @@
   --brand-homun-bright: oklch(0.7 0.13 175);
   --brand-engramma: oklch(0.5 0.185 266);
   --brand-totum: oklch(0.5 0.145 124);
-  --brand-totum-bright: oklch(0.91 0.22 124);
+  --brand-totum-bright: #c6f91f;
   --brand-account: oklch(0.64 0.215 352);
   --ambient-cool: oklch(0.82 0.07 230);
   --signal-amber: oklch(0.65 0.16 70);

@@ -25,29 +25,29 @@ export function TotumCountdown({ lang }: { lang: Lang }) {
   const numbers = minutes === null ? [null, null, null] : [Math.floor(minutes / 1440), Math.floor(minutes / 60) % 24, minutes % 60];
 
   return (
-    <div className="rounded-3xl bg-foreground p-6 text-background sm:p-7" id="totum-countdown">
-      <p className="text-sm text-background/70">{copy.label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
-        <time dateTime={TOTUM_RELEASE.date}>{totumReleaseDay(lang)}</time>
+    <div className="flex flex-wrap items-end gap-x-6 gap-y-2" id="totum-countdown">
+      <p>
+        <span className="block text-sm text-white/75">{copy.label}</span>
+        <time className="font-display text-xl font-semibold tracking-tight sm:text-2xl" dateTime={TOTUM_RELEASE.date}>{totumReleaseDay(lang)}</time>
       </p>
       {message ? (
-        <p className="mt-5 font-display text-4xl font-semibold text-brand-totum-bright">{message}</p>
+        <p className="font-display text-2xl font-semibold text-brand-totum-bright">{message}</p>
       ) : (
-        <div aria-hidden="true" className="mt-5 grid max-w-sm grid-cols-3 gap-2">
+        <div aria-hidden="true" className="flex gap-5">
           {numbers.map((value, index) => (
-            <div key={copy.units[index]}>
-              <span className="block font-display text-5xl font-semibold tabular-nums tracking-tight text-brand-totum-bright sm:text-6xl">
+            <p key={copy.units[index]}>
+              <span className="font-display text-3xl font-semibold tabular-nums leading-none tracking-tight text-brand-totum-bright sm:text-4xl">
                 {value === null ? "–" : index === 0 ? value : String(value).padStart(2, "0")}
               </span>
-              <span className="mt-1 block text-sm text-background/70">{copy.units[index]}</span>
-            </div>
+              <span className="ml-1.5 text-sm text-white/75">{copy.units[index]}</span>
+            </p>
           ))}
         </div>
       )}
       {TOTUM_RELEASE.out ? (
-        <a className="mt-5 inline-block text-sm underline underline-offset-4" href={lang === "it" ? "/it/totum/download/" : "/totum/download/"}>{copy.download}</a>
+        <a className="text-sm underline underline-offset-4" href={lang === "it" ? "/it/totum/download/" : "/totum/download/"}>{copy.download}</a>
       ) : (
-        <p className="mt-5 text-sm leading-relaxed text-background/70">{copy.note}</p>
+        <p className="tf-note w-full text-sm leading-relaxed text-white/75">{copy.note}</p>
       )}
     </div>
   );
