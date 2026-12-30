@@ -42,7 +42,7 @@ assert.equal(beta.title, `${keptPrereleases.length} pre-release${keptPrereleases
 assert.match(beta.body, /^The latest on [A-Z][a-z]{2} \d{1,2}, \d{4}\.$/);
 assert.equal(beta.href, "/changelog/", "the beta line leads to the changelog, not to an installer");
 const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-assert.ok(beta.body.includes(dateFormat.format(new Date(newest[0].publishedAt))), "the beta line dates the last pre-release");
+assert.ok(beta.body.includes(dateFormat.format(new Date(newest.find(({ prerelease }) => prerelease).publishedAt))), "the beta line dates the last pre-release");
 
 // A readable title is the lead of the first highlight, in five words at most:
 // a longer one is a sentence about the internals, and the release stays out
