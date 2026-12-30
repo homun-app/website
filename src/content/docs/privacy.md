@@ -68,9 +68,9 @@ keep the date and which version of the consent you accepted.
 - **Legal basis:** your **consent**, which you give by ticking the box. You can withdraw it
   at any time by writing to [hello@homun.app](mailto:hello@homun.app): we then delete your
   row. This does not affect what was done before.
-- **Where:** in our database on **Lovable Cloud**, a service built on Supabase, which
-  processes the data for us. Data may also be processed outside the European Economic Area,
-  with the safeguards in the provider's data processing agreement.
+- **Where:** in our database in **Ireland**, on **Lovable Cloud**, a service built on
+  Supabase, which processes the data for us. If the provider needs to process data outside
+  the European Economic Area, it states that it uses the Standard Contractual Clauses.
 - **For how long:** until you leave the list, and in any case no longer than
   **12 months** after the first public version of Totum.
 
