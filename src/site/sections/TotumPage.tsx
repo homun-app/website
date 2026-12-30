@@ -6,6 +6,7 @@ import { ArrowRight, Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TotumCountdown } from "@/components/homun/TotumCountdown";
 import { TotumObject } from "@/components/homun/TotumObject";
+import { TotumUseCard } from "@/components/homun/TotumUseCard";
 import { TOTUM_AGENTS, TOTUM_COPY, type Lang } from "@/data/totum-content";
 
 const shot = (name: string, lang: Lang) => `/totum/app/${name}-${lang}.webp`;
@@ -78,19 +79,7 @@ export function TotumUses({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Intro eyebrow={copy.eyebrow} text={copy.sample} title={copy.title} />
         <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {copy.items.map((item) => (
-            <article className="flex flex-col" key={item.image}>
-              <div className="flex h-[26rem] justify-center overflow-hidden rounded-3xl bg-surface-2 px-6 pt-6 sm:px-5">
-                {item.image === "flip" ? (
-                  <img alt={item.alt} className="h-auto w-full max-w-64 self-center pb-6" height={736} loading="lazy" src={shot("flip", lang)} width={666} />
-                ) : (
-                  <img alt={item.alt} className={`h-full w-full max-w-64 rounded-t-2xl object-cover ${item.image === "question" ? "object-top" : "object-[50%_85%]"}`} height={1488} loading="lazy" src={shot(item.image, lang)} width={750} />
-                )}
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-foreground">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-            </article>
-          ))}
+          {copy.items.map((item) => <TotumUseCard item={item} key={item.image} lang={lang} />)}
         </div>
       </div>
     </section>

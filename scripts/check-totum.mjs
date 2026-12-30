@@ -54,5 +54,6 @@ const nginx = readFileSync(new URL("../nginx/default.conf", import.meta.url), "u
 const form = readFileSync(new URL("../src/site/lib/totum-beta.ts", import.meta.url), "utf8");
 assert.ok(form.includes('fetch("/api/totum/beta"') && nginx.includes("location = /api/totum/beta {") && hook.includes('routerAdd("POST", "/api/totum/beta"'), "beta form: one address");
 for (const rule of ["listRule", "viewRule", "createRule", "updateRule", "deleteRule"]) assert.ok(hook.includes(`${rule}: null`), `beta list: ${rule}`);
+assert.ok(form.includes('trackEvent("totum_beta_signup");'), "beta form: the Umami event carries no answer");
 assert.equal(docs("").length, docs("it/").length, "Totum docs exist in both languages");
 console.log("Totum pages, docs and promises passed");

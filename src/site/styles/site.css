@@ -10,6 +10,7 @@
 @source "../../components/totum";
 @import "tw-animate-css";
 @import "./totum-object.css";
+@import "./totum-uses.css";
 
 @custom-variant dark (&:is(.dark *));
 

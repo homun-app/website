@@ -17,4 +17,8 @@ const { meta } = TOTUM_COPY[lang];
 	<TotumFacts lang={lang} />
 	<TotumBeta client:visible lang={lang} />
 	<TotumConcept client:visible lang={lang} />
+	<script>
+		import { playTotumUses } from "@/lib/totum-uses";
+		playTotumUses();
+	</script>
 </Site>

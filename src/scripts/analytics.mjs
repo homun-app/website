@@ -181,6 +181,22 @@ export function classifyAnalyticsClick({
 	return null;
 }
 
+/** Sends one event to Umami, if it is there: analytics must never interfere with the page. */
+export function trackEvent(name, data, browserWindow = window) {
+	try {
+		const trackingResult = browserWindow.umami?.track(name, data);
+		if (trackingResult && typeof trackingResult.then === "function") {
+			if (typeof trackingResult.catch === "function") {
+				trackingResult.catch(() => {});
+			} else {
+				Promise.resolve(trackingResult).catch(() => {});
+			}
+		}
+	} catch {
+		// Nothing to do: the page goes on without it.
+	}
+}
+
 export function initAnalyticsTracking(root = document, browserWindow = window) {
 	root.addEventListener("click", (event) => {
 		const anchor = event.target?.closest?.("a[href]");
@@ -197,20 +213,6 @@ export function initAnalyticsTracking(root = document, browserWindow = window) {
 		});
 		if (!classified) return;
 
-		try {
-			const trackingResult = browserWindow.umami?.track(
-				classified.name,
-				classified.data,
-			);
-			if (trackingResult && typeof trackingResult.then === "function") {
-				if (typeof trackingResult.catch === "function") {
-					trackingResult.catch(() => {});
-				} else {
-					Promise.resolve(trackingResult).catch(() => {});
-				}
-			}
-		} catch {
-			// Analytics must never interfere with navigation.
-		}
+		trackEvent(classified.name, classified.data, browserWindow);
 	});
 }

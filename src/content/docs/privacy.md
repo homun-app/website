@@ -30,8 +30,9 @@ Umami Cloud may process the following information for website analytics:
 - Page path and title, referrer, browser language, and screen size.
 - Browser, operating system, device type, site hostname, approximate country, region,
   and city, timestamps, pageviews, visits, and session duration.
-- Selected events: download intent, outbound GitHub links, and opening or participating
-  in a roadmap project.
+- Selected events: download intent, outbound GitHub links, opening or participating
+  in a roadmap project, and that someone joined the Totum beta list, with none of the
+  answers.
 
 The request IP address is used technically to derive an approximate country, region, and city and an anonymous session hash. Umami states that the IP address itself is **not stored**. Its analytics use a rotating salt and do not use a cookie.
 
