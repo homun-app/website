@@ -5,6 +5,7 @@
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TotumCountdown } from "@/components/homun/TotumCountdown";
+import { TotumFilm } from "@/components/homun/TotumFilm";
 import { TotumObject } from "@/components/homun/TotumObject";
 import { TotumUseCard } from "@/components/homun/TotumUseCard";
 import { TOTUM_AGENTS, TOTUM_COPY, type Lang } from "@/data/totum-content";
@@ -30,42 +31,41 @@ function MoreLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-/** Hydrated: the countdown. */
+/** Hydrated: the film and the countdown. */
 export function TotumHero({ lang }: { lang: Lang }) {
   const copy = TOTUM_COPY[lang].hero;
   return (
-    <section className="hero-atmosphere border-b border-border pb-16 pt-14 sm:pb-20 sm:pt-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
-        <div className="min-w-0 lg:col-span-6">
-          <p className="text-sm font-medium text-brand-totum">{copy.eyebrow}</p>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.03] tracking-[-0.05em] text-foreground sm:text-6xl">
-            {copy.title}
-            <span className="block text-brand-totum">{copy.accent}</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{copy.text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="totum"><a href="#totum-beta">{copy.beta} <ArrowRight /></a></Button>
-            <Button asChild size="lg" variant="surface"><a href={totumDocs(lang)}>{copy.docs}</a></Button>
-          </div>
-          <div className="mt-10 max-w-md"><TotumCountdown lang={lang} /></div>
-        </div>
-        <div className="mx-auto grid w-full max-w-md grid-cols-2 items-start gap-4 lg:col-span-6 lg:max-w-none">
-          <img alt={copy.homeAlt} className="w-full rounded-[1.75rem] border border-border-strong shadow-[var(--shadow-panel)]" fetchPriority="high" height={1488} src={shot("home", lang)} width={750} />
-          <img alt={copy.permissionAlt} className="mt-14 w-full rounded-[1.75rem] shadow-[var(--shadow-panel)]" height={1488} src={shot("permission", lang)} width={750} />
+    <section className="tf-hero">
+      <TotumFilm lang={lang} />
+      <div className="tf-words">
+        <h1 className="tf-title font-semibold leading-[1.03] tracking-[-0.045em]">
+          {copy.title}
+          <span className="block text-brand-totum-bright">{copy.accent}</span>
+        </h1>
+        <div className="tf-row">
+          <Button asChild size="lg" variant="totum"><a href="#totum-beta">{copy.beta} <ArrowRight /></a></Button>
+          <TotumCountdown lang={lang} />
         </div>
       </div>
     </section>
   );
 }
 
-/** The film. It has music, so it starts only when asked; until then only the cover is loaded. */
-export function TotumFilm({ lang }: { lang: Lang }) {
-  const copy = TOTUM_COPY[lang].film;
+/** What Totum is, in words and in two screens of the app. */
+export function TotumWhat({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].hero;
   return (
-    <section className="border-b border-border py-16 sm:py-24" id="totum-film">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Intro eyebrow={copy.eyebrow} title={copy.title} />
-        <video aria-label={copy.label} className="mt-8 aspect-video w-full rounded-3xl bg-foreground sm:mt-10" controls height={720} playsInline poster="/totum/app/film.webp" preload="none" src="/totum/app/film.mp4" width={1280} />
+    <section className="hero-atmosphere border-b border-border py-16 sm:py-24" id="totum-what">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-6">
+          <p className="text-sm font-medium text-brand-totum">{copy.eyebrow}</p>
+          <p className="mt-4 max-w-xl text-pretty font-display text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-3xl">{copy.text}</p>
+          <div className="mt-8"><Button asChild size="lg" variant="surface"><a href={totumDocs(lang)}>{copy.docs}</a></Button></div>
+        </div>
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 items-start gap-4 lg:col-span-6 lg:max-w-none">
+          <img alt={copy.homeAlt} className="w-full rounded-[1.75rem] border border-border-strong shadow-[var(--shadow-panel)]" height={1488} loading="lazy" src={shot("home", lang)} width={750} />
+          <img alt={copy.permissionAlt} className="mt-14 w-full rounded-[1.75rem] shadow-[var(--shadow-panel)]" height={1488} loading="lazy" src={shot("permission", lang)} width={750} />
+        </div>
       </div>
     </section>
   );
