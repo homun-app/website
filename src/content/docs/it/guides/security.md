@@ -27,8 +27,8 @@ livello, perché è isolato dal Mac.
 ## Le richieste
 
 Prima di un'azione che ha bisogno di te, il bot mostra cosa vuole fare e perché. Trovi la richiesta
-sopra la casella dei messaggi, in **Da approvare** nella barra laterale e nelle notifiche. Puoi
-scegliere **Consenti una volta**, **Rifiuta**, o aprire **Altre scelte**. A seconda dell'azione ci
+sopra la casella dei messaggi, in **Da approvare** nella barra laterale e nelle notifiche. Un
+lavoro chiede una volta sola, nella chat del suo bot. Puoi scegliere **Consenti una volta**, **Rifiuta**, o aprire **Altre scelte**. A seconda dell'azione ci
 sono:
 
 - per questo turno, finché il bot non finisce la richiesta in corso;

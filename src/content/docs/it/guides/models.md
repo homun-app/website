@@ -33,6 +33,9 @@ Homun la prova e ti dice quanti modelli sono disponibili. La chiave resta nel Po
   molti passaggi: usa un modello online forte. I modelli locali piccoli spesso si fermano a metà
   o sbagliano.
 
+Con un modello online le richieste lunghe diventano [lavori a parte](/it/guides/chat/#i-lavori) e
+la chat resta libera. Con uno locale il bot fa una cosa alla volta.
+
 ## Il modello integrato
 
 Il modello integrato è **Qwen3.5 4B** (2,7 GB su disco, circa 4,5 GB di memoria, licenza
@@ -56,6 +59,7 @@ Per il lavoro tra bot, vedi
 
 ## Costi
 
-Il costo di ogni lavoro compare in chat, accanto al risultato. **Impostazioni › Uso e costi** mostra
+Il costo di un lavoro è tra i suoi dettagli, quello di una risposta compare quando ci passi sopra
+con il puntatore. **Impostazioni › Uso e costi** mostra
 richieste, token e costo per modello, per bot o per origine. Se un modello non ha un prezzo noto il
 totale è il minimo, e puoi aggiungere tu il prezzo.

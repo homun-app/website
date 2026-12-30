@@ -28,7 +28,8 @@ the level, because it is isolated from your Mac.
 
 Before an action that needs you, the bot shows what it wants to do and why. You find the
 request above the message box, in **To approve** in the sidebar and in the notifications.
-You can **Allow once**, **Deny**, or open **More choices**. Depending on the action, these
+A job asks
+only once, in the chat of its bot. You can **Allow once**, **Deny**, or open **More choices**. Depending on the action, these
 include:
 
 - for this turn, until the bot finishes the current request;

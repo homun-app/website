@@ -32,6 +32,9 @@ tests it and shows how many models are available. The key stays in the Mac's Key
 - **Real work**, such as research on several sites, documents with precise numbers or jobs with
   many steps: use a strong online model. Small local models often stop halfway or make mistakes.
 
+With an online model, longer requests become [jobs](/guides/chat/#jobs) and the chat stays free.
+With a local one, the bot does one thing at a time.
+
 ## The built-in model
 
 The built-in model is **Qwen3.5 4B** (2.7 GB on disk, about 4.5 GB of memory, Apache-2.0
@@ -53,6 +56,7 @@ For work between bots, see [Models for team work](/guides/teams/#models-for-team
 
 ## Costs
 
-The cost of each job appears in the chat, next to its result. **Settings › Usage & costs**
+The cost of a job is among its details, and the cost of an answer shows when you move the
+pointer over it. **Settings › Usage & costs**
 shows requests, tokens and cost by model, by bot or by origin. If a model has no known
 price, the total is the minimum, and you can add the price yourself.
