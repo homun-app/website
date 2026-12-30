@@ -34,5 +34,12 @@ for (const locale of ["", "it/"]) {
 	for (const slug of totum) assert.ok(existsSync('dist/' + locale + 'docs/totum' + slug + '/index.html'), 'Totum docs: ' + locale + slug);
 	const docs = readFileSync('dist/' + locale + 'docs/index.html', "utf8");
 	assert.ok(docs.includes('href="/' + locale + 'docs/engramma/"'), "Engramma topic link missing");
+	const welcome = docs.slice(docs.indexOf('<main'), docs.indexOf('</main>'));
+	for (const other of ["engramma", "totum"]) assert.ok(welcome.includes('href="/' + locale + 'docs/' + other + '/"'), locale + "docs: the welcome page names " + other);
+	// The three products are in the menu of every page of the docs.
+	for (const slug of [...homun, "docs/engramma", "docs/totum"]) {
+		const html = readFileSync('dist/' + locale + slug + '/index.html', "utf8");
+		for (const topic of ["docs", "docs/engramma", "docs/totum"]) assert.ok(html.includes('href="/' + locale + topic + '/"'), locale + slug + ": no menu entry for " + topic);
+	}
 }
 console.log("Documentation product topics and preserved routes passed");
