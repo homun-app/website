@@ -182,9 +182,9 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
     },
     concept: {
       eyebrow: "An idea for later",
-      title: "A small object on your desk.",
+      title: "A small object to carry with you.",
       text: "We are thinking about a companion that lights up when an agent needs you. It’s only a concept: it isn’t for sale and it has no date.",
-      label: "Animated illustration of the desk companion concept being assembled",
+      label: "Animated illustration of the pocket companion concept being assembled",
       caption: "Illustration of a concept",
     },
   },
@@ -275,9 +275,9 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
     },
     concept: {
       eyebrow: "Un’idea per dopo",
-      title: "Un piccolo oggetto sulla scrivania.",
+      title: "Un piccolo oggetto da portare con te.",
       text: "Pensiamo a un compagno che si illumina quando un agente ha bisogno di te. È solo un’idea: non è in vendita e non ha una data.",
-      label: "Illustrazione animata del montaggio dell’oggetto da scrivania",
+      label: "Illustrazione animata del montaggio dell’oggetto da portare con sé",
       caption: "Illustrazione di un’idea",
     },
   },
