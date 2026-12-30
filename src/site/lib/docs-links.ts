@@ -14,6 +14,7 @@ const DOCS: Record<string, string> = {
   engramma: "/docs/engramma/",
   "engramma-install": "/docs/engramma/install/",
   "engramma-connect": "/docs/engramma/connect/",
+  totum: "/docs/totum/",
 };
 
 export function docsHref(slug: keyof typeof DOCS | string): string {

@@ -132,7 +132,7 @@ export function EcosystemSection() {
                   <h3 className="text-xl font-bold text-foreground">Totum</h3>
                 </div>
                 <span className="rounded-md border border-brand-totum/35 bg-brand-totum/10 px-2.5 py-0.5 font-mono text-[11px] text-brand-totum">
-                  Daemon + Mobile
+                  Mac + Android
                 </span>
               </div>
 
@@ -155,8 +155,8 @@ export function EcosystemSection() {
                 All your agents. One place.
               </p>
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Monitor and approve Claude Code, Codex, Gemini CLI, Cursor, OpenCode, and Homun from
-                one mobile-first &amp; foldable-first app.
+                Follow Claude Code, Codex, OpenCode, Gemini CLI and more on your Mac, and answer them
+                from your phone. Android first.
               </p>
 
               <div className="mt-6 border-t border-border pt-4">

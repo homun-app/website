@@ -100,6 +100,24 @@ export interface ChangelogEntry {
 
 const TOTUM_MILESTONES: ChangelogEntry[] = [
   {
+    id: "totum-phone-and-mac",
+    product: "totum",
+    version: "December",
+    date: "Dec 30, 2026",
+    publishedAt: "2026-12-30T12:00:00Z",
+    status: "Milestone",
+    title: "Nine agents, on the Mac and on the phone",
+    summary:
+      "The Mac app and the Android app now work together: you read conversations, approve or refuse permissions and answer questions from the phone.",
+    highlights: [
+      "Codex, OpenCode, ZCode, Gemini CLI, Goose and Qoder CLI join Claude Code; Droid and Hermes can be followed.",
+      "Voice dictation, reminders, search, and an outside-screen view for flip phones.",
+      "Fewer updates while you aren't looking at the phone; permissions and questions still arrive at once.",
+    ],
+    platforms: ["macOS", "Android"],
+    href: "/totum/",
+  },
+  {
     id: "totum-daemon-d11-d13",
     product: "totum",
     version: "D11–D13",
@@ -266,6 +284,6 @@ export const PRODUCT_CHANGELOGS: Record<ProductId, ProductChangelogSpec> = {
   },
   totum: {
     changelogTitle: "Latest Totum milestones.",
-    changelogDescription: "Implemented foundations already shipped inside the open-source Rust daemon.",
+    changelogDescription: "What Totum can do so far, newest first.",
   },
 };

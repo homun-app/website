@@ -1,4 +1,4 @@
-import { ArrowUp, Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUp, Check, Mail } from "lucide-react";
 import { AccountBotMascot, CoordinatorMascot, ProductMascot } from "./Mascots";
 
 export function HomunAppDemo() {
@@ -78,36 +78,6 @@ export function EngrammaMemoryDemo() {
           <p>$ engramma verify</p>
           <p className="mt-2 text-primary-soft">✓ log verified: 9 operations</p>
           <p className="opacity-70">hash chain and reconstruction in place</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function TotumApprovalDemo() {
-  return (
-    <div className="panel-surface mx-auto max-w-md overflow-hidden rounded-[2rem] p-3">
-      <div className="rounded-[1.5rem] bg-surface-1 p-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-semibold text-foreground"><ProductMascot product="totum" size={26} /> Totum</div>
-          <span className="font-mono text-[10px] uppercase tracking-wide text-brand-homun">2 agents online</span>
-        </div>
-        <div className="mt-6 rounded-2xl border border-brand-totum/30 bg-card p-4 shadow-sm">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="size-5 text-brand-totum" />
-            <span className="text-sm font-semibold text-foreground">Approval required</span>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Claude Code wants to run a database migration.</p>
-          <div className="mt-3 rounded-xl bg-surface-2 p-3 font-mono text-[11px] text-foreground">pnpm db:migrate --production</div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <span className="rounded-full bg-brand-totum-bright py-2 text-center font-mono text-[11px] font-semibold uppercase text-foreground">Approve</span>
-            <span className="rounded-full border border-border bg-card py-2 text-center font-mono text-[11px] uppercase text-foreground">Deny</span>
-          </div>
-        </div>
-        <div className="mt-4 space-y-3 rounded-2xl bg-card p-4">
-          <div className="flex items-center justify-between text-xs"><span className="text-foreground">Gemini CLI</span><span className="text-brand-homun">Working · 2m</span></div>
-          <div className="flex items-center justify-between text-xs"><span className="text-foreground">Codex</span><span className="text-muted-foreground">Waiting for input</span></div>
-          <div className="flex items-center justify-between text-xs"><span className="text-foreground">Homun</span><span className="text-brand-homun">Done</span></div>
         </div>
       </div>
     </div>

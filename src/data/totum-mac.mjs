@@ -3,6 +3,8 @@
 const VERSION = "0.1.0";
 
 export const TOTUM_MAC = {
+	// Until the package is public the page offers no download, size or checksum.
+	published: false,
 	version: VERSION,
 	url: `https://github.com/homun-app/totum-releases/releases/download/v${VERSION}/Totum_${VERSION}_universal.dmg`,
 	bytes: 55_689_167,

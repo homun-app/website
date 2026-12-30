@@ -1,13 +1,14 @@
 ---
 title: Website privacy notice
-description: How homun.app handles aggregate website analytics.
+description: How homun.app handles aggregate website analytics and the Totum beta list.
 ---
 
-**Effective date: 22 July 2026**
+**Effective date: 30 December 2026**
 
 This notice explains how the public [homun.app](https://homun.app) website handles
-information during a visit. It covers website analytics only; it does not cover data in
-the Homun desktop app, such as conversations, prompts, or files.
+information during a visit. It covers website analytics and the
+[Totum beta list](#totum-beta-list); it does not cover data in the Homun desktop app, such
+as conversations, prompts, or files. The Totum app has [its own notice](/totum/privacy/).
 
 ## Data controller
 
@@ -55,6 +56,27 @@ the reported metrics.
 Analytics are stored for no longer than **24 months**, then deleted. We review retention
 regularly and use available Cloud controls or documented manual deletion to apply this
 limit.
+
+## Totum beta list
+
+If you join the Totum beta, we keep only what you enter in the form: your email address,
+which kind of phone you have, whether you have a Mac, and the language of the page. We also
+keep the date and which version of the consent you accepted.
+
+- **Why:** to choose who can try Totum, and to write to you about the beta and its release.
+  We use these answers for nothing else and do not share them for advertising.
+- **Legal basis:** your **consent**, which you give by ticking the box. You can withdraw it
+  at any time by writing to [hello@homun.app](mailto:hello@homun.app): we then delete your
+  row. This does not affect what was done before.
+- **Where:** in our database on **Lovable Cloud**, a service built on Supabase, which
+  processes the data for us. Data may also be processed outside the European Economic Area,
+  with the safeguards in the provider's data processing agreement.
+- **For how long:** until you leave the list, and in any case no longer than
+  **12 months** after the first public version of Totum.
+
+We write to you ourselves, only when there is something to say. If you are chosen for the
+beta on Android, we may need to add your address to the list of testers on Google Play: we
+will ask you first.
 
 ## Your rights
 
