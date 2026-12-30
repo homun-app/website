@@ -91,7 +91,12 @@ interface TotumCopy {
   private: { eyebrow: string; title: string; items: { title: string; text: string }[]; link: string };
   news: { eyebrow: string; title: string; items: { title: string; text: string }[]; link: string };
   know: { eyebrow: string; title: string; items: { title: string; text: string }[]; link: string };
-  concept: { eyebrow: string; title: string; text: string; label: string; caption: string };
+  concept: {
+    eyebrow: string; title: string; text: string; label: string; caption: string;
+    /** The words on the round screen, as in the watch app. */
+    screen: { working: string; waiting: string; job: string; ask: [string, string]; yes: string; no: string; done: string };
+    pause: string; play: string;
+  };
 }
 
 export const TOTUM_COPY: Record<Lang, TotumCopy> = {
@@ -182,10 +187,13 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
     },
     concept: {
       eyebrow: "An idea for later",
-      title: "A small object to carry with you.",
-      text: "We are thinking about a companion that lights up when an agent needs you. It’s only a concept: it isn’t for sale and it has no date.",
-      label: "Animated illustration of the pocket companion concept being assembled",
-      caption: "Illustration of a concept",
+      title: "On your desk, or with you.",
+      text: "We are thinking about a small object that sits on your desk and comes along when you leave. Its round screen follows the watch app we are testing: the light says whether an agent is working, waiting for you or done. It’s only a concept: it isn’t for sale and it has no date.",
+      label: "Animated illustration: a small round object rests on the desk, two agents at work. It turns orange and towards you, Claude Code asks whether it can read the notes, you answer yes, and it turns green.",
+      caption: "Illustration of a concept, with example data",
+      screen: { working: "working", waiting: "waiting for you", job: "Website update", ask: ["Can I read", "the notes?"], yes: "Yes", no: "No", done: "done" },
+      pause: "Stop the animation",
+      play: "Start the animation",
     },
   },
   it: {
@@ -275,10 +283,13 @@ export const TOTUM_COPY: Record<Lang, TotumCopy> = {
     },
     concept: {
       eyebrow: "Un’idea per dopo",
-      title: "Un piccolo oggetto da portare con te.",
-      text: "Pensiamo a un compagno che si illumina quando un agente ha bisogno di te. È solo un’idea: non è in vendita e non ha una data.",
-      label: "Illustrazione animata del montaggio dell’oggetto da portare con sé",
-      caption: "Illustrazione di un’idea",
+      title: "Sulla scrivania, o con te.",
+      text: "Pensiamo a un piccolo oggetto che sta sulla scrivania e che porti con te quando esci. Lo schermo tondo riprende l’app per l’orologio che stiamo provando: la luce dice se un agente lavora, ti aspetta o ha finito. È solo un’idea: non è in vendita e non ha una data.",
+      label: "Illustrazione animata: un piccolo oggetto tondo è sulla scrivania, con due agenti al lavoro. Diventa arancione e si gira verso di te, Claude Code chiede se può leggere le note, rispondi sì e diventa verde.",
+      caption: "Illustrazione di un’idea, con dati di esempio",
+      screen: { working: "al lavoro", waiting: "ti aspetta", job: "Rinnovo del sito", ask: ["Posso leggere", "le note?"], yes: "Sì", no: "No", done: "finito" },
+      pause: "Ferma l’animazione",
+      play: "Avvia l’animazione",
     },
   },
 };

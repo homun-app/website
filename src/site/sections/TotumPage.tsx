@@ -2,10 +2,10 @@
  * /totum/ and /it/totum/, split at the islands (see src/pages/totum.astro). The words are in
  * data/totum-content.ts, the date in data/totum-release.mjs, the media in public/totum/.
  */
-import { useEffect, useRef } from "react";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TotumCountdown } from "@/components/homun/TotumCountdown";
+import { TotumObject } from "@/components/homun/TotumObject";
 import { TOTUM_AGENTS, TOTUM_COPY, type Lang } from "@/data/totum-content";
 
 const shot = (name: string, lang: Lang) => `/totum/app/${name}-${lang}.webp`;
@@ -185,23 +185,15 @@ export function TotumFacts({ lang }: { lang: Lang }) {
   );
 }
 
-/** Hydrated: the video plays only for people who do not ask for less motion. */
+/** Hydrated: the button that stops the animation. */
 export function TotumConcept({ lang }: { lang: Lang }) {
   const copy = TOTUM_COPY[lang].concept;
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => (reduce.matches ? video.current?.pause() : void video.current?.play().catch(() => undefined));
-    apply();
-    reduce.addEventListener("change", apply);
-    return () => reduce.removeEventListener("change", apply);
-  }, []);
   return (
     <section className="border-t border-border bg-surface-1 py-20 sm:py-24" id="totum-hardware">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5"><Intro eyebrow={copy.eyebrow} text={copy.text} title={copy.title} /></div>
         <figure className="lg:col-span-7">
-          <video aria-label={copy.label} className="aspect-video w-full rounded-3xl object-cover" loop muted playsInline poster="/totum/totum-hardware-assembled.png" preload="none" ref={video} src="/totum/totum-hardware-assembly.mp4" />
+          <TotumObject lang={lang} />
           <figcaption className="mt-3 text-sm text-muted-foreground">{copy.caption}</figcaption>
         </figure>
       </div>
