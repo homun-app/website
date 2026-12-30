@@ -7,9 +7,9 @@ const notices = [
 	{
 		lang: "en",
 		title: "Privacy notice for the Totum app",
-		date: "Effective date: 30 December 2026",
+		date: "Effective date: 31 December 2026",
 		intro:
-			"Totum connects your phone to your own computer, so you can follow the AI agents working there. The app has no account, no ads and no analytics, and we do not receive your data.",
+			"Totum connects your phone to your own computer, so you can follow the AI agents working there. The app has no account, no ads and no analytics, and your conversations never reach us. Only on iPhone, for notifications while the app is closed, the address Apple gives the app passes through a service of ours: see “Notifications on iPhone”.",
 		controller: "Controller: Fabio Cantone, Italy. Contact:",
 		heads: ["Data", "What it is for", "Where it goes"],
 		rows: [
@@ -18,13 +18,15 @@ const notices = [
 			["Camera", "To read the QR code shown by your computer", "Stays on the phone. We do not save images"],
 			["Fingerprint or face", "To unlock the app and confirm sensitive actions", "Checked by your phone. Totum only receives the outcome"],
 			["Device name", "To recognise the phone in the list on your computer", "Your computer"],
+			["Notification address that Apple gives the app (iPhone only)", "To alert you when Totum is closed", "From your computer to our service, then to Apple. We do not store it"],
 		],
 		sections: [
 			["How it travels", ["At home the phone talks directly to your computer over an encrypted connection. Away from home, only if you choose so, it goes through a relay that you specify. The relay forwards data that is already encrypted: it cannot read it and does not keep it. Whoever runs the relay and its network can see IP addresses and connection times."]],
 			["The AI agents", ["Claude Code, Codex and the other agents run on your computer with your own accounts. What you write to an agent, also from Totum, may be sent to its provider under that provider's terms. Totum adds no other recipients."]],
 			["Claude Code", ["Claude Code is the original program that you installed: Totum does not modify it. From your phone you can read its conversations, approve or deny what it asks to do, and answer its questions. Totum does not start Claude Code chats and does not write new messages for you.", "To do this, Totum adds its own plugin to Claude Code, which it removes when you disconnect it, and asks Claude Code which chats are open. On your computer it reads the conversations in ~/.claude/projects and the list of open chats in ~/.claude/sessions. It sends them only to the phones you paired.", "Totum does not read, copy or send anyone your Claude password, keys or access tokens. Claude Code talks directly to Anthropic, using your own sign-in. Your answers go to Claude Code, which may send them to Anthropic just as if you had given them at your computer."]],
 			["What stays on the phone", ["The keys that pair it with your computer and your settings, in storage protected by the system.", "Up to 20 messages waiting to be sent, encrypted, for 12 hours at most. They are deleted once sent.", "The pictures you choose for your agents stay on the phone.", "Conversations stay on your computer."]],
-			["Notifications", ["Phone notifications only say which agent is waiting for you, not what it asks."]],
+			["Notifications", ["Notifications shown by the app only say which agent is waiting for you, not what it asks."]],
+			["Notifications on iPhone", ["When Totum is closed, your computer can make your iPhone ring. To do so, it sends our service the address that Apple gave the app on that iPhone, and the service passes it on to Apple. The notification contains only one sentence, the same for everyone: never the names of jobs, projects or agents, and never messages.", "The service does not save the address and keeps no history. It counts requests for one hour, in memory, also by network address, to prevent abuse. Until it restarts, it also remembers, in memory and in a form that cannot be read back, which iPhones Apple has already recognised.", "If you turn notifications off in Totum, your computer stops sending them."]],
 			["How to delete everything", ["Disconnect the phone from Totum's settings on your computer, then uninstall the app. We keep no copies, so there is nothing else to ask us to delete. You can withdraw the microphone, camera and notification permissions at any time in your phone's settings."]],
 			["Your rights", ["You can write to the address above about anything in this notice. You can also contact your data protection authority; in Italy it is the Garante per la protezione dei dati personali."]],
 			["Age and changes", ["Totum is meant for adults who use work tools and is not directed at children. If this page changes, we update the date at the top."]],
@@ -33,9 +35,9 @@ const notices = [
 	{
 		lang: "it",
 		title: "Informativa sulla privacy dell’app Totum",
-		date: "In vigore dal 30 dicembre 2026",
+		date: "In vigore dal 31 dicembre 2026",
 		intro:
-			"Totum collega il tuo telefono al tuo computer, per seguire gli agenti AI che ci lavorano. L’app non ha un account, non contiene pubblicità né strumenti di statistica, e noi non riceviamo i tuoi dati.",
+			"Totum collega il tuo telefono al tuo computer, per seguire gli agenti AI che ci lavorano. L’app non ha un account, non contiene pubblicità né strumenti di statistica, e le tue conversazioni non arrivano mai a noi. Solo su iPhone, per gli avvisi ad app chiusa, passa da un nostro servizio l’indirizzo che Apple dà all’app: vedi «Avvisi su iPhone».",
 		controller: "Titolare: Fabio Cantone, Italia. Contatto:",
 		heads: ["Dato", "A cosa serve", "Dove va"],
 		rows: [
@@ -44,13 +46,15 @@ const notices = [
 			["Fotocamera", "Leggere il codice QR del tuo computer", "Resta sul telefono. Non salviamo immagini"],
 			["Impronta o volto", "Sbloccare l’app e confermare le azioni delicate", "Li controlla il telefono. Totum riceve solo l’esito"],
 			["Nome del dispositivo", "Riconoscerlo nell’elenco sul computer", "Il tuo computer"],
+			["Indirizzo per gli avvisi che Apple dà all’app (solo iPhone)", "Avvisarti quando Totum è chiuso", "Dal tuo computer al nostro servizio, poi ad Apple. Non lo salviamo"],
 		],
 		sections: [
 			["Come viaggiano", ["In casa il telefono parla direttamente con il tuo computer, con un collegamento cifrato. Fuori casa, solo se lo scegli, passa da un ponte che indichi tu. Il ponte inoltra dati già cifrati: non può leggerli e non li conserva. Chi gestisce il ponte e la sua rete può vedere indirizzi IP e orari di collegamento."]],
 			["Gli agenti AI", ["Claude Code, Codex e gli altri agenti girano sul tuo computer con i tuoi account. Ciò che scrivi a un agente, anche da Totum, può essere inviato al suo fornitore secondo le regole di quel fornitore. Totum non aggiunge altri destinatari."]],
 			["Claude Code", ["Claude Code è il programma originale che hai installato tu: Totum non lo modifica. Dal telefono leggi le sue conversazioni, approvi o rifiuti ciò che chiede di fare e rispondi alle sue domande. Totum non avvia chat di Claude Code e non scrive nuovi messaggi al posto tuo.", "Per farlo, Totum aggiunge a Claude Code un suo plugin, che toglie quando lo scolleghi, e chiede a Claude Code quali chat sono aperte. Sul computer legge le conversazioni in ~/.claude/projects e l’elenco delle chat aperte in ~/.claude/sessions. Le invia solo ai telefoni che hai associato.", "Totum non legge, non copia e non invia a nessuno la tua password, le tue chiavi o i codici di accesso di Claude. Claude Code parla direttamente con Anthropic, con il tuo accesso. Le tue risposte arrivano a Claude Code, che può inviarle ad Anthropic come se le avessi date al computer."]],
 			["Cosa resta sul telefono", ["Le chiavi che lo associano al computer e le tue impostazioni, in uno spazio protetto dal sistema.", "Fino a 20 messaggi in attesa di partire, cifrati, per 12 ore al massimo. Si cancellano dopo l’invio.", "Le immagini che scegli per gli agenti restano sul telefono.", "Le conversazioni restano sul tuo computer."]],
-			["Avvisi", ["Gli avvisi del telefono dicono solo quale agente ti aspetta, non che cosa chiede."]],
+			["Avvisi", ["Gli avvisi mostrati dall’app dicono solo quale agente ti aspetta, non che cosa chiede."]],
+			["Avvisi su iPhone", ["Quando Totum è chiuso, il tuo computer può far suonare il tuo iPhone. Per farlo manda al nostro servizio l’indirizzo che Apple ha dato all’app su quell’iPhone, e il servizio lo passa ad Apple. L’avviso contiene solo una frase uguale per tutti: mai nomi di lavori, progetti, agenti o messaggi.", "Il servizio non salva l’indirizzo e non tiene uno storico. Conta le richieste per un’ora, in memoria, anche in base all’indirizzo di rete, per impedire abusi. Fino al riavvio ricorda anche, in memoria e in una forma da cui non si risale all’indirizzo, quali iPhone Apple ha già riconosciuto.", "Se spegni gli avvisi in Totum, il computer smette di mandarli."]],
 			["Come cancellare tutto", ["Scollega il telefono dalle impostazioni di Totum sul computer, poi disinstalla l’app. Non conserviamo copie, quindi non c’è altro da chiederci di cancellare. Puoi togliere i permessi di microfono, fotocamera e notifiche in ogni momento dalle impostazioni del telefono."]],
 			["I tuoi diritti", ["Puoi scrivere all’indirizzo qui sopra per qualsiasi domanda su questa pagina. Puoi anche rivolgerti al Garante per la protezione dei dati personali."]],
 			["Età e modifiche", ["Totum è pensato per persone adulte che usano strumenti di lavoro e non si rivolge ai bambini. Se questa pagina cambia, aggiorniamo la data in alto."]],
