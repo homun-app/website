@@ -1,10 +1,5 @@
 export const MIN_PUBLIC_VERSION = "0.3.0";
 
-// The one pre-release the download offers in place of an older stable, by its exact
-// tag. Change it at each public beta; null goes back to the stable. The other
-// pre-releases are never offered on their own while a stable exists.
-export const PUBLIC_BETA = "v0.3.1003-beta.2";
-
 const versionPattern = /^v?(\d+)\.(\d+)\.(\d+)$/;
 
 export function parseVersion(tag) {
