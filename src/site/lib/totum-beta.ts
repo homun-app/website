@@ -1,13 +1,13 @@
 /**
  * The Totum beta list, without a server of our own.
  *
- * This site is static (nginx), so the browser inserts straight into the `totum_waitlist`
- * table of the Lovable Cloud (Supabase) project, through PostgREST with the project's
- * *publishable* key. That key is meant to be public: what protects the table is its
- * row-level security, which allows `anon` an INSERT and nothing else (no SELECT).
+ * This site is static (nginx), so the browser calls one function of the Lovable Cloud
+ * (Supabase) project, `join_totum_beta`, with the project's *publishable* key. That key is
+ * meant to be public: the function checks the answers, adds the row and says nothing back,
+ * not even that an address was already there.
  *
- * The columns besides `email` come from docs/operations/totum-beta.sql: run it before this
- * code goes online, or every sign-up fails.
+ * The function comes from docs/operations/totum-beta.sql: run its part 1 before this code
+ * goes online, or every sign-up fails.
  */
 const URL: string | undefined =
   import.meta.env.PUBLIC_TOTUM_WAITLIST_URL ?? "https://c--b63ba440-e609-4a92-bee1-eddc1fd8caeb-prod.lovable.cloud";
@@ -42,20 +42,18 @@ export async function joinTotumBeta(request: BetaRequest, website: string): Prom
   if (!LIVE_HOSTS.includes(window.location.hostname)) return "preview";
   if (!URL || !KEY) throw new Error("Beta storage is not configured");
 
-  const response = await fetch(`${URL}/rest/v1/totum_waitlist`, {
+  const response = await fetch(`${URL}/rest/v1/rpc/join_totum_beta`, {
     method: "POST",
-    headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+    headers: { apikey: KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
-      email: request.email,
-      device: request.device,
-      has_mac: request.hasMac,
-      lang: request.lang,
-      consent_version: CONSENT_VERSION,
+      p_email: request.email,
+      p_device: request.device,
+      p_has_mac: request.hasMac,
+      p_lang: request.lang,
+      p_consent_version: CONSENT_VERSION,
     }),
   });
 
-  // 409: the address is already there. The page says the same thing in both cases, so
-  // nobody can use the form to find out who is on the list.
-  if (response.ok || response.status === 409) return "saved";
+  if (response.ok) return "saved";
   throw new Error(`Beta insert failed (${response.status})`);
 }

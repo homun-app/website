@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lang } from "@/data/totum-content";
@@ -57,6 +57,10 @@ const CHOICE = "flex min-h-11 cursor-pointer items-center justify-center rounded
 
 export function TotumBeta({ lang }: { lang: Lang }) {
   const copy = COPY[lang];
+  // Before the page is live the browser would send the form by itself: the button waits,
+  // and `method="post"` keeps the answers out of the address in any case.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [email, setEmail] = useState("");
   const [device, setDevice] = useState<BetaRequest["device"] | null>(null);
   const [hasMac, setHasMac] = useState<boolean | null>(null);
@@ -110,7 +114,7 @@ export function TotumBeta({ lang }: { lang: Lang }) {
             )}
           </div>
           {(state === "idle" || state === "sending") && (
-            <form noValidate onSubmit={submit}>
+            <form method="post" noValidate onSubmit={submit}>
               <label className="text-sm font-semibold text-foreground" htmlFor="totum-email">{copy.email}</label>
               <input aria-describedby={described("email")} aria-invalid={error === "email"} autoComplete="email" className="mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground outline-none focus:border-brand-totum focus:ring-2 focus:ring-brand-totum/20" id="totum-email" maxLength={254} name="email" onChange={(event) => setEmail(event.target.value)} type="email" value={email} />
               {problem("email")}
@@ -151,7 +155,7 @@ export function TotumBeta({ lang }: { lang: Lang }) {
               {problem("consent")}
 
               <input aria-hidden="true" autoComplete="off" className="hidden" name="website" onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} value={website} />
-              <Button className="mt-7 h-12 w-full" disabled={state === "sending"} size="lg" type="submit" variant="totum">{state === "sending" ? copy.sending : copy.submit}</Button>
+              <Button className="mt-7 h-12 w-full" disabled={!ready || state === "sending"} size="lg" type="submit" variant="totum">{state === "sending" ? copy.sending : copy.submit}</Button>
               <div aria-live="assertive">{problem("send")}</div>
             </form>
           )}

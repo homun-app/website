@@ -17,6 +17,11 @@ for (const [lang, root] of [["en", ""], ["it", "it/"]]) {
 	assert.ok(home.includes(totumReleaseDay(lang)), `${root}totum: the release date is written in the page`);
 	assert.ok(home.includes('id="totum-beta"') && home.includes('id="totum-waitlist"'), `${root}totum: the form and its old anchor`);
 
+	// Without JavaScript the form must not put the answers in the address.
+	const form = home.slice(home.indexOf("<form"), home.indexOf("</form>"));
+	assert.match(form, /<form[^>]*method="post"/, `${root}totum: the form never uses GET`);
+	assert.match(form, /<button[^>]*\sdisabled/, `${root}totum: the button waits for the page to be live`);
+
 	for (const [name, html] of [["totum", home], ["totum/download", download]]) {
 		assert.ok(html.includes(`<html lang="${lang}">`), `${root}${name}: language`);
 		for (const other of ["en", "it"]) assert.ok(html.includes(`hreflang="${other}"`), `${root}${name}: link to ${other}`);
