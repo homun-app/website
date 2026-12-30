@@ -1,262 +1,191 @@
 /**
- * The /totum page, 1:1 with the Lovable route, split at its islands (see
- * src/pages/totum.astro). Media live in public/totum/.
+ * /totum/ and /it/totum/, split at the islands (see src/pages/totum.astro). The words are in
+ * data/totum-content.ts, the date in data/totum-release.mjs, the media in public/totum/.
  */
-import { useEffect, useRef } from "react";
-import { BellRing, Check, KeyRound, Laptop, ShieldCheck, Smartphone, Touchpad } from "lucide-react";
-import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
-import { TotumApprovalDemo } from "@/components/homun/ProductVisuals";
-import { HorizontalRoadmap } from "@/components/homun/HorizontalRoadmap";
+import { ArrowRight, Check, Minus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { TotumCountdown } from "@/components/homun/TotumCountdown";
+import { TotumObject } from "@/components/homun/TotumObject";
+import { TotumUseCard } from "@/components/homun/TotumUseCard";
+import { TOTUM_AGENTS, TOTUM_COPY, type Lang } from "@/data/totum-content";
 
-const MEDIA = {
-  connectedAis: "/totum/totum-connected-ais-cut.mp4",
-  assembly: "/totum/totum-hardware-assembly.mp4",
-  assembled: "/totum/totum-hardware-assembled.png",
-  exploded: "/totum/totum-hardware-exploded.png",
-  interaction: "/totum/totum-hardware-interaction.png",
-} as const;
+const shot = (name: string, lang: Lang) => `/totum/app/${name}-${lang}.webp`;
+export const totumDocs = (lang: Lang, page = "") => `${lang === "it" ? "/it" : ""}/docs/totum/${page}`;
 
-const FEATURES = [
-  { icon: Laptop, eyebrow: "Agent-agnostic", title: "Every AI tool, one inbox", text: "Monitor Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and Homun together—no matter which computer they run on." },
-  { icon: ShieldCheck, eyebrow: "Rust daemon", title: "Per-account isolation by design", text: "totum-daemon runs unprivileged per OS user on macOS, Linux, and Windows, with an embedded redb journal, strict ACLs, and out-of-process adapters." },
-  { icon: Smartphone, eyebrow: "Android & iOS", title: "Built for Cover, Full, and Flex", text: "The Flutter Android/iOS client adapts from quick cover-screen triage swipes to full multi-pane timelines and file diffs on phones and foldables." },
-  { icon: KeyRound, eyebrow: "Zero-trust policy", title: "Never trust an agent’s risk label", text: "The hub enforces effective risk classes locally. High-risk commands always require explicit confirmation and deduplicated receipts." },
-] as const;
-
-const STATES = [
-  ["▲", "Approval", "Action paused — needs your explicit OK"],
-  ["☒", "Error", "Runtime or adapter failure reported"],
-  ["○", "Input", "Agent is waiting for a reply"],
-  ["●", "Working", "Actively executing a task"],
-  ["✓", "Done", "Finished cleanly"],
-  ["‖", "Paused", "Suspended by user or policy"],
-  ["◌", "Offline", "Host or adapter unreachable"],
-] as const;
-
-const IMPLEMENTED = [
-  { code: "D1–D3", title: "Per-account OS isolation & autostart", text: "Strict owner/ACL verification across macOS, Linux, and Windows, atomic config store, and exclusive state lock." },
-  { code: "D4 & D7", title: "Embedded redb journal & registry", text: "Epoch-tracked event journal, snapshots, retention floors, and deterministic adapter lifecycle reconciliation." },
-  { code: "D5 & M3", title: "Local admin & controller channels", text: "Peer-UID verified Unix sockets and SID-protected named pipes with watch, decide, and reply CLI." },
-  { code: "D8–D10", title: "Policy authz, cursors & redacted logs", text: "Hierarchical grants, idempotent command dispatch, opaque stream cursors, and prompt-free diagnostic logs." },
-  { code: "D11–D13", title: "Hub identity, QR pairing & pinned TLS channel", text: "A software hub key with an explicit reset, SPAKE2+ pairing from a QR code, and a resident mutual TLS 1.3 controller channel with a pinned certificate." },
-  { code: "M1–M7", title: "Claude Code adapter & live approvals", text: "Normalized Claude Code sessions, approvals, input replies, and background runs supervised by the resident hub." },
-] as const;
-
-const UPCOMING = [
-  { phase: "Phase 4", title: "More Product Adapters", text: "Codex, Gemini CLI, Cursor, and Homun on the same hub model, after Claude Code." },
-  { phase: "Phase 5–7", title: "Flutter App Distribution & Relay", text: "The Android and iOS client on the pinned TLS channel, then an untrusted E2EE relay fallback." },
-] as const;
-
-function useAmbientVideoRef() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!video || !reduceMotion) return;
-    const apply = () => {
-      if (reduceMotion.matches) {
-        video.pause();
-        return;
-      }
-      try {
-        const started = video.play();
-        if (started && typeof started.catch === "function") started.catch(() => undefined);
-      } catch {
-        // Autoplay is unavailable in this environment.
-      }
-    };
-    apply();
-    reduceMotion.addEventListener("change", apply);
-    return () => reduceMotion.removeEventListener("change", apply);
-  }, []);
-
-  return videoRef;
-}
-
-export function TotumHero() {
+function Intro({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
-    <ProductHero
-      description="Monitor and approve Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and Homun from one Android and iOS app designed for phones and foldables. No Homun account required."
-      eyebrow="Android · iOS · Foldables"
-      primaryHref="#totum-waitlist"
-      primaryLabel="Join the waitlist"
-      product="totum"
-      secondaryHref="#totum-features"
-      secondaryLabel="See how it works"
-      title={<>Every AI tool,<span className="block text-brand-totum">one inbox.</span></>}
-    >
-      <TotumApprovalDemo />
-    </ProductHero>
+    <div className="max-w-3xl">
+      <p className="text-sm font-medium text-brand-totum">{eyebrow}</p>
+      <h2 className="mt-2 text-balance text-3xl font-semibold text-foreground sm:text-5xl">{title}</h2>
+      {text && <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{text}</p>}
+    </div>
   );
 }
 
-/** Hydrated: pauses the ambient video under prefers-reduced-motion. */
-export function TotumVideoBand() {
-  const videoRef = useAmbientVideoRef();
-
+function MoreLink({ href, children }: { href: string; children: string }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-border bg-surface-1" id="totum-video">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:min-h-[82svh] lg:grid-cols-12 lg:items-stretch lg:gap-16 lg:py-0">
-        <div className="flex flex-col justify-center lg:col-span-6">
-          <SectionIntro
-            eyebrow="Totum in motion"
-            title="All your AI. Right here."
-            description="Claude, ChatGPT, Cursor, ZCode, Codex, Gemini CLI and Homun. Follow their work, review a request and approve it from your phone."
-          />
-          <p className="mt-6 font-mono text-xs uppercase tracking-[0.16em] text-brand-totum">Android · iOS · Foldables</p>
-          <p className="mt-10 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Totum app · Companion concept</p>
+    <a className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-brand-totum decoration-2 underline-offset-4 hover:text-brand-totum" href={href}>
+      {children} <ArrowRight className="size-4" />
+    </a>
+  );
+}
+
+/** Hydrated: the countdown. */
+export function TotumHero({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].hero;
+  return (
+    <section className="hero-atmosphere border-b border-border pb-16 pt-14 sm:pb-20 sm:pt-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-6">
+          <p className="text-sm font-medium text-brand-totum">{copy.eyebrow}</p>
+          <h1 className="mt-4 text-5xl font-semibold leading-[1.03] tracking-[-0.05em] text-foreground sm:text-6xl">
+            {copy.title}
+            <span className="block text-brand-totum">{copy.accent}</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{copy.text}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" variant="totum"><a href="#totum-beta">{copy.beta} <ArrowRight /></a></Button>
+            <Button asChild size="lg" variant="surface"><a href={totumDocs(lang)}>{copy.docs}</a></Button>
+          </div>
+          <div className="mt-10 max-w-md"><TotumCountdown lang={lang} /></div>
         </div>
-        <div className="flex justify-center lg:col-span-5 lg:col-start-8 lg:items-stretch">
-          <video
-            aria-hidden="true"
-            autoPlay
-            className="h-[68svh] w-auto max-w-full rounded-[2rem] object-cover lg:h-full"
-            disablePictureInPicture
-            loop
-            muted
-            playsInline
-            preload="auto"
-            ref={videoRef}
-            src={MEDIA.connectedAis}
-            tabIndex={-1}
-          />
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 items-start gap-4 lg:col-span-6 lg:max-w-none">
+          <img alt={copy.homeAlt} className="w-full rounded-[1.75rem] border border-border-strong shadow-[var(--shadow-panel)]" fetchPriority="high" height={1488} src={shot("home", lang)} width={750} />
+          <img alt={copy.permissionAlt} className="mt-14 w-full rounded-[1.75rem] shadow-[var(--shadow-panel)]" height={1488} src={shot("permission", lang)} width={750} />
         </div>
       </div>
     </section>
   );
 }
 
-/** Hydrated: pauses the assembly video under prefers-reduced-motion. */
-export function TotumHardware() {
-  const assemblyVideoRef = useAmbientVideoRef();
-
+/** The file is ours, so watching it contacts nobody and sets no cookie. */
+export function TotumVideo({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].video;
   return (
-    <section className="border-b border-border bg-background py-24 sm:py-28" id="totum-hardware">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionIntro eyebrow="Hardware concept" title="A physical window into your agents." description="The Totum companion concept connects with the app to surface notifications and make interactions immediate, even when your phone is across the room." />
-          <div className="mt-8 space-y-4">
-            <div className="flex items-start gap-3"><BellRing className="mt-0.5 size-5 shrink-0 text-brand-totum" /><div><h3 className="text-sm font-semibold text-foreground">Ambient notifications</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">See when an agent needs attention without opening another dashboard.</p></div></div>
-            <div className="flex items-start gap-3"><Touchpad className="mt-0.5 size-5 shrink-0 text-brand-totum" /><div><h3 className="text-sm font-semibold text-foreground">Direct interaction</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">A tactile companion for quick actions alongside the mobile app.</p></div></div>
-          </div>
-        </div>
-        <figure className="overflow-hidden rounded-3xl border border-border bg-surface-1 shadow-sm lg:col-span-7">
-          <video
-            aria-label="Illustrated assembly animation of the Totum hardware companion concept"
-            autoPlay
-            className="aspect-video w-full object-cover"
-            disablePictureInPicture
-            loop
-            muted
-            playsInline
-            poster={MEDIA.assembled}
-            preload="auto"
-            ref={assemblyVideoRef}
-            src={MEDIA.assembly}
-          />
-          <figcaption className="border-t border-border bg-card px-5 py-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Totum companion · illustrated assembly concept</figcaption>
-        </figure>
-      </div>
-
-      <div className="mx-auto mt-10 grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2">
-        <figure className="overflow-hidden rounded-3xl border border-border bg-surface-1 shadow-sm">
-          <img alt="Illustrated exploded view of the Totum companion showing aluminum bezel, e-ink display, LED halo ring, PCB with wireless coil, and stealth base" className="aspect-video w-full object-cover" loading="lazy" src={MEDIA.exploded} />
-          <figcaption className="border-t border-border bg-card px-5 py-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Exploded layers · bezel, e-ink, LED halo, PCB &amp; base</figcaption>
-        </figure>
-        <figure className="overflow-hidden rounded-3xl border border-border bg-surface-1 shadow-sm">
-          <img alt="Illustrated hand tapping the Totum companion beside a smartphone showing the Totum mobile app" className="aspect-video w-full object-cover" loading="lazy" src={MEDIA.interaction} />
-          <figcaption className="border-t border-border bg-card px-5 py-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Touch interaction · paired with the Totum mobile app</figcaption>
-        </figure>
+    <section className="border-b border-border bg-surface-1 py-20 sm:py-24" id="totum-video">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Intro eyebrow={copy.eyebrow} text={copy.text} title={copy.title} />
+        <video aria-label={copy.label} className="mt-10 aspect-video w-full rounded-3xl bg-foreground" controls height={1080} muted playsInline poster={`/totum/app/poster-${lang}.webp`} preload="none" src={`/totum/app/intro-${lang}.mp4`} width={1920} />
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">{copy.note}</p>
       </div>
     </section>
   );
 }
 
-export function TotumFeaturesAndStates() {
+export function TotumUses({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].uses;
+  return (
+    <section className="py-20 sm:py-24" id="totum-features">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Intro eyebrow={copy.eyebrow} text={copy.sample} title={copy.title} />
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.items.map((item) => <TotumUseCard item={item} key={item.image} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TotumAgents({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].agents;
+  const mark = (can: "yes" | "no" | "own") => (
+    <>
+      <span className="sr-only">{copy.can[can]}</span>
+      {can === "no" ? <Minus aria-hidden="true" className="size-4 text-muted-foreground/60" /> : <Check aria-hidden="true" className="size-5 text-brand-totum" />}
+    </>
+  );
+  return (
+    <section className="border-y border-border bg-surface-1 py-20 sm:py-24" id="totum-agents">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Intro eyebrow={copy.eyebrow} text={copy.text} title={copy.title} />
+        <table className="mt-10 hidden w-full border-collapse text-left text-sm md:table">
+          <thead>
+            <tr className="border-b border-border-strong text-muted-foreground">
+              <th className="py-3 pr-4 font-medium" scope="col">{copy.name}</th>
+              {copy.columns.map((column) => <th className="w-28 px-2 py-3 font-medium" key={column} scope="col">{column}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {TOTUM_AGENTS.map((agent) => (
+              <tr className="border-b border-border align-top" key={agent.name}>
+                <th className="py-4 pr-6 text-left font-normal" scope="row">
+                  <span className="block text-base font-semibold text-foreground">{agent.name}</span>
+                  <span className="mt-1 block max-w-md leading-relaxed text-muted-foreground">{agent.note[lang]}</span>
+                </th>
+                {agent.can.map((can, index) => <td className="px-2 py-4" key={copy.columns[index]}>{mark(can)}{can === "own" && <span aria-hidden="true" className="mt-1 block text-xs leading-snug text-muted-foreground">{copy.can.own}</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul className="mt-8 divide-y divide-border border-y border-border md:hidden">
+          {TOTUM_AGENTS.map((agent) => (
+            <li className="py-4" key={agent.name}>
+              <h3 className="text-base font-semibold text-foreground">{agent.name}</h3>
+              <p className="mt-1 text-sm font-medium text-brand-totum">{copy.columns.filter((_, index) => agent.can[index] !== "no").join(" · ")}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{agent.note[lang]}</p>
+            </li>
+          ))}
+        </ul>
+        <MoreLink href={totumDocs(lang, "agents/")}>{copy.more}</MoreLink>
+      </div>
+    </section>
+  );
+}
+
+function Facts({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <dl className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      {items.map((item) => (
+        <div className="border-t border-border-strong pt-4" key={item.title}>
+          <dt className="font-display text-lg font-semibold tracking-tight text-foreground">{item.title}</dt>
+          <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function TotumFacts({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang];
   return (
     <>
-      <section className="bg-background py-24 sm:py-28" id="totum-features">
+      <section className="py-20 sm:py-24" id="totum-private">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionIntro centered description="A local control layer for agents running across different tools and computers, with explicit policy at the hub." eyebrow="Unified control" title="All your agents. One place." />
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {FEATURES.map((feature) => (
-              <article className="panel-surface rounded-2xl p-6 sm:p-8" key={feature.title}>
-                <feature.icon className="size-5 text-brand-totum" />
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-brand-totum">{feature.eyebrow}</p>
-                <h3 className="mt-3 text-2xl font-semibold text-foreground">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p>
-              </article>
-            ))}
-          </div>
+          <Intro eyebrow={copy.private.eyebrow} title={copy.private.title} />
+          <Facts items={copy.private.items} />
+          <MoreLink href={`/totum/privacy/#${lang}`}>{copy.private.link}</MoreLink>
         </div>
       </section>
-
-      <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28">
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-5"><SectionIntro eyebrow="One operational language" title="Know what every agent needs." description="A compact set of states makes approvals, errors, input requests, and progress readable at a glance—even on a cover screen." /></div>
-          <div className="panel-surface overflow-hidden rounded-2xl lg:col-span-7">
-            {STATES.map(([symbol, title, text]) => (
-              <div className="flex items-center gap-4 border-b border-border p-4 last:border-b-0" key={title}>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 font-mono text-sm text-brand-totum">{symbol}</span>
-                <div><h3 className="text-sm font-semibold text-foreground">{title}</h3><p className="mt-0.5 text-xs text-muted-foreground">{text}</p></div>
-              </div>
-            ))}
-          </div>
+      <section className="border-t border-border bg-surface-1 py-20 sm:py-24" data-changelog-system="totum" id="totum-changelog">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Intro eyebrow={copy.news.eyebrow} title={copy.news.title} />
+          <Facts items={copy.news.items} />
+          <MoreLink href="/vision/?system=totum#changelog">{copy.news.link}</MoreLink>
+        </div>
+      </section>
+      <section className="border-t border-border py-20 sm:py-24" id="totum-needs">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Intro eyebrow={copy.know.eyebrow} title={copy.know.title} />
+          <Facts items={copy.know.items} />
+          <MoreLink href={totumDocs(lang)}>{copy.know.link}</MoreLink>
         </div>
       </section>
     </>
   );
 }
 
-/** Hydrated: the arrow buttons of the two horizontal roadmaps. */
-export function TotumRoadmaps() {
+/** Hydrated: the button that stops the animation. */
+export function TotumConcept({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].concept;
   return (
-    <>
-      <section className="border-t border-border bg-background py-24 sm:py-28" id="totum-roadmap">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionIntro eyebrow="Implemented in totum-daemon" title="The local foundation is already real." />
-          <HorizontalRoadmap label="Totum">
-            {IMPLEMENTED.map((item) => (
-              <article className="rounded-2xl border border-border bg-card p-6" key={item.code}>
-                <span className="font-mono text-xs text-brand-homun">{item.code}</span>
-                <h3 className="mt-3 text-xl font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </article>
-            ))}
-          </HorizontalRoadmap>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionIntro eyebrow="Upcoming roadmap" title="From local daemon to control anywhere." />
-          <HorizontalRoadmap label="Totum">
-            {UPCOMING.map((item) => (
-              <article className="panel-surface rounded-2xl p-6" key={item.phase}>
-                <span className="font-mono text-xs text-brand-totum">{item.phase}</span>
-                <h3 className="mt-3 text-xl font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                <Check className="mt-6 size-4 text-brand-totum" />
-              </article>
-            ))}
-          </HorizontalRoadmap>
-        </div>
-      </section>
-    </>
-  );
-}
-
-export function TotumCta() {
-  return (
-    <PageCta
-      product="totum"
-      description="Join the mobile waitlist, explore the open-source Rust daemon, or suggest what you want to control next."
-      primaryHref="#totum-waitlist"
-      primaryLabel="Join the Totum waitlist"
-      secondaryHref="https://github.com/homun-app/totum-daemon"
-      secondaryLabel="Open Totum on GitHub"
-      title="Your agents, under your control."
-    />
+    <section className="border-t border-border bg-surface-1 py-20 sm:py-24" id="totum-hardware">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+        <div className="lg:col-span-5"><Intro eyebrow={copy.eyebrow} text={copy.text} title={copy.title} /></div>
+        <figure className="lg:col-span-7">
+          <TotumObject lang={lang} />
+          <figcaption className="mt-3 text-sm text-muted-foreground">{copy.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }

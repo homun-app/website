@@ -1,0 +1,79 @@
+/* The Totum object (components/homun/TotumObject.tsx). One loop of 18 s:
+   on the desk, blue: two at work / it turns to you, orange: one waits, the question, yes /
+   green: one done, and back to the desk. */
+.totum-object {
+  --to-time: 18s;
+  --to-work: rgb(46 112 255);
+  --to-wait: rgb(255 112 56);
+  --to-done: rgb(40 214 140);
+  background: radial-gradient(circle, rgb(0 0 0 / 0.1) 1px, transparent 1.4px) 0 0 / 22px 22px, #f9faf6;
+}
+.to-stage { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1100px; }
+.to-body { position: relative; height: 74%; aspect-ratio: 1; transform-style: preserve-3d; animation: to-turn var(--to-time) cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.to-layer, .to-face { position: absolute; inset: 0; border-radius: 50%; }
+.to-layer { background: linear-gradient(100deg, #8d8f90, #e9eaea 22%, #a3a5a6 45%, #f4f4f4 68%, #8b8d8e); }
+.to-layer:nth-child(-n + 5) { background: #2b2d2f; }
+.to-layer:nth-child(14) { background: conic-gradient(from 30deg, #f7f7f7, #9d9fa0, #ececec, #8f9192, #fafafa, #a6a8a9, #f7f7f7); }
+.to-face { inset: 3.2%; width: 93.6%; height: 93.6%; transform: translateZ(0.5px); }
+
+.to-glow, .to-shadow { position: absolute; left: 50%; top: 54%; height: 100%; aspect-ratio: 1.25; translate: -50% -50%; }
+.to-glow.to-work { background: radial-gradient(closest-side, rgb(46 112 255 / 0.42), transparent); }
+.to-glow.to-wait { background: radial-gradient(closest-side, rgb(255 112 56 / 0.46), transparent); }
+.to-glow.to-done { background: radial-gradient(closest-side, rgb(40 214 140 / 0.46), transparent); }
+.to-shadow { top: 66%; height: 52%; aspect-ratio: 2.1; background: radial-gradient(closest-side, rgb(0 0 0 / 0.38), transparent); animation: to-shadow var(--to-time) ease-in-out infinite; }
+
+.to-work { animation: to-work var(--to-time) linear infinite; }
+.to-wait { animation: to-wait var(--to-time) linear infinite; }
+.to-done { animation: to-done var(--to-time) linear infinite; }
+.totum-object .to-glow { animation-name: var(--to-name), to-flat; animation-duration: var(--to-time); animation-iteration-count: infinite; animation-timing-function: linear, cubic-bezier(0.45, 0, 0.2, 1); }
+.to-glow.to-work { --to-name: to-work; }
+.to-glow.to-wait { --to-name: to-wait; }
+.to-glow.to-done { --to-name: to-done; }
+.to-work > .to-ring { animation: to-breathe 3s ease-in-out infinite; }
+.to-stop-work { stop-color: var(--to-work); }
+.to-stop-wait { stop-color: var(--to-wait); }
+.to-stop-done { stop-color: var(--to-done); }
+.to-stroke-work { stroke: var(--to-work); }
+.to-stroke-wait { stroke: var(--to-wait); }
+.to-stroke-done { stroke: var(--to-done); }
+
+.to-face text { fill: #fff; text-anchor: middle; font-family: Roboto, system-ui, -apple-system, sans-serif; }
+.to-face .to-number { font-size: 170px; font-weight: 200; }
+.to-face .to-line { font-size: 38px; }
+.to-face .to-ask { font-size: 42px; }
+.to-face .to-small { font-size: 28px; fill: #b4b4bb; }
+.to-key { fill: #1e1f24; }
+.to-yes { animation: to-press var(--to-time) linear infinite; }
+.to-check { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+.to-scene { opacity: 0; animation: var(--to-time) linear infinite; }
+.to-s1 { animation-name: to-s1; }
+.to-s2 { animation-name: to-s2; }
+.to-s3 { animation-name: to-s3; }
+.to-s4 { animation-name: to-s4; }
+.to-s5 { animation-name: to-s5; }
+
+@keyframes to-turn { 0%, 21% { transform: translateY(5%) rotateX(56deg) scale(0.9); } 31%, 82% { transform: none; } 94%, 100% { transform: translateY(5%) rotateX(56deg) scale(0.9); } }
+@keyframes to-shadow { 0%, 21%, 94%, 100% { opacity: 1; } 31%, 82% { opacity: 0.25; } }
+@keyframes to-flat { 0%, 21%, 94%, 100% { transform: translateY(7%) scaleY(0.62); } 31%, 82% { transform: none; } }
+@keyframes to-breathe { 50% { opacity: 0.5; } }
+@keyframes to-work { 0%, 20% { opacity: 1; } 22%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes to-wait { 0%, 20% { opacity: 0; } 22%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes to-done { 0%, 65% { opacity: 0; } 67%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes to-s1 { 0%, 20% { opacity: 1; } 22%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes to-s2 { 0%, 21% { opacity: 0; } 23%, 36% { opacity: 1; } 38%, 100% { opacity: 0; } }
+@keyframes to-s3 { 0%, 37% { opacity: 0; } 39%, 64% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes to-press { 0%, 59% { fill: #1e1f24; } 61%, 66% { fill: rgb(255 112 56); } 68%, 100% { fill: #1e1f24; } }
+@keyframes to-s4 { 0%, 66% { opacity: 0; } 68%, 74% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes to-s5 { 0%, 76% { opacity: 0; } 78%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+.totum-object[data-paused="true"] * { animation-play-state: paused; }
+
+/* Less motion: the question, still. */
+@media (prefers-reduced-motion: reduce) {
+  .totum-object *, .totum-object .to-glow { animation: none; }
+  .to-work, .to-done { opacity: 0; }
+  .to-s3 { opacity: 1; }
+  .to-shadow { opacity: 0.25; }
+  .to-pause { display: none; }
+}

@@ -197,10 +197,10 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     name: "Totum",
     suggestUrl: LINKS.totumIssue,
     milestones: [
-      { stage: "Shipped", title: "Rust Daemon (D1–D13, M1–M7)", description: "Per-account OS isolation, redb journal, authz, QR pairing, a pinned TLS 1.3 channel, and the Claude Code adapter." },
-      { stage: "Building", title: "Flutter Mobile App", description: "Android/iOS Cover, Full & Flex UI connected over the pinned TLS channel." },
-      { stage: "Next", title: "More Product Adapters", description: "Codex, Gemini CLI, Cursor, and Homun on the same hub model." },
-      { stage: "Vision", title: "Direct + E2EE Relay", description: "Approve & reply to every agent anywhere—no Homun account." },
+      { stage: "Shipped", title: "Nine agents on your phone", description: "Permissions, questions and whole conversations, between your Mac and an Android phone paired with a QR code." },
+      { stage: "Building", title: "First public version", description: "Totum for Mac and Android, with a beta before the release." },
+      { stage: "Next", title: "Watch and iPhone", description: "Wear OS watches first, then the iPhone app." },
+      { stage: "Vision", title: "Away from home, simply", description: "An end-to-end encrypted bridge you can run yourself. No Homun account." },
     ],
   },
 ];

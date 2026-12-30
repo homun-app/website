@@ -334,7 +334,9 @@ assertNotice(
 	"English",
 	englishPrivacy,
 	[
-		"Effective date: 22 July 2026",
+		"Effective date: 30 December 2026",
+		"Totum beta list",
+		"12 months",
 		"Fabio Cantone",
 		"responsible for the Homun project, Italy",
 		"hello@homun.app",
@@ -402,7 +404,9 @@ assertNotice(
 	"Italian",
 	italianPrivacy,
 	[
-		"Data di efficacia: 22 luglio 2026",
+		"Data di efficacia: 30 dicembre 2026",
+		"Lista della beta di Totum",
+		"12 mesi",
 		"Titolare del trattamento",
 		"Fabio Cantone",
 		"responsabile del progetto Homun, Italia",

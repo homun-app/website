@@ -20,13 +20,16 @@ const shouldRenderSearch =
 const path = Astro.url.pathname;
 const isEngramma = path === '/docs/engramma' || path.startsWith('/docs/engramma/')
 	|| path === '/it/docs/engramma' || path.startsWith('/it/docs/engramma/');
+const isTotum = /^(\/it)?\/docs\/totum(\/|$)/.test(path);
+const product = isEngramma ? 'engramma' : isTotum ? 'totum' : 'homun';
+const home = isEngramma ? '/engramma/' : isTotum ? (path.startsWith('/it/') ? '/it/totum/' : '/totum/') : '/';
 ---
 
 <div class="header">
 	<div class="title-wrapper sl-flex">
-		<a href={isEngramma ? '/engramma/' : '/'} class="site-title sl-flex" data-nav-product={isEngramma ? 'engramma' : 'homun'}>
-			<ProductSymbol product={isEngramma ? 'engramma' : 'homun'} size={26} />
-			<span class="word" translate="no">{isEngramma ? 'engramma' : 'homun'}</span>
+		<a href={home} class="site-title sl-flex" data-nav-product={product}>
+			<ProductSymbol product={product} size={26} />
+			<span class="word" translate="no">{product}</span>
 		</a>
 	</div>
 	<div class="sl-flex print:hidden">
