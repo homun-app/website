@@ -1,26 +1,5 @@
 ---
-import { ProductChangelog } from "@/components/homun/ProductChangelog";
-import Site from "../layouts/Site.astro";
-import {
-	TotumCta,
-	TotumFeaturesAndStates,
-	TotumHardware,
-	TotumHero,
-	TotumVideoBand,
-} from "@/sections/TotumPage";
-import { TotumWaitlist } from "@/components/homun/TotumWaitlist";
+import TotumHome from "../components/totum/TotumHome.astro";
 ---
 
-<Site
-	title="Totum — Every AI Agent, One Inbox"
-	description="Monitor and approve Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot and Homum with Totum for Android, iOS and foldables."
-	ogDescription="Agent-agnostic supervision with per-account isolation, explicit approvals, and Cover, Full and Flex mobile interfaces."
->
-	<TotumHero />
-	<TotumVideoBand client:visible />
-	<TotumHardware client:visible />
-	<TotumFeaturesAndStates />
-	<ProductChangelog product="totum" />
-	<TotumWaitlist client:visible />
-	<TotumCta />
-</Site>
+<TotumHome lang="en" />

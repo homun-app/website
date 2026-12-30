@@ -7,7 +7,9 @@
 @source "../../site";
 @source "../../pages";
 @source "../../layouts/Site.astro";
+@source "../../components/totum";
 @import "tw-animate-css";
+@import "./totum-object.css";
 
 @custom-variant dark (&:is(.dark *));
 

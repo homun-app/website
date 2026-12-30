@@ -1,13 +1,14 @@
 ---
 title: Informativa privacy del sito
-description: Come homun.app gestisce le analisi aggregate del sito.
+description: Come homun.app gestisce le analisi aggregate del sito e la lista della beta di Totum.
 ---
 
-**Data di efficacia: 22 luglio 2026**
+**Data di efficacia: 30 dicembre 2026**
 
 Questa informativa spiega come il sito pubblico [homun.app](https://homun.app) gestisce
-le informazioni durante una visita. Riguarda esclusivamente le analisi del sito e non i
-dati dell'app desktop Homun, come conversazioni, prompt o file.
+le informazioni durante una visita. Riguarda le analisi del sito e la
+[lista della beta di Totum](#lista-della-beta-di-totum), non i dati dell'app desktop Homun,
+come conversazioni, prompt o file. L'app Totum ha [la sua informativa](/totum/privacy/#it).
 
 ## Titolare del trattamento
 
@@ -57,6 +58,28 @@ maggiori dettagli sulle metriche riportate.
 Le analisi sono conservate per non più di **24 mesi**, poi eliminate. Rivediamo
 regolarmente la conservazione e usiamo i controlli Cloud disponibili o una cancellazione
 manuale documentata per applicare questo limite.
+
+## Lista della beta di Totum
+
+Se ti iscrivi alla beta di Totum, conserviamo solo ciò che scrivi nel modulo: il tuo
+indirizzo email, che tipo di telefono hai, se hai un Mac e la lingua della pagina.
+Conserviamo anche la data e quale versione del consenso hai accettato.
+
+- **Perché:** per scegliere chi può provare Totum e per scriverti della beta e della sua
+  uscita. Non usiamo queste risposte per altro e non le diamo a nessuno per pubblicità.
+- **Base giuridica:** il tuo **consenso**, che dai spuntando la casella. Puoi revocarlo in
+  ogni momento scrivendo a [hello@homun.app](mailto:hello@homun.app): cancelliamo la tua
+  riga. Resta valido ciò che è stato fatto prima.
+- **Dove:** nel nostro database, su un server nell'**Unione Europea** che affittiamo da
+  **Contabo GmbH**, un'azienda tedesca. La lista la possiamo leggere solo noi. Ne facciamo
+  una copia ogni notte e la teniamo 7 giorni: una riga cancellata sparisce anche dalle copie
+  entro una settimana.
+- **Per quanto:** finché resti nella lista, e comunque non oltre **12 mesi** dalla prima
+  versione pubblica di Totum.
+
+Ti scriviamo noi, solo quando c'è qualcosa da dire. Se entri nella beta su Android, può
+servire aggiungere il tuo indirizzo alla lista dei tester su Google Play: prima te lo
+chiediamo.
 
 ## I tuoi diritti
 

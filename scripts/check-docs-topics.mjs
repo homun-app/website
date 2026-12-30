@@ -14,6 +14,7 @@ const redirected = {
 };
 // Homun 2 wording that must not come back into the Homun docs.
 const stale = ["apprentice", "apprendista", "~/.homun", "/guides/self-hosting", "WhatsApp and Telegram", "Rust core"];
+const totum = ["", "/install", "/pair", "/agents", "/away", "/notifications", "/watch", "/battery", "/troubleshooting"];
 const engramma = ["engramma", "engramma/how-it-works", "engramma/privacy", "engramma/whats-next"];
 for (const locale of ["", "it/"]) {
 	for (const slug of [...homun, ...engramma]) {
@@ -30,6 +31,7 @@ for (const locale of ["", "it/"]) {
 		const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 		for (const word of stale) assert.ok(!main.includes(word), 'Homun 2 wording "' + word + '" in ' + locale + slug);
 	}
+	for (const slug of totum) assert.ok(existsSync('dist/' + locale + 'docs/totum' + slug + '/index.html'), 'Totum docs: ' + locale + slug);
 	const docs = readFileSync('dist/' + locale + 'docs/index.html', "utf8");
 	assert.ok(docs.includes('href="/' + locale + 'docs/engramma/"'), "Engramma topic link missing");
 }

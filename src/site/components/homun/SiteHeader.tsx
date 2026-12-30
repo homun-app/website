@@ -26,7 +26,7 @@ const NAV_ITEMS = [
 const PRODUCT_CTAS = {
   homun: { label: "Get Homun", mobileLabel: "Get Homun for your computer", href: LINKS.releases, repo: LINKS.repo, external: true },
   engramma: { label: "Get Engramma", mobileLabel: "Install Engramma", href: docsHref("engramma-install"), repo: "https://github.com/homun-app/engramma", external: false },
-  totum: { label: "Join waitlist", mobileLabel: "Join the Totum waitlist", href: "/totum/#totum-waitlist", repo: "https://github.com/homun-app/totum-daemon", external: false },
+  totum: { label: "Join the beta", mobileLabel: "Join the Totum beta", href: "/totum/#totum-beta", repo: "https://github.com/homun-app/totum-daemon", external: false },
 } as const;
 
 // The Umami events of the header. The tracker is optional: a blocked, unavailable
@@ -43,26 +43,33 @@ function trackGithubStar(repo: string, location: string) {
 }
 
 export function productForPath(pathname: string): ProductId {
-  const clean = pathname.replace(/\/+$/, "");
+  const clean = pathname.replace(/\/+$/, "").replace(/^\/it(?=\/)/, "");
   if (clean === "/engramma" || clean.startsWith("/docs/engramma")) return "engramma";
-  if (clean === "/totum" || clean === "/docs/totum") return "totum";
+  if (/^(\/docs)?\/totum(\/|$)/.test(clean)) return "totum";
   return "homun";
 }
 
 function isActive(to: string, pathname: string) {
-  const clean = pathname.replace(/\/+$/, "") || "/";
-  return clean === to || (to === "/docs" && clean.startsWith("/docs/"));
+  const clean = pathname.replace(/\/+$/, "").replace(/^\/it(?=\/)/, "") || "/";
+  return clean === to || (to === "/totum" && clean.startsWith("/totum/")) || (to === "/docs" && clean.startsWith("/docs/"));
 }
 
 /**
  * The pathname comes from Astro at build time: the header has no client router. The offer
  * is the build-time Homun release, for the "Get Homun" download (see @/lib/downloads).
  */
-export function SiteHeader({ pathname, offer }: { pathname: string; offer: DownloadOffer }) {
+export function SiteHeader({ pathname, offer, lang = "en", alternates }: { pathname: string; offer: DownloadOffer; lang?: "en" | "it"; alternates?: { en: string; it: string } }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const product = productForPath(pathname);
   const productLabel = product.charAt(0).toUpperCase() + product.slice(1);
-  const cta = PRODUCT_CTAS[product];
+  const italian = lang === "it";
+  const cta = italian && product === "totum"
+    ? { ...PRODUCT_CTAS.totum, label: "Iscriviti alla beta", mobileLabel: "Iscriviti alla beta di Totum", href: "/it/totum/#totum-beta" }
+    : PRODUCT_CTAS[product];
+  // Only Totum and the docs exist in Italian: the other links lead to the English pages.
+  const hrefOf = (to: string) => `${italian && (to === "/totum" || to === "/docs") ? "/it" : ""}${to}/`;
+  const labelOf = (item: (typeof NAV_ITEMS)[number]) => (italian && item.to === "/docs" ? "Guide" : item.label);
+  const other = alternates && (italian ? { href: alternates.en, lang: "en", label: "English" } : { href: alternates.it, lang: "it", label: "Italiano" });
 
   return (
     <header className="sticky top-3 z-50 px-3" data-nav-product={product}>
@@ -87,20 +94,22 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
                   ? ACTIVE_NAV[product]
                   : "text-muted-foreground hover:bg-surface-2 hover:text-foreground"
               }`}
-              href={`${item.to}/`}
+              href={hrefOf(item.to)}
               key={item.to}
             >
-              {item.label}
+              {labelOf(item)}
             </a>
           ))}
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
-          <Button asChild size="sm" variant="ghost">
+          {other ? <Button asChild size="sm" variant="ghost">
+            <a href={other.href} hrefLang={other.lang} lang={other.lang}>{other.label}</a>
+          </Button> : <Button asChild size="sm" variant="ghost">
             <a aria-label={`Star ${productLabel} on GitHub`} href={cta.repo} onClick={() => trackGithubStar(cta.repo, "navigation")} rel="noreferrer" target="_blank">
               <Github className="size-4" /> GitHub
             </a>
-          </Button>
+          </Button>}
           {product === "engramma" ? <EngrammaInstallButton /> : product === "homun" ? (
             <Button asChild size="sm" variant="signal">
               <DownloadLink label={cta.label} offer={offer} onDownload={() => trackGetHomun("navigation")} source="navigation" />
@@ -129,11 +138,11 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
             {NAV_ITEMS.map((item) => (
               <a
                 className={`rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-wide ${isActive(item.to, pathname) ? ACTIVE_NAV[product] : "text-muted-foreground hover:bg-surface-2 hover:text-foreground"}`}
-                href={`${item.to}/`}
+                href={hrefOf(item.to)}
                 key={item.to}
                 onClick={() => setMobileOpen(false)}
               >
-                {item.label}
+                {labelOf(item)}
               </a>
             ))}
           </nav>
@@ -147,11 +156,13 @@ export function SiteHeader({ pathname, offer }: { pathname: string; offer: Downl
                 {cta.mobileLabel}
               </a>
             </Button>}
-            <Button asChild size="sm" variant="surface">
+            {other ? <Button asChild size="sm" variant="surface">
+              <a href={other.href} hrefLang={other.lang} lang={other.lang}>{other.label}</a>
+            </Button> : <Button asChild size="sm" variant="surface">
               <a href={cta.repo} onClick={() => trackGithubStar(cta.repo, "navigation_mobile")} rel="noreferrer" target="_blank">
                 <Github className="size-3.5" /> Star on GitHub
               </a>
-            </Button>
+            </Button>}
           </div>
         </div>
       )}

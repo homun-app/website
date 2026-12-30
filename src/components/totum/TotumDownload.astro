@@ -1,0 +1,140 @@
+---
+// /totum/download/ and /it/totum/download/. When one language changes, change the other.
+// The button, the size and the checksum appear when `published` is true in totum-mac.mjs.
+import Site from "../../layouts/Site.astro";
+import { buttonVariants } from "@/components/ui/button";
+import type { Lang } from "@/data/totum-content";
+import { TOTUM_MAC } from "../../data/totum-mac.mjs";
+import { TOTUM_RELEASE, totumReleaseDay } from "../../data/totum-release.mjs";
+
+const { lang } = Astro.props as { lang: Lang };
+const megabytes = Math.round(TOTUM_MAC.bytes / 1_000_000);
+const day = totumReleaseDay(lang);
+
+const page = {
+	en: {
+		meta: "Totum for Mac",
+		title: "Totum for Mac",
+		intro: "Totum lives in the menu bar and lets your phone follow the coding agents working on your Mac.",
+		button: "Download for Mac",
+		facts: `Version ${TOTUM_MAC.version} · ${megabytes} MB · macOS ${TOTUM_MAC.minimumSystem} or later · Apple silicon and Intel`,
+		signed: "Signed by the developer and checked by Apple. No account, no ads, no analytics.",
+		soon: TOTUM_RELEASE.out ? "The download is on its way." : `The first public version comes out on ${day}.`,
+		soonText: "You’ll download it from this page. To try it earlier, join the beta.",
+		needs: `It needs macOS ${TOTUM_MAC.minimumSystem} or later, on Apple silicon or Intel.`,
+		beta: "Join the beta",
+		betaHref: "/totum/#totum-beta",
+		sections: [
+			{
+				head: "Set it up",
+				steps: [
+					"Open the downloaded file and drag Totum into Applications.",
+					"Open Totum. It asks to send notifications and connects the agents it finds on your Mac.",
+					"On your phone, open Totum and scan the code shown on your Mac. Check that both show the same 8 digits, then confirm on the Mac.",
+				],
+				link: ["Read the full guide", "/docs/totum/install/"],
+			},
+			{
+				head: "The phone app",
+				lines: ["Totum for Mac needs the phone app, which starts on Android. It isn’t in the stores yet: we’ll say here where to get it."],
+			},
+			{
+				head: "What it does with your agents",
+				lines: [
+					"You need at least one agent already installed on your Mac: Claude Code, Codex, OpenCode, ZCode, Gemini CLI, Goose, Droid, Qoder CLI or Hermes. Each keeps using your own account with its provider.",
+					"What you can do from the phone depends on the agent. With Claude Code you can read conversations, approve or deny permissions and answer its questions. To start a chat or write a new message, use your computer.",
+				],
+				link: ["What each agent allows", "/docs/totum/agents/"],
+			},
+			{ head: "Updates", lines: ["Totum tells you when a new version is ready and installs it when you choose."] },
+			{
+				head: "Remove it",
+				lines: ["Use Uninstall in Totum’s settings: it also removes what Totum added to your agents. Then move Totum to the Trash."],
+			},
+		],
+		checksum: "To check the file, compare its SHA-256:",
+		privacy: "Privacy of the Totum app",
+	},
+	it: {
+		meta: "Totum per Mac",
+		title: "Totum per Mac",
+		intro: "Totum vive nella barra dei menu e fa seguire dal telefono gli agenti di programmazione che lavorano sul tuo Mac.",
+		button: "Scarica per Mac",
+		facts: `Versione ${TOTUM_MAC.version} · ${megabytes} MB · macOS ${TOTUM_MAC.minimumSystem} o successivo · Apple silicon e Intel`,
+		signed: "Firmato dallo sviluppatore e controllato da Apple. Senza account, pubblicità o strumenti di statistica.",
+		soon: TOTUM_RELEASE.out ? "Il download sta arrivando." : `La prima versione pubblica esce il ${day}.`,
+		soonText: "La scaricherai da questa pagina. Per provarla prima, iscriviti alla beta.",
+		needs: `Serve macOS ${TOTUM_MAC.minimumSystem} o successivo, su Apple silicon o Intel.`,
+		beta: "Iscriviti alla beta",
+		betaHref: "/it/totum/#totum-beta",
+		sections: [
+			{
+				head: "Per cominciare",
+				steps: [
+					"Apri il file scaricato e trascina Totum in Applicazioni.",
+					"Apri Totum. Chiede di mandarti notifiche e collega gli agenti che trova sul Mac.",
+					"Sul telefono apri Totum e scansiona il codice mostrato dal Mac. Controlla che le 8 cifre siano uguali, poi conferma sul Mac.",
+				],
+				link: ["Leggi la guida completa", "/it/docs/totum/install/"],
+			},
+			{
+				head: "L’app per il telefono",
+				lines: ["Totum per Mac ha bisogno dell’app per il telefono, che parte da Android. Non è ancora negli store: diremo qui dove trovarla."],
+			},
+			{
+				head: "Che cosa fa con i tuoi agenti",
+				lines: [
+					"Serve almeno un agente già installato sul Mac: Claude Code, Codex, OpenCode, ZCode, Gemini CLI, Goose, Droid, Qoder CLI o Hermes. Ognuno continua a usare il tuo account presso il suo fornitore.",
+					"Che cosa puoi fare dal telefono dipende dall’agente. Con Claude Code leggi le conversazioni, approvi o rifiuti i permessi e rispondi alle domande. Per avviare una chat o scrivere un messaggio nuovo si usa il computer.",
+				],
+				link: ["Che cosa permette ogni agente", "/it/docs/totum/agents/"],
+			},
+			{ head: "Aggiornamenti", lines: ["Totum ti avvisa quando c’è una versione nuova e la installa quando vuoi tu."] },
+			{
+				head: "Come toglierlo",
+				lines: ["Usa Disinstalla nelle impostazioni di Totum: toglie anche ciò che Totum ha aggiunto agli agenti. Poi sposta Totum nel Cestino."],
+			},
+		],
+		checksum: "Per controllare il file, confronta il suo SHA-256:",
+		privacy: "Privacy dell’app Totum",
+	},
+}[lang];
+---
+
+<Site title={page.meta} description={`${page.intro} ${page.needs}`} lang={lang} translated>
+	<article class="mx-auto max-w-3xl px-6 py-16 leading-relaxed">
+		<h1 class="font-display text-4xl font-semibold sm:text-5xl">{page.title}</h1>
+		<p class="mt-4 text-lg text-muted-foreground">{page.intro}</p>
+		{
+			TOTUM_MAC.published ? (
+				<>
+					<a class={`mt-8 ${buttonVariants({ variant: "totum", size: "lg" })}`} href={TOTUM_MAC.url}>{page.button}</a>
+					<p class="mt-4 text-sm">{page.facts}</p>
+					<p class="mt-1 text-sm text-muted-foreground">{page.signed}</p>
+				</>
+			) : (
+				<div class="mt-8 rounded-3xl border border-border bg-surface-1 p-6 sm:p-8">
+					<p class="font-display text-xl font-semibold">{page.soon}</p>
+					<p class="mt-2">{page.soonText}</p>
+					<p class="mt-1 text-sm text-muted-foreground">{page.needs}</p>
+					<a class={`mt-6 ${buttonVariants({ variant: "totum", size: "lg" })}`} href={page.betaHref}>{page.beta}</a>
+				</div>
+			)
+		}
+		{page.sections.map((section) => (
+			<section class="mt-10">
+				<h2 class="font-display text-xl font-semibold">{section.head}</h2>
+				{"steps" in section && <ol class="mt-3 list-decimal space-y-2 pl-5">{section.steps.map((step) => <li>{step}</li>)}</ol>}
+				{"lines" in section && section.lines.map((line) => <p class="mt-2">{line}</p>)}
+				{"link" in section && <a class="mt-2 inline-block underline underline-offset-4" href={section.link[1]}>{section.link[0]}</a>}
+			</section>
+		))}
+		{TOTUM_MAC.published && (
+			<>
+				<p class="mt-10 text-sm text-muted-foreground">{page.checksum}</p>
+				<code class="mt-1 block break-all text-xs">{TOTUM_MAC.sha256}</code>
+			</>
+		)}
+		<p class="mt-10 text-sm"><a class="underline underline-offset-4" href={`/totum/privacy/#${lang}`}>{page.privacy}</a></p>
+	</article>
+</Site>
