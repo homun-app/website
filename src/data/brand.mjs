@@ -5,7 +5,7 @@ export const COLORS = {
   cream: "#F4F1EE",
   blue: "#3A5BD9",
   blueDark: "#5574E8",
-  lime: "#C8F726",
+  lime: "#C6F91F",
   limeInk: "#101917",
 };
 
