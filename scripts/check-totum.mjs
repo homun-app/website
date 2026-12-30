@@ -17,6 +17,11 @@ for (const [lang, root] of [["en", ""], ["it", "it/"]]) {
 	assert.ok(home.includes(totumReleaseDay(lang)), `${root}totum: the release date is written in the page`);
 	assert.ok(home.includes('id="totum-beta"') && home.includes('id="totum-waitlist"'), `${root}totum: the form and its old anchor`);
 
+	// The film has music: nothing plays or downloads before the visitor asks.
+	const film = home.match(/<video[^>]*film\.mp4[^>]*>/)?.[0] ?? "";
+	assert.ok(film.includes('preload="none"') && film.includes("controls") && film.includes("aria-label=") && !/autoplay/i.test(film), `${root}totum: the film waits for the visitor`);
+	for (const file of ["film.mp4", "film.webp"]) assert.ok(existsSync(new URL(`../dist/totum/app/${file}`, import.meta.url)), file);
+
 	// Without JavaScript the form must not put the answers in the address.
 	const form = home.slice(home.indexOf("<form"), home.indexOf("</form>"));
 	assert.match(form, /<form[^>]*method="post"/, `${root}totum: the form never uses GET`);

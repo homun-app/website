@@ -58,6 +58,19 @@ export function TotumHero({ lang }: { lang: Lang }) {
   );
 }
 
+/** The film. It has music, so it starts only when asked; until then only the cover is loaded. */
+export function TotumFilm({ lang }: { lang: Lang }) {
+  const copy = TOTUM_COPY[lang].film;
+  return (
+    <section className="border-b border-border py-16 sm:py-24" id="totum-film">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Intro eyebrow={copy.eyebrow} title={copy.title} />
+        <video aria-label={copy.label} className="mt-8 aspect-video w-full rounded-3xl bg-foreground sm:mt-10" controls height={720} playsInline poster="/totum/app/film.webp" preload="none" src="/totum/app/film.mp4" width={1280} />
+      </div>
+    </section>
+  );
+}
+
 /** The file is ours, so watching it contacts nobody and sets no cookie. */
 export function TotumVideo({ lang }: { lang: Lang }) {
   const copy = TOTUM_COPY[lang].video;
