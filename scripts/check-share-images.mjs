@@ -3,27 +3,37 @@ import { readFileSync } from "node:fs";
 
 // Every page that can be shared names one picture that exists, in the page's own language.
 const pages = {
-	"index.html": "og.png",
-	"homun/index.html": "og.png",
-	"engramma/index.html": "og.png",
-	"totum/index.html": "og.png",
-	"it/totum/index.html": "share/totum-it.png",
-	"it/docs/totum/index.html": "share/totum-it.png",
-	"it/docs/totum/install/index.html": "share/totum-it.png",
-	"it/docs/engramma/index.html": "share/engramma-it.png",
-	"it/docs/index.html": "share/homun-it.png",
-	"it/guides/getting-started/index.html": "share/homun-it.png",
-	"it/privacy/index.html": "share/homun-it.png",
+	"index.html": "homun-en",
+	"homun/index.html": "homun-en",
+	"vision/index.html": "homun-en",
+	"changelog/index.html": "homun-en",
+	"docs/index.html": "homun-en",
+	"guides/getting-started/index.html": "homun-en",
+	"engramma/index.html": "engramma-en",
+	"engramma/changelog/index.html": "engramma-en",
+	"docs/engramma/index.html": "engramma-en",
+	"totum/index.html": "totum-en",
+	"totum/privacy/index.html": "totum-en",
+	"docs/totum/index.html": "totum-en",
+	"docs/totum/install/index.html": "totum-en",
+	"it/totum/index.html": "totum-it",
+	"it/docs/totum/index.html": "totum-it",
+	"it/docs/totum/install/index.html": "totum-it",
+	"it/docs/engramma/index.html": "engramma-it",
+	"it/docs/index.html": "homun-it",
+	"it/guides/getting-started/index.html": "homun-it",
+	"it/privacy/index.html": "homun-it",
 };
 const file = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url));
-for (const [page, image] of Object.entries(pages)) {
+for (const [page, name] of Object.entries(pages)) {
+	const image = `share/${name}.png`;
 	const html = file(page).toString();
-	for (const name of ['property="og:image"', 'name="twitter:image"']) {
-		const found = [...html.matchAll(new RegExp(`<meta ${name} content="([^"]*)"`, "g"))].map((match) => match[1]);
-		assert.deepEqual(found, [`https://homun.app/${image}`], `${page}: ${name}`);
+	for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+		const found = [...html.matchAll(new RegExp(`<meta ${tag} content="([^"]*)"`, "g"))].map((match) => match[1]);
+		assert.deepEqual(found, [`https://homun.app/${image}`], `${page}: ${tag}`);
 	}
 	const png = file(image);
 	assert.equal(png.readUInt32BE(16), 1200, `${image}: width`);
-	assert.ok([627, 630].includes(png.readUInt32BE(20)), `${image}: height`);
+	assert.equal(png.readUInt32BE(20), 627, `${image}: height`);
 }
 console.log("Share images passed");

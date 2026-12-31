@@ -1,7 +1,6 @@
-/** The picture a page declares for shared links, under /public. The words in the picture are in
- *  the page's language: English pages use the general one until each product has its own. */
+/** The picture a page declares for shared links, under /public: the product's own, with its
+ *  words in the page's language. */
 export function shareImage(pathname) {
-	if (!/^\/it(\/|$)/.test(pathname)) return "/og.png";
-	const product = /^\/it(?:\/docs)?\/(totum|engramma)(?:\/|$)/.exec(pathname)?.[1] ?? "homun";
-	return `/share/${product}-it.png`;
+	const [, italian, product = "homun"] = /^(\/it(?=\/|$))?(?:(?:\/docs)?\/(totum|engramma)(?=\/|$))?/.exec(pathname);
+	return `/share/${product}-${italian ? "it" : "en"}.png`;
 }
