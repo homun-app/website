@@ -13,8 +13,8 @@ export type FilmCopy = { label: string; play: string; pause: string; unmute: str
 
 /**
  * `base` is the path of the files: <base>-wide.mp4 and .webp, plus <base>-tall.* when `tall`.
- * `glow` paints the picture, blurred, behind the film: a film that must not be cut still fills
- * the window from edge to edge.
+ * `glow` paints the picture, blurred, behind the film where the page's style shows it: the home
+ * does on upright screens, to colour the strip under the header.
  */
 export function HeroFilm({ base, copy, tall = false, glow = false }: { base: string; copy: FilmCopy; tall?: boolean; glow?: boolean }) {
   const file = (upright: boolean) => `${base}-${tall && upright ? "tall" : "wide"}.mp4`;
@@ -73,7 +73,7 @@ export function HeroFilm({ base, copy, tall = false, glow = false }: { base: str
     const paint = () => {
       const from = shown ? video.current : cover.current;
       const to = light.current;
-      if (from && to) to.getContext("2d")?.drawImage(from, 0, 0, to.width, to.height);
+      if (from && to?.offsetWidth) to.getContext("2d")?.drawImage(from, 0, 0, to.width, to.height);
     };
     if (!glow) return;
     const image = cover.current;
