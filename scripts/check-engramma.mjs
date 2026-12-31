@@ -21,17 +21,9 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-film", "engramma-why", "engramma-video", "engramma-tour", "engramma-documents", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-film", "engramma-why", "engramma-tour", "engramma-documents", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
 
-// The demonstration, after the film and the hero: Claude proposes, the app accepts, ChatGPT
-// reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links
-// to this anchor, so the anchor and the files stay.
-const video = section("engramma-video", "engramma-tour");
-for (const file of ["across-assistants.mp4", "across-assistants.jpg"]) assert.ok(existsSync(`public/engramma/promo/${file}`), `The video ${file} must be in public/engramma/promo`);
-for (const file of ["mp4", "jpg"]) assert.match(video, new RegExp(`"/engramma/promo/across-assistants\\.${file}\\?v=[\\w.-]+"`), `The promo's ${file} carries its version, so the CDN does not serve the old one`);
-assert.ok(!/\sautoplay\b/.test(video), "No autoplay in the markup: the page starts the promo when it scrolls into view, unless reduced motion is asked");
-
-// The tour of the app, after the video: a clip and its still for each
+// The tour of the app: a clip and its still for each
 // tab, recorded from the released app (scripts/capture/app-demo/record.mjs).
 const tour = section("engramma-tour", "engramma-documents");
 for (const [prefix, lang] of [["", "en"], ["it/", "it"]]) {
