@@ -2,8 +2,18 @@
   "schemaVersion": 1,
   "product": "homun",
   "source": "https://github.com/homun-app/homun/blob/main/CHANGELOG.md",
-  "contentUpdatedAt": "2026-12-30T23:36:03.254Z",
+  "contentUpdatedAt": "2026-12-31T19:12:04.555Z",
   "items": [
+    {
+      "version": "v0.3.1004",
+      "date": "2026-12-31",
+      "prerelease": false,
+      "summary": "A small update: a safety fix for skills, and a new license.",
+      "body": "A small update: a safety fix for skills, and a new license.\n\n### Improvements\n\n- **Homun is now under the AGPL.** From this version the code is licensed\n  under the GNU Affero General Public License, version 3 or later. Nothing\n  changes in how you use the app, and versions up to 0.3.1003 keep the license\n  they were published with. The license and the notices of the libraries by\n  others now come with the app.\n\n### Fixes\n\n- A skill file made to fill the memory could close Homun while it was being\n  checked. It is now refused with the reason, before it is read.\n- Updated the libraries inside the app that had known faults.",
+      "source": "changelog",
+      "publishedAt": "2026-12-31T19:11:34Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1004"
+    },
     {
       "version": "v0.3.1003",
       "date": "2026-12-31",

@@ -1,7 +1,49 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-30T23:36:01.858Z",
+  "contentUpdatedAt": "2026-12-31T19:12:02.315Z",
   "items": [
+    {
+      "version": "v0.3.1004",
+      "name": "0.3.1004",
+      "publishedAt": "2026-12-31T19:11:34Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1004",
+      "prerelease": false,
+      "summary": "A small update: a safety fix for skills, and a new license.",
+      "highlights": [],
+      "improvements": [
+        "**Homun is now under the AGPL.** From this version the code is licensed under the GNU Affero General Public License, version 3 or later. Nothing changes in how you use the app, and versions up to 0.3.1003 keep the license they were published with. The license and the notices of the libraries by others now come with the app."
+      ],
+      "fixes": [
+        "A skill file made to fill the memory could close Homun while it was being checked. It is now refused with the reason, before it is read.",
+        "Updated the libraries inside the app that had known faults."
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "assets": [
+        {
+          "name": "Homun-0.3.1004-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1004/Homun-0.3.1004-arm64.dmg"
+        },
+        {
+          "name": "Homun-0.3.1004-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1004/Homun-0.3.1004-arm64.zip"
+        },
+        {
+          "name": "Homun-0.3.1004-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1004/Homun-0.3.1004-arm64.zip.blockmap"
+        },
+        {
+          "name": "SHA256SUMS-mac.txt",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1004/SHA256SUMS-mac.txt"
+        },
+        {
+          "name": "latest-mac.yml",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1004/latest-mac.yml"
+        }
+      ],
+      "projectSlugs": []
+    },
     {
       "version": "v0.3.1003",
       "name": "0.3.1003",
