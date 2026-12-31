@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/homun/SiteHeader";
 import { SiteFooter } from "@/components/homun/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { buildTimeOfferProp } from "../lib/download-offer.mjs";
+import { shareImage } from "../lib/share-image.mjs";
 
 interface Props {
 	title: string;
@@ -41,7 +42,7 @@ const offer = buildTimeOfferProp();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const englishPath = Astro.url.pathname.replace(/^\/it(?=\/)/, "");
 const alternates = translated ? { en: englishPath, it: `/it${englishPath}` } : undefined;
-const ogImage = new URL("/og.png", Astro.site);
+const ogImage = new URL(shareImage(Astro.url.pathname), Astro.site);
 ---
 
 <!doctype html>
@@ -71,6 +72,7 @@ const ogImage = new URL("/og.png", Astro.site);
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:site_name" content="Homun" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImage} />
 		<meta name="twitter:title" content={ogTitle} />
 		<meta name="twitter:description" content={ogDescription} />
 		<script

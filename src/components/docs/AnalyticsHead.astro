@@ -1,4 +1,5 @@
 ---
+import { shareImage } from "../../lib/share-image.mjs";
 // Starlight's own Head renders the route's head entries as they come. We take
 // the array to give Engramma's and Totum's docs their name in the browser tab — «… |
 // Engramma» instead of «… | Homun» — and pass everything else through
@@ -7,6 +8,7 @@ const isGenerated404 = Astro.url.pathname === "/404/";
 const path = Astro.url.pathname;
 const isEngrammaDocs = path === "/docs/engramma" || path.startsWith("/docs/engramma/")
 	|| path === "/it/docs/engramma" || path.startsWith("/it/docs/engramma/");
+const picture = new URL(shareImage(path), Astro.site);
 const product = isEngrammaDocs ? "Engramma" : /^(\/it)?\/docs\/totum(\/|$)/.test(path) ? "Totum" : undefined;
 
 // Starlight writes «<page title> | <site title>»; the site title is the logo's
@@ -21,6 +23,8 @@ const head = Astro.locals.starlightRoute.head.map((entry) => {
 ---
 
 {head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+<meta property="og:image" content={picture} />
+<meta name="twitter:image" content={picture} />
 {
 	!isGenerated404 && (
 		<>
