@@ -49,16 +49,15 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
 
   return (
     <section className="hero-atmosphere hf-hero relative overflow-hidden" id="hero">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="hf-frame"><HeroFilm base="/homun/film" copy={FILM_COPY} tall /></div>
-
-        <div className="mx-auto mt-7 max-w-5xl text-center">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
+      <div className="hf-frame"><HeroFilm base="/homun/film" copy={FILM_COPY} glow tall /></div>
+      <div className="hf-words mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
             Open source · Apache-2.0 · Local-first
           </p>
-          <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-6xl lg:text-[4.5rem]">
             Your bot team.
-            <span className="block text-brand-homun lg:inline">{" "}On your computer.</span>
+            <span className="mt-1 block text-brand-homun">On your computer.</span>
           </h1>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

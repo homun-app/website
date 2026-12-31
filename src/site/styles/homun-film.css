@@ -1,42 +1,40 @@
 /* The opening of the home (components/homun/HeroFilm.tsx in sections/HomeHero.tsx).
-   The film carries its own words and screens of the app, so nothing sits on it and nothing is
-   cut: it keeps its shape, and is as wide as the window allows with title and download below it.
-   Upright screens get the almost square one. The player's own classes (tf-*) are in
-   totum-film.css. */
-.hf-hero { padding-top: 1.75rem; padding-bottom: 5rem; }
-.hf-frame { width: min(100%, max(28rem, (100svh - 24rem) * 16 / 9)); margin-inline: auto; }
-.hf-frame .tf-film { position: relative; inset: auto; margin: 0; aspect-ratio: auto; }
-.hf-frame .tf-picture {
+   The film fills the window like the one of /totum/, from under the header to the bottom.
+   It carries its own words and screens of the app, so nothing covers it and nothing is cut:
+   where the window has another shape, the blurred picture behind it reaches the edges.
+   Title and download follow it. The player's own classes (tf-*) are in totum-film.css.
+   The header floats over the top: 3.5rem high, 0.75rem from it. */
+.hf-hero { margin-top: -3.5rem; }
+.hf-frame { --hf-top: 4.75rem; overflow: hidden; }
+.hf-frame .tf-film {
   position: relative;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 1rem;
-  box-shadow: var(--shadow-panel);
+  inset: auto;
+  width: 100%;
+  height: min(100svh, var(--hf-top) + 100vw * 9 / 16);
+  margin: 0;
+  padding-top: var(--hf-top);
+  aspect-ratio: auto;
 }
-.hf-frame .tf-video { position: absolute; inset: 0 0 auto; }
+.hf-frame .tf-glow { position: absolute; inset: -6%; width: 112%; height: 112%; filter: blur(40px); }
+.hf-frame .tf-picture { inset: var(--hf-top) 0 0; height: calc(100% - var(--hf-top)); object-fit: contain; }
 .hf-frame .tf-shade { display: none; }
 /* The cover is dark and would show as a thin line around the light scenes. */
 .hf-frame picture { transition: opacity 0s 0.4s; }
 .hf-frame .tf-film:has(.tf-video[data-shown="true"]) picture { opacity: 0; }
-.hf-frame .tf-controls { position: static; justify-content: center; margin-top: 0.75rem; }
 .hf-frame .tf-button:focus-visible { outline-color: var(--brand-homun); }
+.hf-words { padding-top: 3rem; padding-bottom: 5rem; }
 
-@media (orientation: portrait) {
-  .hf-frame { width: min(100%, max(28rem, (100svh - 24rem) * 8 / 9)); }
-  .hf-frame .tf-picture { aspect-ratio: 8 / 9; }
-}
-
-/* Wide screens: the buttons share the line under the film with the small heading, which needs
-   the film to be this wide. On low windows they keep the icon alone and need less. */
-@media (min-width: 64rem) and (orientation: landscape) {
-  .hf-frame { width: min(100%, max(52rem, (100svh - 24rem) * 16 / 9)); }
-  .hf-frame .tf-picture { border-radius: 1.5rem; }
-  .hf-frame .tf-controls { position: absolute; top: 100%; right: 0; bottom: auto; margin-top: 0.625rem; }
-  .hf-frame .tf-button { height: 2.5rem; }
-  .hf-frame .tf-round { width: 2.5rem; }
-}
-@media (min-width: 64rem) and (orientation: landscape) and (max-height: 48rem) {
-  .hf-frame { width: min(100%, max(36rem, (100svh - 24rem) * 16 / 9)); }
-  .hf-frame .tf-button { width: 2.5rem; padding: 0; gap: 0; }
+/* The two buttons stand in the free margin at the right of the app's screens. */
+@media (orientation: landscape) {
+  .hf-frame .tf-controls { right: 0.75rem; bottom: 0.75rem; flex-direction: column; }
+  .hf-frame .tf-button { width: 2.5rem; height: 2.5rem; padding: 0; gap: 0; }
   .hf-frame .tf-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (orientation: portrait) {
+  .hf-frame .tf-film { height: auto; }
+  .hf-frame .tf-glow { inset: -2rem -6% auto; height: 12rem; }
+  .hf-frame .tf-picture { position: relative; inset: auto; height: auto; aspect-ratio: 8 / 9; object-fit: cover; }
+  .hf-frame .tf-video { position: absolute; inset: var(--hf-top) 0 auto; }
+  .hf-frame .tf-controls { position: relative; right: auto; bottom: auto; justify-content: center; padding-block: 0.75rem; }
+  .hf-words { padding-top: 1.75rem; }
 }

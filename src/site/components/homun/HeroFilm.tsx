@@ -11,10 +11,16 @@ const UPRIGHT = "(orientation: portrait)";
 
 export type FilmCopy = { label: string; play: string; pause: string; unmute: string; mute: string };
 
-/** `base` is the path of the files: <base>-wide.mp4 and .webp, plus <base>-tall.* when `tall`. */
-export function HeroFilm({ base, copy, tall = false }: { base: string; copy: FilmCopy; tall?: boolean }) {
+/**
+ * `base` is the path of the files: <base>-wide.mp4 and .webp, plus <base>-tall.* when `tall`.
+ * `glow` paints the picture, blurred, behind the film: a film that must not be cut still fills
+ * the window from edge to edge.
+ */
+export function HeroFilm({ base, copy, tall = false, glow = false }: { base: string; copy: FilmCopy; tall?: boolean; glow?: boolean }) {
   const file = (upright: boolean) => `${base}-${tall && upright ? "tall" : "wide"}.mp4`;
   const video = useRef<HTMLVideoElement>(null);
+  const cover = useRef<HTMLImageElement>(null);
+  const light = useRef<HTMLCanvasElement>(null);
   /** The visitor paused it: scrolling back must not start it again. */
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -62,6 +68,24 @@ export function HeroFilm({ base, copy, tall = false }: { base: string; copy: Fil
     };
   }, []);
 
+  // Ten tiny frames a second are enough: the style blurs them.
+  useEffect(() => {
+    const paint = () => {
+      const from = shown ? video.current : cover.current;
+      const to = light.current;
+      if (from && to) to.getContext("2d")?.drawImage(from, 0, 0, to.width, to.height);
+    };
+    if (!glow) return;
+    const image = cover.current;
+    if (image?.complete) paint();
+    else image?.addEventListener("load", paint, { once: true });
+    const timer = playing ? setInterval(paint, 100) : undefined;
+    return () => {
+      clearInterval(timer);
+      image?.removeEventListener("load", paint);
+    };
+  }, [glow, playing, shown]);
+
   const toggle = () => {
     stopped.current = playing;
     if (playing) video.current?.pause();
@@ -77,9 +101,10 @@ export function HeroFilm({ base, copy, tall = false }: { base: string; copy: Fil
 
   return (
     <div className="tf-film">
+      {glow && <canvas aria-hidden="true" className="tf-glow" height={18} ref={light} width={32} />}
       <picture>
         {tall && <source height={810} media={UPRIGHT} srcSet={`${base}-tall.webp`} width={720} />}
-        <img alt="" className="tf-picture" fetchPriority="high" height={1080} src={`${base}-wide.webp`} width={1920} />
+        <img alt="" className="tf-picture" fetchPriority="high" height={1080} ref={cover} src={`${base}-wide.webp`} width={1920} />
       </picture>
       <video aria-label={copy.label} className="tf-picture tf-video" data-shown={shown} loop muted onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} onPlaying={() => setShown(true)} playsInline preload="none" ref={video} />
       <div className="tf-shade" />
