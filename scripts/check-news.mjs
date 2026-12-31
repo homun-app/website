@@ -85,16 +85,10 @@ assert.deepEqual(model.progress, {
 	total: milestones.length,
 });
 
-// The product page shows the most recent releases from the same snapshot as the archive.
-const html = readFileSync("dist/homun/index.html", "utf8");
-const changelogStart = html.indexOf('id="homun-changelog"');
-assert.ok(changelogStart >= 0, "Homun must render a product changelog");
-const recent = html.slice(changelogStart, html.indexOf("</section>", changelogStart));
-assert.ok(recent.includes('href="/changelog/"'), "«Full changelog» leads to every version");
-for (const { version, githubUrl } of newest.slice(0, 3)) {
-	assert.ok(recent.includes(version), `Product changelog missing ${version}`);
-	assert.ok(recent.includes(githubUrl), `Product changelog missing release notes for ${version}`);
-}
+// The home names the most recent releases of the same snapshot.
+const html = readFileSync("dist/index.html", "utf8");
+const recent = html.slice(html.indexOf('id="vision-changelog"'), html.indexOf('id="faq"'));
+for (const { version } of newest.slice(0, 2)) assert.ok(recent.includes(version.replace(/^v/, "")), `the home misses ${version}`);
 
 // The beta line leads to a changelog that does list the pre-releases, each
 // marked as such, and keeps «Latest» on the newest stable release.

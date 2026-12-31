@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import { HomeHero } from "@/sections/HomeHero";
+import { HomunMethod, HomunMiddle } from "@/sections/HomunPage";
 import { EcosystemSection } from "@/components/homun/EcosystemSection";
 import { TeamSection } from "@/components/homun/TeamSection";
 import { RoadmapAndFaq } from "@/components/homun/RoadmapAndFaq";
@@ -20,7 +21,9 @@ const systems = VISION_SYSTEM_ROLES.map((system) => ({
 	ogDescription="Specialized AI bots with your apps, shared verifiable memory, isolated computers, and human approvals. Open source and local-first."
 >
 	<HomeHero client:load offer={offer} />
-	<EcosystemSection />
+	<HomunMethod />
 	<TeamSection client:visible />
+	<HomunMiddle />
+	<EcosystemSection />
 	<RoadmapAndFaq client:visible offer={offer} systems={systems} />
 </Site>

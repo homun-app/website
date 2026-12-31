@@ -18,8 +18,8 @@ function section(id) {
 	assert.fail(`section#${id} is not closed`);
 }
 
-// Verify streamlined 5-section alternating order
-const order = ["hero", "ecosystem", "team", "vision-changelog", "faq", "download"];
+// One page for Homun: what it does first, then the family, the releases and the questions.
+const order = ["hero", "homun-method", "team", "ecosystem", "vision-changelog", "faq", "download"];
 const positions = order.map((id) => html.search(new RegExp(`<section\\b[^>]*\\bid="${id}"`)));
 for (const id of order) assert.ok(positions[order.indexOf(id)] >= 0, `homepage is missing section#${id}`);
 for (let index = 1; index < order.length; index += 1) {
@@ -48,6 +48,14 @@ assert.ok(vision.includes('href="/vision/"'), "homepage must link to Vision & Ch
 for (const system of ["homun", "engramma", "totum"]) {
 	assert.ok(vision.includes(`href="/vision/?system=${system}#changelog"`), `homepage must link to the ${system} changelog`);
 }
+
+for (const title of ["Built to do real work, not just chat.", "It remembers. And says where from.", "Your choice of model. Even fully local.", "On your computer. This is everything that leaves.", "One job each. Here are a few."]) {
+	assert.equal(html.split(title).length - 1, 1, `homepage must say once: ${title}`);
+}
+// The second page about Homun is gone: its address leads here, and nothing links to it.
+const old = await readFile(new URL("../dist/homun/index.html", import.meta.url), "utf8");
+assert.match(old, /http-equiv="refresh" content="0;url=\/"/, "/homun/ leads to the home");
+for (const page of [html, totumHtml]) assert.ok(!page.includes('href="/homun/"'), "no link to the old page");
 
 // Totum page checks
 assert.ok(existsSync(new URL("../dist/totum/index.html", import.meta.url)), "dist/totum/index.html must exist");

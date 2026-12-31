@@ -32,7 +32,7 @@ export function SiteFooter({ lang = "en" }: { lang?: "en" | "it" }) {
           <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm sm:grid-cols-3">
             <div className="flex flex-col gap-3">
               <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{t("Products")}</span>
-              <a className="text-muted-foreground hover:text-foreground" href="/homun/">Homun</a>
+              <a className="text-muted-foreground hover:text-foreground" href="/">Homun</a>
               <a className="text-muted-foreground hover:text-foreground" href="/engramma/">Engramma</a>
               <a className="text-muted-foreground hover:text-foreground" href={`${root}/totum/`}>Totum</a>
             </div>

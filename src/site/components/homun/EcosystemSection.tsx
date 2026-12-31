@@ -7,7 +7,7 @@ const ENGRAMMA_LINE = ENGRAMMA_RELEASE.version.split(".").slice(0, 2).join(".");
 
 export function EcosystemSection() {
   return (
-    <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="ecosystem">
+    <section className="border-t border-border bg-background py-24 sm:py-28" id="ecosystem">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">
@@ -63,9 +63,9 @@ export function EcosystemSection() {
                 </p>
                 <a
                   className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-homun transition-transform group-hover:translate-x-0.5"
-                  href="/homun/"
+                  href="#homun-method"
                 >
-                  Explore Homun <ArrowRight className="size-4" />
+                  See how it works <ArrowRight className="size-4" />
                 </a>
               </div>
             </div>

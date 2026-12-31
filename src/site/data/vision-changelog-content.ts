@@ -10,7 +10,7 @@ export interface VisionSystemRole {
   name: string;
   role: string;
   summary: string;
-  to: "/homun/" | "/engramma/" | "/totum/";
+  to: "/" | "/engramma/" | "/totum/";
 }
 
 export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
@@ -20,7 +20,7 @@ export const VISION_SYSTEM_ROLES: VisionSystemRole[] = [
     role: "Company workspace & bot teams",
     summary:
       "Built for small businesses and freelancers to organize company information, coordinate daily actions, and automate work with bots—designed so multiple Homun instances communicate with each other under explicit permissions.",
-    to: "/homun/",
+    to: "/",
   },
   {
     id: "engramma",

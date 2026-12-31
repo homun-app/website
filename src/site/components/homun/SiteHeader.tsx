@@ -16,7 +16,7 @@ const ACTIVE_NAV = {
 } as const;
 
 const NAV_ITEMS = [
-  { label: "Homun", to: "/homun" },
+  { label: "Homun", to: "/" },
   { label: "Engramma", to: "/engramma" },
   { label: "Totum", to: "/totum" },
   { label: "Vision & Changelog", to: "/vision" },
@@ -67,7 +67,7 @@ export function SiteHeader({ pathname, offer, lang = "en", alternates }: { pathn
     ? { ...PRODUCT_CTAS.totum, label: "Iscriviti alla beta", mobileLabel: "Iscriviti alla beta di Totum", href: "/it/totum/#totum-beta" }
     : PRODUCT_CTAS[product];
   // Only Totum and the docs exist in Italian: the other links lead to the English pages.
-  const hrefOf = (to: string) => `${italian && (to === "/totum" || to === "/docs") ? "/it" : ""}${to}/`;
+  const hrefOf = (to: string) => `${italian && (to === "/totum" || to === "/docs") ? "/it" : ""}${to === "/" ? "" : to}/`;
   const labelOf = (item: (typeof NAV_ITEMS)[number]) => (italian && item.to === "/docs" ? "Guide" : item.label);
   const other = alternates && (italian ? { href: alternates.en, lang: "en", label: "English" } : { href: alternates.it, lang: "it", label: "Italiano" });
 

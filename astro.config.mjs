@@ -11,6 +11,8 @@ export default defineConfig({
 	site: 'https://homun.app',
 	redirects: {
 		'/it': '/it/docs/',
+		// Homun has one page, the home. This one said the same things.
+		'/homun': '/',
 		// The public roadmap is no longer published: every old URL leads to Vision & Changelog.
 		...Object.fromEntries([
 			'',

@@ -77,14 +77,15 @@ assert.ok(homunBeta, "the snapshot must hold the Homun beta");
 assert.ok(changelog.includes(ENGRAMMA_RELEASE.tag) && changelog.includes(homunBeta));
 for (const system of ["homun", "engramma", "totum"]) {
 	assert.ok(vision.includes(`data-changelog-system="${system}"`), `Vision must include ${system} entries`);
+	if (system === "homun") continue; // its page is the home: check-homepage.mjs and check-news.mjs
 	const product = await read(`${system}/index.html`);
 	// The product roadmap section is gone: the changelog is the page's own section.
 	assert.ok(!product.includes(`id="${system}-roadmap"`), `${system} must not render the removed roadmap section`);
 	assert.ok(product.includes(`id="${system}-changelog"`), `${system} must render its changelog`);
-	// Homun and Engramma have a page with every version; Totum's milestones are on Vision.
-	const fullChangelog = { homun: "/changelog/", engramma: "/engramma/changelog/" }[system] ?? `/vision/?system=${system}#changelog`;
+	// Engramma has a page with every version; Totum's milestones are on Vision.
+	const fullChangelog = { engramma: "/engramma/changelog/" }[system] ?? `/vision/?system=${system}#changelog`;
 	assert.ok(product.includes(`href="${fullChangelog}"`), `${system}: «Full changelog» must lead to ${fullChangelog}`);
-	// Up to three recent entries: Homun keeps only its latest beta on GitHub (6/12/2026).
+	// Up to three recent entries.
 	const entries = [...product.matchAll(new RegExp(`data-changelog-system="${system}"`, "g"))].length;
 	assert.ok(entries >= 1 && entries <= 3, `${system} shows ${entries} changelog entries, not 1 to 3`);
 }

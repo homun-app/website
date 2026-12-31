@@ -1,26 +1,12 @@
 /**
- * The /homun page, 1:1 with the Lovable route, split at its islands: the page in
- * src/pages/homun.astro puts TeamSection and HomunRoadmapSection between these parts.
+ * What Homun does, in the home (src/pages/index.astro): how a bot works, then, after
+ * TeamSection, features, memory, models, data and examples.
  */
 import { ArrowRight, Check, FileText, Globe2, LockKeyhole, Mail, Plug, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { docsHref } from "@/lib/docs-links";
-import { LINKS } from "@/data/homun-content";
 import { HOMUN_METHOD_STEPS, HOMUN_USE_CASES } from "@/data/homun-product-content";
 import { HomunDataSection, HomunModelsSection } from "@/components/homun/HomunSections";
-import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
-import { HomunAppDemo } from "@/components/homun/ProductVisuals";
-import { DownloadLink } from "@/components/homun/DownloadLink";
-import type { DownloadOffer } from "@/lib/downloads";
-
-/** The Homun download as the page's primary action, with the label Lovable gave it. */
-function HomunDownload({ offer, source }: { offer: DownloadOffer; source: "hero" | "download_section" }) {
-  return (
-    <Button asChild size="lg" variant="signal">
-      <DownloadLink label="Get Homun for your computer" offer={offer} source={source} />
-    </Button>
-  );
-}
+import { SectionIntro } from "@/components/homun/ProductPage";
 
 const FEATURES = [
   { icon: Mail, title: "It does the work. You press Send.", text: "Replies wait in the chat as drafts: edit them, send them, or discard them. By default nothing leaves without your confirmation.", tag: "Drafts · two accounts, named" },
@@ -30,25 +16,6 @@ const FEATURES = [
   { icon: LockKeyhole, title: "It asks before it goes too far.", text: "Sending, writing to a service, paying, deleting and acting on your Mac show an approval card first. Reading does not ask, and neither does work inside the bots’ computer.", tag: "Allow · deny · your rules" },
   { icon: FileText, title: "It notices what you repeat.", text: "Homun can suggest a routine, but nothing runs until you say yes. It can start at a set time, or when an email arrives, a file changes or a price moves.", tag: "Routines · your chosen model" },
 ] as const;
-
-/** Hydrated: its primary action is the Homun download. */
-export function HomunHero({ offer }: { offer: DownloadOffer }) {
-  return (
-      <ProductHero
-        description="Give each bot one job. It works with your apps and in a computer apart from yours, remembers what matters, and asks before anything goes out. Any model, even fully local."
-        eyebrow="Open source · Apache-2.0"
-        primaryAction={<HomunDownload offer={offer} source="hero" />}
-        primaryHref={LINKS.releases}
-        primaryLabel="Get Homun for your computer"
-        product="homun"
-        secondaryHref="#homun-method"
-        secondaryLabel="See how it works"
-        title={<>Your bot team.<span className="block text-brand-homun">On your computer.</span></>}
-      >
-        <HomunAppDemo />
-      </ProductHero>
-  );
-}
 
 export function HomunMethod() {
   return (
@@ -130,20 +97,5 @@ export function HomunMiddle() {
         </div>
       </section>
     </>
-  );
-}
-
-/** Hydrated: its primary action is the Homun download. */
-export function HomunCta({ offer }: { offer: DownloadOffer }) {
-  return (
-    <PageCta
-      primaryAction={<HomunDownload offer={offer} source="download_section" />}
-      description="Download Homun for macOS on Apple Silicon, signed and notarized. Your bots, chats, routines, Library and memory stay on your computer, and you can save them all to a folder whenever you want."
-      primaryHref={LINKS.releases}
-      primaryLabel="Get Homun for your computer"
-      secondaryHref={docsHref("getting-started")}
-      secondaryLabel="Read the getting started guide"
-      title="Meet your first bot."
-    />
   );
 }

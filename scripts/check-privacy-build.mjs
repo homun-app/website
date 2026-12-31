@@ -5,6 +5,7 @@ const tracker = "https://cloud.umami.is/script.js";
 const websiteId = "f3bdb523-4352-430b-b2a2-c7fdf4c0131f";
 const knownRedirects = new Map([
 	["/it/", "/it/docs/"],
+	["/homun/", "/"],
 	["/roadmap/", "/vision/"],
 	// The public roadmap is no longer published: every old URL leads to Vision & Changelog.
 	...[

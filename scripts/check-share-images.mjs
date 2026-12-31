@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 // Every page that can be shared names one picture that exists, in the page's own language.
 const pages = {
 	"index.html": "homun-en",
-	"homun/index.html": "homun-en",
 	"vision/index.html": "homun-en",
 	"changelog/index.html": "homun-en",
 	"docs/index.html": "homun-en",
