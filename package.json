@@ -41,7 +41,7 @@
     "astro": "astro",
     "test:foundation": "node scripts/check-foundation.mjs",
     "test:scripts-build": "node scripts/check-scripts-build.mjs",
-    "test:engramma": "node scripts/check-engramma.mjs",
+    "test:engramma": "node scripts/check-engramma.mjs && node scripts/check-engramma-film.mjs",
     "test:news": "node scripts/check-news.mjs",
     "test:share-images": "node scripts/check-share-images.mjs",
     "test:totum": "node scripts/check-totum.mjs && node scripts/check-home-film.mjs",

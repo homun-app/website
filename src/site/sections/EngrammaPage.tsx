@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { docsHref } from "@/lib/docs-links";
 import { ENGRAMMA_STAGES, ENGRAMMA_TRUTH_RULES } from "@/data/engramma-content";
+import { HeroFilm } from "@/components/homun/HeroFilm";
 import { PageCta, ProductHero, SectionIntro } from "@/components/homun/ProductPage";
 import { EngrammaEngineVisual } from "@/components/homun/EngrammaEngineStory";
 import { ENGRAMMA_INSTALLS, engrammaSystem, EngrammaSystemSwitch, EngrammaWindowsNext, type EngrammaSystem } from "@/components/homun/EngrammaInstallButton";
@@ -111,21 +112,34 @@ export function EngrammaWhy() {
   );
 }
 
-/** Hydrated: the hero's primary action is the Engramma install button. */
+const FILM_COPY = {
+  label: "Film with music, forty-seven seconds. An illustrator explains the same rule about her quotes to a new assistant in spring, in summer and in autumn. Then she saves it once in Engramma and accepts the note. Her memory is on a small drive: she takes it with her and plugs it into another computer. In winter Claude and then ChatGPT write the rule in her quotes by themselves. It ends with the words: Your memory. Always yours.",
+  play: "Play the film",
+  pause: "Pause the film",
+  unmute: "Turn on the music",
+  mute: "Turn off the music",
+};
+
+/** Hydrated: the film, and the install button that is the hero's primary action. */
 export function EngrammaHero() {
   return (
-    <ProductHero
-      description="An open-source memory engine in Rust. Engramma searches readable notes by words, meaning, relationships and time on your computer. Claude, Codex, Cursor, ChatGPT and Homun can share the context you choose."
-      eyebrow={`Beta ${RELEASE_LINE} · Local memory engine`}
-      primaryHref={docsHref("engramma-install")}
-      primaryLabel="Install Engramma"
-      product="engramma"
-      secondaryHref="#engramma-method"
-      secondaryLabel="Inside Engramma"
-      title={<>Engramma.<span className="block text-brand-engramma">Memory, with a method.</span></>}
-    >
-      <EngrammaEngineVisual />
-    </ProductHero>
+    <>
+      <section aria-label="Engramma in a short film" className="hf-hero hf-engramma relative overflow-hidden" id="engramma-film">
+        <div className="hf-frame"><HeroFilm base="/engramma/film" copy={FILM_COPY} glow tall /></div>
+      </section>
+      <ProductHero
+        description="An open-source memory engine in Rust. Engramma searches readable notes by words, meaning, relationships and time on your computer. Claude, Codex, Cursor, ChatGPT and Homun can share the context you choose."
+        eyebrow={`Beta ${RELEASE_LINE} · Local memory engine`}
+        primaryHref={docsHref("engramma-install")}
+        primaryLabel="Install Engramma"
+        product="engramma"
+        secondaryHref="#engramma-method"
+        secondaryLabel="Inside Engramma"
+        title={<>Engramma.<span className="block text-brand-engramma">Memory, with a method.</span></>}
+      >
+        <EngrammaEngineVisual />
+      </ProductHero>
+    </>
   );
 }
 
