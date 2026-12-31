@@ -53,7 +53,7 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
       <div className="hf-words mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mx-auto max-w-5xl text-center">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
-            Open source · Apache-2.0 · Local-first
+            Open source · AGPL-3.0 · Local-first
           </p>
           <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-6xl lg:text-[4.5rem]">
             Your bot team.

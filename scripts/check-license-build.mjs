@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 
 const expectedLicenseSha256 =
-	"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30";
+	"0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0";
 
 function fromDist(path) {
 	return readFile(new URL(`../dist/${path}`, import.meta.url), "utf8");
@@ -45,13 +45,13 @@ const [english, italian, homepage, bindingText] = await Promise.all([
 assert.equal(
 	createHash("sha256").update(bindingText).digest("hex"),
 	expectedLicenseSha256,
-	"Published license must match the official Apache-2.0 text",
+	"Published license must match the official AGPL-3.0 text",
 );
 assert.match(english, /<link rel="canonical" href="https:\/\/homun\.app\/license\/"/);
 assert.match(italian, /<link rel="canonical" href="https:\/\/homun\.app\/it\/license\/"/);
 for (const page of [english, italian]) {
 	const text = visibleText(page);
-	for (const marker of ["Apache License", "Version 2.0"]) {
+	for (const marker of ["GNU AFFERO GENERAL PUBLIC LICENSE", "AGPL-3.0-or-later", "0.3.1003"]) {
 		assert.ok(text.includes(marker), "Missing license content: " + marker);
 	}
 	assert.ok(page.includes('href="https://github.com/homun-app/homun"'), "Missing Homun Core repository link");
@@ -62,6 +62,14 @@ assert.ok(visibleText(italian).includes("Le versioni precedenti alla 0.3 sono st
 assert.ok(visibleText(italian).includes("Il testo inglese della licenza è vincolante"));
 assert.ok(visibleText(italian).includes("Testo vincolante (in inglese)"));
 assert.ok(homepage.includes('href="/license/"'), "Homepage must link to the license");
+// From 0.3.1004 Homun is under the AGPL: the home and the guides must not name the old license as its own.
+assert.ok(!visibleText(homepage).includes("Apache"), "Homepage still names the old license");
+for (const page of ["guides/security", "it/guides/security", "reference/architecture", "it/reference/architecture"]) {
+	const text = visibleText(await fromDist(`${page}/index.html`));
+	assert.ok(text.includes("GNU AGPL") && !text.includes("Apache-2.0"), `${page} must name the AGPL`);
+}
+const apache = await readFile(new URL("../dist/license/apache-2.0.txt", import.meta.url));
+assert.equal(createHash("sha256").update(apache).digest("hex"), "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30", "Missing archived Apache-2.0 text");
 // The archived FSL text is served by the site itself (the repository is private).
 const fsl = await readFile(new URL("../dist/license/fsl-1.1-alv2.txt", import.meta.url), "utf8");
 assert.ok(fsl.startsWith("# Functional Source License, Version 1.1, ALv2 Future License"), "Missing archived FSL text");
@@ -70,4 +78,4 @@ for (const { path, html } of await allHtml(new URL("../dist/", import.meta.url))
 	assert.doesNotMatch(visibleText(html), /source-available/i, path + " still uses the old license label");
 }
 
-console.log("Apache-2.0 license build contract passed");
+console.log("AGPL-3.0 license build contract passed");

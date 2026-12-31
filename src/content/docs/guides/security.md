@@ -96,8 +96,7 @@ service depends on your choices:
 
 You can take everything with you: see [Your copy](/guides/your-copy/).
 
-Homun 0.3 is open source under the [Apache-2.0 license](/license/), so you can read how all
-of this works.
+Homun is open source under the [GNU AGPL](/license/), so you can read how all of this works.
 
 ## Website analytics
 

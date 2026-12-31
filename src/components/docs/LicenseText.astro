@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import licenseText from "../../data/homun-core-license.md?raw";
 
-const expectedSha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30";
+const expectedSha256 = "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0";
 const actualSha256 = createHash("sha256").update(licenseText).digest("hex");
 if (actualSha256 !== expectedSha256) {
 	throw new Error(`Published Homun license hash mismatch: ${actualSha256}`);

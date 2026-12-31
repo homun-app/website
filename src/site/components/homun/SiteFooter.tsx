@@ -54,9 +54,10 @@ export function SiteFooter({ lang = "en" }: { lang?: "en" | "it" }) {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 font-mono text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           {/* Not in the Lovable design: the site uses Umami analytics, so every page
-              links its privacy notice, and the Apache-2.0 mention links the license. */}
+              links its privacy notice, and the license mention links its text.
+              It names Homun: the footer is also on the pages of Engramma and Totum, which have their own. */}
           <span>
-            Open source · <a className="hover:text-foreground" href={`${root}/license/`}>Apache-2.0</a> ·{" "}
+            Homun, open source · <a className="hover:text-foreground" href={`${root}/license/`}>AGPL-3.0</a> ·{" "}
             <a className="hover:text-foreground" href={`${root}/privacy/`}>Privacy</a>
           </span>
           <span>{t("Local-first · Human approvals")}</span>

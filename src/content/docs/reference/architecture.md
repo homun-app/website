@@ -32,5 +32,5 @@ web search a bot uses. The rest depends on your choices.
 
 ## Source code
 
-Homun is open source under the [Apache-2.0 license](/license/). The code is on
+Homun is open source under the [GNU AGPL, version 3 or later](/license/). The code is on
 [GitHub](https://github.com/homun-app).

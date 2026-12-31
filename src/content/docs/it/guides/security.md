@@ -95,8 +95,8 @@ dipende dalle tue scelte:
 
 Puoi portare tutto con te: vedi [La tua copia](/it/guides/your-copy/).
 
-Homun 0.3 è open source con [licenza Apache-2.0](/it/license/), quindi puoi leggere come funziona
-tutto questo.
+Homun è open source con [licenza GNU AGPL](/it/license/), quindi puoi leggere come funziona tutto
+questo.
 
 ## Analisi del sito
 

@@ -32,5 +32,5 @@ un bot. Il resto dipende dalle tue scelte.
 
 ## Codice sorgente
 
-Homun è open source con [licenza Apache-2.0](/it/license/). Il codice è su
+Homun è open source con [licenza GNU AGPL, versione 3 o successive](/it/license/). Il codice è su
 [GitHub](https://github.com/homun-app).

@@ -112,7 +112,7 @@ export function RoadmapAndFaq({
       <section className="border-t border-border bg-surface-1/60 py-24 sm:py-28" id="download">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="panel-surface closing-atmosphere relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-20">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">Open source · Local-first · Apache-2.0</p>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary">Open source · Local-first · AGPL-3.0</p>
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold text-foreground sm:text-5xl">Meet your first bot.</h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">Give it one job, connect your apps, and choose any model. It remembers what matters and asks before anything goes out.</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
