@@ -44,7 +44,7 @@
     "test:engramma": "node scripts/check-engramma.mjs",
     "test:news": "node scripts/check-news.mjs",
     "test:share-images": "node scripts/check-share-images.mjs",
-    "test:totum": "node scripts/check-totum.mjs",
+    "test:totum": "node scripts/check-totum.mjs && node scripts/check-home-film.mjs",
     "test:docs-topics": "node scripts/check-docs-topics.mjs",
     "test:transition-notices": "node scripts/check-transition-notices.mjs",
     "test:github-stars": "node scripts/check-github-stars.mjs"

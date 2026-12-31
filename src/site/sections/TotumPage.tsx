@@ -5,7 +5,7 @@
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TotumCountdown } from "@/components/homun/TotumCountdown";
-import { TotumFilm } from "@/components/homun/TotumFilm";
+import { HeroFilm } from "@/components/homun/HeroFilm";
 import { TotumObject } from "@/components/homun/TotumObject";
 import { TotumUseCard } from "@/components/homun/TotumUseCard";
 import { TOTUM_AGENTS, TOTUM_COPY, type Lang } from "@/data/totum-content";
@@ -36,7 +36,7 @@ export function TotumHero({ lang }: { lang: Lang }) {
   const copy = TOTUM_COPY[lang].hero;
   return (
     <section className="tf-hero">
-      <TotumFilm lang={lang} />
+      <HeroFilm base="/totum/app/film" copy={TOTUM_COPY[lang].film} tall />
       <div className="tf-words">
         <h1 className="tf-title font-semibold leading-[1.03] tracking-[-0.045em]">
           {copy.title}

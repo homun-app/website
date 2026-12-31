@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LINKS } from "@/data/homun-content";
+import { HeroFilm } from "@/components/homun/HeroFilm";
 import { WorkflowCanvas } from "@/components/homun/WorkflowCanvas";
 import {
   RELEASES_PAGE_URL,
@@ -21,9 +22,17 @@ import {
   type DownloadOffer,
 } from "@/lib/downloads";
 
+const FILM_COPY = {
+  label: "Film with music, forty seconds. A baker, a woodworker, an insurance broker and a shopkeeper go on with their work while their bots compare suppliers, draft a quote, put three offers side by side and prepare an order, which leaves only after a click on Send. It ends with the words: Your bots. Your data. Your call.",
+  play: "Play the film",
+  pause: "Pause the film",
+  unmute: "Turn on the music",
+  mute: "Turn off the music",
+};
+
 /**
- * The home hero, 1:1 with the Lovable index route. An island: the download menu and the
- * canvas. The download follows the release on offer (see @/lib/downloads): the button
+ * The home hero: the film first, then title and download. An island: the film, the download
+ * menu and the canvas. The download follows the release on offer (see @/lib/downloads): the button
  * fetches the installer that fits this computer, the menu opens when none does.
  */
 export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
@@ -39,23 +48,20 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
   };
 
   return (
-    <section className="hero-atmosphere page-top relative overflow-hidden" id="hero">
+    <section className="hero-atmosphere hf-hero relative overflow-hidden" id="hero">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
+        <div className="hf-frame"><HeroFilm base="/homun/film" copy={FILM_COPY} tall /></div>
+
+        <div className="mx-auto mt-7 max-w-5xl text-center">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
             Open source · Apache-2.0 · Local-first
           </p>
-          <h1 className="text-[2.9rem] font-semibold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-6xl lg:text-[4.5rem]">
+          <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-[3.5rem]">
             Your bot team.
-            <span className="mt-1 block text-brand-homun">On your computer.</span>
+            <span className="block text-brand-homun lg:inline">{" "}On your computer.</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Give each bot one job. It works with your apps and in a computer apart from yours,
-            remembers what matters, and asks before anything goes out. Any model, even fully local.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <div className="inline-flex items-center">
               <Button asChild className="rounded-r-none" size="lg" variant="signal">
                 <a
@@ -136,6 +142,11 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
                 </span>
               </span>
             ))}
+          </p>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Give each bot one job. It works with your apps and in a computer apart from yours,
+            remembers what matters, and asks before anything goes out. Any model, even fully local.
           </p>
         </div>
 

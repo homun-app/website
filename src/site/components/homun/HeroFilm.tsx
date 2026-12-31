@@ -1,19 +1,19 @@
 /**
- * The film behind the opening of /totum/. The cover is a picture, so the page opens at once;
+ * The film that opens a page (/ and /totum/). The cover is a picture, so the page opens at once;
  * the film is fetched after it and plays muted, in a loop, only while it is on screen.
  * It waits for a click when the visitor asked for less movement or less data.
- * Two framings (public/totum/app/film-*.mp4): wide, and an almost square one for upright
- * screens, where the wide one would cut hands and devices.
+ * With a second framing (`tall`), upright screens get that one.
  */
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { TOTUM_COPY, type Lang } from "@/data/totum-content";
 
 const UPRIGHT = "(orientation: portrait)";
-const file = (upright: boolean) => `/totum/app/film-${upright ? "tall" : "wide"}.mp4`;
 
-export function TotumFilm({ lang }: { lang: Lang }) {
-  const copy = TOTUM_COPY[lang].film;
+export type FilmCopy = { label: string; play: string; pause: string; unmute: string; mute: string };
+
+/** `base` is the path of the files: <base>-wide.mp4 and .webp, plus <base>-tall.* when `tall`. */
+export function HeroFilm({ base, copy, tall = false }: { base: string; copy: FilmCopy; tall?: boolean }) {
+  const file = (upright: boolean) => `${base}-${tall && upright ? "tall" : "wide"}.mp4`;
   const video = useRef<HTMLVideoElement>(null);
   /** The visitor paused it: scrolling back must not start it again. */
   const stopped = useRef(false);
@@ -48,7 +48,7 @@ export function TotumFilm({ lang }: { lang: Lang }) {
 
     const upright = matchMedia(UPRIGHT);
     const turn = () => {
-      if (!film.src) return;
+      if (!tall || !film.src) return;
       const time = film.currentTime;
       film.src = file(upright.matches);
       film.currentTime = time;
@@ -78,8 +78,8 @@ export function TotumFilm({ lang }: { lang: Lang }) {
   return (
     <div className="tf-film">
       <picture>
-        <source height={810} media={UPRIGHT} srcSet="/totum/app/film-tall.webp" width={720} />
-        <img alt="" className="tf-picture" fetchPriority="high" height={1080} src="/totum/app/film-wide.webp" width={1920} />
+        {tall && <source height={810} media={UPRIGHT} srcSet={`${base}-tall.webp`} width={720} />}
+        <img alt="" className="tf-picture" fetchPriority="high" height={1080} src={`${base}-wide.webp`} width={1920} />
       </picture>
       <video aria-label={copy.label} className="tf-picture tf-video" data-shown={shown} loop muted onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} onPlaying={() => setShown(true)} playsInline preload="none" ref={video} />
       <div className="tf-shade" />
