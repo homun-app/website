@@ -30,7 +30,7 @@ export function RoadmapAndFaq({
 }) {
   const { offer, label } = useDownloadOffer(buildOffer);
   // No chooser here: the platform cards below are always in view.
-  const { busy, start } = useDownloadClick();
+  const { busy, start } = useDownloadClick(buildOffer);
   const chips = platformChips(offer);
 
   const handleCopyLink = async () => {

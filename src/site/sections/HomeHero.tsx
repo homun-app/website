@@ -38,7 +38,7 @@ const FILM_COPY = {
 export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
   const { offer, label } = useDownloadOffer(buildOffer);
   const [chooserOpen, setChooserOpen] = useState(false);
-  const { busy, start } = useDownloadClick(() => setChooserOpen(true));
+  const { busy, start } = useDownloadClick(buildOffer, () => setChooserOpen(true));
   const chips = platformChips(offer);
 
   const shareLink = async () => {

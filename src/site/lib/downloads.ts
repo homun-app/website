@@ -81,9 +81,10 @@ export function useDownloadOffer(buildOffer: DownloadOffer) {
  * The click of a download control. `onChoose` opens the chooser of the control, when it
  * has one: a phone or an unknown system goes there without touching the network, and so
  * does an Intel Mac while the beta ships an arm64 installer only. Without a chooser the
- * releases page is the answer, as it is whenever GitHub does not.
+ * releases page is the answer. GitHub refuses an address after 60 questions in an hour, which
+ * an office can reach: then the release the site was built with is the one to download.
  */
-export function useDownloadClick(onChoose?: () => void) {
+export function useDownloadClick(buildOffer: DownloadOffer, onChoose?: () => void) {
   const [busy, setBusy] = useState(false);
 
   const start = useCallback(
@@ -97,7 +98,7 @@ export function useDownloadClick(onChoose?: () => void) {
       }
       setBusy(true);
       try {
-        const offer = await loadCurrentOffer();
+        const offer = await loadCurrentOffer().catch(() => buildOffer);
         const plan = await resolveDownloadPlan(target, offer, navigator);
         if (plan.kind === "installer") window.location.assign(plan.asset?.browser_download_url ?? RELEASES_PAGE_URL);
         else if (onChoose && !platform) onChoose();
@@ -108,7 +109,7 @@ export function useDownloadClick(onChoose?: () => void) {
         setBusy(false);
       }
     },
-    [busy, onChoose],
+    [buildOffer, busy, onChoose],
   );
 
   return { busy, start };

@@ -18,7 +18,7 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick" | 
  */
 export function DownloadLink({ offer: buildOffer, source, label, icon, onDownload, ...anchor }: Props) {
   const { label: offerLabel } = useDownloadOffer(buildOffer);
-  const { busy, start } = useDownloadClick();
+  const { busy, start } = useDownloadClick(buildOffer);
   return (
     <a
       {...anchor}
