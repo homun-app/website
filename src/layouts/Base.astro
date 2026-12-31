@@ -8,6 +8,7 @@ import "../styles/global.css";
 import "../styles/family.css";
 import "../styles/scroll.css";
 import "../styles/mascot.css";
+import { shareImage } from "../lib/share-image.mjs";
 
 interface Props {
 	title?: string;
@@ -22,7 +23,7 @@ interface Props {
 	} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+const ogImage = new URL(shareImage(Astro.url.pathname), Astro.site);
 ---
 
 <!doctype html>
@@ -48,6 +49,7 @@ const ogImage = new URL("/og.png", Astro.site);
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:site_name" content="Homun" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImage} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<script
