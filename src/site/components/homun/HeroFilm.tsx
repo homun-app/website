@@ -13,6 +13,7 @@ export type FilmCopy = { label: string; play: string; pause: string; unmute: str
 
 /**
  * `base` is the path of the files: <base>-wide.mp4 and .webp, plus <base>-tall.* when `tall`.
+ * A new cut needs a new name: Cloudflare and browsers keep a file for hours under the old one.
  * `glow` paints the picture, blurred, behind the film where the page's style shows it: the home
  * does on upright screens, to colour the strip under the header.
  */

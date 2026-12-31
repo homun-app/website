@@ -49,7 +49,7 @@ export function HomeHero({ offer: buildOffer }: { offer: DownloadOffer }) {
 
   return (
     <section className="hero-atmosphere hf-hero relative overflow-hidden" id="hero">
-      <div className="hf-frame"><HeroFilm base="/homun/film" copy={FILM_COPY} glow tall /></div>
+      <div className="hf-frame"><HeroFilm base="/homun/opening" copy={FILM_COPY} glow tall /></div>
       <div className="hf-words mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mx-auto max-w-5xl text-center">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-homun">
