@@ -21,9 +21,9 @@ const section = (from, to) => html.slice(html.indexOf(`id="${from}"`), to ? html
 // about the engine comes from src/data/engramma.mjs, which the rest of this file checks
 // against the capture of the released binary.
 const anchors = [...html.matchAll(/<(?:header|section)\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual(anchors, ["engramma-why", "engramma-video", "engramma-tour", "engramma-documents", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
+assert.deepEqual(anchors, ["engramma-film", "engramma-why", "engramma-video", "engramma-tour", "engramma-documents", "engramma-method", "engramma-embedding", "engramma-terminal", "engramma-connect", "engramma-changelog", "engramma-faq"]);
 
-// The video right after the hero: Claude proposes, the app accepts, ChatGPT
+// The demonstration, after the film and the hero: Claude proposes, the app accepts, ChatGPT
 // reads (scripts/capture/app-demo/VIDEO.md). The README of the engine links
 // to this anchor, so the anchor and the files stay.
 const video = section("engramma-video", "engramma-tour");

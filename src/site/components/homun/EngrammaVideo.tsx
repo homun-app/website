@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clip } from "../../data/engramma-clips";
 
-// The video right after the hero, and nothing else: the cut carries its own
+// The demonstration below the opening, and nothing else: the cut carries its own
 // words (the intro, "1 · Claude proposes", "2 · You decide", "3 · ChatGPT
 // remembers", the outro; scripts/capture/app-demo/VIDEO.md). The band is the
 // colour of the video's own background, so the clip has no box around it.
