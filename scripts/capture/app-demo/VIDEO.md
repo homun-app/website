@@ -72,7 +72,7 @@ Record each with Cmd+Shift+5 → «Record Selected Portion», around the window.
 
 ## The cut on the site
 
-The page plays a branded cut of the three shots (`public/engramma/promo/across-assistants.mp4`,
+The Engramma page played, until the film took its place, a branded cut of the three shots (`public/engramma/promo/across-assistants.mp4`,
 1280×720, 42 s): an intro, the three clips in window frames with a note card that travels between
 them, an outro. It was laid out as a timed web page and recorded with Playwright's `recordVideo`;
 `across-assistants.jpg` is its first frame after the intro fades in.

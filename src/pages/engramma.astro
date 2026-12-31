@@ -3,7 +3,6 @@ import { ProductChangelog } from "@/components/homun/ProductChangelog";
 import { EngrammaEmbeddingStory } from "@/components/homun/EngrammaEngineStory";
 import { EngrammaMemoryDemo } from "@/components/homun/ProductVisuals";
 import { EngrammaTour } from "@/components/homun/EngrammaTour";
-import { EngrammaVideo } from "@/components/homun/EngrammaVideo";
 import Site from "../layouts/Site.astro";
 import { EngrammaBody, EngrammaCta, EngrammaHero, EngrammaInstallSection, EngrammaWhy } from "@/sections/EngrammaPage";
 import {
@@ -20,7 +19,6 @@ import {
 >
 	<EngrammaHero client:load />
 	<EngrammaWhy />
-	<EngrammaVideo client:visible />
 	<EngrammaTour client:visible />
 	<section class="border-t border-border bg-background py-16 sm:py-20" id="engramma-documents">
 		<div class="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
