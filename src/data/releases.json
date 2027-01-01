@@ -1,7 +1,49 @@
 {
   "schemaVersion": 2,
-  "contentUpdatedAt": "2026-12-31T19:12:02.315Z",
+  "contentUpdatedAt": "2027-01-01T10:23:15.977Z",
   "items": [
+    {
+      "version": "v0.3.1005",
+      "name": "0.3.1005",
+      "publishedAt": "2027-01-01T10:22:52Z",
+      "githubUrl": "https://github.com/homun-app/homun-releases/releases/tag/v0.3.1005",
+      "prerelease": false,
+      "summary": "A small update: bots need you less when they sign up to a site, and one more safety fix for skills. Mac with Apple silicon only.",
+      "highlights": [],
+      "improvements": [
+        "When a bot creates an account on a site, it now generates the password in the vault, with your approval, instead of asking you for one.",
+        "When a bot turns on a routine, its answer now includes what it had already found while preparing it."
+      ],
+      "fixes": [
+        "A small skill file made to grow when Homun saves it again could block the app for several seconds or fill the disk. It is now refused with the reason."
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "assets": [
+        {
+          "name": "Homun-0.3.1005-arm64.dmg",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1005/Homun-0.3.1005-arm64.dmg"
+        },
+        {
+          "name": "Homun-0.3.1005-arm64.zip",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1005/Homun-0.3.1005-arm64.zip"
+        },
+        {
+          "name": "Homun-0.3.1005-arm64.zip.blockmap",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1005/Homun-0.3.1005-arm64.zip.blockmap"
+        },
+        {
+          "name": "SHA256SUMS-mac.txt",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1005/SHA256SUMS-mac.txt"
+        },
+        {
+          "name": "latest-mac.yml",
+          "downloadUrl": "https://github.com/homun-app/homun-releases/releases/download/v0.3.1005/latest-mac.yml"
+        }
+      ],
+      "projectSlugs": []
+    },
     {
       "version": "v0.3.1004",
       "name": "0.3.1004",
